@@ -15,10 +15,10 @@ print(LF_Call("math", "Add", 1, 2))   # => 3
 
 ## 你得到什么
 
-- **18 种语言一等公民绑定**——Pascal、C++、Rust、Go、Java、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Ruby、Fortran、Julia、R、Dart、PHP，共用一套 C ABI、一种线格式、一套句柄所有权模型。
+- **21 种语言一等公民绑定**——Pascal、C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)，共用一套 C ABI、一种线格式、一套句柄所有权模型；PHP 无 FFI 绑定，只作调用者经 HTTP/JSON 桥接入。
 - **两种传输，一套 API**——同机共享内存 IPC；跨机 TCP 网格，内置服务发现、负载均衡、FIFO 与断线重连。
 - **零 IDL**——按普通函数声明，其他语言按名字直接调。没有 `.proto`，没有桩代码，不用为每对语言写网关。
-- **生成器**——覆盖 17 种原生 FFI 语言、20+ 种 JSON-ABI 语言，以及声明转 MCP。
+- **生成器**——覆盖 17 种原生 FFI 语言、20 种 JSON-ABI 语言，以及声明转 MCP（Kotlin / Elixir / Nim / Visual Basic 暂无生成器后端）。
 
 ## 60 秒跑起来（Windows，无需编译）
 

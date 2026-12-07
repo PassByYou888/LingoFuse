@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ==========================================================================
+    LingoFuse Visual Basic .NET binding — core library.
+    ==========================================================================
+
+    Dependency-free P/Invoke wrapper around the LingoFuse native runtime
+    (LingoFuse64.dll / LingoFuse32.dll / liblingofuse.so / liblingofuse.dylib).
+
+    The native library is NOT shipped with this project. The binding
+    locates it at run time (see Native\LfNative.vb, FindNativeDirectory).
+
+    Design notes
+
+    * Option Strict On / Option Explicit On: the binding must not depend on
+      late binding or silent narrowing conversions. Every integer width that
+      crosses the C ABI is passed explicitly.
+    * No unsafe code, no C#-only language features. The whole binding is
+      plain VB.NET so that Visual Basic developers can read and extend it.
+    ==========================================================================
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <!--
+      RootNamespace is intentionally empty: every file declares its full
+      namespace (LingoFuse, LingoFuse.Native) so that the source reads the
+      same way it will be consumed from VB code.
+    -->
+    <RootNamespace></RootNamespace>
+    <AssemblyName>LingoFuse.VB</AssemblyName>
+
+    <LangVersion>latest</LangVersion>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+
+    <IsPackable>false</IsPackable>
+    <Deterministic>true</Deterministic>
+    <!-- Keep the build quiet and reproducible for CI style runs. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+</Project>

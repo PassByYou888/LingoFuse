@@ -1,0 +1,40 @@
+<Project>
+
+  <!--
+    ==========================================================================
+    LingoFuse Visual Basic .NET binding — shared build settings.
+    ==========================================================================
+
+    Every project under VisualBasic\ inherits these settings.
+
+    Rationale
+
+    The repository rule for this binding is that NO build artifact may be
+    written next to the source files. All intermediate (obj) and output
+    (bin) files are redirected into the VisualBasic\temp tree, which is
+    wiped by clean.ps1 and at the end of a verification run.
+
+    The paths below are derived from this file's location, never hard
+    coded, so the whole VisualBasic directory can be copied anywhere and
+    still builds into its own temp folder.
+    ==========================================================================
+  -->
+
+  <PropertyGroup>
+    <!-- Intermediate files: temp\obj\<ProjectName>\ -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)temp\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+
+    <!-- Final binaries: temp\bin\<ProjectName>\<Configuration>\<TargetFramework>\ -->
+    <BaseOutputPath>$(MSBuildThisFileDirectory)temp\bin\$(MSBuildProjectName)\</BaseOutputPath>
+
+    <!-- Keep the target framework folder in the output path. -->
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+
+    <!--
+      The native LingoFuse library is resolved at run time by the binding's
+      own DllImport resolver, so no MSBuild copy step is required here.
+    -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

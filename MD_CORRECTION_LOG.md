@@ -65,3 +65,73 @@
 - [x] `doc/` 18 篇机制短文：逐篇与源码比对完毕（`LF_WaitOnResult`、`LF_ThreadPool_Pick`、`LF_TCritical_Reuse`、`LF_ZeroCopy_Decode`、`LF_Debug_Mode`、`LF_Cmd_Model_Choice`、`LF_Route_Choice`、`LF_Sequenced_FIFO`、`LF_Concurrent_Send`、`LF_Error_In_Callback`、`LF_Handle_Ownership`、`LF_Simulated_Main_Thread`、`LF_P2P_Identity`、`LF_SwapUnderLock`、`LF_TBigList_Iterator`、`LF_Reconnect_Strategy`、`LF_Network_Join`，另 `LF_DataHandle_Lifetime` 等已在第一阶段覆盖）。
 - [ ] 中文版剩余：`Z.LingoFuse.md`(3276 行)、`LingoFuse_MultiLanguage_Complete_Guide.md`(6675 行)、`pascal` 指南(3596 行) 的逐章机制叙述；18 个语言 README 的 API 表逐行与头文件签名对照（目前只做了选项默认值与锚点两类）。
 - [ ] 英文版阶段：修复英文 TOC 锚点（`pascal` 指南 21 处双连字符、多语言指南 7 处标题与目录不一致、`java` 2 处、`dart\example` 2 处、部署指南 3 处）、`readme_en.md` 与 `src\CONTRIBUTING_en.md` 指向不存在的 `FPC_3.3.1_Package_Info_en.md`、并把中文侧第 4–26 项修正同步到英文版。
+
+---
+
+# 第二轮审计（2026-12-07，仓库已迁到 X:\LingoFuse）
+
+> 触发原因：仓库从 `Z:\temp3` 搬到 `X:\LingoFuse` 后，绑定额外增加了 Elixir / Nim / Visual Basic (.NET)（PHP 的 FFI 绑定被删除、只保留调用者形态），大量文档仍停留在"19 种 / 18 种"的旧口径。
+> 原则：只做信息化更新，**不改动任何跳转链接目标或锚点**；锚点因标题改名而必须同步的（第 20 章），标题与目录链接一起改，保证链接继续有效。
+
+## 一、实测事实基线（本轮全部文档以此为准）
+
+| 事实 | 实测值 | 依据 |
+|---|---|---|
+| 语言目录 | 22 个 | `X:\LingoFuse` 顶层目录 |
+| 原生 FFI 绑定 | **21** | Pascal / C++ / C# / Dart / Elixir / Erlang / Fortran / Go / Java / JavaScript / Julia / Kotlin / Nim / Python / R / Ruby / Rust / Swift / TypeScript / Visual Basic (.NET) / Zig |
+| PHP | **不计入绑定** | `php/` 下只剩 `readme.md`；FFI 示例与测试已删；只能经 `bridge.py` 作调用者 |
+| 对外 C ABI 符号 | **59** | `dumpbin /exports Binary\LingoFuse64.dll` 实测 59 个 `LF_*`；源码 61 个定义中含 2 个调试钩子 |
+| `code_decl_to_abi` 目标 | **17** | `tools\pascal_c_to_abi` 的 17 个 `*_generator_tool.pas` |
+| `code_decl_to_json_abi` 目标 | **20** | `tools\pascal_c_to_json_abi` 的 `http_*` 后端合计 20 |
+| 生成器未覆盖 | Kotlin / Elixir / Nim / Visual Basic | 目录内无对应生成器后端；这四种只有手写绑定 |
+| 本机工具链实测 | Elixir 1.20.5 / OTP 29、Nim 2.2.6、dotnet 9.0.321、PHP 8.5.11、clang 23.1.2 | 命令行实测 |
+
+## 二、本轮修正清单（34 个文档）
+
+| 类别 | 文件 | 修正内容 |
+|---|---|---|
+| 主 README | `readme.md`、`readme_en.md` | 徽章 19→21；语言清单补 Elixir / Nim / Visual Basic、PHP 改为"仅调用者"；测试表补 3 行；Cross Demo 与已验证互调方向补 3 种；生成器口径 20+→20 并纠正"Kotlin 由生成器支持"的错述；踩坑 ID 英文版 194→192 |
+| 短版 | `README.short.md`、`README.short.en.md` | 同上口径压缩版 |
+| 多语言指南 | `LingoFuse_MultiLanguage_Complete_Guide.md` / `_en.md` | 0.1/0.2 口径表重写（21 / 21 / 17 / 20）；第 20 章标题与目录同步为"二十一种"；**新增 20.20 Elixir、20.21 Nim、20.22 Visual Basic (.NET)**；第 24 章**新增 24.17–24.19** 速查；修正"Kotlin / Lua / Elixir / Nim / Crystal 经生成器接入"的错误表述；修正 16.8 语言清单；修复英文版 24.10 Julia 代码块未闭合、中英文 R 示例里链接被吞进代码块的排版缺陷 |
+| 部署指南 | `LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md` / `_en.md` | 口径改写；目录与环境基线表补 3 行（含本机实测版本）；**新增 22 Elixir / 23 Nim / 24 Visual Basic (.NET)** 三节；PHP 一节删除虚构的 `lingofuse.php` / `LingoFuseApi` 示例，换成仓库里真实存在的 `py/cross/php/php_cross_client.php` 写法；检查清单补 3 条 |
+| 团队/传播 | `LingoFuse_Team_Complementarity_Strategy(_en).md`、`LingoFuse_Team_Support_Strategy(_en).md`、`LingoFuse_Private_Fork_Playbook(_en).md` | 19/18 → 21/20；"20+ JSON" → 20 |
+| 推广物料 | `国内发稿包.md`、`国内外渠道资源总表.md`、`推广进展与对外介绍.md`、`推广执行方案.md` | 事实表语言行、About/描述文案、Topics 相关表述统一为 21；PHP 标注为调用者 |
+| 历史记录 | `国内发布台账.md`、`掘金长文.md` | **已发布标题保留原文**（历史记录），加校订说明；正文数字按现状更新；修正 `promotion/国内发稿包.md` 失效路径 |
+| 语言 README | `kotlinc/README(.md/_en.md)`、`nim/README.md`、`r/README(.md/_en.md)`、`fortran/README(.md/_en.md)`、`ruby/README(.md/_en.md)` | 互调语言清单与"20 种"计数改为 21（"其它 20 种"这类相对表述保持正确值不动） |
+| 清单/入口 | `FILE_LIST.md`、`llms.txt` | FILE_LIST 改为"当前目录概览（实测）+ 历史明细（2026-11-21 快照）"双段式，去掉误导性的 `Z:\temp3 文件清单` 标题；llms.txt 绑定清单补 3 种、删掉"经生成器支持"的假表、绑定表新增 Kotlin / Elixir / Nim / Visual Basic 四行 |
+| 结构修复 | `go/cross/README.md`、`js/PORTABILITY.md` | 前者删除一处多余代码栅栏（导致后续整段被当成代码）；后者文件在 Node.js 安装处被截断，补闭合栅栏并如实标注"文档未补全" |
+| 测试文档 | `pascal/full_test/TEST_en.md` | "其他 19 种绑定" → "其他 20 种" |
+
+## 三、复核结论
+
+- **全库 226 个非构建产物的 `.md` 代码块栅栏全部配对**（脚本逐文件复检：`ALL BALANCED`）。
+- **本轮改动的锚点仅"第 20 章 十八/十九种绑定 → 二十一种绑定"一处**，中文目录链接已同步，全库 grep 无残留 `#第-20-章-十九…` / `#chapter-20-the-nineteen…`。
+- **未改动任何链接目标**。全库相对链接存在 81 处失效（`readme.md` / `readme_en.md` 各 23 处指向已迁移的 `test/`、`src/…`），按"不动跳转链接"的要求**只登记不修改**，见待办。
+- 中英文两版多语言指南的"19/18/20+"已全部清零（grep 复核）。
+
+## 四、待办（本轮发现、未擅自扩权处理）
+
+- [ ] `readme.md` / `readme_en.md` 共 46 处链接指向已不存在的 `test/`、`src/CONTRIBUTING*.md`（文档已被搬到仓库根目录、测试已下放到各语言目录）——需要确认新目标再统一改。
+- [ ] `nim/`、`VisualBasic/`、`php/` 只有中文 `README`/`readme`，没有 `_en` 版本；其余语言都是中英成对。
+- [ ] Kotlin / Elixir / Nim / Visual Basic 四种语言**没有生成器后端**（`code_decl_to_abi` 17 种、`code_decl_to_json_abi` 20 种都不含它们）；若要批量铺 API，需先补生成器。
+- [ ] `js/PORTABILITY.md` 从 Node.js 安装一节起被截断，`3.2` 之后章节缺失，需重写。
+- [ ] `LingoFuse_MultiLanguage_Complete_Guide*.md` 第 23.19 节（语言专属踩坑）仍只有旧语言的 `LF-<LANG>-*` 条目；Elixir / Nim / Visual Basic 的坑目前只写在第 20/24 章，未分配正式坑 ID。
+---
+
+## 第三轮补正（2026-12-07，示例可编译性校验）
+
+前两轮修的是"计数口径"和"排版"，这一轮把新增章节里的**代码示例拿去真编译/真语义检查**，结果抓到三处会误导读者的问题：
+
+| # | 文件 | 问题 | 处理 |
+|:-:|------|------|------|
+| 1 | `LingoFuse_MultiLanguage_Complete_Guide.md` / `_en.md` §20.21 | Nim 注册示例写成 `newAppHandle("demo")` 和 `registerCall("add", handler)`，而绑定实际签名是 `newAppHandle(appName, desc)` / `registerCall(a, apiName, desc, handler)`，照抄无法编译 | 补齐 description 实参；已用 `nim check` 对真实 `nim/src` 做语义检查通过 |
+| 2 | 同上 §20.22 | VB 调用端示例直接引用未声明的 `request` 变量，且未展示句柄构造 | 改为自足片段（`Using request As New LfData("add")` → 写参 → `[Call]` → 读回），并补注释说明 api 名与 app 名的分工；已用 .NET 9 编译探针验证 0 错误 |
+| 3 | `tools/pascal_c_to_json_abi/code_decl_to_json_abi_USER_GUIDE.md`、`CALL_LIBRARY_INTEGRATION_GUIDE.md` | 仍留 "20+ 种目标语言 / 20+ 种 Call 库"，与同文 1.3 节已精确化的表格不一致 | 统一为 "20 种目标语言（另含 1 条 Bridge 启动脚本）" / "20 种 Call 库" |
+
+校验方式（全部在 `X:\Temp` 建临时工程，事后清空）：
+
+- VB：`dotnet build` 一个只引用 `VisualBasic/src/LingoFuse.VB/LingoFuse.VB.vbproj` 的探针工程，示例逐行照抄 → 0 warning / 0 error。
+- Nim：`nim check --path:..\..\LingoFuse\nim\src`，`LfData.size` / `call` / `waitForApi` / `registerCall` 全部对签名通过（只剩库内 `async.nim` 一条既有 UnusedImport 警告，属绑定侧噪音，未动库代码）。
+- Elixir：逐条比对 `lib/lingofuse.ex`、`lib/lingofuse/framework.ex`、`lib/lingofuse/app_handle.ex` 的 `def` 署名，`new_app/2`、`handle/3`、`prepare_service/2`、`prepare_client/3`、`prepare_done/0`、`call/4`、`api?/2` 均一致，示例无需改动。
+
+复核结果：275 个 `.md`/`.txt` 文档代码栅栏全部 BALANCED；中文指南 6960 行、英文指南 6923 行，均为 CRLF + 无 BOM。

@@ -22,7 +22,7 @@
    - Julia/R/Fortran lack cutting-edge API wrappers → give them the most modern APIs;
    - Java/C# are strong at comprehensive engineering → respect their capability and give them the principal engineering role;
    - **Dart/Delphi/Pascal UI/TS/JS/Swift lack cutting-edge AI capability → give them AI API integration templates (face recognition, object detection, OCR, speech recognition, agents)**.
-4. **Clear division, no overreach**: APIs go to Julia/R/Fortran/Python and the like; front-end UI to Dart/Delphi/Pascal UI/TS/JS/Swift; the comprehensive engineering core to Java/C#; AI algorithm nodes to C++/Rust/Python.
+4. **Clear division, no overreach**: APIs go to Julia/R/Fortran/Python and the like; front-end UI to Dart/Delphi/Pascal UI/TS/JS/Swift; the comprehensive engineering core to Java/C#/Kotlin; AI algorithm nodes to C++/Rust/Python.
 5. **Symmetry between supply and consumption**: class E front-end teams take "cutting-edge AI APIs" from LF while giving back "high-level UI hosts" to classes A/B — that is complete ecosystem complementarity.
 
 ---
@@ -60,7 +60,7 @@
 **Complementarity strategy**:
 
 - **Respect their capability and give them the principal engineering role**: Java/C# own large business systems, enterprise frameworks and the comprehensive engineering core.
-- **Pascal is positioned as toolchain support**: Pascal does not compete for the principal role; it supplies LF code generators, debugging tools, scaffolding and MCP tools for Java/C# developers to raise efficiency. This is a division of team roles, not a statement about language status — LingoFuse itself treats all 18 languages as fully equal.
+- **Pascal is positioned as toolchain support**: Pascal does not compete for the principal role; it supplies LF code generators, debugging tools, scaffolding and MCP tools for Java/C# developers to raise efficiency. This is a division of team roles, not a statement about language status — LingoFuse itself treats all 21 languages as fully equal.
 - **Deliverables**: Java/C# principal-engineering templates + the Pascal toolchain (code generation/debugging/scaffolding) + LF integration examples + engineering best practices.
 - **Reminders**: Java JDK 22+ FFM; C# libraries must not have a `Main`; the Pascal toolchain's usage must be documented.
 
@@ -151,7 +151,7 @@
 | TS/JS (front end) | E | Web UI hosts + **AI API consumption** | Own business + Web front end for class B + **cutting-edge AI APIs (via bridge)** | Web-rendered front end |
 | Swift | E | UI hosts + **AI API consumption** | Own business + UI for classes A/B + **cutting-edge AI APIs** | SwiftUI |
 
-**A note on Pascal**: Pascal appears three times in the table — as class C's "toolchain support", as class E's "high-level UI host", and as class D's "API node" (the Delphi backend form). This reflects the **multiplicity of team roles**, not any **special language status**. LingoFuse itself treats all 18 languages as fully equal: Pascal interoperates with the other 17 through the same C ABI, the same wire format and the same handle ownership. See "LF is language-equal: there is no Pascal bonus" in `readme.md`.
+**A note on Pascal**: Pascal appears three times in the table — as class C's "toolchain support", as class E's "high-level UI host", and as class D's "API node" (the Delphi backend form). This reflects the **multiplicity of team roles**, not any **special language status**. LingoFuse itself treats all 21 languages as fully equal: Pascal interoperates with the other 20 through the same C ABI, the same wire format and the same handle ownership. See "LF is language-equal: there is no Pascal bonus" in `readme.md`.
 
 ---
 

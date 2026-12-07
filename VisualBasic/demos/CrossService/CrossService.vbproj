@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ==========================================================================
+    LingoFuse Visual Basic .NET binding - CrossService demo.
+    ==========================================================================
+
+    Console program; build with dotnet build .\CrossService\CrossService.vbproj from the
+    demos folder, or through ..\..\build.ps1. Output goes to ..\..\temp\bin.
+    ==========================================================================
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace></RootNamespace>
+    <StartupObject>Program</StartupObject>
+
+    <LangVersion>latest</LangVersion>
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <AssemblyName>LingoFuse.VB.Demo.CrossService</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LingoFuse.VB\LingoFuse.VB.vbproj" />
+  </ItemGroup>
+
+</Project>

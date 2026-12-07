@@ -1,0 +1,12 @@
+# Mix build output (recreated by `mix compile`)
+/_build/
+
+# NIF build intermediates, Pascal build output and test exchange files.
+# Everything here is disposable: `mix lingofuse.build_nif --force` and the
+# interop tests recreate it on demand.
+/temp/
+
+# Editor and OS noise
+*.swp
+.DS_Store
+Thumbs.db

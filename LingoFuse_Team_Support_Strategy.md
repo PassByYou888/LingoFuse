@@ -4,7 +4,7 @@
 
 **文件名**：`LingoFuse_Team_Support_Strategy.md`
 
-> 本策略基于对 LingoFuse 18 种语言绑定 README、`LingoFuse_MultiLanguage_Complete_Guide.md`、主仓库 README 与 LingoFuse-Tools 知识库的深度分析后重建。核心立场：**支持不是包办，而是尊重目标语言的能力边界，用 LF 把短板补上、长板接上、契约讲清楚**。
+> 本策略基于对 LingoFuse 21 种语言绑定 README（含 Kotlin / Elixir / Nim / Visual Basic）、`LingoFuse_MultiLanguage_Complete_Guide.md`、主仓库 README 与 LingoFuse-Tools 知识库的深度分析后重建。核心立场：**支持不是包办，而是尊重目标语言的能力边界，用 LF 把短板补上、长板接上、契约讲清楚**。
 
 ---
 
@@ -14,12 +14,12 @@
 
 | # | 洞察 | 对支持策略的含义 |
 |:-:|------|------------------|
-| 1 | **18 种绑定中仅 C++ 有 GitHub 托管 CI**，其余为本地测试脚本 | 支持策略必须把“CI 缺失”前置，团队需自行承担回归验证 |
+| 1 | **21 种绑定中仅 C++ 有 GitHub 托管 CI**，其余为本地测试脚本 | 支持策略必须把“CI 缺失”前置，团队需自行承担回归验证 |
 | 2 | **测试规模大 ≠ 生产验证**（Ruby 331、Fortran 474、Julia 431），验证的是绑定层兼容性而非业务负载 | 支持交付的是“机理 PoC 路径”，不是“生产可用承诺” |
 | 3 | **回调线程模型、Handle 所有权、清理顺序是跨语言共性契约**，各语言只是 API 名不同 | 支持必须包含“共性契约培训”，否则任何语言团队都会踩同一组坑 |
 | 4 | **平台硬门槛密集**：Java JDK 22+、Julia `--threads=2`、Zig 锁定 0.17.0、Erlang OTP 27+、PHP 仅 Caller、Flutter Web 不可用 | 支持清单首屏必须列限制，避免团队在错误栈上投入 |
 | 5 | **iOS/Android/WASM 无法运行 Service**，移动端只能作为 Caller | Dart/Swift 做前端时，Service 必须部署在服务器，支持策略要明确 |
-| 6 | **LingoFuse-Tools 三条工具线覆盖 17 种原生 FFI + 20+ 种 JSON**，但生成器不跑 CI、产物需人工验证 | 工具链支持要区分“代码生成”与“生产验证”两件事 |
+| 6 | **LingoFuse-Tools 三条工具线覆盖 17 种原生 FFI + 20 种 JSON**，但生成器不跑 CI、产物需人工验证 | 工具链支持要区分“代码生成”与“生产验证”两件事 |
 
 ---
 
@@ -47,15 +47,15 @@
 - **支持交付**：后台 Service 模板 + Web/CS 前端宿主模板 + 前端事件→LF Call→后台服务→结果回填范式 + 二进制/JSON 双通道示例。
 - **限制前置**：Go `CGO_ENABLED=1`；Erlang OTP 27+、16 分支 receive、NIF 隔离。
 
-### 群三：综合工程化语言 —— Java、C#
+### 群三：综合工程化语言 —— Java、C#、Kotlin
 
-**知识库事实**：工程化、企业级、大型系统构建能力最强；Java 需 JDK 22+ FFM，C# 库不能有 `Main`，两者都有成熟 UI 框架（JavaFX/WPF）。
+**知识库事实**：工程化、企业级、大型系统构建能力最强；Java 需 JDK 22+ FFM、Kotlin 需 JDK 22+ 且 `--enable-native-access=ALL-UNNAMED`，C# 库不能有 `Main`，三者都有成熟 UI 框架（JavaFX / WPF / Compose）。
 
 **支持策略：主体工程地位 + Pascal 工具链退居工具环节**
-- **尊重他们的能力**：Java/C# 负责大型业务系统、企业级框架、综合工程化主体。
-- **Pascal 退居工具环节**：不抢主体，提供 LF 代码生成器、调试工具、脚手架、MCP 工具，供 Java/C# 开发者使用。
-- **支持交付**：Java/C# 主体工程模板 + Pascal 工具链（代码生成/调试/脚手架）+ LF 接入示例 + 工程化最佳实践。
-- **限制前置**：Java JDK 22+；C# 库无 `Main`；Pascal 工具链需说明使用方式。
+- **尊重他们的能力**：Java/C#/Kotlin 负责大型业务系统、企业级框架、综合工程化主体。
+- **Pascal 退居工具环节**：不抢主体，提供 LF 代码生成器、调试工具、脚手架、MCP 工具，供 Java/C#/Kotlin 开发者使用。
+- **支持交付**：Java/C#/Kotlin 主体工程模板 + Pascal 工具链（代码生成/调试/脚手架）+ LF 接入示例 + 工程化最佳实践。
+- **限制前置**：Java/Kotlin JDK 22+；C# 库无 `Main`；Pascal 工具链需说明使用方式。
 
 ### 群四：专业 API 节点 —— Julia、R、Fortran、Python、Ruby、PHP（仅 Caller）
 
@@ -80,7 +80,7 @@
 
 ### 群六：工具链与服务方 —— Pascal 后台形态、LingoFuse-Tools
 
-**知识库事实**：Pascal 是 LF 主场（原生 FFI、核心引擎来源）；LingoFuse-Tools 覆盖 17 种原生 FFI + 20+ 种 JSON，但生成器不跑 CI、产物需人工验证。
+**知识库事实**：Pascal 是 LF 主场（原生 FFI、核心引擎来源）；LingoFuse-Tools 覆盖 17 种原生 FFI + 20 种 JSON，但生成器不跑 CI、产物需人工验证。
 
 **支持策略：工具链供给 + 机理 PoC 路径**
 - **Pascal 后台形态**：作为 API 节点支持（类 Python 封装 + EasyCS 后台示例）。

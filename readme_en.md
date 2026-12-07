@@ -9,7 +9,7 @@
 > **Positioning**: LingoFuse is not just "cross-language RPC" — it is the communication substrate for **multi-application composition in frontier programs** and for **multi-physical-hardware composition**, and the collaboration substrate for **multi-language team ecosystem complementarity**.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Languages](https://img.shields.io/badge/languages-18%20first--party%20%2B%2030%20via%20tools-blue)]()
+[![Languages](https://img.shields.io/badge/languages-21%20first--party%20%2B%2020%20via%20tools-blue)]()
 [![Latency](https://img.shields.io/badge/same--machine%20IPC-%3C1ms-brightgreen)]()
 
 > **A note from the author**: LingoFuse is a framework I use myself, open-sourced under MIT on the side. It has no funding goal, no commercialisation roadmap and no community-operations plan — the purpose of open-sourcing is to **help everyone**, nothing else. Its kernel was forged in **single-day PB-scale real traffic**, not assembled in a lab. I could not find an equivalent combination in the open-source ecosystem, which is why it can build architectures others cannot — for why it is not cheaply replicable, see [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md). Branch projects (pasAgent-v3, cppAgent, etc.) will go stale, but LF as the foundation will not. Few stars, low popularity — but this is a growing project that keeps evolving. See [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake) below.
@@ -64,7 +64,7 @@ If you are interested in the mechanics of P2P distributed load (the three addres
 - No HTTP services
 - Same-machine IPC latency claimed < 1 ms
 - Native cross-machine support with built-in service discovery, load balancing, FIFO ordering and reconnection
-- First-party bindings for 18 languages, 20+ languages covered through code generators
+- First-party native bindings for 21 languages (plus PHP, caller-only through the HTTP/JSON bridge), 20 languages covered through code generators
 
 **Transport security**: same-machine IPC mode (shared memory) is **plaintext** — it works only between local processes, data never leaves the machine, no encryption layer, in pursuit of minimal latency. **TCP mode uses symmetric encryption by default**: the non-IPC branch uses the `SwitchDefaultPerformance` profile, which enables fast encryption and picks an algorithm at random (15 available, including modern ones such as AES-256 and ChaCha and historical ones such as DES and Blowfish); **the current default profile does not enable frame integrity checking (`hsNone`)**, so by default it is "encrypted but unauthenticated" — enough to prevent casual reading of frames, with limited protection against active tampering. **Cross-mesh isolation relies on the password, not on encryption itself** — meshes with different passwords are mutually invisible and unroutable (see [doc/LF_Network_Join.md](doc/LF_Network_Join_en.md)). **Production must change the default password, and sensitive data needs application-layer integrity checks or a higher security encryption profile.**
 
@@ -99,7 +99,7 @@ So we use **RPC as the uniform description** of LingoFuse:
 - It has RPC's call abstractions (Call / Notify / Sequenced / Async);
 - It has RPC's service discovery and load balancing;
 - **It also swallows IPC** — shared memory on the same machine, TCP across machines, one API surface, two transport forms;
-- **It also swallows multi-language** — 18 bindings sharing one wire format, one handle ownership model, one side-data semantic.
+- **It also swallows multi-language** — 21 bindings sharing one wire format, one handle ownership model, one side-data semantic.
 
 **That is why LingoFuse needs its definition**: it is neither a pure RPC framework nor a pure IPC library but a distributed-systems foundation that "uses RPC as the uniform description to swallow IPC and multi-language collaboration". ZNetV2 is its technical root, RPC its public abstraction, multi-language its user surface — three in one is LingoFuse.
 
@@ -125,7 +125,7 @@ Why MIT? Because **the purpose of open source is sharing itself**. Lao Zhang doe
 
 LingoFuse's development made heavy use of AI assistance — reading source, organizing documentation, generating test cases, tidying code structure, filling in boilerplate. Lao Zhang calls this AI assistance system "Jarvis".
 
-**But Jarvis is not the driver; it is the construction crew.** Interface design (the 59 exported C ABI symbols, the API shapes of 18 bindings, the handle ownership model, the P2P identity side-data semantics), architectural decisions (C4 mesh scheduling logic, the dual-tunnel system, StableIO reconnect semantics, HPC thread-pool boundaries, the command-bridge pairing matrix) and documentation thinking (why [Z.LingoFuse.md](Z.LingoFuse_en.md) unfolds in the order "threads → callbacks → handles → P2P identity", why [llms.txt](llms.txt) keeps details such as Julia's shim mechanism) — all were proposed by a human.
+**But Jarvis is not the driver; it is the construction crew.** Interface design (the 59 exported C ABI symbols, the API shapes of 21 bindings, the handle ownership model, the P2P identity side-data semantics), architectural decisions (C4 mesh scheduling logic, the dual-tunnel system, StableIO reconnect semantics, HPC thread-pool boundaries, the command-bridge pairing matrix) and documentation thinking (why [Z.LingoFuse.md](Z.LingoFuse_en.md) unfolds in the order "threads → callbacks → handles → P2P identity", why [llms.txt](llms.txt) keeps details such as Julia's shim mechanism) — all were proposed by a human.
 
 **Why large architectures cannot be handed to AI? Because large architectures need controllability.** Controllable means every boundary, interface and failure mode must be explainable, measurable and coverable by a human. Nobody has worked night shifts for what AI generates; nobody has carried a production incident for it. Past a certain system size, "looks right" and "is really right in production" are separated by an entire gulf of implicit contracts.
 
@@ -135,24 +135,24 @@ LingoFuse's development made heavy use of AI assistance — reading source, orga
 
 **Let us be clear first: LingoFuse has no Pascal bonus.**
 
-Pascal is the **implementation language** of the core engine — the C4 mesh, dual tunnels, StableIO, HPC thread pool and command bridge were written in Pascal. But **an implementation language is not a privileged language**. LingoFuse exposes **C ABI exported symbols**, which are **completely equal** for all 18 bindings:
+Pascal is the **implementation language** of the core engine — the C4 mesh, dual tunnels, StableIO, HPC thread pool and command bridge were written in Pascal. But **an implementation language is not a privileged language**. LingoFuse exposes **C ABI exported symbols**, which are **completely equal** for all 21 bindings:
 
-- **Equal at the C ABI surface**: Pascal / C++ / Rust / Go / Java / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Ruby / Fortran / Julia / R / Dart / PHP — all 18 bindings access **the same C ABI**. No language has a "native privileged channel".
+- **Equal at the C ABI surface**: Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / Visual Basic (.NET) — all 21 bindings access **the same C ABI**. No language has a "native privileged channel". (PHP has no FFI binding at all: it participates as a caller through the HTTP/JSON bridge only — see [php/readme.md](php/readme.md).)
 - **Equal wire format**: all bindings share one wire format — UTF-8 + NUL, little-endian, compact JSON without `\uXXXX` escapes. Cross-language interop is **byte-level**, never "some language first".
-- **Equal handle ownership**: the synchronous family belongs to the caller, the async family to the framework — the same rule for all 18. It does not change because "some language is the underlying implementation".
-- **Equal side-data semantics**: UID / P2PName are side data written by the sender and read from the callback's `input` — identical for all 18.
+- **Equal handle ownership**: the synchronous family belongs to the caller, the async family to the framework — the same rule for all 21. It does not change because "some language is the underlying implementation".
+- **Equal side-data semantics**: UID / P2PName are side data written by the sender and read from the callback's `input` — identical for all 21.
 - **Equal testing**: each language has its own independent test suite and can run standard tests. There is no "native C ABI first", no "scripting language downgraded", no "implementation-language privilege".
-- **Equal generators**: `code_decl_to_abi` covers 17 native-FFI languages and `code_decl_to_json_abi` covers 20+ — the generator favours no language; the Service / Call / Test code it generates is equivalent for every target language.
+- **Equal generators**: `code_decl_to_abi` covers 17 native-FFI languages and `code_decl_to_json_abi` covers 20 — the generator favours no language; the Service / Call / Test code it generates is equivalent for every target language.
 
-**Why this must be said**: in many projects where the kernel is implemented in one language, the implementation language naturally acquires a "home-field bonus" — kernel language first, others second-class. **LingoFuse is not like that.** Pascal is merely an implementation language that any other language could replace; the kernel it writes is exposed through the C ABI and used equally by 18 languages.
+**Why this must be said**: in many projects where the kernel is implemented in one language, the implementation language naturally acquires a "home-field bonus" — kernel language first, others second-class. **LingoFuse is not like that.** Pascal is merely an implementation language that any other language could replace; the kernel it writes is exposed through the C ABI and used equally by 21 languages.
 
 **"Pascal backend form" in the team strategy is not a statement of language status**: references in `LingoFuse_Team_Complementarity_Strategy.md` to "the Pascal backend form as an API node" and "Pascal demoted to tooling" are about **division of team labour** — let the Pascal team do toolchains and backend nodes, let Java/C# teams do the comprehensive engineering core. That is **team role**, not **language status**. LingoFuse itself treats Pascal and Python identically: what Python can do Pascal can do, and vice versa.
 
-**One sentence**: **LF is language-equal, with no Pascal bonus.** Pascal is an implementation language, not a privileged one; all 18 bindings are first-party, with no primary/secondary; the C ABI is the only entry point and the same rules apply to every language.
+**One sentence**: **LF is language-equal, with no Pascal bonus.** Pascal is an implementation language, not a privileged one; all 21 FFI bindings are first-party, with no primary/secondary; the C ABI is the only entry point and the same rules apply to every language.
 
 ### No equivalent combination found in the open-source ecosystem
 
-LingoFuse's combination — zero IDL + 18 native FFIs + binary wire format + handle ownership + P2P side data + dual tunnels + StableIO + HPC + command bridge + C4 mesh + sequenced family — has no fully equivalent combination in the open-source world.
+LingoFuse's combination — zero IDL + 21 native FFIs + binary wire format + handle ownership + P2P side data + dual tunnels + StableIO + HPC + command bridge + C4 mesh + sequenced family — has no fully equivalent combination in the open-source world.
 
 gRPC has IDL, stubs and multi-language support, but no handle ownership model, no P2P side data, no C4 mesh, no dual tunnels. REST / HTTP POST work across machines but have no FIFO, no service discovery, no zero-copy. Message queues (Kafka / RabbitMQ / NATS) are distributed but have no native FFI, no zero-IDL, no handle ownership. In-process solutions (PyO3 / napi-rs) are low-latency but neither cross-language nor cross-machine.
 
@@ -162,10 +162,10 @@ gRPC has IDL, stubs and multi-language support, but no handle ownership model, n
 
 **LingoFuse's system is itself vast and dense, hard to replicate** — it is not something "read the source once" can copy:
 
-- **18 language bindings**: each has its own FFI boundary handling, callback threading model, handle ownership implementation, cleanup order and platform traps. 18 bindings means 18 sets of implicit contracts; reading them one by one takes years.
+- **21 language bindings**: each has its own FFI boundary handling, callback threading model, handle ownership implementation, cleanup order and platform traps. 21 bindings means 21 sets of implicit contracts; reading them one by one takes years.
 - **C4 service mesh**: multi-node discovery, cross-node routing, dual tunnels, StableIO reconnect semantics, HPC thread-pool scheduling, command-bridge pairing matrix.
 - **Kernel mechanisms**: handle pool, soft sync, zero-copy mapping, sequenced family, swap space, swap-the-container-under-lock-and-work-outside, TBigList iterator semantics, TCritical recycle pool, thread-pool pick policy.
-- **Knowledge base**: 194 pitfall IDs, 17 technical notes, deployment guides for 18 languages, Z.LingoFuse.md v4.0 rebuilt from source.
+- **Knowledge base**: 192 pitfall IDs, 17 technical notes, deployment notes for 21 languages, Z.LingoFuse.md v4.0 rebuilt from source.
 
 These **cannot be reconstructed by AI from training data** — because no such architecture exists in the training data. AI can read the source and replicate the surface interface; it cannot replicate "why Julia forces `--threads=2`", "why R's `LF_Call` is not reentrant", "why async-family handles are released the moment the callback returns" — the implicit contracts.
 
@@ -187,7 +187,7 @@ Many branch projects sit on top of LingoFuse — pasAgent, pasAgent-v3, cppAgent
 
 GitHub star count is not the right metric for an infrastructure project. LingoFuse has few stars and little popularity — consistent with its nature: it chases no trends, panders to no crowd, markets nothing. Its readers are architects and integration engineers, not people who "want a demo running in five minutes".
 
-**But do not be fooled by appearances.** LingoFuse is a genuine **growing project**: its positioning is "distributed-systems foundation", whose value rises as AI-era demand for multi-application and multi-hardware composition explodes. Its kernel came out of PB-scale traffic, an engineering foundation that does not depreciate with star counts. Its 18 bindings, 20+ generator coverage, complete test system and complete knowledge base are **capabilities already built**, not slides.
+**But do not be fooled by appearances.** LingoFuse is a genuine **growing project**: its positioning is "distributed-systems foundation", whose value rises as AI-era demand for multi-application and multi-hardware composition explodes. Its kernel came out of PB-scale traffic, an engineering foundation that does not depreciate with star counts. Its 21 bindings, 20 generator coverages, complete test system and complete knowledge base are **capabilities already built**, not slides.
 
 **It does not need to be popular now; it needs to be ready when needed.** AI Agent boom, multi-language composition boom, multi-hardware boom, edge computing boom — any wave in the world's tech circles could lift it.
 
@@ -195,14 +195,14 @@ GitHub star count is not the right metric for an infrastructure project. LingoFu
 
 ## Usage threshold: this is frontier tech, not plug-and-play
 
-First, the nature of the thing: **LingoFuse is frontier infrastructure, not a business framework.** It solves low-level problems most teams never touch — cross-language byte-level interop, C4 mesh scheduling, FFI bindings for 18 languages, multi-threaded callback safety, the handle ownership model. **These things let it do what others cannot, and they demand far more of users than an ordinary library.**
+First, the nature of the thing: **LingoFuse is frontier infrastructure, not a business framework.** It solves low-level problems most teams never touch — cross-language byte-level interop, C4 mesh scheduling, FFI bindings for 21 languages, multi-threaded callback safety, the handle ownership model. **These things let it do what others cannot, and they demand far more of users than an ordinary library.**
 
 ### It solves the hardest problems
 
 - **Language-agnostic wire format**: byte streams written by a CrossNode in any language can be read back exactly by a CrossCall in any language.
 - **Strongly typed calls with zero IDL**: C++ declares `int Add(int a, int b)`, and C# / Rust / Swift / Java can call `Add(1, 2)` directly — no `.proto`, no stubs.
 - **Real service discovery + load balancing + FIFO + reconnection**: no etcd, no Nginx, no hand-written retry.
-- **18 language bindings**: from ASM-level C ABI to Dart / Julia / R, each with its own passing test system.
+- **21 language bindings**: from ASM-level C ABI to Dart / Julia / R / Nim / Visual Basic, each with its own passing test system.
 - **Multi-application / multi-hardware distributed composition**: backend services, AI Agents, compute nodes, clients and devices all compose, route and isolate on one foundation.
 - **Multi-language ecosystem complementarity**: not every language doing full stack, but collaborating by team strategy — see [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) and [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md).
 
@@ -220,7 +220,7 @@ LingoFuse **does not** do the following:
 
 1. **Can you build the LingoFuse core dynamic library yourself?** Prebuilt artefacts can carry you past this step — but only if your platform and target-language combination are covered. If not, you still need to be able to build.
 2. **Can you understand the callback threading model and systematically avoid deadlocks in your own code?** LingoFuse runs callbacks on worker threads — the basis of all correctness and the easiest place to err. If nobody on the team can explain "why you cannot call `LF_Call` in a callback", do not use it yet.
-3. **When problems arise, will you read source rather than comments?** The docs include the 194 pitfall IDs of [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md), generator reports for 20+ languages and [Z.LingoFuse.md](Z.LingoFuse_en.md) v4.0 — but **comments are second-hand information**. Only source can explain the truly bizarre behaviours.
+3. **When problems arise, will you read source rather than comments?** The docs include the 192 pitfall IDs of [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md), generator coverage for 20 languages (17 native ABI + 20 HTTP bridge) and [Z.LingoFuse.md](Z.LingoFuse_en.md) v4.0 — but **comments are second-hand information**. Only source can explain the truly bizarre behaviours.
 4. **Are you willing to do an App-layer PoC rather than trust any number in the README?** [test/](test/) provides mechanism-level race-stability tests, not your business-layer tests. Latency, concurrency and success rates in the README are based on the author's hardware and scenarios, not yours.
 
 **If the answer to any of the above is "no" or "not willing", choose gRPC / REST / an in-process solution instead.** LingoFuse will not solve these for you — it provides the foundation; you design the building.
@@ -260,7 +260,7 @@ The current reality of cross-language, cross-process calls:
 
 **Multi-physical-hardware composition** — GPU nodes, CPU clusters, embedded devices and workstations must compose into one compute pool. Existing solutions rely on K8s + message queues (unfriendly to data shapes: video frames, matrices and tensors need binary channels) or hand-written sockets (extremely high engineering cost).
 
-LingoFuse's design targets both at once: **C4 mesh** for multi-node discovery and routing, **P2P load + sequenced family** for multi-worker composition, **binary handles + zero-copy** for heavy-traffic data shapes, **18 bindings** for multi-language composition, **HTTP bridging** for constrained platforms (browser / mobile / embedded).
+LingoFuse's design targets both at once: **C4 mesh** for multi-node discovery and routing, **P2P load + sequenced family** for multi-worker composition, **binary handles + zero-copy** for heavy-traffic data shapes, **21 bindings** for multi-language composition, **HTTP bridging** for constrained platforms (browser / mobile / embedded).
 
 ### Stability before concurrency performance
 
@@ -296,7 +296,7 @@ Go into [test/](test/) — it has three guides: [LingoFuse_Functional_Test_Guide
 
 **Step three: enter the language directory you use and run that language's tests per its README**
 
-All 18 bindings **have independent test systems** and can run standard tests:
+All 21 bindings **have independent test systems** and can run standard tests:
 
 - C++ in [cpp/test/](cpp/test/) (functional) + [cpp/Stress/](cpp/Stress/) (stress) + [cpp/Conc/](cpp/Conc/) (concurrency)
 - Python in [Py/lingofuse/](Py/lingofuse/) (pytest)
@@ -308,12 +308,16 @@ All 18 bindings **have independent test systems** and can run standard tests:
 - Swift in [swift/Tests/](swift/Tests/) (XCTest)
 - Zig in [zig/tests/](zig/tests/) and [zig/examples/](zig/examples/) (zig build test + smoke programs)
 - Erlang in [erlang/test/](erlang/test/) (EUnit)
+- Elixir in [Elixir/test/](Elixir/test/) (ExUnit, 52 cases including Pascal / Python two-way interop)
 - Ruby in [ruby/test/](ruby/test/) (minitest)
 - Fortran in [fortran/c_ext/](fortran/c_ext/) (in-house assertions)
 - Julia in [julia/test/](julia/test/) (in-house assertions)
 - R in [r/c_ext/tests/](r/c_ext/tests/) (in-house assertions + five-step chain)
 - Dart in [dart/test/](dart/test/) (Dart test)
 - Pascal in [pascal/](pascal/) (in-house suite)
+- Kotlin in [kotlinc/](kotlinc/) (hand-rolled harness, 269 cases, the same JSONL report shape as every other language)
+- Nim in [nim/tests/](nim/tests/) (in-house assertions, 7 standalone test programs, 97 check assertions)
+- Visual Basic (.NET) in [VisualBasic/test/](VisualBasic/test/) (in-house TestRunner, 81/81 cases + 7/7 interop matrix)
 
 Pick your language, enter its directory and run the tests per its README. **There is no "one language's tests take priority" — all languages can run standard tests.**
 
@@ -334,12 +338,15 @@ Each language directory has its own README, test system and examples. Pick the o
 | C# / .NET | [csharp/](csharp/) | 🟢 Production ready | v5.1, ~60 tests (in-house TestCase/TestRunner), P/Invoke + RAII + unified JSON I/O + `CallbackDispatcher` + callback-style async |
 | C++ | [cpp/](cpp/) | 🟢 Production ready | Native C ABI at zero overhead, async model + side-data reading |
 | Dart | [dart/](dart/) | 🟢 Production ready | Full caller + server capability, Flutter mobile works; C bridge solves cross-thread synchronous callbacks |
+| Elixir | [Elixir/](Elixir/) | 🟢 Production ready | Elixir 1.20 / OTP 29, NIF binding, zero third-party dependencies, 52 tests, two-way interop with Pascal / Python verified |
 | Erlang | [erlang/](erlang/) | 🟢 Production ready | OTP 27+, cross-platform NIF build, full C ABI wrapping, zero runtime dependency |
 | Fortran | [fortran/](fortran/) | 🟢 Production ready | 474 assertions, `iso_c_binding` + C++ bridge, Fortran 2008 |
 | Go | [go/](go/) | 🟢 Production ready | purego without cgo, cross-compile friendly; deadlock watchdog compensating runtime misjudgement |
 | Java | [java/](java/) | 🟢 Production ready | JDK 22+ FFM API, pure Java without JNI; 145 tests, `ArenaReaper` handles timeout stubs |
 | JavaScript | [js/](js/) | 🟢 Production ready | v2.0, 223 tests, CommonJS + ESM dual entry, byte-level interop with TS |
 | Julia | [julia/](julia/) | 🟢 Production ready | C shim + `@threadcall` cross-thread callback isolation, **forces `--threads=2`** |
+| Kotlin | [kotlinc/](kotlinc/) | 🟢 Production ready | JDK 22+ FFM (`java.lang.foreign`), zero third-party dependencies (no JNA/JNI/Gradle), hand-written JSON codec, 269 cases (268 pass + 1 recorded skip) |
+| Nim | [nim/](nim/) | 🟢 Production ready | Nim 2.x, pure C ABI binding with no nimble dependency, 7 test programs with 97 assertions, full Cross trio |
 | Pascal | [pascal/](pascal/) | 🟢 Production ready | Native FFI; full guide in [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide_en.md) |
 | Python | [Py/](Py/) | 🟢 Production ready | Works after `pip install -e .`, includes `@expose` decorator and HTTP gateway; knowledge base includes handle ownership + side-data corrections |
 | R | [r/](r/) | 🟢 Production ready | Four-layer architecture + Job queue cross-thread callbacks; RAII handles; string / binary dual mode; R 4.6.1 + Rtools45 |
@@ -347,24 +354,25 @@ Each language directory has its own README, test system and examples. Pick the o
 | Rust | [rust/](rust/) | 🟢 Production ready | v2.0, 174 tests, closure-style async, `call_async_wait` returns `Vec<u8>` |
 | Swift | [swift/](swift/) | 🟢 Production ready | v1.1, 261 XCTest cases, `@convention(c)` callbacks, C++ ↔ Swift byte-level two-way interop verified |
 | TypeScript | [ts/](ts/) | 🟢 Production ready | v2.0, 223 tests, supports Node / Deno / Bun, three styles × three addressing modes |
+| Visual Basic (.NET) | [VisualBasic/](VisualBasic/) | 🟢 Production ready | .NET 9, strongly typed wrapper for 59 symbols, 81/81 unit tests + 7/7 interop matrix (VB.NET / C++ / Python / Pascal both directions) |
 | Zig | [zig/](zig/) | 🟢 Production ready | Pinned Zig 0.17.0, `c/lf_json.cpp` keeps JSON byte-identical, ~50 test blocks plus smoke programs |
 | PHP | [php/](php/) | 🟡 Caller access | Through the [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP gateway; caller only |
 
-**The global view**: if you want to know "why a language has to do it this way" — why Julia forces `--threads=2`, why Ruby needs a hand-written C extension, why R cannot be published on CRAN — [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) has 194 pitfall IDs and 18 bindings laid out one by one; [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) has per-language toolchains, hard version requirements and deployment checklists.
+**The global view**: if you want to know "why a language has to do it this way" — why Julia forces `--threads=2`, why Ruby needs a hand-written C extension, why R cannot be published on CRAN, why PHP can only be a caller — [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) has 192 pitfall IDs and 21 bindings laid out one by one; [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) has per-language toolchains, hard version requirements and deployment checklists.
 
-> **Again**: the 18 languages above are all **first-party bindings** of equal standing; there is no "home language" or "second-class language". Pascal is the kernel's implementation language, but at the binding layer it is exactly like the others — `LF_CreateData` / `LF_Call` / `LF_Get_P2P_UID` all go through the same C ABI. See "LF is language-equal: there is no Pascal bonus" under [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
+> **Again**: the 21 FFI languages above are all **first-party bindings** of equal standing; there is no "home language" or "second-class language". Pascal is the kernel's implementation language, but at the binding layer it is exactly like the others — `LF_CreateData` / `LF_Call` / `LF_Get_P2P_UID` all go through the same C ABI. PHP is the single exception in form: it has no FFI binding (php-src forbids entering FFI callbacks from non-main threads) and participates as a **caller** through the HTTP POST + JSON bridge. See "LF is language-equal: there is no Pascal bonus" under [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
 
-> These 18 languages are not an isolated list but a system collaborating by ecosystem complementarity. See [Multi-language team collaboration strategy](#multi-language-team-collaboration-strategy) below.
+> These 21 languages are not an isolated list but a system collaborating by ecosystem complementarity. See [Multi-language team collaboration strategy](#multi-language-team-collaboration-strategy) below.
 
 ---
 
 ## Multi-language team collaboration strategy
 
-LingoFuse's 18 bindings are not "every language does full stack" but **a system collaborating by ecosystem complementarity**. Onboarding support and the "servitude" strategy are two complementary documents.
+LingoFuse's 21 bindings are not "every language does full stack" but **a system collaborating by ecosystem complementarity**. Onboarding support and the "servitude" strategy are two complementary documents.
 
 ### [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) — team onboarding support strategy
 
-- **Clustering**: strong implementation languages (C++ / Rust / Zig), backend-strong languages (Go / Erlang), comprehensive engineering languages (Java / C#), specialist API nodes (Julia / R / Fortran / Python / Ruby), front-end UI suppliers (Dart / Delphi / Pascal UI / TS/JS / Swift), toolchain and service side (Pascal backend form / LingoFuse-Tools).
+- **Clustering**: strong implementation languages (C++ / Rust / Zig), backend-strong languages (Go / Erlang), comprehensive engineering languages (Java / C# / Kotlin), specialist API nodes (Julia / R / Fortran / Python / Ruby), front-end UI suppliers (Dart / Delphi / Pascal UI / TS/JS / Swift), toolchain and service side (Pascal backend form / LingoFuse-Tools).
 - **Filling weaknesses**: strong implementation languages lack high-level UI → LF provides UI hosts; backend languages lack a front end → LF provides Web/CS front ends; closed ecosystems lack frontier APIs → LF provides modern API wrappers; engineering languages take the core → the toolchain supports them.
 - **Deliverables**: limits checklist, service/call templates, UI or API host templates, shared-contract training, mechanism PoC path, binary/JSON dual-channel examples, toolchain usage guide.
 - **Roadmap**: cluster first then assign work; give class A high-level UI incentives, class B front-end support, class C the principal engineering role, class D an explicit API-supplier role, class E respect at the UI layer, class F toolchain and mechanism PoC paths.
@@ -376,7 +384,7 @@ LingoFuse's 18 bindings are not "every language does full stack" but **a system 
 - **Class-based "servitude" strategy**: class A strong implementation languages do the local core + high-level UI incentive; class B backend languages do the backend core + front-end support; class C engineering languages do the principal engineering + toolchain support; class D specialist API nodes do statistics/numerics/algorithm services; class E front-end UI languages act as UI suppliers; class F scripting/glue languages act as API nodes.
 - **Per-language table**: "what we let them do / what we fill in / UI form" for every language at a glance.
 
-**Note**: "the Pascal backend form as an API node" and "Pascal demoted to tooling" in the team strategy are **division of team roles**, not **language status**. LingoFuse itself treats all 18 languages equally; see "LF is language-equal: there is no Pascal bonus" under [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
+**Note**: "the Pascal backend form as an API node" and "Pascal demoted to tooling" in the team strategy are **division of team roles**, not **language status**. LingoFuse itself treats all 21 languages equally; see "LF is language-equal: there is no Pascal bonus" under [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
 
 ---
 
@@ -396,10 +404,12 @@ Tools is not a single generator but **three parallel tool lines** sharing one pa
 
 ### Target languages covered by the generators
 
-Tools covers **20+ target languages**, each with service side, call side, test programs and a `setup_*_tests.ps1` environment script. Its backend is designed to be **infinitely extensible** — adding a language is a mechanical 8-step process, not an architecture change. Service / Call support for the main target languages (full matrix and platform support in the [LingoFuse-Tools repository](https://github.com/PassByYou888/LingoFuse-Tools)):
+Tools covers **20 target languages** (17 native-FFI targets in `code_decl_to_abi`, 20 HTTP/JSON targets in `code_decl_to_json_abi`), each with service side, call side, test programs and a `setup_*_tests.ps1` environment script. Its backend is designed to be **infinitely extensible** — adding a language is a mechanical 8-step process, not an architecture change. Service / Call support for the main target languages (full matrix and platform support in the [LingoFuse-Tools repository](https://github.com/PassByYou888/LingoFuse-Tools)):
 
 - **Both Service and Call**: C#, C++, Dart, Erlang, Fortran, Go, Java, Julia, Node.js, Pascal, Python, R, Ruby, Rust, Swift, TypeScript, Zig
 - **Call only** (cannot act as a Service because the native library cannot be loaded): JavaScript (browser), PHP, Delphi
+
+**Not covered by the generators**: Kotlin, Elixir, Nim and Visual Basic (.NET) currently have **hand-written first-party bindings only** — there is no generator backend for them. To roll out a large API surface in those four languages you must either write it by hand or add the backend first.
 
 **Key boundary**: the Service side must run on desktop / server (Windows / Linux / macOS). **iOS / Android / WASM / embedded cannot run a Service** — the LingoFuse native library does not support those platforms. When mobile needs an interface, deploy the Service on a server and let mobile act as a Caller through bridging.
 
@@ -413,7 +423,7 @@ AI can read those generator sources and pitfall records to take over the **use**
 
 ### Relationship with the first-party bindings
 
-The first-party bindings are hand-written, 18 of them, each with an independent test system; the Tools-generated bindings come from Pascal / C declarations, 20+, each with test programs and setup scripts. **The two do not conflict** — Tools-generated bindings share the same wire-format contract; one of the generator's core design constraints is "byte-for-byte alignment with C++". If your project needs one language, use the first-party binding; if you need the same API set across many languages, use Tools.
+The first-party bindings are hand-written, 21 of them, each with an independent test system; the Tools-generated bindings come from Pascal / C declarations, 20 target languages, each with test programs and setup scripts. **The two do not conflict** — Tools-generated bindings share the same wire-format contract; one of the generator's core design constraints is "byte-for-byte alignment with C++". If your project needs one language, use the first-party binding; if you need the same API set across many languages, use Tools.
 
 👉 **[Visit the LingoFuse-Tools repository for generator sources, input contracts and pitfall records](https://github.com/PassByYou888/LingoFuse-Tools)**
 
@@ -467,7 +477,7 @@ If you want all documents at once, here is the complete index of the root and do
 | [llms.txt](llms.txt) | LLM entry point: a knowledge-base summary for AI |
 | [Z.LingoFuse.md](Z.LingoFuse_en.md) | Internal mechanism knowledge base v4.0 (source-rebuilt) |
 | [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md) | Why an equivalent LF is engineering-infeasible to replicate cheaply |
-| [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) | Multi-language complete guide (v2.0, 194 pitfall IDs) |
+| [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) | Multi-language complete guide (v2.0, 192 pitfall IDs) |
 | [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) | Per-language deployment guide (v3.0) |
 | [LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md) | P2P distributed load concepts |
 | [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) | Multi-language team onboarding support strategy |
@@ -532,11 +542,11 @@ If you are unsure about any claim in the README — latency, ordering, stability
 
 test/ provides part of the PoC (proof of concept) work. When using the LingoFuse system in a product, note: the author provides race-stability tests (the most important mechanism-level tests), not your App-layer tests; users need the skill to build and compile LF (LingoFuse is developed by Lao Zhang; if it goes unmaintained for long, users must build it themselves to keep up with generation updates).
 
-**Every language has its own test system, runnable by users. All languages can run standard tests.** The 18 bindings each ship an independent suite — C++ functional/stress/concurrency, Python pytest, C# in-house TestCase/TestRunner, Rust cargo test, Go go test, Java JUnit, TypeScript/JavaScript Node tests, Swift XCTest, Zig zig build test, Erlang EUnit, Ruby minitest, Fortran in-house assertions, Julia in-house assertions, R in-house assertions + two-process demo, Dart Dart test, Pascal in-house suite. **There is no "one language's tests take priority"** — pick your language, enter its directory and run per its README.
+**Every language has its own test system, runnable by users. All languages can run standard tests.** The 21 bindings each ship an independent suite — C++ functional/stress/concurrency, Python pytest, C# in-house TestCase/TestRunner, Rust cargo test, Go go test, Java JUnit, TypeScript/JavaScript Node tests, Swift XCTest, Zig zig build test, Erlang EUnit, Elixir ExUnit, Ruby minitest, Fortran in-house assertions, Julia in-house assertions, R in-house assertions + two-process demo, Dart Dart test, Pascal in-house suite, Kotlin hand-rolled harness (JSONL reports), Nim in-house assertions, Visual Basic (.NET) in-house TestRunner. **There is no "one language's tests take priority"** — pick your language, enter its directory and run per its README.
 
 ### Putting testing capability in users' hands
 
-LingoFuse is a combination of 18 languages × Windows / Linux / macOS × IPC / TCP / cross-machine deployment. Rather than cramming those combinations into some hosted environment, **testing capability is put directly in users' hands**: test/ provides complete guides (Markdown) and prebuilt executables ([test.zip](test/test.zip)). Unzip, run and observe on your own machine and you get **real data from your own hardware**.
+LingoFuse is a combination of 21 languages × Windows / Linux / macOS × IPC / TCP / cross-machine deployment. Rather than cramming those combinations into some hosted environment, **testing capability is put directly in users' hands**: test/ provides complete guides (Markdown) and prebuilt executables ([test.zip](test/test.zip)). Unzip, run and observe on your own machine and you get **real data from your own hardware**.
 
 ### Test guides and executables
 
@@ -551,6 +561,7 @@ LingoFuse is a combination of 18 languages × Windows / Linux / macOS × IPC / T
 | Ruby | minitest | 331 | Windows x64; Linux / macOS untested |
 | Fortran | in-house assertions | 474 | Windows x64; Linux / macOS untested |
 | Julia | in-house assertions | 431 + 4 scenarios | Windows x64; Linux / macOS untested |
+| Kotlin | hand-rolled harness (JSONL) | 269 (268 pass + 1 recorded skip) | Windows x64 (JDK 26 + Kotlin 2.4.21); Linux / macOS untested |
 | Swift | XCTest | 261 | Windows; macOS / Linux untested |
 | TypeScript | Node tests | 223 | Windows / Linux / macOS |
 | JavaScript | Node tests | 223 | Windows / Linux / macOS |
@@ -562,6 +573,9 @@ LingoFuse is a combination of 18 languages × Windows / Linux / macOS × IPC / T
 | C# | in-house TestCase/TestRunner | ~60 | Windows |
 | C++ | in-house | 82 + stress + concurrency | Windows / Linux |
 | Erlang | EUnit | four suites | Windows; Linux / macOS untested |
+| Elixir | ExUnit | 52 | Windows x64 (Elixir 1.20.5 / OTP 29); Linux / macOS untested |
+| Nim | in-house assertions | 97 checks (7 test programs) | Windows x64 (Nim 2.2.6); Linux / macOS untested |
+| Visual Basic (.NET) | in-house TestRunner (JSONL export) | 81 (plus a 7/7 interop matrix) | Windows (.NET 9.0.23) |
 | Go | go test | 18 | Windows / Linux / macOS |
 | Dart | Dart test | full suite | Windows / Linux / macOS |
 | Pascal | in-house | full development suite | Windows / Linux |
@@ -576,9 +590,9 @@ LingoFuse's core idea is **"a function written in any language can be called dir
 
 Shared wire-format contract: `add (int32 a, int32 b) -> int32`; `inv_seri (uint8, uint16, uint32, uint64, string(NUL), float) -> reversed types`. String = UTF-8 + NUL; integers = little-endian; floats = IEEE 754 little-endian. **If a `CrossCall` in any language correctly reads bytes written by a `CrossNode` in another language, those two languages are 100% interoperable.**
 
-Cross Demo locations: Pascal in [pascal/cross_demo/](pascal/cross_demo/), C++ in [cpp/CrossDemo/](cpp/CrossDemo/), C# in [csharp/CrossService/](csharp/CrossService/) / [csharp/CrossNode/](csharp/CrossNode/) / [csharp/CrossCall/](csharp/CrossCall/), Swift in [swift/Sources/CrossService/](swift/Sources/CrossService/) / [swift/Sources/CrossNode/](swift/Sources/CrossNode/) / [swift/Sources/CrossCall/](swift/Sources/CrossCall/), Zig in [zig/examples/](zig/examples/) ([cross_service.zig](zig/examples/cross_service.zig) / [cross_node.zig](zig/examples/cross_node.zig) / [cross_call.zig](zig/examples/cross_call.zig)), Erlang in [erlang/cross/](erlang/cross/), Ruby in [ruby/cross/](ruby/cross/), Fortran in [fortran/cross_demo/](fortran/cross_demo/), Julia in [julia/example/](julia/example/) ([CrossService.jl](julia/example/CrossService.jl) / [CrossNode.jl](julia/example/CrossNode.jl) / [CrossCall.jl](julia/example/CrossCall.jl)), R in [r/c_ext/tests/cross_node.R](r/c_ext/tests/cross_node.R) (with [r/c_ext/tests/cross_client.cpp](r/c_ext/tests/cross_client.cpp)), Rust in [rust/examples/](rust/examples/), Go in [go/cross/](go/cross/) ([README](go/cross/README.md)), TypeScript in [ts/cross/](ts/cross/), JavaScript in [js/cross/](js/cross/), Python in [Py/cross/](Py/cross/) ([Cross_Demo_Guide_zh.md](Py/cross/Cross_Demo_Guide_zh_en.md)), Java in [java/src/main/java/lingofuse/demo/cross/](java/src/main/java/lingofuse/demo/cross/), Dart in [dart/bin/](dart/bin/) (the probe includes Cross scenarios).
+Cross Demo locations: Pascal in [pascal/cross_demo/](pascal/cross_demo/), C++ in [cpp/CrossDemo/](cpp/CrossDemo/), C# in [csharp/CrossService/](csharp/CrossService/) / [csharp/CrossNode/](csharp/CrossNode/) / [csharp/CrossCall/](csharp/CrossCall/), Swift in [swift/Sources/CrossService/](swift/Sources/CrossService/) / [swift/Sources/CrossNode/](swift/Sources/CrossNode/) / [swift/Sources/CrossCall/](swift/Sources/CrossCall/), Zig in [zig/examples/](zig/examples/) ([cross_service.zig](zig/examples/cross_service.zig) / [cross_node.zig](zig/examples/cross_node.zig) / [cross_call.zig](zig/examples/cross_call.zig)), Erlang in [erlang/cross/](erlang/cross/), Ruby in [ruby/cross/](ruby/cross/), Fortran in [fortran/cross_demo/](fortran/cross_demo/), Julia in [julia/example/](julia/example/) ([CrossService.jl](julia/example/CrossService.jl) / [CrossNode.jl](julia/example/CrossNode.jl) / [CrossCall.jl](julia/example/CrossCall.jl)), R in [r/c_ext/tests/cross_node.R](r/c_ext/tests/cross_node.R) (with [r/c_ext/tests/cross_client.cpp](r/c_ext/tests/cross_client.cpp)), Rust in [rust/examples/](rust/examples/), Go in [go/cross/](go/cross/) ([README](go/cross/README.md)), TypeScript in [ts/cross/](ts/cross/), JavaScript in [js/cross/](js/cross/), Python in [Py/cross/](Py/cross/) ([Cross_Demo_Guide_zh.md](Py/cross/Cross_Demo_Guide_zh_en.md)), Java in [java/src/main/java/lingofuse/demo/cross/](java/src/main/java/lingofuse/demo/cross/), Dart in [dart/bin/](dart/bin/) (the probe includes Cross scenarios), Kotlin in [kotlinc/src/main/kotlin/lingofuse/demo/cross/](kotlinc/src/main/kotlin/lingofuse/demo/cross/) ([CrossService.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossService.kt) / [CrossNode.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossNode.kt) / [CrossCall.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossCall.kt)), Elixir in [Elixir/examples/](Elixir/examples/) (`cross_service.exs` / `cross_node.exs` / `cross_call.exs`), Nim in [nim/examples/](nim/examples/) (`cross_service.nim` / `cross_node.nim` / `cross_call.nim`), Visual Basic (.NET) in [VisualBasic/demos/](VisualBasic/demos/).
 
-Verified interop directions: Swift ↔ C++, Zig ↔ C++ / C# / Rust / Go / Python / JavaScript, Erlang ↔ C++ / C# / Python / JavaScript, Ruby ↔ C++ / C# / Python / JavaScript, Fortran ↔ C++, Julia ↔ C++ / C# / Pascal / Python / JavaScript, R ↔ C++, Pascal ↔ C++, C# ↔ C++, Rust ↔ C++ — all byte-compatible or verified.
+Verified interop directions: Swift ↔ C++, Zig ↔ C++ / C# / Rust / Go / Python / JavaScript, Erlang ↔ C++ / C# / Python / JavaScript, Elixir ↔ Pascal / Python, Ruby ↔ C++ / C# / Python / JavaScript, Fortran ↔ C++, Julia ↔ C++ / C# / Pascal / Python / JavaScript, R ↔ C++, Pascal ↔ C++, C# ↔ C++, Rust ↔ C++, Visual Basic (.NET) ↔ C++ / Python / Pascal — all byte-compatible or verified.
 
 ---
 
@@ -621,13 +635,14 @@ lazbuild LingoFuse.lpi
 
 ## Project status and boundaries
 
-This table lists **capabilities already built**, not "planned capabilities". LF has few stars, but its 18 bindings, 20+ generator coverage, complete test system and complete knowledge base are **working artefacts**. Do not measure an infrastructure project by star count; see "Few stars, low popularity, but a genuinely growing project" under [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
+This table lists **capabilities already built**, not "planned capabilities". LF has few stars, but its 21 bindings, 20 generator coverages, complete test system and complete knowledge base are **working artefacts**.
 
 - **Core communication layer**: ✅ Stable (C4 engine, binary frames, handles, soft sync and thread pool all in place)
-- **Eighteen first-party bindings**: ✅ Production ready (C# / C++ / Dart / Erlang / Fortran / Go / Java / JavaScript / Julia / Pascal / Python / R / Ruby / Rust / Swift / TypeScript / Zig / PHP; PHP as caller)
+- **Twenty-one first-party native bindings**: ✅ Production ready (C# / C++ / Dart / Elixir / Erlang / Fortran / Go / Java / Kotlin / JavaScript / Julia / Pascal / Python / R / Ruby / Rust / Swift / TypeScript / Nim / Visual Basic (.NET) / Zig)
+- **PHP (caller form)**: 🟡 Available — no FFI binding (php-src forbids FFI callbacks from non-main threads); HTTP POST + JSON caller only, see [php/readme.md](php/readme.md)
 - **Multi-language team collaboration strategy**: ✅ Complete ([LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) + [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md))
 - **HTTP bridging**: ✅ Available (`bridge.py` gateway covering Node.js / PHP / browsers)
-- **Code generator system**: ✅ Complete ([LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools): three lines ABI / JSON / MCP, 20+ target languages)
+- **Code generator system**: ✅ Complete ([LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools): three lines ABI / JSON / MCP, 20 target languages; Kotlin / Elixir / Nim / Visual Basic still have no generator backend)
 - **AI knowledge base**: ✅ Complete (covers every interface, can help AI take over the interface and boilerplate layers — not the architecture layer, see [Usage threshold](#usage-threshold-this-is-frontier-tech-not-plug-and-play))
 - **Internal mechanism knowledge base**: ✅ Complete ([Z.LingoFuse.md](Z.LingoFuse_en.md) v4.0, aimed at difficult languages, including handle ownership + P2P identity side data)
 - **P2P distributed concepts**: ✅ Complete ([LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md))
@@ -635,7 +650,7 @@ This table lists **capabilities already built**, not "planned capabilities". LF 
 - **Architectural irreplicability**: ✅ Complete ([LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md) — implicit-contract density, AI takeover boundaries)
 - **LLM entry point**: ✅ Complete ([llms.txt](llms.txt))
 - **Technical notes (kernel + applications)**: ✅ Complete (17 notes + 1 joining document)
-- **Test system**: ✅ 18 languages each with an independent suite users can run; **all languages can run standard tests**
+- **Test system**: ✅ 21 languages each with an independent suite users can run; **all languages can run standard tests**
 - **Cross-platform support**: ⚠️ **Windows verified; Linux / macOS must be verified by you** — cross-platform multi-language programming support is currently lacking (some bindings are incomplete off Windows; the Linux / macOS build path is unverified), and cross-platform mixed-language scenarios need your own verification
 - **Transport security**: ⚠️ IPC mode (shared memory) is plaintext (works only between local processes); TCP mode uses symmetric encryption by default (the `SwitchDefaultPerformance` profile, 15 algorithms including historical ones such as DES), and the current default profile does not enable frame integrity checking (`hsNone`); **production must change the default password**, and sensitive data needs application-layer integrity checking or a higher security encryption profile
 - **Prebuilt artefacts**: ✅ Windows available ([release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build): generator tools + libraries; Linux / macOS require your own build)
@@ -671,7 +686,7 @@ You can read **["LingoFuse · Fourteen Languages Field Notes"](https://zpascal.n
 
 The notes record real details: paging line by line through the 71 KB `NativeMethods.cs` in VS 2022, a C++ binding build with 14 projects and 0 warnings, a stress panel showing 46,515 cumulative calls and a 100.00% success rate, a Dart environment that took nearly two hours to install but ran its tests in 8 seconds, environments installed until dawn before finding a version problem.
 
-**AI is a tool, not the author.** From the first line of core code to the eighteenth binding, this project rests on one real human's judgement, trial and persistence.
+**AI is a tool, not the author.** From the first line of core code to the twenty-first binding, this project rests on one real human's judgement, trial and persistence.
 
 ### Why open-source
 
@@ -681,7 +696,7 @@ Because of **sharing itself**. Lao Zhang does not lack the money this project mi
 
 ### Few stars, but a growing project
 
-GitHub star count is not the right metric for an infrastructure project. LF has few stars, but: it chases the long-term trend of "multi-application + multi-hardware composition", not a single wave; its kernel came out of single-day PB-scale real traffic, not a lab; its 18 bindings, 20+ generator coverage, complete test system and complete knowledge base are **working artefacts**.
+GitHub star count is not the right metric for an infrastructure project. LF has few stars, but: it chases the long-term trend of "multi-application + multi-hardware composition", not a single wave; its kernel came out of single-day PB-scale real traffic, not a lab; its 21 bindings, 20 generator coverages, complete test system and complete knowledge base are **working artefacts**.
 
 **It does not need to be popular now; it needs to be ready when needed.** Any wave in the world's tech circles could lift it.
 

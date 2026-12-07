@@ -2,7 +2,7 @@
 
 > Chinese version: [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md)
 
-> **Scope**: 18 first-party bindings = 17 native FFIs + 1 PHP through the bridge. Browser JavaScript and Delphi go over HTTP/JSON + bridge.
+> **Scope**: 21 first-party bindings = 21 native FFIs (PHP is not counted as a binding: its FFI binding was removed and it only acts as a caller through the bridge). Browser JavaScript and Delphi go over HTTP/JSON + bridge. Kotlin / Elixir / Nim / Visual Basic are hand-written; Tools does not cover them yet.
 
 ---
 
@@ -17,19 +17,23 @@
 | 5 | [Rust](#5-rust) | [VS Code](https://code.visualstudio.com/) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) | [CLion](https://www.jetbrains.com/clion/) / [RustRover](https://www.jetbrains.com/rust/) | edition 2021 | [⬇️](#5-rust) |
 | 6 | [Go](#6-go) | [VS Code](https://code.visualstudio.com/) + [Go extension](https://marketplace.visualstudio.com/items?itemName=golang.Go) | [GoLand](https://www.jetbrains.com/go/) | Go 1.21+ | [⬇️](#6-go) |
 | 7 | [Java](#7-java) | [VS Code](https://code.visualstudio.com/) + [Java Pack](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Eclipse](https://www.eclipse.org/downloads/) | **JDK 22+ / Maven 3.9+** | [⬇️](#7-java) |
-| 8 | [Node.js](#8-nodejs) | [VS Code](https://code.visualstudio.com/) | [WebStorm](https://www.jetbrains.com/webstorm/) | Node 18+ | [⬇️](#8-nodejs) |
-| 9 | [TypeScript](#9-typescript) | [VS Code](https://code.visualstudio.com/) (built-in TS) | [WebStorm](https://www.jetbrains.com/webstorm/) | TS 5.6+ / Node 18+ | [⬇️](#9-typescript) |
-| 10 | [Erlang](#10-erlang) | [VS Code](https://code.visualstudio.com/) + [Erlang extension](https://marketplace.visualstudio.com/items?itemName=pguyot.erlang) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) + Erlang extension | OTP 27+ | [⬇️](#10-erlang) |
-| 11 | [Julia](#11-julia) | [VS Code](https://code.visualstudio.com/) + [Julia extension](https://marketplace.visualstudio.com/items?itemName=julialang.language-julia) | [Jupyter](https://jupyter.org/install) + IJulia | Julia 1.9+ | [⬇️](#11-julia) |
-| 12 | [Zig](#12-zig) | [VS Code](https://code.visualstudio.com/) + [Zig Lang Support](https://marketplace.visualstudio.com/items?itemName=mitchellh.vscode-zig) | [Neovim](https://neovim.io/) + [ZLS](https://github.com/zigtools/zls) | **Zig 0.17.0 (strict)** | [⬇️](#12-zig) |
-| 13 | [Swift](#13-swift) | [VS Code](https://code.visualstudio.com/) + [Swift extension](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) | [Xcode](https://developer.apple.com/xcode/) (macOS only) | Swift 5.9+ | [⬇️](#13-swift) |
-| 14 | [Ruby](#14-ruby) | [VS Code](https://code.visualstudio.com/) + [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) | [RubyMine](https://www.jetbrains.com/ruby/) | Ruby 4.0+ | [⬇️](#14-ruby) |
-| 15 | [Fortran](#15-fortran) | [VS Code](https://code.visualstudio.com/) + [Modern Fortran](https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran) + [fortls](https://pypi.org/project/fortls/) | [Code::Blocks](https://www.codeblocks.org/) / [Simply Fortran](https://simplyfortran.com/) | Fortran 2008 + C++17 | [⬇️](#15-fortran) |
-| 16 | [Dart](#16-dart) | [VS Code](https://code.visualstudio.com/) + [Dart extension](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Android Studio](https://developer.android.com/studio) | Dart 3.0+ | [⬇️](#16-dart) |
-| 17 | [R](#17-r) | [RStudio](https://posit.co/download/rstudio-desktop/) | [VS Code](https://code.visualstudio.com/) + [R extension](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r) | R 4.0+ / Rtools45 | [⬇️](#17-r) |
-| 18 | [PHP](#18-php) | `bridge.py` HTTP gateway | `bridge.exe` HTTP gateway | PHP + curl | [⬇️](#18-php) |
-| 19 | [Browser JavaScript](#19-browser-javascript) | `bridge.py` + Fetch | `code_decl_to_json_abi` generates JS | Modern browsers | [⬇️](#19-browser-javascript) |
-| 20 | [Delphi](#20-delphi) | RAD Studio native Pascal | `code_decl_to_json_abi` Delphi Call | Delphi 10.4+ | [⬇️](#20-delphi) |
+| 8 | [Kotlin](#8-kotlin) | [VS Code](https://code.visualstudio.com/) + [Kotlin extension](https://marketplace.visualstudio.com/items?itemName=fwcd.kotlin) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) (Kotlin built in) | **JDK 22+ / Kotlin 2.x (`kotlinc`)** | [⬇️](#8-kotlin) |
+| 9 | [Node.js](#9-nodejs) | [VS Code](https://code.visualstudio.com/) | [WebStorm](https://www.jetbrains.com/webstorm/) | Node 18+ | [⬇️](#9-nodejs) |
+| 10 | [TypeScript](#10-typescript) | [VS Code](https://code.visualstudio.com/) (built-in TS) | [WebStorm](https://www.jetbrains.com/webstorm/) | TS 5.6+ / Node 18+ | [⬇️](#10-typescript) |
+| 11 | [Erlang](#11-erlang) | [VS Code](https://code.visualstudio.com/) + [Erlang extension](https://marketplace.visualstudio.com/items?itemName=pguyot.erlang) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) + Erlang extension | OTP 27+ | [⬇️](#11-erlang) |
+| 12 | [Julia](#12-julia) | [VS Code](https://code.visualstudio.com/) + [Julia extension](https://marketplace.visualstudio.com/items?itemName=julialang.language-julia) | [Jupyter](https://jupyter.org/install) + IJulia | Julia 1.9+ | [⬇️](#12-julia) |
+| 13 | [Zig](#13-zig) | [VS Code](https://code.visualstudio.com/) + [Zig Lang Support](https://marketplace.visualstudio.com/items?itemName=mitchellh.vscode-zig) | [Neovim](https://neovim.io/) + [ZLS](https://github.com/zigtools/zls) | **Zig 0.17.0 (strict)** | [⬇️](#13-zig) |
+| 14 | [Swift](#14-swift) | [VS Code](https://code.visualstudio.com/) + [Swift extension](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) | [Xcode](https://developer.apple.com/xcode/) (macOS only) | Swift 5.9+ | [⬇️](#14-swift) |
+| 15 | [Ruby](#15-ruby) | [VS Code](https://code.visualstudio.com/) + [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) | [RubyMine](https://www.jetbrains.com/ruby/) | Ruby 4.0+ | [⬇️](#15-ruby) |
+| 16 | [Fortran](#16-fortran) | [VS Code](https://code.visualstudio.com/) + [Modern Fortran](https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran) + [fortls](https://pypi.org/project/fortls/) | [Code::Blocks](https://www.codeblocks.org/) / [Simply Fortran](https://simplyfortran.com/) | Fortran 2008 + C++17 | [⬇️](#16-fortran) |
+| 17 | [Dart](#17-dart) | [VS Code](https://code.visualstudio.com/) + [Dart extension](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Android Studio](https://developer.android.com/studio) | Dart 3.0+ | [⬇️](#17-dart) |
+| 18 | [R](#18-r) | [RStudio](https://posit.co/download/rstudio-desktop/) | [VS Code](https://code.visualstudio.com/) + [R extension](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r) | R 4.0+ / Rtools45 | [⬇️](#18-r) |
+| 19 | [PHP](#19-php) | `bridge.py` HTTP gateway | `bridge.exe` HTTP gateway | PHP + curl | [⬇️](#19-php) |
+| 20 | [Browser JavaScript](#20-browser-javascript) | `bridge.py` + Fetch | `code_decl_to_json_abi` generates JS | Modern browsers | [⬇️](#20-browser-javascript) |
+| 21 | [Delphi](#21-delphi) | RAD Studio native Pascal | `code_decl_to_json_abi` Delphi Call | Delphi 10.4+ | [⬇️](#21-delphi) |
+| 22 | [Elixir](#22-elixir) | [VS Code](https://code.visualstudio.com/) + [ElixirLS](https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls) | `iex` / `mix` | Elixir 1.20+ / OTP 29 + clang | [⬇️](#22-elixir) |
+| 23 | [Nim](#23-nim) | [VS Code](https://code.visualstudio.com/) + [Nim extension](https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang) | any editor + `nim c` | Nim 2.0+ + mingw-w64 gcc | [⬇️](#23-nim) |
+| 24 | [Visual Basic (.NET)](#24-visual-basic-net) | [VS Code](https://code.visualstudio.com/) + [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) (VB support included) | [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/) | .NET SDK 9.0+ | [⬇️](#24-visual-basic-net) |
 
 ---
 
@@ -44,18 +48,22 @@
 | Rust | cargo / rustc | 1.97.1 / 1.97.1 OK | [Rust](#5-rust) |
 | Go | go | 1.25.0 windows/amd64 OK | [Go](#6-go) |
 | Java | java / mvn | OK (with a Windows multi-processor-group warning) | [Java](#7-java) |
-| Node.js | node / npm | v24.21.0 / 11.19.0 OK | [Node.js](#8-nodejs) |
-| TypeScript/http_ts | node / npm | v24.21.0 / 11.19.0 OK | [TypeScript](#9-typescript) |
-| Erlang | erl / erlc / escript | erl 29 OK; erlc prints no version; `escript Missing filename` is normal | [Erlang](#10-erlang) |
-| Julia | julia | 1.13.1 OK | [Julia](#11-julia) |
-| Zig | zig | 0.17.0 OK | [Zig](#12-zig) |
-| Swift | swift | 6.4 OK | [Swift](#13-swift) |
-| Ruby | ruby | 4.0.7 x64-mingw-ucrt OK | [Ruby](#14-ruby) |
-| Fortran | gfortran | 16.1.0 OK | [Fortran](#15-fortran) |
-| Dart | dart | 3.6.2 OK | [Dart](#16-dart) |
-| R | Rscript | 4.6.1 OK | [R](#17-r) |
+| Kotlin | java / kotlinc | 26.0.2 / 2.4.21 OK | [Kotlin](#8-kotlin) |
+| Node.js | node / npm | v24.21.0 / 11.19.0 OK | [Node.js](#9-nodejs) |
+| TypeScript/http_ts | node / npm | v24.21.0 / 11.19.0 OK | [TypeScript](#10-typescript) |
+| Erlang | erl / erlc / escript | erl 29 OK; erlc prints no version; `escript Missing filename` is normal | [Erlang](#11-erlang) |
+| Julia | julia | 1.13.1 OK | [Julia](#12-julia) |
+| Zig | zig | 0.17.0 OK | [Zig](#13-zig) |
+| Swift | swift | 6.4 OK | [Swift](#14-swift) |
+| Ruby | ruby | 4.0.7 x64-mingw-ucrt OK | [Ruby](#15-ruby) |
+| Fortran | gfortran | 16.1.0 OK | [Fortran](#16-fortran) |
+| Dart | dart | 3.6.2 OK | [Dart](#17-dart) |
+| R | Rscript | 4.6.1 OK | [R](#18-r) |
+| Elixir | elixir / erl | 1.20.5 / OTP 29 (erts-17.1) OK | [Elixir](#22-elixir) |
+| Nim | nim | 2.2.6 windows/amd64 OK | [Nim](#23-nim) |
+| Visual Basic (.NET) | dotnet | 9.0.321 OK | [Visual Basic (.NET)](#24-visual-basic-net) |
 
-> PHP, browser JavaScript, Delphi JSON Call and the `bridge.py` runtime are outside that script's scope and must be verified separately.
+> PHP, browser JavaScript, Delphi JSON Call and the `bridge.py` runtime are outside that script's scope and must be verified separately. PHP 8.5.11 (ZTS) was confirmed runnable here, but it is a caller only.
 
 ---
 
@@ -154,7 +162,23 @@ ___
 
 ___
 
-## 8. Node.js
+## 8. Kotlin
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + the [Kotlin extension](https://marketplace.visualstudio.com/items?itemName=fwcd.kotlin).
+- **Option two**: [IntelliJ IDEA](https://www.jetbrains.com/idea/) (Kotlin built in) plus the command-line `kotlinc`.
+- **Hard version**: **JDK 22+ (FFM is final there) / Kotlin 2.x**. JDK 21 still has FFM as preview and will not work.
+
+```powershell
+.\check_env.ps1                       # java version / native access / kotlinc / DLLs / writable temp root
+.\build.ps1 -Clean -WithTests         # compile main module and tests
+.\test.ps1 -Transport both            # 11 suites + EchoDemo; the remote suite runs over IPC and TCP
+```
+
+- `kotlinc` resolution: `-Kotlinc` argument → `KOTLIN_HOME` → `PATH`; `java`: `JAVA_HOME` → `PATH`.
+- Runs must pass `--enable-native-access=ALL-UNNAMED`; `check_env.ps1` probes that the JVM accepts the flag.
+- All artefacts land in `S:\lingofuse\kotlinc\temp` (override with `-TempRoot` or `LINGOFUSE_KOTLIN_TEMP`); finish with `clean.ps1` to empty and verify it.
+- No Gradle / Maven / JUnit: tests are a hand-rolled harness emitting the same JSONL as every other language.
+## 9. Node.js
 
 - **Option one**: [VS Code](https://code.visualstudio.com/).
 - **Option two**: [WebStorm](https://www.jetbrains.com/webstorm/).
@@ -167,7 +191,7 @@ ___
 
 ___
 
-## 9. TypeScript
+## 10. TypeScript
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) (built-in TS).
 - **Option two**: [WebStorm](https://www.jetbrains.com/webstorm/).
@@ -180,7 +204,7 @@ ___
 
 ___
 
-## 10. Erlang
+## 11. Erlang
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Erlang extension](https://marketplace.visualstudio.com/items?itemName=pguyot.erlang).
 - **Option two**: [IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/) + Erlang extension.
@@ -196,7 +220,7 @@ ___
 
 ___
 
-## 11. Julia
+## 12. Julia
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Julia extension](https://marketplace.visualstudio.com/items?itemName=julialang.language-julia).
 - **Option two**: [Jupyter](https://jupyter.org/install) + IJulia.
@@ -209,7 +233,7 @@ ___
 
 ___
 
-## 12. Zig
+## 13. Zig
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Zig Language Support](https://marketplace.visualstudio.com/items?itemName=mitchellh.vscode-zig) + [ZLS](https://github.com/zigtools/zls).
 - **Option two**: [Neovim](https://neovim.io/) + [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) pointed at `zls.exe`.
@@ -222,7 +246,7 @@ ___
 
 ___
 
-## 13. Swift
+## 14. Swift
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Swift extension](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode).
 - **Option two**: [Xcode](https://developer.apple.com/xcode/) (macOS only).
@@ -235,7 +259,7 @@ ___
 
 ___
 
-## 14. Ruby
+## 15. Ruby
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp).
 - **Option two**: [RubyMine](https://www.jetbrains.com/ruby/).
@@ -248,7 +272,7 @@ ___
 
 ___
 
-## 15. Fortran
+## 16. Fortran
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Modern Fortran](https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran) + [fortls](https://pypi.org/project/fortls/).
 - **Option two**: [Code::Blocks](https://www.codeblocks.org/) / [Simply Fortran](https://simplyfortran.com/).
@@ -261,7 +285,7 @@ ___
 
 ___
 
-## 16. Dart
+## 17. Dart
 
 - **Option one**: [VS Code](https://code.visualstudio.com/) + [Dart extension](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code).
 - **Option two**: [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Android Studio](https://developer.android.com/studio) + Dart extension.
@@ -274,7 +298,7 @@ ___
 
 ___
 
-## 17. R
+## 18. R
 
 - **Option one**: [RStudio](https://posit.co/download/rstudio-desktop/).
 - **Option two**: [VS Code](https://code.visualstudio.com/) + [R extension](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r).
@@ -287,26 +311,29 @@ ___
 
 ___
 
-## 18. PHP
+## 19. PHP
 
 - **Option one**: `bridge.py` HTTP gateway.
 - **Option two**: `bridge.exe` HTTP gateway.
-- **Hard version**: PHP with the `curl` extension or `allow_url_fopen=On`; `bridge.py` / `bridge.exe` must be running.
+- **Hard version**: PHP 8.x with the `curl` extension or `allow_url_fopen=On`; `bridge.py` / `bridge.exe` must be running. Verified here on PHP 8.5.11 (ZTS x64).
 - **Additional notes**:
-  - **Extra libraries**: the `lingofuse.php` HTTP client wrapper under the repo's `php/`; no native LingoFuse library.
-  - **Caveats**: PHP **can only act as a Caller** with no Service-side capability; it cannot load `LingoFuse64.dll`; the endpoint must match the bridge/service; if the bridge is not running every Call reports a network error.
-- **Example**:
+  - **Extra libraries**: none. The PHP side just does HTTP plus `json_encode` / `json_decode`; it needs neither a native LingoFuse library nor `lingofuse.php` (the repo no longer ships a PHP FFI binding — only the status note in [php/readme.md](php/readme.md)).
+  - **Caveats**: PHP **can only act as a Caller** with no Service-side capability — php-src forbids entering FFI callbacks from a non-main thread (issue #9214 / PR #12823), so `register_call` is closed to PHP; the endpoint must match the bridge/service; if the bridge is not running every Call reports a network error.
+- **Example** (the repo's only PHP client sample: [py/cross/php/php_cross_client.php](py/cross/php/php_cross_client.php)):
   ```php
-  require_once 'lingofuse.php';
-  $api = new LingoFuseApi('http://127.0.0.1:8081/<Unit>');
-  $result = $api->call('Add', [1, 2]);
+  $ch = curl_init('http://127.0.0.1:8081/cross_bridge/add');
+  curl_setopt($ch, CURLOPT_POST, true);
+  curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([10, 20]));
+  curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+  curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  $data = json_decode(curl_exec($ch), true);   // {"code":0,"result":30}
   ```
-- **Verify**: `php -v`; start the bridge then run the PHP call; hit the bridge API directly with `curl`.
-- **Download/docs**: [PHP](https://www.php.net/downloads), [Bridge_User_Guide.md](py/lingofuse/Bridge_User_Guide.md).
+- **Verify**: `php -v`; start the bridge then run the PHP call; hit `http://127.0.0.1:8081/<app>/<api>` directly with `curl`.
+- **Download/docs**: [PHP](https://www.php.net/downloads), [Bridge_User_Guide.md](py/lingofuse/Bridge_User_Guide.md), [php/readme.md](php/readme.md).
 
 ___
 
-## 19. Browser JavaScript
+## 20. Browser JavaScript
 
 - **Option one**: `bridge.py` + [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 - **Option two**: browser JS Call artefacts generated by `code_decl_to_json_abi`.
@@ -319,7 +346,7 @@ ___
 
 ___
 
-## 20. Delphi
+## 21. Delphi
 
 - **Option one**: native Pascal bindings in [RAD Studio](https://www.embarcadero.com/products/delphi).
 - **Option two**: a Delphi Call generated by `code_decl_to_json_abi`, going through `bridge.py` / `bridge.exe`.
@@ -329,6 +356,48 @@ ___
   - **Caveats**: deploy the native Pascal option per [Pascal](#1-pascal); the Delphi artefact from `code_decl_to_json_abi` is a **Call**, not a Service; do not mistake the "Delphi-specific JSON artefact" for a Service; the endpoint must match the bridge.
 - **Verify**: compile and run in RAD Studio; for the JSON option start the bridge before running the Delphi Call.
 - **Download/docs**: [Delphi / RAD Studio](https://www.embarcadero.com/products/delphi), [Bridge_User_Guide.md](py/lingofuse/Bridge_User_Guide.md).
+
+___
+
+## 22. Elixir
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + [ElixirLS](https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls).
+- **Option two**: `iex` + `mix` (no IDE needed).
+- **Hard version**: Elixir 1.20+ / Erlang OTP 29; the NIF needs clang (verified here: `clang 23.1.2`, Elixir 1.20.5 + OTP 29).
+- **Additional notes**:
+  - **Extra libraries**: no third-party Hex package; JSON uses the `json` module bundled with OTP. The NIF is built by `mix lingofuse.build_nif`; `enif_*` resolves through `beam.smp.dll` (link flag `/FORCE:UNRESOLVED`).
+  - **Caveats**: `prepare_done/0` returns `:ok` only the first time per process; API broadcast takes 1–3 s so an immediate call returns an empty reply — poll with `Framework.api?/2`; an empty handle and a timeout are indistinguishable at the protocol layer (both surface as `{:error, :timeout}`); a timeout means the link is dead and must be rebuilt; after `exit_main_thread/0` any `DataHandle` access raises `ArgumentError`.
+  - **Scripts**: `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`; artefacts stay under `Elixir/temp` and `_build`.
+- **Verify**: `elixir --version`; `mix test` (52 passed on a full run).
+- **Download/docs**: [Elixir](https://elixir-lang.org/install.html), [Erlang/OTP](https://www.erlang.org/downloads), [Elixir binding README](Elixir/README_en.md).
+
+___
+
+## 23. Nim
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + [Nim extension](https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang) (ships nimlsp).
+- **Option two**: any editor + `nim c` on the command line.
+- **Hard version**: Nim 2.0+ (verified here on `Nim 2.2.6 amd64`); the C backend must be a working **mingw-w64 gcc** — the `gcc 2.95` bundled with FPC lacks the Windows SDK headers and cannot be used.
+- **Additional notes**:
+  - **Extra libraries**: no nimble dependency; only `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll` (taken from `<repo>/Binary` by default).
+  - **Caveats**: within ~2–3 s after `prepareDone`, `call` returns an empty handle (`size == 0`) — poll with `checkApi` / `waitForApi`; one endpoint cannot be both service and client; callbacks run on C4 worker threads and exceptions are captured into `takeCallbackErrors()` by the trampoline; handle ownership: synchronous family belongs to the caller, async family to the framework.
+  - **Scripts**: `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`; no absolute paths, the directory can be copied anywhere; artefacts stay under `nim/temp`.
+- **Verify**: `nim --version`; `.\test.ps1` (7 test programs, 97 assertions, plus the cross-language matrix).
+- **Download/docs**: [Nim](https://nim-lang.org/install_windows.html), [mingw-w64](https://www.mingw-w64.org/downloads/), [Nim binding README](nim/README.md).
+
+___
+
+## 24. Visual Basic (.NET)
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) (VB support included).
+- **Option two**: [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/).
+- **Hard version**: .NET SDK 9.0+ (verified here: `dotnet 9.0.321`).
+- **Additional notes**:
+  - **Extra libraries**: no NuGet dependency, only `System.Runtime.InteropServices`; needs `LingoFuse64.dll` / `z_ipc_64.dll` / `mimalloc64.dll`.
+  - **Caveats**: APIs must be registered **before** `PrepareClient`, otherwise callers see `"no found api"`; `Call` is a VB keyword, so always write `LfFramework.[Call]`; set the native directory through `LfFramework.NativeDirectory` / `NativeFileName` instead of hard-coding a path; all build output is redirected into `VisualBasic/temp`.
+  - **Scripts**: `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`.
+- **Verify**: `dotnet --version`; `.\test.ps1` (81/81 unit cases + 7/7 interop matrix).
+- **Download/docs**: [.NET SDK](https://dotnet.microsoft.com/download), [VB binding README](VisualBasic/readme.md), [complete guide](VisualBasic/LingoFuse_VB_Complete_Guide.md).
 
 ___
 
@@ -346,6 +415,9 @@ ___
 - [ ] Node/TS: `AsyncBridge` timers not `unref`ed; `shutdownInstance` called.
 - [ ] Julia: `--threads=2`.
 - [ ] R: `future::plan("sequential")`; `LINGOFUSE_RUNTIME`.
+- [ ] Elixir: NIF built with clang; the second `:already_started` from `prepare_done` is not a failure; poll with `Framework.api?/2`.
+- [ ] Nim: C backend is mingw-w64 gcc (not the gcc 2.95 shipped with FPC); `waitForApi` called.
+- [ ] Visual Basic: APIs registered before `PrepareClient`; `LfFramework.[Call]` keeps its brackets.
 - [ ] PHP/browser/Delphi JSON: `bridge.py` / `bridge.exe` running; endpoint matching; CORS.
 - [ ] No conflict on port 9898 or the IPC address; `Overlap_Connection` set as needed.
 - [ ] Cleanup order: `ExitMainThread → FreeApp → Shutdown`; stop any dispatcher first.

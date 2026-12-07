@@ -2,7 +2,7 @@
 
 > Chinese version: [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md)
 
-> **Positioning**: an authoritative reference for AI and human developers, covering the LingoFuse core runtime, 18 language bindings, both code-generation toolchains (`code_decl_to_abi` / `code_decl_to_json_abi`) and the complete pitfall knowledge base.
+> **Positioning**: an authoritative reference for AI and human developers, covering the LingoFuse core runtime, 21 language bindings, both code-generation toolchains (`code_decl_to_abi` / `code_decl_to_json_abi`) and the complete pitfall knowledge base.
 >
 > **Principle of this edition**: this document only records content that has **direct evidence in the source documents**. **Anything uncertain has been moved into a separate uncertain-knowledge base** (`LingoFuse_Uncertain_Knowledge_Base.md`). Readers may assume that every assertion in this document can be taken at face value.
 
@@ -41,7 +41,7 @@
 - [Chapter 19 Routing optimisation: local short-circuit and server-side local handling](#chapter-19-routing-optimisation-local-short-circuit-and-server-side-local-handling)
 
 **Part VI Deep dive into the language bindings**
-- [Chapter 20 The eighteen bindings, one by one](#chapter-20-the-eighteen-bindings-one-by-one)
+- [Chapter 20 The twenty-one bindings, one by one](#chapter-20-the-twenty-one-bindings-one-by-one)
 
 **Part VII Toolchains**
 - [Chapter 21 The code_decl_to_abi binary ABI toolchain](#chapter-21-the-code_decl_to_abi-binary-abi-toolchain)
@@ -67,15 +67,15 @@
 
 ### 0.1 One-sentence positioning
 
-**LingoFuse is a cross-language RPC bus.** It exposes the RPC capability of the Pascal side to 18 languages through a C ABI (17 with native FFI + 1 PHP through the bridge), and is itself a complete distributed RPC engine supporting **three addressing modes** (App name / UID / P2PName), **automatic sender identification**, **local short-circuit routing**, **server-side local handling**, the **C4 service mesh**, the **sequenced family** and **P2P distributed load**.
+**LingoFuse is a cross-language RPC bus.** It exposes the RPC capability of the Pascal side to 21 languages through a C ABI (21 with native FFI; PHP has no FFI binding and only acts as a caller through the bridge), and is itself a complete distributed RPC engine supporting **three addressing modes** (App name / UID / P2PName), **automatic sender identification**, **local short-circuit routing**, **server-side local handling**, the **C4 service mesh**, the **sequenced family** and **P2P distributed load**.
 
 **The LingoFuse ecosystem consists of three parts**:
 
 | Layer | Component | Description |
 |----|------|------|
 | **Core runtime** | `LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` | C ABI export layer + C4 distribution layer + core RPC layer |
-| **Language bindings** | 17 native FFI (Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Swift / Zig / Erlang / Ruby / Fortran / Julia / R) + 1 PHP through the bridge (18 in total) | An independent FFI wrapper per language |
-| **Toolchains** | `code_decl_to_abi` (17 target languages), `code_decl_to_json_abi` (20+ target languages) | Generate multi-language Service/Call/Test code from declaration files |
+| **Language bindings** | 21 native FFI (Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / R / Visual Basic (.NET)) + 1 PHP that is caller-only (through bridge.py) | An independent FFI wrapper per language |
+| **Toolchains** | `code_decl_to_abi` (17 target languages), `code_decl_to_json_abi` (20 target languages) | Generate multi-language Service/Call/Test code from declaration files |
 
 ### 0.2 Clarifying the counts
 
@@ -83,10 +83,10 @@
 
 | Measure | Number | Exact meaning |
 |------|:----:|----------|
-| **First-party bindings in `readme.md`** | **18** | 17 native FFI + 1 PHP through the bridge |
-| **Native FFI bindings** | **17** | Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Swift / Zig / Erlang / Ruby / Fortran / Julia / R |
-| **`code_decl_to_abi` coverage** | **17** | Exactly the same set as the native FFI bindings (no PHP) |
-| **`code_decl_to_json_abi` coverage** | **20+** | The 17 above + JavaScript (browser) + PHP + Delphi + the Bridge startup script |
+| **First-party bindings in `readme.md`** | **21** | 21 native FFI; PHP is not counted as a binding (caller only, through bridge.py) |
+| **Native FFI bindings** | **21** | Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / R / Visual Basic (.NET) |
+| **`code_decl_to_abi` coverage** | **17** | Exactly the same set as the native FFI bindings minus the hand-written Kotlin / Elixir / Nim / Visual Basic (no PHP) |
+| **`code_decl_to_json_abi` coverage** | **20** | The 17 above + JavaScript (browser) + PHP + Delphi + the Bridge startup script |
 
 ### 0.3 Ten sentences to remember first
 
@@ -136,7 +136,7 @@
 
 ```mermaid
 flowchart TD
-    L4["Toolchain layer<br/>code_decl_to_abi / code_decl_to_json_abi"] --> L3["Application layer<br/>business code / 18 languages"]
+    L4["Toolchain layer<br/>code_decl_to_abi / code_decl_to_json_abi"] --> L3["Application layer<br/>business code / 21 languages"]
     L3 --> L2["C ABI export layer<br/>59 LF_* functions (Z.LingoFuse_Export.pas)"]
     L2 --> L1["C4 distribution layer<br/>TC40_LF_Service / TC40_LF_Client (Z.Net.C4.LingoFuse.pas)"]
     L1 --> L0["Core RPC layer<br/>TLF_App / TLF_Engine / TLF_Data (Z.LingoFuse_Core.pas)"]
@@ -304,7 +304,7 @@ flowchart LR
 
 | Trade-off | Benefit | Cost |
 |------|------|------|
-| **C ABI instead of COM/C++** | Universally usable by 18 languages | No type safety, no ABI version management |
+| **C ABI instead of COM/C++** | Universally usable by 21 languages | No type safety, no ABI version management |
 | **Handles instead of objects** | No type dependency across languages | Users must manage lifetimes explicitly |
 | **Auto-recycle + manual release dual track** | Convenience and safety together | Users easily mistake auto-recycle for a guarantee |
 | **`TLF_Data` as a record rather than a class** | Secondary memory pool reuse, less heap fragmentation | Requires `New` / `Dispose`, no inheritance |
@@ -334,10 +334,13 @@ flowchart LR
 | Swift | `swift/` | 🟢 Production ready | v1.1, 261 XCTest cases |
 | Zig | `zig/` | 🟢 Production ready | Zig 0.17.0 pinned |
 | Erlang | `erlang/` | 🟢 Production ready | OTP 27+ |
+| Elixir | `Elixir/` | 🟢 Production ready | Elixir 1.20 / OTP 29, NIF + supervision tree, 52 tests |
 | Ruby | `ruby/` | 🟢 Production ready | v2.0, 331 tests |
 | Fortran | `fortran/` | 🟢 Production ready | 474 assertions |
 | Julia | `julia/` | 🟢 Production ready | `--threads=2` mandatory |
+| Nim | `nim/` | 🟢 Production ready | Nim 2.x, pure C ABI with zero nimble dependency, 97 assertions |
 | R | `r/` | 🟢 Production ready | Four-layer architecture + Job queue |
+| Visual Basic (.NET) | `VisualBasic/` | 🟢 Production ready | .NET 9, strongly typed wrapper for 59 symbols, 81 unit tests |
 | **PHP** | `php/` | 🟡 Caller access | **Through the `bridge.py` HTTP gateway, caller only**. Not native FFI |
 
 **Supported through code generators / bridging**:
@@ -345,7 +348,8 @@ flowchart LR
 | Language / platform | Method | Maturity |
 |-------------|------|--------|
 | Node.js / browser | `bridge.py` HTTP gateway | Usable, non-native |
-| Kotlin / Lua / Elixir / Nim / Crystal | Through the LingoFuse-Tools code generator | Generated code usable, verify yourself |
+| The 20 target languages of the generators | Through the LingoFuse-Tools code generator | Generated code usable, verify yourself |
+| Kotlin / Elixir / Nim / Visual Basic | **No generator backend**; hand-written first-party bindings only | See the matrix above — the hand-written bindings themselves are production ready |
 | aarch64 / loongarch64 / RISC-V | Edge-device porting plan | Ongoing, not production ready |
 
 ### 1.5 Toolchain ecosystem
@@ -353,7 +357,7 @@ flowchart LR
 | Toolchain | Positioning | Input | Output | Supported languages |
 |--------|------|------|------|---------|
 | **code_decl_to_abi** | Binary ABI generator | Pascal unit / C header | Service/Call/Test sources + build scripts | **17** |
-| **code_decl_to_json_abi** | HTTP/JSON ABI generator | Pascal unit / C header | Service/Call/Test sources + build scripts | **20+** |
+| **code_decl_to_json_abi** | HTTP/JSON ABI generator | Pascal unit / C header | Service/Call/Test sources + build scripts | **20** |
 
 **Key differences**:
 
@@ -649,7 +653,7 @@ public static int RunService() {
 }
 ```
 
-**The initialisation order for Rust / Go / Java / Node.js / TS / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R**: exactly the same as Pascal (`prepareService` → create App + register APIs → `prepareClient` → `prepareDone`), **only the method names and parameter forms differ**. See §20 for each language in turn.
+**The initialisation order for Rust / Go / Java / Kotlin / Node.js / TS / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R**: exactly the same as Pascal (`prepareService` → create App + register APIs → `prepareClient` → `prepareDone`), **only the method names and parameter forms differ**. See §20 for each language in turn.
 
 ### 3.2 Detailed breakdown of the initialisation stages
 
@@ -3721,7 +3725,7 @@ finally queue^.Data^.Data.Second.Critical.UnLock; end;
 | Dart | GC | Explicit `dispose()` |
 | R | GC | `finalize` or automatic GC |
 
-**Key reminder**: **`DataHandle` must still be released explicitly in every managed language (Python / C# / Go / Java / Node.js / TS / Julia / Swift / Ruby / Dart / R)** — the GC only reclaims memory, it does not call `LF_FreeData`. Forgetting to release exhausts the native-side handle pool.
+**Key reminder**: **`DataHandle` must still be released explicitly in every managed language (Python / C# / Go / Java / Kotlin / Node.js / TS / Julia / Swift / Ruby / Dart / R)** — the GC only reclaims memory, it does not call `LF_FreeData`. Forgetting to release exhausts the native-side handle pool.
 
 ---
 
@@ -3877,9 +3881,9 @@ Each parameter is encoded by type (little-endian, NUL-terminated strings).
 
 ### 16.8 What multi-language bindings have in common
 
-**What all 17 native FFI bindings share**:
+**What all 21 native FFI bindings share**:
 
-1. **They all wrap the C ABI**: Pascal / Python / C++ / C# / Rust / Go / Java / Node.js / TS / Erlang / Julia / Zig / Swift / Ruby / Fortran / Dart / R are all wrappers around the C ABI.
+1. **They all wrap the C ABI**: Pascal / Python / C++ / C# / Rust / Go / Java / Kotlin / Node.js / TS / Erlang / Elixir / Julia / Zig / Swift / Ruby / Fortran / Dart / Nim / R / Visual Basic (.NET) are all wrappers around the C ABI.
 2. **They all provide `DataHandle` / `AppHandle` types**: the names may differ, the semantics are identical.
 3. **They all support the three addressing modes**: App name / UID / P2PName.
 4. **They all support synchronous and asynchronous calls**: different forms, identical semantics.
@@ -3887,7 +3891,7 @@ Each parameter is encoded by type (little-endian, NUL-terminated strings).
 6. **They all have `register_call` / `register_notify`**: different forms, identical semantics.
 7. **They are all constrained by the cleanup order `LF_ExitMainThread` → `LF_FreeApp` → `LF_Shutdown`**.
 
-**PHP is the 18th first-party binding, but it goes through `bridge.py`, not native FFI**.
+**PHP is not an FFI binding — it can only be a caller**: the PHP FFI extension cannot enter callbacks from a non-main thread (php-src explicitly refuses to fix this), so PHP has no `register_call` and can only issue calls through `bridge.py` over HTTP + JSON.
 
 ### 16.9 Where multi-language bindings differ
 
@@ -4249,7 +4253,7 @@ flowchart TB
 
 # Part VI In-depth look at the multi-language bindings
 
-## Chapter 20 The eighteen bindings, one by one
+## Chapter 20 The twenty-one bindings, one by one
 
 ### 20.1 The Pascal binding
 
@@ -4554,7 +4558,48 @@ public class Main {
 - `EABIRemoteError` is the exception for a failed synchronous call.
 - `AsyncBridge.shutdownInstance()` must be called before exiting.
 
-### 20.8 The Node.js binding
+### 20.8 The Kotlin binding
+
+**Positioning**: Kotlin/JVM with the JDK 22+ FFM API (`java.lang.foreign`), built by plain `kotlinc`, zero third-party dependencies (no JNA / JNI / Jackson / kotlinx / JUnit / Gradle); hand-written JSON codec; 269 cases (268 pass + 1 recorded skip) emitting the same JSONL report as every other language.
+
+**Entry packages**:
+- `lingofuse`: `Framework` / `AppHandle` / `DataHandle` / `Options` / `LingoFuseStatus` / `NetworkEvents` / `P2PRegistry` / `Json` / `LfIo`.
+- `lingofuse.address`: `Target.App` / `Target.Uid` / `Target.P2p`.
+- `lingofuse.async`: `AsyncTask` / `AsyncResult`.
+- `lingofuse.ffi`: `LibraryLoader` / `NativeMethods` / `ArenaReaper`.
+
+**Initialisation**:
+```kotlin
+import lingofuse.*
+
+fun main() {
+    Options.setQuiet(true)
+    Options.setOverlapConnection(true)
+    Options.setWaitConnectionReadyOk(true)
+
+    Framework.prepareService("ipc:my_app", "ipc:my_app")
+    val app = AppHandle("MyApp", "My App")
+    app.registerCall("api", "desc") { input, output ->
+        output.writeString("echo:" + input.readString())
+    }
+    Framework.prepareClient("ipc:my_app", app)
+    check(Framework.prepareDone() == 1)
+    Framework.startFramework()
+
+    // ... calls / notifications / async ...
+
+    Framework.exitMainThread()
+    Framework.shutdown()
+}
+```
+
+**Binding-specific traps**:
+- The JVM must run with `--enable-native-access=ALL-UNNAMED`, otherwise FFM calls are rejected.
+- Compile with `kotlinc -jvm-target 21`; add `-Xfriend-paths=` for tests that touch `internal` members.
+- Do not use `Arena.allocateFrom(String)` for implicit UTF-8 (it adds a terminator or truncates); the binding writes its own `cString`.
+- `LINGOFUSE_LIBRARY` points at the DLL file itself, not a directory; the system property is `lingofuse.library`.
+- One writer thread per `DataHandle`: LF's buffer-growth path crashes inside `mimalloc64.dll` when several threads touch the same handle; see chapter 18 of `kotlinc/README.md`.
+### 20.9 The Node.js binding
 
 **Positioning**: `koffi` FFI, dual CommonJS + ESM entry points, byte-level interoperability with TS.
 
@@ -4592,7 +4637,7 @@ const cb = lf.koffi.register((trigger, input, output) => {
 - `param` must be disposed after the promise settles.
 - `AsyncBridge.shutdownInstance()` must be called before exiting.
 
-### 20.9 The TypeScript binding
+### 20.10 The TypeScript binding
 
 **Positioning**: typed function signatures, `CallPromise<T>` returns, configurable `HttpJsonCallOptions`.
 
@@ -4620,7 +4665,7 @@ if (lf.framework.prepareDone() !== 1) process.exit(1);
 - `CallPromise<T>` implements only `PromiseLike<T>`, and `_race` falls back to `PromiseLike<T>`.
 - Shorthand properties in `module.exports` must not be quoted.
 
-### 20.10 The Erlang binding
+### 20.11 The Erlang binding
 
 **Positioning**: OTP 27+, cross-platform NIF build, a complete wrapper around 37 exported functions (the subset the binding actually uses, not all 59), zero runtime dependencies.
 
@@ -4662,7 +4707,7 @@ loop(App) ->
 - `sleep(15000)` lets SelfClient finish linking and reporting.
 - Under OTP 29 the `?CALL_MODULE` macro leaves the variable unbound, so the atom must be inlined.
 
-### 20.11 The Julia binding
+### 20.12 The Julia binding
 
 **Positioning**: C shim + `@threadcall` to isolate cross-thread callbacks, **requires `--threads=2`**.
 
@@ -4699,7 +4744,7 @@ end
 - `@threadcall` concurrency is bounded by the libuv thread pool (4 by default; raise it with `UV_THREADPOOL_SIZE`).
 - Linux / macOS / Apple Silicon are not yet verified.
 
-### 20.12 The Zig binding
+### 20.13 The Zig binding
 
 **Positioning**: pinned to Zig 0.17.0, `c/lf_json.cpp` keeps JSON bytes identical, about 50 `test` blocks + 170+ smoke assertions.
 
@@ -4737,7 +4782,7 @@ fn callback(_trigger: ?*anyopaque, input: ?*anyopaque, output: ?*anyopaque) call
 - The `build.zig.zon` fingerprint error must be patched by hand.
 - Linux / macOS / 32-bit platforms are not yet verified.
 
-### 20.13 The Swift binding
+### 20.14 The Swift binding
 
 **Positioning**: v1.1, 261 XCTest cases, `@convention(c)` callbacks, C++ ↔ Swift byte-level interoperability verified in both directions.
 
@@ -4775,7 +4820,7 @@ func callback(_ trigger: UnsafeMutableRawPointer?, _ input: UnsafeMutableRawPoin
 - The identity of SPM's `.package(path:)` is the lowercased last path segment.
 - macOS / Linux deployment paths are not yet measured.
 
-### 20.14 The Ruby binding
+### 20.15 The Ruby binding
 
 **Positioning**: v2.0, 331 tests, Fiddle + a C extension, full bidirectional caller / server capability.
 
@@ -4811,7 +4856,7 @@ end
 - `HTTP_CALL_BASE_URL` is read-only (do not assign to it).
 - When the process will not exit, force it with `exit!`.
 
-### 20.15 The Fortran binding
+### 20.16 The Fortran binding
 
 **Positioning**: 474 assertions, `iso_c_binding` + a C++ bridge layer, Fortran 2008.
 
@@ -4856,7 +4901,7 @@ end subroutine
 - Callbacks are named `<api>_callback` (not `callback_<api>`).
 - Linux / macOS should work in theory but is not measured.
 
-### 20.16 The Dart binding
+### 20.17 The Dart binding
 
 **Positioning**: full caller + server capability, usable on Flutter mobile; a C bridge solves cross-thread synchronous callbacks.
 
@@ -4896,7 +4941,7 @@ Uint8List callback(CallContext ctx) {
 - Unusable in Flutter Web projects (Dart FFI is unavailable there).
 - 32-bit Windows projects are untested.
 
-### 20.17 The R binding
+### 20.18 The R binding
 
 **Positioning**: four-layer architecture + a Job queue for cross-thread callbacks; RAII handles; string / binary dual mode; R 4.6.1 + Rtools45.
 
@@ -4934,25 +4979,179 @@ callback <- function(input_raw, ctx) {
 - Stopping the R service is best done by writing a `service.exit` sentinel file rather than with Ctrl+C.
 - It cannot be submitted to CRAN because of the external binary dependency.
 
-### 20.18 The PHP binding (through bridge.py, not native FFI)
+### 20.19 The PHP binding (through bridge.py, not native FFI)
 
-**Positioning**: PHP has no native LingoFuse library support, so it can only act as a Call side, reaching services through the `bridge.py` HTTP gateway.
+**Positioning**: PHP has no native LingoFuse library support, so it can only act as a Call side, reaching services through the `bridge.py` HTTP gateway. The old PHP FFI examples and tests were deleted from the repository (`php/readme.md` records why).
 
 **Entry modules**:
-- `lingofuse-php`: the HTTP client wrapper.
+- None shipped: the repo carries a single sample client, `py/cross/php/php_cross_client.php` (`CrossBridgeClient`), because there is no reusable PHP package any more.
 
 **Usage**:
 ```php
-require_once 'lingofuse.php';
-
-$api = new LingoFuseApi('http://127.0.0.1:8081/<Unit>');
-$result = $api->call('Add', [1, 2]);
+$ch = curl_init('http://127.0.0.1:8081/cross_bridge/add');
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([10, 20]));
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$data = json_decode(curl_exec($ch), true);   // {"code":0,"result":30}
 ```
 
 **Pitfalls specific to this binding**:
-- PHP has no Service-side capability.
+- PHP has no Service-side capability — php-src forbids entering FFI callbacks from a non-main thread (issue #9214 / PR #12823).
 - Requires the `curl` extension or `allow_url_fopen=On`.
 - Depends on `bridge.py` running.
+- `int64` values come back as strings, because PHP's `json_decode` would lose precision.
+
+### 20.20 The Elixir binding
+
+**Positioning**: Elixir 1.20 / OTP 29, NIF binding plus an OTP supervision tree; zero third-party dependencies, 52 tests (including Pascal / Python two-way interop).
+
+**Entry modules**:
+- `LingoFuse`: facade + supervision tree (Task.Supervisor / Dispatcher / NetworkEvents).
+- `LingoFuse.Framework`: network preparation, remote calls, queries, shutdown.
+- `LingoFuse.AppHandle` / `LingoFuse.DataHandle`: application handle and payload buffer.
+- `LingoFuse.Dispatcher`: routes inbound requests (one task per request, serialised when `ordered: true`).
+- `LingoFuse.LfIo`: the single source of truth for the wire format (NUL frames) and JSON policy; `LingoFuse.Native`: escape hatch to the NIF.
+
+**Initialisation**:
+```elixir
+{:ok, _} = LingoFuse.start_link()
+
+app = LingoFuse.new_app("Demo", "elixir demo")
+:ok = LingoFuse.handle(app, "add", fn request ->
+  <<a::little-signed-32, b::little-signed-32>> = request.payload
+  <<a + b::little-signed-32>>
+end)
+
+LingoFuse.Framework.reset_prepare()
+{:ok, _} = LingoFuse.Framework.prepare_service("ipc:demo", "ipc:demo")
+{:ok, _} = LingoFuse.Framework.prepare_client("ipc:demo", app)
+:ok = LingoFuse.Framework.prepare_done()
+```
+
+**Calling**:
+```elixir
+{:ok, <<12::little-signed-32>>} =
+  LingoFuse.call("py_peer", "add", <<5::little-signed-32, 7::little-signed-32>>)
+```
+
+**Pitfalls specific to this binding**:
+- **An empty handle is not a timeout**: the protocol layer signals failure with a zero-size handle, and `Framework.call/3` maps it to `{:error, :timeout}`; the two are indistinguishable at the protocol layer.
+- `prepare_done/0` returns `:ok` only the first time per process; the second call returns `{:error, :already_started}` — the framework is running in both cases.
+- Mesh visibility of apps / APIs relies on periodic broadcast, typically 1–3 s; an immediate call may get an empty reply, so poll with `Framework.api?/2`.
+- `exit_main_thread/0` flushes every handle, including permanent ones; this binding tags handles generationally, so later access raises `ArgumentError` and `DataHandle.close/1` becomes a safe no-op.
+- Only one client per address unless `LingoFuse.Options.put_overlap_connection(true)` is set first.
+- **A timeout means the link is dead**: the native transport allows only one request in flight, and a timeout does not reset that flag; recover by rebuilding the link (`exit_main_thread` → `shutdown` → `reset_prepare` → `prepare_*` → `prepare_done`).
+- The NIF is built with clang (`mix lingofuse.build_nif --force`); `enif_*` resolves through `beam.smp.dll`.
+
+### 20.21 The Nim binding
+
+**Positioning**: Nim 2.x (verified on 2.2.6 / amd64 / Windows), pure C ABI binding with no nimble package; 7 test programs with 97 assertions.
+
+**Entry modules**:
+- `lingofuse` (`src/lingofuse.nim`) aggregates `sys` (the only layer touching native code), `framework`, `apphandle`, `datahandle`, `async`, `io`, `options`, `errors`, `networkevents`.
+
+**Initialisation and calls**:
+```nim
+import lingofuse
+
+if not isLoaded(): quit(1)
+setQuiet(true)
+setOverlapConnection(true)
+setWaitConnectionReadyOk(true)
+resetPrepare()
+discard prepareClient("ipc:cross", nil)
+discard prepareDone()               # true only once per process; a second false is not a failure
+
+if not waitForApi("demo", "add", 20000): quit(3)   # must wait for the broadcast
+
+let p = newDataHandle("add")
+p.writeInt32(3)
+p.writeInt32(4)
+let r = call("demo", p, 5000)       # synchronous family: r belongs to the caller
+if r.size == 4: echo r.readInt32
+r.close()
+p.close()
+```
+
+**Registration (node side)**:
+```nim
+let app = newAppHandle("demo", "nim worker node")
+app.registerCall("add", "add(int32 a, int32 b) -> int32", proc(input, output: DataHandle) =
+  output.writeInt32(input.readInt32 + input.readInt32))
+```
+
+**Pitfalls specific to this binding**:
+- **Handle ownership** is the one rule to memorise: return values of `call` / `callUid` / `callP2PName` / `localCall` belong to the caller; the async callback's `result` and the callback's `input` / `output` belong to the framework and must never be closed. `DataHandle.close` is idempotent, so closing twice is safer than not closing.
+- **Callbacks run on C4 worker threads**: the trampoline already catches every `CatchableError` and records it in `takeCallbackErrors()`, so nothing crosses the C boundary; do not run long work inside a callback.
+- **Do not call immediately after `prepareDone`**: broadcast takes ~2–3 s and `call` returns an empty handle (`size == 0`) inside that window; poll with `checkApi` / `waitForApi`.
+- **One endpoint cannot be both service and client** — measured behaviour is a permanent `"App" no connection`.
+- Requires a working mingw-w64 gcc; the `gcc 2.95` bundled with FPC lacks the Windows SDK headers.
+- All artefacts stay under `nim/temp/`; `src/`, `examples/` and `tests/` remain clean.
+
+### 20.22 The Visual Basic (.NET) binding
+
+**Positioning**: .NET 9, strongly typed wrapper for all 59 symbols (`DllImport` + `cdecl` delegates), no NuGet dependency; 81/81 unit cases + 7/7 interop matrix (VB.NET / C++ / Python / Pascal, both directions).
+
+**Entry modules**:
+- `LfFramework`: process-wide facade (`ResetPrepare` / `PrepareService` / `PrepareClient` / `PrepareDone` / `[Call]` / `TryCall` / `Notify` / `*Async` / `Check*` / status and network events).
+- `LfApp`: application handle and API registration; `LfData`: data handle plus read/write cursor.
+- `LfUid` / `LfOptions` / `LfDiagnostics` / `LfExceptions` / `LfUtf8`.
+- `Native\LfNative.vb` (59 `DllImport` declarations) and `Native\LfCallbacks.vb` (`cdecl` delegate prototypes).
+
+**Service side**:
+```vb
+Imports LingoFuse
+
+LfOptions.WaitConnectionReadyOk = True
+LfOptions.OverlapConnection = True
+LfFramework.ResetPrepare()
+
+Using app As New LfApp("demo", "my first VB worker")
+    ' Must register before PrepareClient: the API list travels with Init_App_Info
+    app.RegisterCall("add", "add(int32,int32)->int32",
+        Sub(input As LfData, output As LfData)
+            output.WriteInt32(input.ReadInt32() + input.ReadInt32())
+        End Sub)
+
+    LfFramework.PrepareClient("ipc:cross", app)
+    LfFramework.PrepareDone()
+End Using
+
+LfFramework.ExitMainThread()
+LfFramework.Shutdown()
+```
+
+**Caller side**:
+```vb
+LfFramework.ResetPrepare()
+
+' Caller only: no API is published from this process.
+LfFramework.PrepareClient("ipc:cross", Nothing)
+LfFramework.PrepareDone()
+
+' The api name in the request handle selects the remote API;
+' the app name handed to [Call] selects the worker process.
+Using request As New LfData("add")
+    request.WriteInt32(2)
+    request.WriteInt32(3)
+
+    Using reply As LfData = LfFramework.[Call]("demo", request, 5000UL)
+        If reply.Size = 0 Then
+            Console.WriteLine("unreachable or timed out")
+        Else
+            Console.WriteLine($"reply = {reply.ReadInt32()}")
+        End If
+    End Using
+End Using
+```
+
+**Pitfalls specific to this binding**:
+- **Register before `PrepareClient`**, otherwise callers see `"no found api"`.
+- `Call` is a VB keyword: the method is declared `[Call]` and call sites must write `LfFramework.[Call]`.
+- Point the native library directory at `LfFramework.NativeDirectory` / `NativeFileName` instead of hard-coding a path.
+- Needs .NET SDK 9.0+; the binding builds on any OS with a .NET 9 runtime, but only Windows x64 was exercised.
+- Build and test artefacts stay under `VisualBasic\temp\`; `clean.ps1` wipes them at any time.
 
 ---
 
@@ -5122,7 +5321,7 @@ flowchart LR
 
 ### 22.1 Toolchain positioning
 
-**`code_decl_to_json_abi` is a cross-language HTTP/JSON code generator**. It reads a Pascal unit or a C header and emits a set of **HTTP POST + JSON** interface sources across **20+ target languages**.
+**`code_decl_to_json_abi` is a cross-language HTTP/JSON code generator**. It reads a Pascal unit or a C header and emits a set of **HTTP POST + JSON** interface sources across **20 target languages**.
 
 **Comparison with the binary ABI toolchain**:
 
@@ -6179,6 +6378,7 @@ LF.prepare_client("ipc:app", app)
 LF.prepare_done()
 
 # --threads=2 is mandatory
+```
 
 **Key point**: `--threads=2` is mandatory.
 
@@ -6295,6 +6495,54 @@ if (lf_prepare_done() != 1) stop("failed")
 ```
 
 **Key points**: `LF_Call` is not reentrant; `future::plan("sequential")` is required.
+
+### 24.17 Elixir
+
+```elixir
+{:ok, _} = LingoFuse.start_link()
+app = LingoFuse.new_app("Demo", "elixir demo")
+:ok = LingoFuse.handle(app, "add", fn req -> ... end)
+
+LingoFuse.Framework.reset_prepare()
+{:ok, _} = LingoFuse.Framework.prepare_service("ipc:demo", "ipc:demo")
+{:ok, _} = LingoFuse.Framework.prepare_client("ipc:demo", app)
+:ok = LingoFuse.Framework.prepare_done()
+```
+
+**Key points**: an empty handle and a timeout are indistinguishable at the protocol layer (both become `{:error, :timeout}`); API broadcast takes 1–3 s, poll with `Framework.api?/2`; a timeout means the link is dead and must be rebuilt; `DataHandle.close/1` is a safe no-op after `exit_main_thread/0`.
+
+### 24.18 Nim
+
+```nim
+if not isLoaded(): quit(1)
+resetPrepare()
+discard prepareClient("ipc:cross", nil)
+discard prepareDone()
+if not waitForApi("demo", "add", 20000): quit(3)
+
+let p = newDataHandle("add")
+p.writeInt32(3); p.writeInt32(4)
+let r = call("demo", p, 5000)
+if r.size == 4: echo r.readInt32
+r.close(); p.close()
+```
+
+**Key points**: handle ownership is the one rule to remember (synchronous family to the caller, async family to the framework); callbacks already have a catch-all trampoline, exceptions land in `takeCallbackErrors()`; one endpoint cannot be both service and client; the C backend must be mingw-w64 gcc.
+
+### 24.19 Visual Basic (.NET)
+
+```vb
+LfFramework.ResetPrepare()
+Using app As New LfApp("demo", "vb worker")
+    app.RegisterCall("add", "add(int32,int32)->int32", Sub(i, o) o.WriteInt32(i.ReadInt32() + i.ReadInt32()))
+    LfFramework.PrepareClient("ipc:cross", app)
+    LfFramework.PrepareDone()
+End Using
+LfFramework.ExitMainThread()
+LfFramework.Shutdown()
+```
+
+**Key points**: APIs must be registered before `PrepareClient`; `Call` is a VB keyword, so always write `LfFramework.[Call]`; set the native path through `NativeDirectory` / `NativeFileName`; `Using` releases the handles.
 
 ---
 
@@ -6664,7 +6912,7 @@ if (lf_prepare_done() != 1) stop("failed")
 - **v2.0 core commitments**:
   - **This document only includes content that has direct support in the source documents**. Everything uncertain has been moved to the separate uncertainty knowledge base `LingoFuse_Uncertain_Knowledge_Base.md`.
   - **Every fabricated entry from v1.0 has been removed**: the `@LFCallFunc` / `@LFNotifyFunc` decorators (now `@server.expose`), LF-R-006 (deleted), and the LF-DIST-* pseudo pitfall category (merged into §18).
-  - **Consistent terminology**: 18 first-party bindings = 17 native FFI + 1 PHP binding through the bridge. code_decl_to_abi supports 17; code_decl_to_json_abi supports 20+.
+  - **Consistent terminology**: 21 first-party bindings = 21 native FFI (PHP is not a binding: caller only through bridge.py). Kotlin / Elixir / Nim / Visual Basic are hand-written; Tools does not cover them yet. code_decl_to_abi supports 17; code_decl_to_json_abi supports 20.
   - **All API mechanisms are preserved in depth**: `LF_GetBuffer` / `LF_WriteBuffer` / `LF_Get_P2P_UID` / `LF_Get_P2P_Name` / `LF_CreateData` / `LF_CreateData_Permanent` / `LF_FreeData` / `LF_CreateApp` / `LF_FreeApp` / `LF_Generate_AppName` / `LF_BindApp` / `LF_LocalCall` / `LF_LocalNotify` / `LF_RegisterCall` / `LF_GetStatus` / `LF_PostStatus` / `LF_SetOption` and the rest all keep their source-level mechanism explanations.
   - **A complete pitfall knowledge base**: 194 IDs, each with symptoms, root cause, fix and related pitfalls, split into general mechanisms (150) and language-specific items (44).
   - **A complete toolchain reference**: input formats, the LV0/LV1 model, the type system, the generator matrix, the ABI wire protocol, per-language Service/Call/Test integration, testing methods and toolchain pitfalls.

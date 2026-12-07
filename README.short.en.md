@@ -1,7 +1,7 @@
 # LingoFuse
 
 **Cross-language RPC foundation — no IDL, no stubs, no HTTP service.**
-Call a function written in any of 18 languages from any other language, on the same machine or across machines. MIT.
+Call a function written in any of 21 languages from any other language, on the same machine or across machines. MIT.
 
 ```cpp
 // C++
@@ -15,10 +15,10 @@ print(LF_Call("math", "Add", 1, 2))   # => 3
 
 ## What you get
 
-- **18 first-party bindings** — Pascal, C++, Rust, Go, Java, Python, C#, TypeScript, JavaScript, Swift, Zig, Erlang, Ruby, Fortran, Julia, R, Dart, PHP. All on one C ABI, one wire format, one handle-ownership model.
+- **21 first-party bindings** — Pascal, C++, Rust, Go, Java, Kotlin, Python, C#, TypeScript, JavaScript, Swift, Zig, Erlang, Elixir, Ruby, Fortran, Julia, R, Dart, Nim, Visual Basic (.NET). All on one C ABI, one wire format, one handle-ownership model. PHP has no FFI binding: it participates as a caller through the HTTP/JSON bridge.
 - **Two transports, one API** — same-machine shared-memory IPC, and a TCP mesh with built-in service discovery, load balancing, FIFO ordering and reconnect.
 - **Zero IDL** — declare a normal function; other languages call it by name. No `.proto`, no generated stubs, no gateway per language pair.
-- **Generators** — 17 native-FFI languages, 20+ JSON-ABI languages, plus declaration-to-MCP.
+- **Generators** — 17 native-FFI languages, 20 JSON-ABI languages, plus declaration-to-MCP (Kotlin / Elixir / Nim / Visual Basic have no generator backend yet).
 
 ## Try it in 60 seconds (Windows, nothing to compile)
 

@@ -22,7 +22,7 @@
    - Julia/R/Fortran 缺前沿 API 封装 → 给最现代 API；
    - Java/C# 综合工程化强 → 尊重其能力、给他们主体工程地位；
    - **Dart/Delphi/Pascal UI/TS/JS/Swift 缺前沿 AI 能力 → 给 AI API 接入模板（人脸识别、目标检测、OCR、语音识别、智能体）**。
-4. **明确分工，不越界**：API 交给 Julia/R/Fortran/Python 等；前端 UI 交给 Dart/Delphi/Pascal UI/TS/JS/Swift；综合工程主体交给 Java/C#；AI 算法节点交给 C++/Rust/Python。
+4. **明确分工，不越界**：API 交给 Julia/R/Fortran/Python 等；前端 UI 交给 Dart/Delphi/Pascal UI/TS/JS/Swift；综合工程主体交给 Java/C#/Kotlin；AI 算法节点交给 C++/Rust/Python。
 5. **供给与消费对称**：E 类前端团队从 LF 拿走"前沿 AI API"，同时向 A/B 类回馈"高级 UI 宿主"——这才是完整的生态互补。
 
 ---
@@ -60,7 +60,7 @@
 **互补策略**：
 
 - **尊重他们的能力，给主体工程地位**：Java/C# 负责大型业务系统、企业级框架、综合工程化主体。
-- **Pascal 定位为工具链支撑**：Pascal 不抢主体，提供 LF 代码生成器、调试工具、脚手架、MCP 工具，供 Java/C# 开发者使用，提升效率。这是团队角色分工，不是语言地位——LingoFuse 本身对 18 种语言完全平等。
+- **Pascal 定位为工具链支撑**：Pascal 不抢主体，提供 LF 代码生成器、调试工具、脚手架、MCP 工具，供 Java/C# 开发者使用，提升效率。这是团队角色分工，不是语言地位——LingoFuse 本身对 21 种语言完全平等。
 - **交付**：Java/C# 主体工程模板 + Pascal 工具链（代码生成/调试/脚手架）+ LF 接入示例 + 工程化最佳实践。
 - **提醒**：Java JDK 22+ FFM；C# 库不能有 `Main`；Pascal 工具链需说明使用方式。
 
@@ -151,7 +151,7 @@
 | TS/JS（前端） | E | Web UI 宿主 + **AI API 消费** | 自身业务 + 为 B 类供 Web 前端 + **前沿 AI API（经 bridge）** | Web 渲染前端 |
 | Swift | E | UI 宿主 + **AI API 消费** | 自身业务 + 为 A/B 类供 UI + **前沿 AI API** | SwiftUI |
 
-**关于 Pascal 的说明**：Pascal 在表里出现三次——作为 C 类的"工具链支撑"、作为 E 类的"高级 UI 宿主"、作为 D 类的"API 节点"（Delphi 后台形态）。这是**团队角色**的多重性，不是**语言地位**的特殊性。LingoFuse 本身对 18 种语言完全平等：Pascal 通过同一套 C ABI、同一套线格式、同一套 Handle 所有权与其他 17 种语言互通。详见 `readme.md` 里的"LF 是全语言平等的：没有 Pascal 加成"。
+**关于 Pascal 的说明**：Pascal 在表里出现三次——作为 C 类的"工具链支撑"、作为 E 类的"高级 UI 宿主"、作为 D 类的"API 节点"（Delphi 后台形态）。这是**团队角色**的多重性，不是**语言地位**的特殊性。LingoFuse 本身对 21 种语言完全平等：Pascal 通过同一套 C ABI、同一套线格式、同一套 Handle 所有权与其他 20 种语言互通。详见 `readme.md` 里的"LF 是全语言平等的：没有 Pascal 加成"。
 
 ---
 

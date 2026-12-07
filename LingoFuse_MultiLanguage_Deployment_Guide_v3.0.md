@@ -3,7 +3,7 @@
 > English version: [LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md)
 
 
-> **口径**：18 种一方绑定 = 17 种原生 FFI + 1 种经 bridge 的 PHP。浏览器 JavaScript、Delphi 走 HTTP/JSON + bridge。  
+> **口径**：21 种一方绑定 = 21 种原生 FFI（PHP 不计入绑定：它的 FFI 绑定已删除，只作调用者经 bridge 接入）。浏览器 JavaScript、Delphi 走 HTTP/JSON + bridge。Kotlin / Elixir / Nim / Visual Basic 为手写绑定，Tools 暂未覆盖。  
 
 ---
 
@@ -18,19 +18,23 @@
 | 5 | [Rust](#5-rust) | [VS Code](https://code.visualstudio.com/) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer) | [CLion](https://www.jetbrains.com/clion/) / [RustRover](https://www.jetbrains.com/rust/) | edition 2021 | [⬇️](#5-rust) |
 | 6 | [Go](#6-go) | [VS Code](https://code.visualstudio.com/) + [Go 插件](https://marketplace.visualstudio.com/items?itemName=golang.Go) | [GoLand](https://www.jetbrains.com/go/) | Go 1.21+ | [⬇️](#6-go) |
 | 7 | [Java](#7-java) | [VS Code](https://code.visualstudio.com/) + [Java Pack](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Eclipse](https://www.eclipse.org/downloads/) | **JDK 22+ / Maven 3.9+** | [⬇️](#7-java) |
-| 8 | [Node.js](#8-nodejs) | [VS Code](https://code.visualstudio.com/) | [WebStorm](https://www.jetbrains.com/webstorm/) | Node 18+ | [⬇️](#8-nodejs) |
-| 9 | [TypeScript](#9-typescript) | [VS Code](https://code.visualstudio.com/)（内置 TS） | [WebStorm](https://www.jetbrains.com/webstorm/) | TS 5.6+ / Node 18+ | [⬇️](#9-typescript) |
-| 10 | [Erlang](#10-erlang) | [VS Code](https://code.visualstudio.com/) + [Erlang 插件](https://marketplace.visualstudio.com/items?itemName=pguyot.erlang) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) + Erlang 插件 | OTP 27+ | [⬇️](#10-erlang) |
-| 11 | [Julia](#11-julia) | [VS Code](https://code.visualstudio.com/) + [Julia 插件](https://marketplace.visualstudio.com/items?itemName=julialang.language-julia) | [Jupyter](https://jupyter.org/install) + IJulia | Julia 1.9+ | [⬇️](#11-julia) |
-| 12 | [Zig](#12-zig) | [VS Code](https://code.visualstudio.com/) + [Zig Lang Support](https://marketplace.visualstudio.com/items?itemName=mitchellh.vscode-zig) | [Neovim](https://neovim.io/) + [ZLS](https://github.com/zigtools/zls) | **Zig 0.17.0（严格）** | [⬇️](#12-zig) |
-| 13 | [Swift](#13-swift) | [VS Code](https://code.visualstudio.com/) + [Swift 插件](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) | [Xcode](https://developer.apple.com/xcode/)（仅 macOS） | Swift 5.9+ | [⬇️](#13-swift) |
-| 14 | [Ruby](#14-ruby) | [VS Code](https://code.visualstudio.com/) + [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) | [RubyMine](https://www.jetbrains.com/ruby/) | Ruby 4.0+ | [⬇️](#14-ruby) |
-| 15 | [Fortran](#15-fortran) | [VS Code](https://code.visualstudio.com/) + [Modern Fortran](https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran) + [fortls](https://pypi.org/project/fortls/) | [Code::Blocks](https://www.codeblocks.org/) / [Simply Fortran](https://simplyfortran.com/) | Fortran 2008 + C++17 | [⬇️](#15-fortran) |
-| 16 | [Dart](#16-dart) | [VS Code](https://code.visualstudio.com/) + [Dart 插件](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Android Studio](https://developer.android.com/studio) | Dart 3.0+ | [⬇️](#16-dart) |
-| 17 | [R](#17-r) | [RStudio](https://posit.co/download/rstudio-desktop/) | [VS Code](https://code.visualstudio.com/) + [R 扩展](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r) | R 4.0+ / Rtools45 | [⬇️](#17-r) |
-| 18 | [PHP](#18-php) | `bridge.py` HTTP 网关 | `bridge.exe` HTTP 网关 | PHP + curl | [⬇️](#18-php) |
-| 19 | [浏览器 JavaScript](#19-浏览器-javascript) | `bridge.py` + Fetch | `code_decl_to_json_abi` 生成 JS | 现代浏览器 | [⬇️](#19-浏览器-javascript) |
-| 20 | [Delphi](#20-delphi) | RAD Studio 原生 Pascal | `code_decl_to_json_abi` Delphi Call | Delphi 10.4+ | [⬇️](#20-delphi) |
+| 8 | [Kotlin](#8-kotlin) | [VS Code](https://code.visualstudio.com/) + [Kotlin 插件](https://marketplace.visualstudio.com/items?itemName=fwcd.kotlin) | [IntelliJ IDEA](https://www.jetbrains.com/idea/)（内置 Kotlin） | **JDK 22+ / Kotlin 2.x（kotlinc）** | [⬇️](#8-kotlin) |
+| 9 | [Node.js](#9-nodejs) | [VS Code](https://code.visualstudio.com/) | [WebStorm](https://www.jetbrains.com/webstorm/) | Node 18+ | [⬇️](#9-nodejs) |
+| 10 | [TypeScript](#10-typescript) | [VS Code](https://code.visualstudio.com/)（内置 TS） | [WebStorm](https://www.jetbrains.com/webstorm/) | TS 5.6+ / Node 18+ | [⬇️](#10-typescript) |
+| 11 | [Erlang](#11-erlang) | [VS Code](https://code.visualstudio.com/) + [Erlang 插件](https://marketplace.visualstudio.com/items?itemName=pguyot.erlang) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) + Erlang 插件 | OTP 27+ | [⬇️](#11-erlang) |
+| 12 | [Julia](#12-julia) | [VS Code](https://code.visualstudio.com/) + [Julia 插件](https://marketplace.visualstudio.com/items?itemName=julialang.language-julia) | [Jupyter](https://jupyter.org/install) + IJulia | Julia 1.9+ | [⬇️](#12-julia) |
+| 13 | [Zig](#13-zig) | [VS Code](https://code.visualstudio.com/) + [Zig Lang Support](https://marketplace.visualstudio.com/items?itemName=mitchellh.vscode-zig) | [Neovim](https://neovim.io/) + [ZLS](https://github.com/zigtools/zls) | **Zig 0.17.0（严格）** | [⬇️](#13-zig) |
+| 14 | [Swift](#14-swift) | [VS Code](https://code.visualstudio.com/) + [Swift 插件](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode) | [Xcode](https://developer.apple.com/xcode/)（仅 macOS） | Swift 5.9+ | [⬇️](#14-swift) |
+| 15 | [Ruby](#15-ruby) | [VS Code](https://code.visualstudio.com/) + [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp) | [RubyMine](https://www.jetbrains.com/ruby/) | Ruby 4.0+ | [⬇️](#15-ruby) |
+| 16 | [Fortran](#16-fortran) | [VS Code](https://code.visualstudio.com/) + [Modern Fortran](https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran) + [fortls](https://pypi.org/project/fortls/) | [Code::Blocks](https://www.codeblocks.org/) / [Simply Fortran](https://simplyfortran.com/) | Fortran 2008 + C++17 | [⬇️](#16-fortran) |
+| 17 | [Dart](#17-dart) | [VS Code](https://code.visualstudio.com/) + [Dart 插件](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) | [IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Android Studio](https://developer.android.com/studio) | Dart 3.0+ | [⬇️](#17-dart) |
+| 18 | [R](#18-r) | [RStudio](https://posit.co/download/rstudio-desktop/) | [VS Code](https://code.visualstudio.com/) + [R 扩展](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r) | R 4.0+ / Rtools45 | [⬇️](#18-r) |
+| 19 | [PHP](#19-php) | `bridge.py` HTTP 网关 | `bridge.exe` HTTP 网关 | PHP + curl | [⬇️](#19-php) |
+| 20 | [浏览器 JavaScript](#20-浏览器-javascript) | `bridge.py` + Fetch | `code_decl_to_json_abi` 生成 JS | 现代浏览器 | [⬇️](#20-浏览器-javascript) |
+| 21 | [Delphi](#21-delphi) | RAD Studio 原生 Pascal | `code_decl_to_json_abi` Delphi Call | Delphi 10.4+ | [⬇️](#21-delphi) |
+| 22 | [Elixir](#22-elixir) | [VS Code](https://code.visualstudio.com/) + [ElixirLS](https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls) | `iex` / `mix` | Elixir 1.20+ / OTP 29 + clang | [⬇️](#22-elixir) |
+| 23 | [Nim](#23-nim) | [VS Code](https://code.visualstudio.com/) + [Nim 插件](https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang) | 任意编辑器 + `nim c` | Nim 2.0+ + mingw-w64 gcc | [⬇️](#23-nim) |
+| 24 | [Visual Basic (.NET)](#24-visual-basic-net) | [VS Code](https://code.visualstudio.com/) + [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)（含 VB 支持） | [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/) | .NET SDK 9.0+ | [⬇️](#24-visual-basic-net) |
 
 ---
 
@@ -45,18 +49,22 @@
 | Rust | cargo / rustc | 1.97.1 / 1.97.1 OK | [Rust](#5-rust) |
 | Go | go | 1.25.0 windows/amd64 OK | [Go](#6-go) |
 | Java | java / mvn | OK（含 Windows 多处理器组警告） | [Java](#7-java) |
-| Node.js | node / npm | v24.21.0 / 11.19.0 OK | [Node.js](#8-nodejs) |
-| TypeScript/http_ts | node / npm | v24.21.0 / 11.19.0 OK | [TypeScript](#9-typescript) |
-| Erlang | erl / erlc / escript | erl 29 OK；erlc 无版本输出；escript Missing filename 属正常 | [Erlang](#10-erlang) |
-| Julia | julia | 1.13.1 OK | [Julia](#11-julia) |
-| Zig | zig | 0.17.0 OK | [Zig](#12-zig) |
-| Swift | swift | 6.4 OK | [Swift](#13-swift) |
-| Ruby | ruby | 4.0.7 x64-mingw-ucrt OK | [Ruby](#14-ruby) |
-| Fortran | gfortran | 16.1.0 OK | [Fortran](#15-fortran) |
-| Dart | dart | 3.6.2 OK | [Dart](#16-dart) |
-| R | Rscript | 4.6.1 OK | [R](#17-r) |
+| Kotlin | java / kotlinc | 26.0.2 / 2.4.21 OK | [Kotlin](#8-kotlin) |
+| Node.js | node / npm | v24.21.0 / 11.19.0 OK | [Node.js](#9-nodejs) |
+| TypeScript/http_ts | node / npm | v24.21.0 / 11.19.0 OK | [TypeScript](#10-typescript) |
+| Erlang | erl / erlc / escript | erl 29 OK；erlc 无版本输出；escript Missing filename 属正常 | [Erlang](#11-erlang) |
+| Julia | julia | 1.13.1 OK | [Julia](#12-julia) |
+| Zig | zig | 0.17.0 OK | [Zig](#13-zig) |
+| Swift | swift | 6.4 OK | [Swift](#14-swift) |
+| Ruby | ruby | 4.0.7 x64-mingw-ucrt OK | [Ruby](#15-ruby) |
+| Fortran | gfortran | 16.1.0 OK | [Fortran](#16-fortran) |
+| Dart | dart | 3.6.2 OK | [Dart](#17-dart) |
+| R | Rscript | 4.6.1 OK | [R](#18-r) |
+| Elixir | elixir / erl | 1.20.5 / OTP 29（erts-17.1）OK | [Elixir](#22-elixir) |
+| Nim | nim | 2.2.6 windows/amd64 OK | [Nim](#23-nim) |
+| Visual Basic (.NET) | dotnet | 9.0.321 OK | [Visual Basic (.NET)](#24-visual-basic-net) |
 
-> PHP、浏览器 JavaScript、Delphi JSON Call、`bridge.py` 运行状态不在该脚本检查范围内，需单独验证。
+> PHP、浏览器 JavaScript、Delphi JSON Call、`bridge.py` 运行状态不在该脚本检查范围内，需单独验证。PHP 8.5.11（ZTS）已在本机确认可执行，但它只作调用者。
 
 ---
 
@@ -155,7 +163,23 @@ ___
 
 ___
 
-## 8. Node.js
+## 8. Kotlin
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + [Kotlin 插件](https://marketplace.visualstudio.com/items?itemName=fwcd.kotlin)。
+- **方案二**：[IntelliJ IDEA](https://www.jetbrains.com/idea/)（内置 Kotlin）+ 命令行 `kotlinc`。
+- **硬性版本**：**JDK 22+（FFM 正式版）/ Kotlin 2.x**。JDK 21 的 FFM 还是 preview，不能用。
+
+```powershell
+.\check_env.ps1                       # java 版本 / native access / kotlinc / DLL / 产物目录可写
+.\build.ps1 -Clean -WithTests         # 编译主模块与测试
+.\test.ps1 -Transport both            # 11 个套件 + EchoDemo；远程套件在 IPC 与 TCP 上各跑一轮
+```
+
+- `kotlinc` 定位顺序：`-Kotlinc` 参数 → `KOTLIN_HOME` → `PATH`；`java`：`JAVA_HOME` → `PATH`。
+- 运行必须加 `--enable-native-access=ALL-UNNAMED`；`check_env.ps1` 会显式验证 JVM 是否接受该开关。
+- 产物全部落在 `S:\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖），收尾用 `clean.ps1` 清空并自校验。
+- 无 Gradle / Maven / JUnit：测试是自建 harness，输出与其它语言一致的 JSONL。
+## 9. Node.js
 
 - **方案一**：[VS Code](https://code.visualstudio.com/)。
 - **方案二**：[WebStorm](https://www.jetbrains.com/webstorm/)。
@@ -168,7 +192,7 @@ ___
 
 ___
 
-## 9. TypeScript
+## 10. TypeScript
 
 - **方案一**：[VS Code](https://code.visualstudio.com/)（内置 TS）。
 - **方案二**：[WebStorm](https://www.jetbrains.com/webstorm/)。
@@ -181,7 +205,7 @@ ___
 
 ___
 
-## 10. Erlang
+## 11. Erlang
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Erlang 插件](https://marketplace.visualstudio.com/items?itemName=pguyot.erlang)。
 - **方案二**：[IntelliJ IDEA Ultimate](https://www.jetbrains.com/idea/) + Erlang 插件。
@@ -197,7 +221,7 @@ ___
 
 ___
 
-## 11. Julia
+## 12. Julia
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Julia 插件](https://marketplace.visualstudio.com/items?itemName=julialang.language-julia)。
 - **方案二**：[Jupyter](https://jupyter.org/install) + IJulia。
@@ -210,7 +234,7 @@ ___
 
 ___
 
-## 12. Zig
+## 13. Zig
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Zig Language Support](https://marketplace.visualstudio.com/items?itemName=mitchellh.vscode-zig) + [ZLS](https://github.com/zigtools/zls)。
 - **方案二**：[Neovim](https://neovim.io/) + [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) 指向 `zls.exe`。
@@ -223,7 +247,7 @@ ___
 
 ___
 
-## 13. Swift
+## 14. Swift
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Swift 插件](https://marketplace.visualstudio.com/items?itemName=swiftlang.swift-vscode)。
 - **方案二**：[Xcode](https://developer.apple.com/xcode/)（仅 macOS）。
@@ -236,7 +260,7 @@ ___
 
 ___
 
-## 14. Ruby
+## 15. Ruby
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Ruby LSP](https://marketplace.visualstudio.com/items?itemName=Shopify.ruby-lsp)。
 - **方案二**：[RubyMine](https://www.jetbrains.com/ruby/)。
@@ -249,7 +273,7 @@ ___
 
 ___
 
-## 15. Fortran
+## 16. Fortran
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Modern Fortran](https://marketplace.visualstudio.com/items?itemName=fortran-lang.linter-gfortran) + [fortls](https://pypi.org/project/fortls/)。
 - **方案二**：[Code::Blocks](https://www.codeblocks.org/) / [Simply Fortran](https://simplyfortran.com/)。
@@ -262,7 +286,7 @@ ___
 
 ___
 
-## 16. Dart
+## 17. Dart
 
 - **方案一**：[VS Code](https://code.visualstudio.com/) + [Dart 插件](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code)。
 - **方案二**：[IntelliJ IDEA](https://www.jetbrains.com/idea/) / [Android Studio](https://developer.android.com/studio) + Dart 插件。
@@ -275,7 +299,7 @@ ___
 
 ___
 
-## 17. R
+## 18. R
 
 - **方案一**：[RStudio](https://posit.co/download/rstudio-desktop/)。
 - **方案二**：[VS Code](https://code.visualstudio.com/) + [R 扩展](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r)。
@@ -288,26 +312,29 @@ ___
 
 ___
 
-## 18. PHP
+## 19. PHP
 
 - **方案一**：`bridge.py` HTTP 网关。
 - **方案二**：`bridge.exe` HTTP 网关。
-- **硬性版本**：PHP + `curl` 扩展或 `allow_url_fopen=On`；`bridge.py` / `bridge.exe` 必须运行。
+- **硬性版本**：PHP 8.x + `curl` 扩展或 `allow_url_fopen=On`；`bridge.py` / `bridge.exe` 必须运行。本机实测 PHP 8.5.11（ZTS x64）。
 - **附加说明**：
-  - **额外库**：仓库 `php/` 的 `lingofuse.php` HTTP 客户端封装；无原生 LingoFuse 库。
-  - **注意事项**：PHP **只能作为 Call**，无 Service 侧能力；不能加载 `LingoFuse64.dll`；endpoint 必须与 bridge/服务一致；bridge 未运行则所有 Call 报网络错误。
-- **示例**：
+  - **额外库**：无。PHP 侧只写 HTTP + `json_encode` / `json_decode`，不需要任何 LingoFuse 原生库，也不需要 `lingofuse.php`（仓库已不含 PHP FFI 绑定，只保留 [php/readme.md](php/readme.md) 的状态说明）。
+  - **注意事项**：PHP **只能作为 Call**，无 Service 侧能力——php-src 不允许从非主线程进入 FFI 回调（Issue #9214 / PR #12823），因此 `register_call` 这条路对 PHP 关闭；endpoint 必须与 bridge/服务一致；bridge 未运行则所有 Call 报网络错误。
+- **示例**（仓库内唯一的 PHP 客户端示例：[py/cross/php/php_cross_client.php](py/cross/php/php_cross_client.php)）：
   ```php
-  require_once 'lingofuse.php';
-  $api = new LingoFuseApi('http://127.0.0.1:8081/<Unit>');
-  $result = $api->call('Add', [1, 2]);
+  $ch = curl_init('http://127.0.0.1:8081/cross_bridge/add');
+  curl_setopt($ch, CURLOPT_POST, true);
+  curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([10, 20]));
+  curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+  curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  $data = json_decode(curl_exec($ch), true);   // {"code":0,"result":30}
   ```
-- **验证**：`php -v`；启动 bridge 后执行 PHP 调用；`curl` 直连 bridge API。
-- **下载/文档**：[PHP](https://www.php.net/downloads)、[Bridge_User_Guide.md](py/lingofuse/Bridge_User_Guide.md)。
+- **验证**：`php -v`；启动 bridge 后执行 PHP 调用；`curl` 直连 `http://127.0.0.1:8081/<app>/<api>`。
+- **下载/文档**：[PHP](https://www.php.net/downloads)、[Bridge_User_Guide.md](py/lingofuse/Bridge_User_Guide.md)、[php/readme.md](php/readme.md)。
 
 ___
 
-## 19. 浏览器 JavaScript
+## 20. 浏览器 JavaScript
 
 - **方案一**：`bridge.py` + [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)。
 - **方案二**：`code_decl_to_json_abi` 生成浏览器 JS Call 产物。
@@ -320,7 +347,7 @@ ___
 
 ___
 
-## 20. Delphi
+## 21. Delphi
 
 - **方案一**：[RAD Studio](https://www.embarcadero.com/products/delphi) 原生 Pascal 绑定。
 - **方案二**：`code_decl_to_json_abi` 生成 Delphi Call，经 `bridge.py` / `bridge.exe`。
@@ -330,6 +357,48 @@ ___
   - **注意事项**：原生 Pascal 方案按 [Pascal](#1-pascal) 部署；`code_decl_to_json_abi` 的 Delphi 产物是 **Call**，不是 Service；不要把“Delphi 专用 JSON 产物”误当 Service；endpoint 必须与 bridge 一致。
 - **验证**：RAD Studio 编译运行；JSON 方案先启动 bridge 再运行 Delphi Call。
 - **下载/文档**：[Delphi / RAD Studio](https://www.embarcadero.com/products/delphi)、[Bridge_User_Guide.md](py/lingofuse/Bridge_User_Guide.md)。
+
+___
+
+## 22. Elixir
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + [ElixirLS](https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls)。
+- **方案二**：`iex` + `mix`（无 IDE 依赖）。
+- **硬性版本**：Elixir 1.20+ / Erlang OTP 29；NIF 需要 clang（本机 `clang 23.1.2`，Elixir 1.20.5 + OTP 29 实测通过）。
+- **附加说明**：
+  - **额外库**：无第三方 Hex 包；JSON 用 OTP 自带的 `json` 模块。NIF 由 `mix lingofuse.build_nif` 构建，`enif_*` 由 `beam.smp.dll` 解析（链接参数 `/FORCE:UNRESOLVED`）。
+  - **注意事项**：`prepare_done/0` 每进程只有第一次返回 `:ok`；API 广播 1~3 秒，刚注册就调用会拿到空应答，用 `Framework.api?/2` 轮询；空句柄与超时在协议层不可区分（都归成 `{:error, :timeout}`）；超时视为链路失效，需重建链路；`exit_main_thread/0` 之后 `DataHandle` 再访问会抛 `ArgumentError`。
+  - **脚本**：`check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`，产物只落在 `Elixir/temp` 与 `_build`。
+- **验证**：`elixir --version`；`mix test`（全量 52 passed）。
+- **下载/文档**：[Elixir](https://elixir-lang.org/install.html)、[Erlang/OTP](https://www.erlang.org/downloads)、[Elixir 绑定 README](Elixir/README.md)。
+
+___
+
+## 23. Nim
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + [Nim 插件](https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang)（含 nimlsp）。
+- **方案二**：任意编辑器 + `nim c` 命令行。
+- **硬性版本**：Nim 2.0+（本机 `Nim 2.2.6 amd64` 实测通过）；C 后端必须是可用的 **mingw-w64 gcc**——FPC 自带的 `gcc 2.95` 缺 Windows SDK 头文件，不能用。
+- **附加说明**：
+  - **额外库**：无 nimble 依赖；只依赖 `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`（默认从 `<repo>/Binary` 取）。
+  - **注意事项**：`prepareDone` 之后约 2–3 秒内 `call` 会返回空句柄（`size == 0`），用 `checkApi` / `waitForApi` 轮询；同一 endpoint 不能既做 service 又做 client；回调在 C4 worker 线程，异常由 trampoline 捕获进 `takeCallbackErrors()`；句柄所有权：同步族归调用方，异步族归框架。
+  - **脚本**：`check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`；不写死绝对路径，可整体拷走；产物只落在 `nim/temp`。
+- **验证**：`nim --version`；`.\test.ps1`（7 个测试程序、97 条断言 + 跨语言矩阵）。
+- **下载/文档**：[Nim](https://nim-lang.org/install_windows.html)、[mingw-w64](https://www.mingw-w64.org/downloads/)、[Nim 绑定 README](nim/README.md)。
+
+___
+
+## 24. Visual Basic (.NET)
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)（含 VB 支持）。
+- **方案二**：[Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/)。
+- **硬性版本**：.NET SDK 9.0+（本机 `dotnet 9.0.321` 实测通过）。
+- **附加说明**：
+  - **额外库**：无 NuGet 依赖，只用 `System.Runtime.InteropServices`；需要 `LingoFuse64.dll` / `z_ipc_64.dll` / `mimalloc64.dll`。
+  - **注意事项**：API 必须在 `PrepareClient` **之前**注册，否则调用方看到 `"no found api"`；`Call` 是 VB 关键字，统一写 `LfFramework.[Call]`；原生库路径用 `LfFramework.NativeDirectory` / `NativeFileName`，不写死绝对路径；构建产物全部重定向到 `VisualBasic/temp`。
+  - **脚本**：`check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`。
+- **验证**：`dotnet --version`；`.\test.ps1`（81/81 单测 + 7/7 互通矩阵）。
+- **下载/文档**：[.NET SDK](https://dotnet.microsoft.com/download)、[VB 绑定 README](VisualBasic/readme.md)、[完整指南](VisualBasic/LingoFuse_VB_Complete_Guide.md)。
 
 ___
 
@@ -347,6 +416,9 @@ ___
 - [ ] Node/TS：`AsyncBridge` timer 未 `unref`；`shutdownInstance` 已调用。
 - [ ] Julia：`--threads=2`。
 - [ ] R：`future::plan("sequential")`；`LINGOFUSE_RUNTIME`。
+- [ ] Elixir：NIF 已用 clang 构建；`prepare_done` 的第二次 `:already_started` 不算失败；`Framework.api?/2` 轮询。
+- [ ] Nim：C 后端是 mingw-w64 gcc（不是 FPC 自带 gcc 2.95）；`waitForApi` 已调用。
+- [ ] Visual Basic：API 注册早于 `PrepareClient`；`LfFramework.[Call]` 带方括号。
 - [ ] PHP/浏览器/Delphi JSON：`bridge.py` / `bridge.exe` 正在运行；endpoint 一致；CORS。
 - [ ] 端口 9898 或 IPC 地址无冲突；`Overlap_Connection` 按需设置。
 - [ ] 清理顺序：`ExitMainThread → FreeApp → Shutdown`；有 dispatcher 先停。

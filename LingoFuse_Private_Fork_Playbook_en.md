@@ -51,7 +51,7 @@ That is the essence of LF's irreplicability:
 
 > **A replicator can obtain the code but not the expert's "I knew downstream would use it this way" from when the core was written.**
 
-The 194 pitfall IDs in the LF knowledge base, the real pitfalls recorded for 18 languages, Julia's shim mechanism, R's four-layer architecture, Ruby's GVL routing, Erlang's 16-branch receive, the opposite ownership of the synchronous and asynchronous handle families — **these are not documentation, they are sedimented experience**. They constitute LF's implicit-contract layer and the barrier any forker truly faces.
+The 194 pitfall IDs in the LF knowledge base, the real pitfalls recorded for 19 languages, Julia's shim mechanism, R's four-layer architecture, Ruby's GVL routing, Erlang's 16-branch receive, the opposite ownership of the synchronous and asynchronous handle families — **these are not documentation, they are sedimented experience**. They constitute LF's implicit-contract layer and the barrier any forker truly faces.
 
 ### 2.3 The real goal of privatisation: build the organisation's own implicit-contract system
 
@@ -151,10 +151,10 @@ LingoFuse is a dynamically updated project, so privatisation must leave an upgra
 
 ### 5.1 Language priority: the team reach, and the coverage of implicit contracts
 
-Do not privatise 18 languages at once. Choose by actual team usage:
+Do not privatise 19 languages at once. Choose by actual team usage:
 
 - **First priority**: C++, Python, TypeScript, C# (covering algorithms, scripting, front end, desktop);
-- **Second**: Go, Java, Rust, Swift, Dart;
+- **Second**: Go, Java, Kotlin, Rust, Swift, Dart;
 - **On demand**: Julia, R, Fortran, Erlang, Ruby, Zig, PHP.
 
 **Organisational meaning**: the criterion for prioritising languages is not "which language is strong" but "**which teams in the organisation can a language reach, and which class of implicit contracts therefore needs capturing**". Privatising bindings is essentially expanding the organisation's technical reach and, with it, the coverage of its implicit contracts.

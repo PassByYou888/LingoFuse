@@ -21,19 +21,19 @@ fpc -vt 2>&1 | find "fpc.cfg"
 Or, if you already know where Lazarus's bundled FPC lives, just look:
 
 ```cmd
-dir /s /b C:\lazarus\fpc\*.cfg
+dir /s /b <Lazarus>\fpc\*.cfg
 ```
 
 With your actual environment as the example, the result is:
 
 ```
-C:\lazarus>dir /s /b fpc.cfg
-C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.cfg   ← config file of the old FPC
-C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← config file of the new FPC (to be generated)
+<Lazarus>>dir /s /b fpc.cfg
+<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.cfg   ← config file of the old FPC
+<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← config file of the new FPC (to be generated)
 ```
 
 **Key finding**: in Lazarus's FPC directory layout, `fpc.cfg` **sits directly under `bin\x86_64-win64\`**, next to `fpc.exe`.
-**Conclusion**: the `fpc.cfg` you generate for the new FPC 3.3.1 belongs in exactly the same place — `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg`.
+**Conclusion**: the `fpc.cfg` you generate for the new FPC 3.3.1 belongs in exactly the same place — `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg`.
 
 ---
 
@@ -53,19 +53,19 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← config file of the new FPC (
 
 ## 📦 Your actual directory layout
 
-- `C:\lazarus/` — Lazarus 4.8 installation root
-- `C:\lazarus/fpc\`
-- `C:\lazarus/fpc\/3.2.2\` — old FPC bundled with Lazarus (leave it alone)
-- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\`
-- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.exe`
-- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.cfg` — old config file (reference template)
-- `C:\lazarus/fpc\/3.3.1\` — the new FPC you installed manually
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\`
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.exe`
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpcmkcfg.exe`
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.cfg` — ⭐ the config file to generate (put it here! next to fpc.exe)
-- `C:\lazarus/components\`
-- `C:\lazarus/...`
+- `<Lazarus>\` — Lazarus 4.8 installation root
+- `<Lazarus>\fpc\`
+- `<Lazarus>\fpc\3.2.2\` — old FPC bundled with Lazarus (leave it alone)
+- `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\`
+- `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`
+- `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.cfg` — old config file (reference template)
+- `<Lazarus>\fpc\3.3.1\` — the new FPC you installed manually
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\`
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe`
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg.exe`
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` — ⭐ the config file to generate (put it here! next to fpc.exe)
+- `<Lazarus>\components\`
+- `<Lazarus>\...`
 
 ---
 
@@ -73,7 +73,7 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← config file of the new FPC (
 
 Open a command prompt and run:
 ```cmd
-C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iV
+<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iV
 ```
 It should print `3.3.1`. If it says the file cannot be found, check whether the `x86_64-win64` part of the path matches your real directory (for 32-bit it is `i386-win32`).
 
@@ -83,9 +83,9 @@ It should print `3.3.1`. If it says the file cannot be found, check whether the 
 
 ### 📌 Key: how the `basepath` rule works
 
-The old FPC 3.2.2 `fpc.cfg` lives in `C:\lazarus\fpc\3.2.2\bin\x86_64-win64\`, and its `basepath` (the FPC root) is `C:\lazarus\fpc\3.2.2`.
+The old FPC 3.2.2 `fpc.cfg` lives in `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\`, and its `basepath` (the FPC root) is `<Lazarus>\fpc\3.2.2`.
 
-The new FPC 3.3.1 `fpc.cfg` belongs in `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\`, and its `basepath` must be `C:\lazarus\fpc\3.3.1`.
+The new FPC 3.3.1 `fpc.cfg` belongs in `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\`, and its `basepath` must be `<Lazarus>\fpc\3.3.1`.
 
 **`fpcmkcfg` command format**:
 ```cmd
@@ -94,12 +94,12 @@ The new FPC 3.3.1 `fpc.cfg` belongs in `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\`,
 
 **For your directories, run**:
 ```cmd
-C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 -o C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg
+<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=<Lazarus>\fpc\3.3.1 -o <Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg
 ```
 
 ### ✅ Verify the generated result
 
-Open `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` in Notepad and search for `-Fu`; you should see something like:
+Open `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` in Notepad and search for `-Fu`; you should see something like:
 ```
 -FuC:\lazarus\fpc\3.3.1\lib\fpc\3.3.1\units\x86_64-win64\*
 ```
@@ -117,8 +117,8 @@ If the path contains `lib\fpc\3.3.1\units\x86_64-win64\`, the config was generat
 
    | Option | Path |
    | :--- | :--- |
-   | **`Compiler path`** | `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe` |
-   | **`Compiler config file`** | `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` |
+   | **`Compiler path`** | `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe` |
+   | **`Compiler config file`** | `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` |
 
 5. Click **`OK`** to save.
 
@@ -174,7 +174,7 @@ If the path contains `lib\fpc\3.3.1\units\x86_64-win64\`, the config was generat
 
 | Environment | Check command | Expected output |
 | :--- | :--- | :--- |
-| **Windows** | `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iW` | version date matches Linux |
+| **Windows** | `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iW` | version date matches Linux |
 | **Linux** | `fpc -iW` | version date matches Windows |
 
 **Make sure the dates and commit IDs printed on both sides match exactly!** If they differ, re-download a matching package from the list below.
@@ -240,7 +240,7 @@ If the path contains `lib\fpc\3.3.1\units\x86_64-win64\`, the config was generat
 | `fpc -iV` shows the old version | The PATH environment variable points at the old one | Force the full `fpc.exe` path in Lazarus `Tools` → `Options` |
 | `Can't find unit system` | Wrong `-Fu` path in `fpc.cfg` | Check that `basepath` points at the root, then regenerate `fpc.cfg` |
 | Windows and Linux PPUs are incompatible | FPC version dates differ between the machines | Download packages from the same batch in the list above so `fpc -iW` matches |
-| Lazarus fails to start after the rebuild | Stale `.ppu` cache not cleared | Delete the `.ppu` and `.o` files under `C:\Users\yourname\AppData\Local\lazarus\`, then Clean + Build again |
+| Lazarus fails to start after the rebuild | Stale `.ppu` cache not cleared | Delete the `.ppu` and `.o` files under `<home>\AppData\Local\lazarus\`, then Clean + Build again |
 
 ## 🔗 Related resources
 

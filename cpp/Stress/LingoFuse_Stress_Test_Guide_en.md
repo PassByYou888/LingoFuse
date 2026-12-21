@@ -283,7 +283,7 @@ Output location: `LingoFuse/Binary/`
 ### 5.1 Windows: `run_stress_ci.ps1`
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\Binary
+cd <core-lib>\LingoFuse\Binary
 .\run_stress_ci.ps1
 ```
 

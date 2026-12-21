@@ -71,9 +71,9 @@ and reports and intermediate files stay inside that tree. All of these work,
 whatever the cwd is:
 
 ```powershell
-C:\> X:\lingofuse\Elixir\build.ps1          # absolute path
-X:\lingofuse\Elixir> .\test.ps1             # relative, from inside
-D:\work> ..\copy\Elixir\check_env.ps1 -NoSave
+<system>\> <lingofuse-root>\Elixir\build.ps1          # absolute path
+<lingofuse-root>\Elixir> .\test.ps1             # relative, from inside
+<workspace>> ..\copy\Elixir\check_env.ps1 -NoSave
 ```
 
 Two *runtime* dependencies live outside the scripts and travel with the copy:

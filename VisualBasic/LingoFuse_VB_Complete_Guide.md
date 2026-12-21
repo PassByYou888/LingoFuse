@@ -370,7 +370,7 @@ that still maps `temp\bin`.
 
 ## 13. Knowledge-base conformance
 
-`X:\lingofuse\doc\LF_*.md` is the behavioural contract of the runtime. Every
+`<lingofuse-root>\doc\LF_*.md` is the behavioural contract of the runtime. Every
 rule that constrains a binding was checked against this implementation; this
 section is the mapping, so a future change can be judged against the same list.
 

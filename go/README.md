@@ -152,7 +152,7 @@ go env -w GOPROXY=https://mirrors.tencent.com/go/,direct
 ### 3.3 下载依赖
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 go mod tidy
 ```
 
@@ -218,7 +218,7 @@ import (
 ### 4.2 手动编译
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 
 # 只做编译检查（不产生产物）
 go build ./...
@@ -291,7 +291,7 @@ Remove-Item Env:\GOOS, Env:\GOARCH
 ### 5.2 手动测试
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 
 # 全部测试
 go test ./... -v
@@ -587,7 +587,7 @@ output : float32 LE + string(NUL) + uint64 LE + uint32 LE + uint16 LE + uint8
 **终端 1 — 协调器**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go\bin
+cd <core-lib>\LingoFuse\go\bin
 .\cross-service.exe
 ```
 
@@ -596,7 +596,7 @@ cd D:\CoreLibrary\LingoFuse\go\bin
 **终端 2 — 工作节点**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go\bin
+cd <core-lib>\LingoFuse\go\bin
 .\cross-node.exe
 ```
 
@@ -605,7 +605,7 @@ cd D:\CoreLibrary\LingoFuse\go\bin
 **终端 3 — 压测客户端**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go\bin
+cd <core-lib>\LingoFuse\go\bin
 .\cross-call.exe
 ```
 
@@ -1065,11 +1065,11 @@ started, _ := lingofuse.PrepareDone()  // 又会返回 true
 
 ```
 lingofuse: failed to load the native library; tried:
-  - D:\myproj\myapp.exe (as dir) \ LingoFuse64.dll
+  - <workspace>\myapp.exe (as dir) \ LingoFuse64.dll
       error: The specified module could not be found.
-  - D:\myproj\native\LingoFuse64.dll
+  - <workspace>\native\LingoFuse64.dll
       error: The specified module could not be found.
-  - D:\myproj\LingoFuse64.dll
+  - <workspace>\LingoFuse64.dll
       error: %1 is not a valid Win32 application.
 system-loader fallback error: The specified module could not be found.
 ```

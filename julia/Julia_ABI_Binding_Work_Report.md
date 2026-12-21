@@ -1057,7 +1057,7 @@ callback_' + ApiNames[i].Text + '; warmup=false'
 #### V1：重建 shim
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\julia\c_ext
+cd <core-lib>\LingoFuse\julia\c_ext
 .\build.ps1
 
 cd real
@@ -1069,7 +1069,7 @@ cd real
 #### V2：验证新符号已导出
 
 ```powershell
-& "D:\mingw64\bin\objdump.exe" -T .\lf_shim_mock.dll |
+& "<mingw64>\bin\objdump.exe" -T .\lf_shim_mock.dll |
     Select-String "lf_shim_event_from_uid|lf_shim_event_from_p2p_name"
 ```
 
@@ -1141,7 +1141,7 @@ runtests.jl
 
 ```powershell
 cd output_julia
-julia --project=. -e 'using Pkg; Pkg.develop(path="D:/CoreLibrary/LingoFuse/julia")'
+julia --project=. -e 'using Pkg; Pkg.develop(path="<core-lib>/LingoFuse/julia")'
 julia --project=. --threads=2 runtests.jl
 ```
 

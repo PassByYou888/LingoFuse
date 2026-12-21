@@ -609,8 +609,8 @@ after(async () => {
 
 ```powershell
 $cmd = @{
-    Exe = "D:\...\node.exe"
-    ArgList = @("D:\...\node_modules\tsx\dist\cli.mjs", "D:\...\test\test.ts")
+    Exe = "<workspace>\node.exe"
+    ArgList = @("<workspace>\node_modules\tsx\dist\cli.mjs", "<workspace>\test\test.ts")
 }
 $psi.FileName = $cmd.Exe
 $psi.Arguments = Build-ArgumentsString -ArgList $cmd.ArgList

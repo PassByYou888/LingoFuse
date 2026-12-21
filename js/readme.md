@@ -157,7 +157,7 @@ v2.0 补齐了完整能力，并在其上构建了**面向业务的抽象层**�
 在 `js/` 目录下执行：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\js
+cd <core-lib>\LingoFuse\js
 npm install
 ```
 
@@ -329,7 +329,7 @@ Windows：把 `LingoFuse64.dll` 复制到与可执行文件相同的目录，
 或将其目录加入 `PATH`：
 
 ```powershell
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 ```
 
 Linux：把 `liblingofuse.so` 复制到 `/usr/local/lib` 并运行
@@ -478,8 +478,8 @@ npm run test:all    # 依次运行两个套件
 
 ## 6. 在其他应用中使用本接口库
 
-假设本接口库位于 `D:\CoreLibrary\LingoFuse\js\`，你的应用位于
-`C:\temp\test_lf.js`。本节介绍四种引用方式。**不需要复制文件**：
+假设本接口库位于 `<core-lib>\LingoFuse\js\`，你的应用位于
+`<temp>\test_lf.js`。本节介绍四种引用方式。**不需要复制文件**：
 拷贝方式要连 `node_modules/`（含 koffi 的原生二进制，约 8 MB）
 一起搬，而且每次接口库更新都要重拷一次，还容易产生版本漂移。
 以下任何一种方案都能避免这些问题。
@@ -495,7 +495,7 @@ npm run test:all    # 依次运行两个套件
 
 **推荐**：
 - 只是验证一下 → A。
-- `C:\temp\` 是长期项目，不打算频繁改接口库 → B。
+- `<temp>\` 是长期项目，不打算频繁改接口库 → B。
 - 正在调试接口库本身，希望改动立即生效 → C（macOS/Linux），D（Windows）。
 
 ---
@@ -507,7 +507,7 @@ npm run test:all    # 依次运行两个套件
 ```javascript
 "use strict";
 
-const lf = require("D:/CoreLibrary/LingoFuse/js/index.js");
+const lf = require("<core-lib>/LingoFuse/js/index.js");
 
 lf.loadLibrary();
 console.log("library :", lf.libraryName());
@@ -515,7 +515,7 @@ console.log("runtime :", lf.platform().runtime);
 ```
 
 Windows 上正斜杠 `/` 和反斜杠 `\\` 都接受，推荐正斜杠（免转义）。
-Node 会以 `D:/CoreLibrary/LingoFuse/js/index.js` 所在目录为基准
+Node 会以 `<core-lib>/LingoFuse/js/index.js` 所在目录为基准
 解析它内部的所有 `require`，包括它自己去找的
 `node_modules/koffi`，一切正常。
 
@@ -527,12 +527,12 @@ Node 会以 `D:/CoreLibrary/LingoFuse/js/index.js` 所在目录为基准
 ### 6.2 方案 B —— npm install 本地路径
 
 ```powershell
-cd C:\temp
+cd <temp>
 npm init -y                                    # 如果还没有 package.json
-npm install D:\CoreLibrary\LingoFuse\js
+npm install <core-lib>\LingoFuse\js
 ```
 
-npm 会把 `js\` 整个复制到 `C:\temp\node_modules\lingofuse-js\`。
+npm 会把 `js\` 整个复制到 `<temp>\node_modules\lingofuse-js\`。
 之后 `test_lf.js` 写：
 
 ```javascript
@@ -547,7 +547,7 @@ console.log("library :", lf.libraryName());
 **优点**：符合 Node 标准，包名引用与从 npm registry 安装的用法
 一致；`package.json` 里会记录依赖版本（显示为 `"file:../path"`
 形式）。
-**缺点**：包更新后需要重新 `npm install D:\CoreLibrary\LingoFuse\js`。
+**缺点**：包更新后需要重新 `npm install <core-lib>\LingoFuse\js`。
 
 ---
 
@@ -558,20 +558,20 @@ console.log("library :", lf.libraryName());
 **第 1 步** —— 在包目录里注册全局链接：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\js
+cd <core-lib>\LingoFuse\js
 npm link
 ```
 
 **第 2 步** —— 在你的项目里链接到它：
 
 ```powershell
-cd C:\temp
+cd <temp>
 npm init -y
 npm link lingofuse-js
 ```
 
-`npm link` 在 `C:\temp\node_modules\lingofuse-js` 创建一个符号
-链接，指向 `D:\CoreLibrary\LingoFuse\js\`。之后 `test_lf.js` 同样
+`npm link` 在 `<temp>\node_modules\lingofuse-js` 创建一个符号
+链接，指向 `<core-lib>\LingoFuse\js\`。之后 `test_lf.js` 同样
 写：
 
 ```javascript
@@ -592,9 +592,9 @@ Windows 上更实用的替代。
 **第 1 步** —— 创建 `node_modules` 目录（如果还不存在）和联接：
 
 ```powershell
-cd C:\temp
+cd <temp>
 mkdir node_modules -Force
-cmd /c mklink /J node_modules\lingofuse-js D:\CoreLibrary\LingoFuse\js
+cmd /c mklink /J node_modules\lingofuse-js <core-lib>\LingoFuse\js
 ```
 
 **第 2 步** —— 照常引用：
@@ -609,17 +609,17 @@ console.log("library :", lf.libraryName());
 ```
 
 `node_modules/lingofuse-js` 本质上是一个指向
-`D:\CoreLibrary\LingoFuse\js\` 的透明目录，读它的内容和直接读原
+`<core-lib>\LingoFuse\js\` 的透明目录，读它的内容和直接读原
 目录一样，写也一样。
 
 **查看/删除联接**：
 
 ```powershell
 # 查看
-dir C:\temp\node_modules
+dir <temp>\node_modules
 
 # 删除（只删链接本身，不影响原目录）
-cmd /c rmdir C:\temp\node_modules\lingofuse-js
+cmd /c rmdir <temp>\node_modules\lingofuse-js
 ```
 
 **优点**：不需要管理员权限；改动接口库后立即生效；删除联接是
@@ -630,12 +630,12 @@ cmd /c rmdir C:\temp\node_modules\lingofuse-js
 
 ### 6.5 完整最小示例
 
-以方案 A 为例，`C:\temp\test_lf.js`：
+以方案 A 为例，`<temp>\test_lf.js`：
 
 ```javascript
 "use strict";
 
-const lf = require("D:/CoreLibrary/LingoFuse/js/index.js");
+const lf = require("<core-lib>/LingoFuse/js/index.js");
 
 // 1. 加载运行时。
 lf.loadLibrary();
@@ -685,7 +685,7 @@ if (lf.framework.prepareDone() !== 1) {
 运行：
 
 ```powershell
-cd C:\temp
+cd <temp>
 node test_lf.js
 ```
 
@@ -714,7 +714,7 @@ const lf = require("lingofuse-js");
 下面这种写法**一定会失败**：
 
 ```javascript
-const lf = require("D:/CoreLibrary/LingoFuse/js");   // ❌ 报错
+const lf = require("<core-lib>/LingoFuse/js");   // ❌ 报错
 ```
 
 Node 只在 `node_modules/` 里做 "自动查找 index.js 或
@@ -723,7 +723,7 @@ Node 不会自动补 `index.js`。
 
 **两种正确做法**：
 
-- 方案 A 里写全路径：`require("D:/CoreLibrary/LingoFuse/js/index.js")`。
+- 方案 A 里写全路径：`require("<core-lib>/LingoFuse/js/index.js")`。
 - 方案 B/C/D 里用包名：`require("lingofuse-js")`（该名字通过
   `node_modules` 目录被解析）。
 
@@ -1593,7 +1593,7 @@ deno run \
 
 每个标志的原因见 [PORTABILITY.md](PORTABILITY.md) §4.2。
 
-### 7.9 用 `require("D:\\...\\js")` 报 `Cannot find module`
+### 7.9 用 `require("<workspace>\js")` 报 `Cannot find module`
 
 见 [§6.6](#66-require-路径不能指到目录)。绝对路径必须指向
 `index.js` 文件，不能指向 `js` 目录。

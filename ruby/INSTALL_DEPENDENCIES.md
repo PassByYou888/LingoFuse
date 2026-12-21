@@ -91,7 +91,7 @@ ruby -e "require 'rbconfig'; puts RbConfig::CONFIG['bindir']"
 **期望**（大致）：
 
 ```
-C:/Ruby40-x64/bin
+<Ruby>/bin
 ```
 
 记下这个路径，后面配置 VS Code 或调试器时会用到。
@@ -111,8 +111,8 @@ Get-Command gcc
 
 | 命令 | 期望输出 |
 |---|---|
-| `make` | `C:\Ruby40-x64\msys64\usr\bin\make.exe` |
-| `gcc` | `...\mingw64\bin\gcc.exe` 或 `D:\mingw64\bin\gcc.exe` |
+| `make` | `<Ruby>\msys64\usr\bin\make.exe` |
+| `gcc` | `...\mingw64\bin\gcc.exe` 或 `<mingw64>\bin\gcc.exe` |
 
 ### 3.2 检查 make 不是 Embarcadero 版本
 
@@ -132,7 +132,7 @@ Embarcadero 的 `make.exe` 与 GNU Make 不兼容，会导致 mkmf 生成的 Mak
 
 | 修复方法 | 命令 | 作用范围 |
 |:--------:|------|----------|
-| 1 | `$env:PATH = "C:\Ruby40-x64\msys64\usr\bin;" + $env:PATH` | 当前会话 |
+| 1 | `$env:PATH = "<Ruby>\msys64\usr\bin;" + $env:PATH` | 当前会话 |
 | 2 | 系统设置 → 环境变量：把 msys64 路径移到 Embarcadero 之前 | 永久 |
 | 3 | 使用项目自带的 `setup_build_env.ps1`，自动处理 | 脚本内 |
 
@@ -141,8 +141,8 @@ Embarcadero 的 `make.exe` 与 GNU Make 不兼容，会导致 mkmf 生成的 Mak
 DevKit 通过 MSYS2 提供。检查目录：
 
 ```powershell
-Test-Path C:\Ruby40-x64\msys64\usr\bin\make.exe
-Test-Path C:\Ruby40-x64\msys64\mingw64\bin\gcc.exe
+Test-Path <Ruby>\msys64\usr\bin\make.exe
+Test-Path <Ruby>\msys64\mingw64\bin\gcc.exe
 ```
 
 两条都应该是 `True`。
@@ -161,14 +161,14 @@ ruby -e "require 'rbconfig'; puts RbConfig::CONFIG['rubyarchhdrdir']"
 **期望**：
 
 ```
-C:/Ruby40-x64/include/ruby-4.0.0
-C:/Ruby40-x64/include/ruby-4.0.0/x64-mingw-ucrt
+<Ruby>/include/ruby-4.0.0
+<Ruby>/include/ruby-4.0.0/x64-mingw-ucrt
 ```
 
 确认关键头文件存在：
 
 ```powershell
-Test-Path C:\Ruby40-x64\include\ruby-4.0.0\ruby\thread.h
+Test-Path <Ruby>\include\ruby-4.0.0\ruby\thread.h
 ```
 
 **期望**：`True`
@@ -211,7 +211,7 @@ gem install rake
 **验证**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 rake -T
 ```
 
@@ -307,10 +307,10 @@ flowchart TD
 
 推荐放到一个独立目录，例如：
 
-- `D:\LingoFuse\Binary/LingoFuse64.dll`
-- `D:\LingoFuse\Binary/z_ipc_64.dll`
-- `D:\LingoFuse\Binary/mimalloc64.dll`
-- `D:\LingoFuse\Binary/mimalloc-redirect.dll`
+- `<lingofuse-root>\Binary\LingoFuse64.dll`
+- `<lingofuse-root>\Binary\z_ipc_64.dll`
+- `<lingofuse-root>\Binary\mimalloc64.dll`
+- `<lingofuse-root>\Binary\mimalloc-redirect.dll`
 
 然后把这个目录加到 `PATH` 上。
 
@@ -319,14 +319,14 @@ flowchart TD
 **当前 PowerShell 会话**：
 
 ```powershell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
 ```
 
 **永久生效**（Windows 系统设置）：
 
 1. `Win + R` → `sysdm.cpl` → 高级 → 环境变量
 2. 在"用户变量"或"系统变量"里找到 `Path`
-3. 添加 `D:\LingoFuse\Binary`
+3. 添加 `<lingofuse-root>\Binary`
 4. 确认，重启 PowerShell
 
 ```mermaid
@@ -362,12 +362,12 @@ export DYLD_LIBRARY_PATH="/opt/lingofuse/lib:$DYLD_LIBRARY_PATH"
 $env:PATH -split ';' | Select-String "LingoFuse"
 ```
 
-**期望**：输出包含 `D:\LingoFuse\Binary` 的那一行。
+**期望**：输出包含 `<lingofuse-root>\Binary` 的那一行。
 
 然后跑绑定加载：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?; puts LingoFuse.library_name"
 ```
 
@@ -453,7 +453,7 @@ flowchart TD
 ### 6.2 `check_env.ps1` — 编译环境诊断
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File check_env.ps1
 ```
 
@@ -558,7 +558,7 @@ $env:PATH -split ';' | Select-String "LingoFuse"
 ### 第 5 步：绑定加载
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?"
 ```
 
@@ -638,7 +638,7 @@ Extensions 面板搜索并安装：
 
 ```json
 {
-  "rdbg.ruby": "C:\\Ruby40-x64\\bin\\ruby.exe",
+  "rdbg.ruby": "<Ruby>\bin\ruby.exe",
   "rdbg.useBundler": false
 }
 ```
@@ -647,7 +647,7 @@ Extensions 面板搜索并安装：
 
 ### 8.3 项目设置
 
-创建 `D:\CoreLibrary\LingoFuse\ruby\.vscode\launch.json`：
+创建 `<core-lib>\LingoFuse\ruby\.vscode\launch.json`：
 
 ```json
 {

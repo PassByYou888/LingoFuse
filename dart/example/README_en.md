@@ -80,10 +80,10 @@ dart --version
 
 # 2. the LingoFuse core library can be found
 $env:PATH -split ';' | Select-String 'LingoFuse'
-# should print something containing: D:\CoreLibrary\LingoFuse\Binary
+# should print something containing: <core-lib>\LingoFuse\Binary
 
 # 3. the bridge DLL is built
-Test-Path D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
+Test-Path <core-lib>\LingoFuse\dart\lf_dart_bridge.dll
 # should print: True
 ```
 
@@ -97,7 +97,7 @@ section of the main `README.md`.
 Every example runs the same way:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 dart run bin\<example-name>.dart
 ```
 

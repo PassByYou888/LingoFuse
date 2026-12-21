@@ -374,15 +374,15 @@ Any of these locations works. **The simplest approach** is to copy the shared li
 
 ```powershell
 # option A: put it in the directory you run your script from
-Copy-Item D:\LingoFuse\Binary\LingoFuse64.dll C:\MyApp\
+Copy-Item <lingofuse-root>\Binary\LingoFuse64.dll <workspace>\
 
 # option B: add to PATH (valid only in the current PowerShell session)
-$env:PATH += ";D:\LingoFuse\Binary"
+$env:PATH += ";<lingofuse-root>\Binary"
 
 # option C: add to PATH permanently
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    $env:PATH + ";D:\LingoFuse\Binary",
+    $env:PATH + ";<lingofuse-root>\Binary",
     "User")
 ```
 
@@ -1407,9 +1407,9 @@ target.callAsync("api", {}, (res, err) => {
 
 **Correct**: read and copy the data inside the callback, or use the Target's Promise style directly (which already copies inside the callback).
 
-### 13.15 `require("D:\\...\\ts")` reports `Cannot find module`
+### 13.15 `require("<workspace>\ts")` reports `Cannot find module`
 
-When an absolute or relative path points directly at a directory, Node does not append `index.js` automatically. Either write the full path (`require("D:/.../ts/dist/index.js")`) or use the package name (`require("lingofuse-ts")`).
+When an absolute or relative path points directly at a directory, Node does not append `index.js` automatically. Either write the full path (`require("<workspace>/ts/dist/index.js")`) or use the package name (`require("lingofuse-ts")`).
 
 ---
 

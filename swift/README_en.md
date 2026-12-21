@@ -196,17 +196,17 @@ The Swift binding **does not include** the LingoFuse native shared library. The 
 
 ```powershell
 # option 1: add to PATH (recommended; must be repeated in every new PowerShell window)
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 
 # option 2: copy into the executable directory
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll  D:\CoreLibrary\LingoFuse\swift\.build\debug\
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\z_ipc_64.dll    D:\CoreLibrary\LingoFuse\swift\.build\debug\
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc64.dll  D:\CoreLibrary\LingoFuse\swift\.build\debug\
+Copy-Item <core-lib>\LingoFuse\Binary\LingoFuse64.dll  <core-lib>\LingoFuse\swift\.build\debug\
+Copy-Item <core-lib>\LingoFuse\Binary\z_ipc_64.dll    <core-lib>\LingoFuse\swift\.build\debug\
+Copy-Item <core-lib>\LingoFuse\Binary\mimalloc64.dll  <core-lib>\LingoFuse\swift\.build\debug\
 
 # option 3: add to the system PATH permanently
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    $env:PATH + ";D:\CoreLibrary\LingoFuse\Binary",
+    $env:PATH + ";<core-lib>\LingoFuse\Binary",
     "User"
 )
 ```
@@ -217,7 +217,7 @@ Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc64.dll  D:\CoreLibrary\LingoFu
 ### 3.3 Getting the source and building
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\swift
+cd <core-lib>\LingoFuse\swift
 swift build
 ```
 
@@ -250,13 +250,13 @@ The fix:
 1. Install the official extension `swiftlang.swift-vscode` (uninstall the old one).
 2. Open the settings, search for `swift.path`, and fill in the Swift toolchain's `bin` directory:
    ```
-   C:\Users\<user name>\AppData\Local\Programs\Swift\Toolchains\6.4.0+Asserts\usr\bin
+   <home>\<user name>\AppData\Local\Programs\Swift\Toolchains\6.4.0+Asserts\usr\bin
    ```
 3. Restart VSCode.
 4. If it still errors, create `.vscode/settings.json` at the project root:
    ```json
    {
-       "swift.path": "C:/Users/<user name>/AppData/Local/Programs/Swift/Toolchains/6.4.0+Asserts/usr/bin"
+       "swift.path": "<home>/<user name>/AppData/Local/Programs/Swift/Toolchains/6.4.0+Asserts/usr/bin"
    }
    ```
 
@@ -298,7 +298,7 @@ The test results recorded in this document are based on the following environmen
 ### 4.2 Running the tests
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\swift
+cd <core-lib>\LingoFuse\swift
 swift test
 ```
 
@@ -526,13 +526,13 @@ The byte sequence written by a `CrossNode` in any language is exactly the same, 
 Three terminals:
 
 ```
-terminal 1:  cd D:\CoreLibrary\LingoFuse\swift
+terminal 1:  cd <core-lib>\LingoFuse\swift
              swift run CrossService
 
-terminal 2:  cd D:\CoreLibrary\LingoFuse\swift
+terminal 2:  cd <core-lib>\LingoFuse\swift
              swift run CrossNode                 # after terminal 1 prints running
 
-terminal 3:  cd D:\CoreLibrary\LingoFuse\swift
+terminal 3:  cd <core-lib>\LingoFuse\swift
              swift run CrossCall                 # after terminal 2 prints Online
 ```
 
@@ -555,9 +555,9 @@ terminal 3:  cd D:\CoreLibrary\LingoFuse\swift
 **Direction 1: a C++ service + a Swift caller**
 
 ```
-terminal 1:  D:\CoreLibrary\LingoFuse\Binary\CrossService.exe
-terminal 2:  D:\CoreLibrary\LingoFuse\Binary\CrossNode.exe
-terminal 3:  cd D:\CoreLibrary\LingoFuse\swift
+terminal 1:  <core-lib>\LingoFuse\Binary\CrossService.exe
+terminal 2:  <core-lib>\LingoFuse\Binary\CrossNode.exe
+terminal 3:  cd <core-lib>\LingoFuse\swift
              swift run CrossCall
 ```
 
@@ -566,11 +566,11 @@ terminal 3:  cd D:\CoreLibrary\LingoFuse\swift
 **Direction 2: a Swift service + a C++ caller**
 
 ```
-terminal 1:  cd D:\CoreLibrary\LingoFuse\swift
+terminal 1:  cd <core-lib>\LingoFuse\swift
              swift run CrossService
-terminal 2:  cd D:\CoreLibrary\LingoFuse\swift
+terminal 2:  cd <core-lib>\LingoFuse\swift
              swift run CrossNode
-terminal 3:  D:\CoreLibrary\LingoFuse\Binary\CrossCall.exe
+terminal 3:  <core-lib>\LingoFuse\Binary\CrossCall.exe
 ```
 
 **C++ `CrossCall` calling the Swift `CrossNode`.**

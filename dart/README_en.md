@@ -203,13 +203,13 @@ https://storage.flutter-io.cn/dart-archive/channels/stable/release/3.6.2/sdk/dar
 
 **Installation steps**:
 
-1. Unzip to `D:\dart-sdk` (avoid non-ASCII characters and spaces in the path).
-2. Add `D:\dart-sdk\bin` to the system PATH:
+1. Unzip to `<dart-sdk>` (avoid non-ASCII characters and spaces in the path).
+2. Add `<dart-sdk>\bin` to the system PATH:
    ```powershell
    # an administrator PowerShell
    $p = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-   if ($p -notlike '*D:\dart-sdk\bin*') {
-       [Environment]::SetEnvironmentVariable('Path', "$p;D:\dart-sdk\bin", 'Machine')
+   if ($p -notlike '*<dart-sdk>\bin*') {
+       [Environment]::SetEnvironmentVariable('Path', "$p;<dart-sdk>\bin", 'Machine')
    }
    ```
 3. **Close and reopen PowerShell**, then run:
@@ -253,7 +253,7 @@ In the latest release's Assets, find `LLVM-*-win64.exe` (e.g. `LLVM-19.1.7-win64
 
 1. Run the installer.
 2. **Be sure to tick** `Add LLVM to the system PATH for all users`.
-3. Installing to `C:\LLVM` is recommended.
+3. Installing to `<LLVM>` is recommended.
 4. Reopen PowerShell and run:
    ```powershell
    clang --version
@@ -279,7 +279,7 @@ Download `cmake-*-windows-x64.msi` and tick **Add CMake to the system PATH for a
 **Run it**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ```
 
@@ -294,7 +294,7 @@ powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ==================================================================
   1. Dart SDK
 ==================================================================
-  [OK]   dart command available: D:\dart-sdk\bin\dart.exe
+  [OK]   dart command available: <dart-sdk>\bin\dart.exe
          Dart SDK version: 3.6.2 (stable) ...
 ==================================================================
   2. VSCode
@@ -310,8 +310,8 @@ powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ==================================================================
   4. LLVM / clang
 ==================================================================
-  [OK]   clang command available: C:\LLVM\bin\clang.exe
-  [OK]   found libclang.dll: C:\LLVM\bin\libclang.dll
+  [OK]   clang command available: <LLVM>\bin\clang.exe
+  [OK]   found libclang.dll: <LLVM>\bin\libclang.dll
 ==================================================================
   5. CMake
 ==================================================================
@@ -323,16 +323,16 @@ powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ==================================================================
   7. LingoFuse native library (.dll)
 ==================================================================
-  [OK]   found LingoFuse64.dll : D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll
+  [OK]   found LingoFuse64.dll : <core-lib>\LingoFuse\Binary\LingoFuse64.dll
   [OK]   found dependency z_ipc_64.dll : ...
   [OK]   found dependency mimalloc64.dll : ...
 ==================================================================
   8. PATH key entries
 ==================================================================
-  [OK]   dart -> D:\dart-sdk\bin
-  [OK]   llvm -> C:\LLVM\bin
-  [OK]   cmake -> C:\Program Files\CMake\bin
-  [OK]   LingoFuse -> D:\CoreLibrary\LingoFuse\Binary
+  [OK]   dart -> <dart-sdk>\bin
+  [OK]   llvm -> <LLVM>\bin
+  [OK]   cmake -> <ProgramFiles>\CMake\bin
+  [OK]   LingoFuse -> <core-lib>\LingoFuse\Binary
 ==================================================================
 Summary
 ==================================================================
@@ -346,19 +346,19 @@ Summary
 - **the VS2022 C++ workload is missing** → add it through the Installer as in step 3 above
 - **LLVM/libclang is missing** → install as in step 4 above
 - **CMake is missing** → install as in step 5 above
-- **LingoFuse64.dll is not found** → make sure `D:\CoreLibrary\LingoFuse\Binary\` exists and contains the three DLLs
+- **LingoFuse64.dll is not found** → make sure `<core-lib>\LingoFuse\Binary\` exists and contains the three DLLs
 
-**Also confirm `D:\CoreLibrary\LingoFuse\Binary` is on PATH**:
+**Also confirm `<core-lib>\LingoFuse\Binary` is on PATH**:
 
 ```powershell
 $env:PATH -split ';' | Select-String 'LingoFuse'
 ```
 
-It should print `D:\CoreLibrary\LingoFuse\Binary`. If it does not, run as administrator:
+It should print `<core-lib>\LingoFuse\Binary`. If it does not, run as administrator:
 
 ```powershell
 $p = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-[Environment]::SetEnvironmentVariable('Path', "$p;D:\CoreLibrary\LingoFuse\Binary", 'Machine')
+[Environment]::SetEnvironmentVariable('Path', "$p;<core-lib>\LingoFuse\Binary", 'Machine')
 ```
 
 Then **close and reopen PowerShell**.
@@ -370,7 +370,7 @@ Then **close and reopen PowerShell**.
 ### 1. Fetch the dependencies
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 dart pub get
 ```
 
@@ -387,9 +387,9 @@ dart run ffigen
 **Expected output**:
 
 ```
-[INFO]   : Running in Directory: 'D:\CoreLibrary\LingoFuse\dart'
-[INFO]   : Input Headers: [file:///D:/CoreLibrary/LingoFuse/dart/headers/LingoFuse.h]
-[INFO]   : Finished, Bindings generated in D:\CoreLibrary\LingoFuse\dart\lib\src\bindings_generated.dart
+[INFO]   : Running in Directory: '<core-lib>\LingoFuse\dart'
+[INFO]   : Input Headers: [file:///<core-lib>/LingoFuse/dart/headers/LingoFuse.h]
+[INFO]   : Finished, Bindings generated in <core-lib>\LingoFuse\dart\lib\src\bindings_generated.dart
 ```
 
 **If it reports `Couldn't find dynamic library in default locations`**:
@@ -400,8 +400,8 @@ that means `ffigen` cannot find `libclang.dll`. Confirm that the `ffigen` sectio
 ffigen:
   # ...
   llvm-path:
-    - 'C:\LLVM'
-    - 'C:\LLVM\bin'
+    - '<LLVM>'
+    - '<LLVM>\bin'
 ```
 
 ---
@@ -444,15 +444,15 @@ sequenceDiagram
 
 **This is the most important step before compiling.**
 
-The Dart SDK headers live in `D:\dart-sdk\include\` and include:
+The Dart SDK headers live in `<dart-sdk>\include\` and include:
 
-- `D:\dart-sdk\include/dart_api.h`
-- `D:\dart-sdk\include/dart_api_dl.h`
-- `D:\dart-sdk\include/dart_native_api.h`
-- `D:\dart-sdk\include/dart_tools_api.h`
-- `D:\dart-sdk\include/dart_version.h`
-- `D:\dart-sdk\include/internal\`
-- `D:\dart-sdk\include/internal\/dart_api_dl_impl.h`
+- `<dart-sdk>\include\dart_api.h`
+- `<dart-sdk>\include\dart_api_dl.h`
+- `<dart-sdk>\include\dart_native_api.h`
+- `<dart-sdk>\include\dart_tools_api.h`
+- `<dart-sdk>\include\dart_version.h`
+- `<dart-sdk>\include\internal\`
+- `<dart-sdk>\include\internal\dart_api_dl_impl.h`
 
 **Note that `dart_api_dl.c` is not in the SDK include directory**; it has to be downloaded from the Dart SDK's GitHub source repository:
 
@@ -464,19 +464,19 @@ https://raw.githubusercontent.com/dart-lang/sdk/main/runtime/include/dart_api_dl
 
 ```powershell
 # 1. create the bridge directory (if it does not exist yet)
-New-Item -ItemType Directory -Force -Path D:\CoreLibrary\LingoFuse\dart\bridge | Out-Null
-New-Item -ItemType Directory -Force -Path D:\CoreLibrary\LingoFuse\dart\bridge\internal | Out-Null
+New-Item -ItemType Directory -Force -Path <core-lib>\LingoFuse\dart\bridge | Out-Null
+New-Item -ItemType Directory -Force -Path <core-lib>\LingoFuse\dart\bridge\internal | Out-Null
 
 # 2. copy all headers (including the internal/ subdirectory)
-Copy-Item D:\dart-sdk\include\*.h    D:\CoreLibrary\LingoFuse\dart\bridge\ -Force
-Copy-Item D:\dart-sdk\include\internal\*.h D:\CoreLibrary\LingoFuse\dart\bridge\internal\ -Force
+Copy-Item <dart-sdk>\include\*.h    <core-lib>\LingoFuse\dart\bridge\ -Force
+Copy-Item <dart-sdk>\include\internal\*.h <core-lib>\LingoFuse\dart\bridge\internal\ -Force
 
 # 3. download dart_api_dl.c into the bridge\ directory
 #    （open the link below in a browser and use "Save as" to put it in bridge\）
 #    https://raw.githubusercontent.com/dart-lang/sdk/main/runtime/include/dart_api_dl.c
 
 # 4. verify the files are all present
-Get-ChildItem D:\CoreLibrary\LingoFuse\dart\bridge\ -Recurse -File | Format-Table Name, Length
+Get-ChildItem <core-lib>\LingoFuse\dart\bridge\ -Recurse -File | Format-Table Name, Length
 ```
 
 **The `bridge\` directory should finally contain** (alongside `lf_dart_bridge.*` and `build.ps1`):
@@ -486,12 +486,12 @@ Get-ChildItem D:\CoreLibrary\LingoFuse\dart\bridge\ -Recurse -File | Format-Tabl
 | `lf_dart_bridge.h` | this repository |
 | `lf_dart_bridge.c` | this repository |
 | `build.ps1` | this repository |
-| `dart_api.h` | copied from `D:\dart-sdk\include\` |
-| `dart_api_dl.h` | copied from `D:\dart-sdk\include\` |
-| `dart_native_api.h` | copied from `D:\dart-sdk\include\` |
-| `dart_tools_api.h` | copied from `D:\dart-sdk\include\` |
-| `dart_version.h` | copied from `D:\dart-sdk\include\` |
-| `internal\dart_api_dl_impl.h` | copied from `D:\dart-sdk\include\internal\` |
+| `dart_api.h` | copied from `<dart-sdk>\include\` |
+| `dart_api_dl.h` | copied from `<dart-sdk>\include\` |
+| `dart_native_api.h` | copied from `<dart-sdk>\include\` |
+| `dart_tools_api.h` | copied from `<dart-sdk>\include\` |
+| `dart_version.h` | copied from `<dart-sdk>\include\` |
+| `internal\dart_api_dl_impl.h` | copied from `<dart-sdk>\include\internal\` |
 | `dart_api_dl.c` | downloaded from Dart SDK GitHub |
 
 **Why copy all of them**:
@@ -507,7 +507,7 @@ After copying the whole `include/` tree into `bridge/`, the compiler finds every
 Before running the build script, confirm the required source files are there:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart\bridge
+cd <core-lib>\LingoFuse\dart\bridge
 
 foreach ($f in @(
     'lf_dart_bridge.h',
@@ -536,7 +536,7 @@ Continue only once everything is [OK].
 **This is the core build command**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart\bridge
+cd <core-lib>\LingoFuse\dart\bridge
 .\build.ps1
 ```
 
@@ -583,27 +583,27 @@ dart_api_dl.c               source file
   [OK]   all 10 required files present
 
   Step 2: locating vcvars64.bat
-  [OK]   found: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat
+  [OK]   found: <ProgramFiles>\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat
 
   Step 3: cleaning previous build
          clean skipped (pass -Clean to force a full rebuild)
 
   Step 4: compiling lf_dart_bridge.dll
-  [OK]   built: D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll (~19000 bytes)
+  [OK]   built: <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll (~19000 bytes)
 
   Step 5: verifying exported symbols (dumpbin)
   [OK]   exported 103 lf_bridge_* symbols (minimum: 80)
   [OK]   all 21 critical exports present
 
   Step 6: copying to dart/ parent directory
-  [OK]   copied to: D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
+  [OK]   copied to: <core-lib>\LingoFuse\dart\lf_dart_bridge.dll
 
 ==================================================================
   Build complete
 ==================================================================
 
-  [OK]   DLL  : D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll
-  [OK]   copy : D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
+  [OK]   DLL  : <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll
+  [OK]   copy : <core-lib>\LingoFuse\dart\lf_dart_bridge.dll
 ```
 
 **Common build errors**:
@@ -621,14 +621,14 @@ dart_api_dl.c               source file
 `build.ps1` does this automatically. If you compile manually, copy it with:
 
 ```powershell
-Copy-Item D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll `
-          D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll -Force
+Copy-Item <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll `
+          <core-lib>\LingoFuse\dart\lf_dart_bridge.dll -Force
 ```
 
 **Verify the DLL exists**:
 
 ```powershell
-Get-ChildItem D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll |
+Get-ChildItem <core-lib>\LingoFuse\dart\lf_dart_bridge.dll |
     Format-Table Name, Length, LastWriteTime
 ```
 
@@ -660,7 +660,7 @@ Inside, the bridge code defines a set of abstract functions with an `lf_*` prefi
 
 | Step | Command |
 |---|---|
-| 1 | copy all `.h` from `D:\dart-sdk\include\` into `bridge\`, including the `internal\` subdirectory |
+| 1 | copy all `.h` from `<dart-sdk>\include\` into `bridge\`, including the `internal\` subdirectory |
 | 2 | download `dart_api_dl.c` from Dart SDK GitHub into `bridge\` |
 | 3 | `cd bridge; .\build.ps1` |
 | 4 | `build.ps1` copies it into `dart\` automatically |
@@ -747,7 +747,7 @@ The search order of `BridgeFfi.load()` is:
 ### Running all tests
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 dart test
 ```
 
@@ -1624,8 +1624,8 @@ try {
 ```yaml
 ffigen:
   llvm-path:
-    - 'C:\LLVM'
-    - 'C:\LLVM\bin'
+    - '<LLVM>'
+    - '<LLVM>\bin'
 ```
 
 ### `LF_CreateData returned null`

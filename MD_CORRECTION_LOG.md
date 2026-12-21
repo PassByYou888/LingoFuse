@@ -1,6 +1,6 @@
 # 文档矫正日志（.md 全量审计）
 
-> 范围：`Z:\temp3` 下全部 `.md`（188 个文件，其中中文原文 101 个、`_en.md` 87 个）。
+> 范围：`<temp>\temp3` 下全部 `.md`（188 个文件，其中中文原文 101 个、`_en.md` 87 个）。
 > 顺序：先中文版，再英文版。
 > 修订前原件备份：工作区 `backup\`（保持相对路径），可逐文件回滚。
 
@@ -68,16 +68,16 @@
 
 ---
 
-# 第二轮审计（2026-12-07，仓库已迁到 X:\LingoFuse）
+# 第二轮审计（2026-12-07，仓库已迁到 `<lingofuse-root>`）
 
-> 触发原因：仓库从 `Z:\temp3` 搬到 `X:\LingoFuse` 后，绑定额外增加了 Elixir / Nim / Visual Basic (.NET)（PHP 的 FFI 绑定被删除、只保留调用者形态），大量文档仍停留在"19 种 / 18 种"的旧口径。
+> 触发原因：仓库从 `<temp>\temp3` 搬到 `<lingofuse-root>` 后，绑定额外增加了 Elixir / Nim / Visual Basic (.NET)（PHP 的 FFI 绑定被删除、只保留调用者形态），大量文档仍停留在"19 种 / 18 种"的旧口径。
 > 原则：只做信息化更新，**不改动任何跳转链接目标或锚点**；锚点因标题改名而必须同步的（第 20 章），标题与目录链接一起改，保证链接继续有效。
 
 ## 一、实测事实基线（本轮全部文档以此为准）
 
 | 事实 | 实测值 | 依据 |
 |---|---|---|
-| 语言目录 | 22 个 | `X:\LingoFuse` 顶层目录 |
+| 语言目录 | 22 个 | `<lingofuse-root>` 顶层目录 |
 | 原生 FFI 绑定 | **21** | Pascal / C++ / C# / Dart / Elixir / Erlang / Fortran / Go / Java / JavaScript / Julia / Kotlin / Nim / Python / R / Ruby / Rust / Swift / TypeScript / Visual Basic (.NET) / Zig |
 | PHP | **不计入绑定** | `php/` 下只剩 `readme.md`；FFI 示例与测试已删；只能经 `bridge.py` 作调用者 |
 | 对外 C ABI 符号 | **59** | `dumpbin /exports Binary\LingoFuse64.dll` 实测 59 个 `LF_*`；源码 61 个定义中含 2 个调试钩子 |
@@ -98,7 +98,7 @@
 | 推广物料 | `国内发稿包.md`、`国内外渠道资源总表.md`、`推广进展与对外介绍.md`、`推广执行方案.md` | 事实表语言行、About/描述文案、Topics 相关表述统一为 21；PHP 标注为调用者 |
 | 历史记录 | `国内发布台账.md`、`掘金长文.md` | **已发布标题保留原文**（历史记录），加校订说明；正文数字按现状更新；修正 `promotion/国内发稿包.md` 失效路径 |
 | 语言 README | `kotlinc/README(.md/_en.md)`、`nim/README.md`、`r/README(.md/_en.md)`、`fortran/README(.md/_en.md)`、`ruby/README(.md/_en.md)` | 互调语言清单与"20 种"计数改为 21（"其它 20 种"这类相对表述保持正确值不动） |
-| 清单/入口 | `FILE_LIST.md`、`llms.txt` | FILE_LIST 改为"当前目录概览（实测）+ 历史明细（2026-11-21 快照）"双段式，去掉误导性的 `Z:\temp3 文件清单` 标题；llms.txt 绑定清单补 3 种、删掉"经生成器支持"的假表、绑定表新增 Kotlin / Elixir / Nim / Visual Basic 四行 |
+| 清单/入口 | `FILE_LIST.md`、`llms.txt` | FILE_LIST 改为"当前目录概览（实测）+ 历史明细（2026-11-21 快照）"双段式，去掉误导性的 `<temp>\temp3 文件清单` 标题；llms.txt 绑定清单补 3 种、删掉"经生成器支持"的假表、绑定表新增 Kotlin / Elixir / Nim / Visual Basic 四行 |
 | 结构修复 | `go/cross/README.md`、`js/PORTABILITY.md` | 前者删除一处多余代码栅栏（导致后续整段被当成代码）；后者文件在 Node.js 安装处被截断，补闭合栅栏并如实标注"文档未补全" |
 | 测试文档 | `pascal/full_test/TEST_en.md` | "其他 19 种绑定" → "其他 20 种" |
 
@@ -128,7 +128,7 @@
 | 2 | 同上 §20.22 | VB 调用端示例直接引用未声明的 `request` 变量，且未展示句柄构造 | 改为自足片段（`Using request As New LfData("add")` → 写参 → `[Call]` → 读回），并补注释说明 api 名与 app 名的分工；已用 .NET 9 编译探针验证 0 错误 |
 | 3 | `tools/pascal_c_to_json_abi/code_decl_to_json_abi_USER_GUIDE.md`、`CALL_LIBRARY_INTEGRATION_GUIDE.md` | 仍留 "20+ 种目标语言 / 20+ 种 Call 库"，与同文 1.3 节已精确化的表格不一致 | 统一为 "20 种目标语言（另含 1 条 Bridge 启动脚本）" / "20 种 Call 库" |
 
-校验方式（全部在 `X:\Temp` 建临时工程，事后清空）：
+校验方式（全部在 `<core-lib>\Temp` 建临时工程，事后清空）：
 
 - VB：`dotnet build` 一个只引用 `VisualBasic/src/LingoFuse.VB/LingoFuse.VB.vbproj` 的探针工程，示例逐行照抄 → 0 warning / 0 error。
 - Nim：`nim check --path:..\..\LingoFuse\nim\src`，`LfData.size` / `call` / `waitForApi` / `registerCall` 全部对签名通过（只剩库内 `async.nim` 一条既有 UnusedImport 警告，属绑定侧噪音，未动库代码）。

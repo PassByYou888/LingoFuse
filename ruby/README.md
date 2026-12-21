@@ -431,7 +431,7 @@ gem install debug        # 可选
 **该目录必须在 PATH 上**：
 
 ```powershell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
 ```
 
 **这就是全部机制**。运行时绑定只从 PATH 搜索原生库，没有绑定专属的环境变量。
@@ -439,7 +439,7 @@ $env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
 **验证**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?"
 ```
 
@@ -459,7 +459,7 @@ ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?"
 **一键运行**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File check_env.ps1
 ruby check_env.rb
 ```
@@ -485,7 +485,7 @@ ruby check_env.rb
 ### 6.1 一键编译
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 ```
 
@@ -524,7 +524,7 @@ flowchart TD
 6. Artifact
 ========================================================================
   [OK]   Built: lingofuse_ext.so (98304 bytes)
-  [OK]   Installed: D:\...\lib\lingofuse_ext.so (98304 bytes)
+  [OK]   Installed: <workspace>\lib\lingofuse_ext.so (98304 bytes)
 
 ========================================================================
 7. Load test
@@ -536,7 +536,7 @@ flowchart TD
 ### 6.3 清理
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File clean.ps1
 ```
 
@@ -587,7 +587,7 @@ flowchart TD
 
 ```powershell
 # Windows PowerShell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
 ```
 
 ```bash
@@ -605,8 +605,8 @@ export DYLD_LIBRARY_PATH="/opt/lingofuse/lib:$DYLD_LIBRARY_PATH"
 #### 方案 A — 绝对路径 require（快速验证）
 
 ```ruby
-# C:\temp\my_app.rb
-lingofuse_lib = 'D:/CoreLibrary/LingoFuse/ruby/lib'
+# <temp>\my_app.rb
+lingofuse_lib = '<core-lib>/LingoFuse/ruby/lib'
 $LOAD_PATH.unshift(lingofuse_lib) unless $LOAD_PATH.include?(lingofuse_lib)
 
 require 'lingofuse'
@@ -618,13 +618,13 @@ puts LingoFuse.platform
 
 #### 方案 B — 把 `ruby/` 整体拷到项目内（推荐）
 
-- `C:\temp\my_app/my_app.rb`
-- `C:\temp\my_app/ruby\` — 整个 ruby/ 拷过来
-- `C:\temp\my_app/ruby\/lib\`
-- `C:\temp\my_app/ruby\/lib\/lingofuse.rb`
-- `C:\temp\my_app/ruby\/lib\/lingofuse_ext.so` — C 扩展（已包含）
-- `C:\temp\my_app/ruby\/lib\/lingofuse\`
-- `C:\temp\my_app/ruby\/...`
+- `<temp>\my_app\my_app.rb`
+- `<temp>\my_app\ruby\` — 整个 ruby/ 拷过来
+- `<temp>\my_app\ruby\lib\`
+- `<temp>\my_app\ruby\lib\lingofuse.rb`
+- `<temp>\my_app\ruby\lib\lingofuse_ext.so` — C 扩展（已包含）
+- `<temp>\my_app\ruby\lib\lingofuse\`
+- `<temp>\my_app\ruby\...`
 
 **`my_app.rb`**：
 
@@ -639,8 +639,8 @@ puts "native bridge: #{LingoFuse::NativeBridge.available?}"
 #### 方案 C — Windows 目录联接（Junction）
 
 ```powershell
-mkdir C:\temp\my_app\ruby -Force
-cmd /c mklink /J C:\temp\my_app\ruby\lib D:\CoreLibrary\LingoFuse\ruby\lib
+mkdir <temp>\my_app\ruby -Force
+cmd /c mklink /J <temp>\my_app\ruby\lib <core-lib>\LingoFuse\ruby\lib
 ```
 
 ### 7.5 三种方案对比
@@ -698,8 +698,8 @@ app.dispose
 **运行**：
 
 ```powershell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
-cd C:\temp\my_app
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
+cd <temp>\my_app
 ruby app.rb
 ```
 
@@ -800,7 +800,7 @@ flowchart TD
 ### 8.4 预期输出
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\run_test_ci.ps1
 ```
 
@@ -1381,7 +1381,7 @@ flowchart TD
 **第一步：重编译 C 扩展**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File clean.ps1
 powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 ```
@@ -1463,7 +1463,7 @@ powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 
 ```powershell
 # ============ 环境诊断 ============
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 
 .\check_env.ps1                        # 编译环境
 ruby check_env.rb                      # 运行时环境（含 v2.0 子系统探测）

@@ -174,7 +174,7 @@ brew install r
 **Installation steps**:
 
 1. Download `rtools45-x86_64.exe` (or the matching version) from the corresponding URL.
-2. Run the installer; **the default path is fine** (`C:\rtools45\`).
+2. Run the installer; **the default path is fine** (`<rtools>\`).
 3. **Tick "Add rtools to system PATH"** (R finds its compiler through `R CMD config` anyway, but this is safer).
 4. Restart PowerShell so the PATH takes effect.
 
@@ -199,9 +199,9 @@ approaches:
 **Option A: clone the main repository (recommended)**
 
 ```powershell
-cd D:\CoreLibrary
+cd <core-lib>
 git clone https://github.com/PassByYou888/LingoFuse.git
-# or download the release archive and unzip it to D:\CoreLibrary\LingoFuse
+# or download the release archive and unzip it to <core-lib>\LingoFuse
 ```
 
 The main repository's `Binary/` directory holds prebuilt 32/64-bit Windows DLLs.
@@ -209,19 +209,19 @@ The main repository's `Binary/` directory holds prebuilt 32/64-bit Windows DLLs.
 **Option B: download only the runtime files**
 
 Download the matching `LingoFuse64.dll`, `z_ipc_64.dll` and `mimalloc64.dll` from the LingoFuse
-release page and put them in any directory (for example `D:\LingoFuseRuntime\`).
+release page and put them in any directory (for example `<lingofuse-root>\`).
 
 **The recommended layout**:
 
-- `D:\CoreLibrary/LingoFuse\` — the main repository
-- `D:\CoreLibrary/LingoFuse\/Binary\` — the runtime DLLs live here
-- `D:\CoreLibrary/LingoFuse\/Binary\/LingoFuse64.dll`
-- `D:\CoreLibrary/LingoFuse\/Binary\/z_ipc_64.dll`
-- `D:\CoreLibrary/LingoFuse\/Binary\/mimalloc64.dll`
-- `D:\CoreLibrary/LingoFuse\/...`
-- `D:\CoreLibrary/LingoFuse\r\` — this repository (the R binding)
-- `D:\CoreLibrary/LingoFuse\r\/build.ps1`
-- `D:\CoreLibrary/LingoFuse\r\/...`
+- `<core-lib>\LingoFuse\` — the main repository
+- `<core-lib>\LingoFuse\Binary\` — the runtime DLLs live here
+- `<core-lib>\LingoFuse\Binary\LingoFuse64.dll`
+- `<core-lib>\LingoFuse\Binary\z_ipc_64.dll`
+- `<core-lib>\LingoFuse\Binary\mimalloc64.dll`
+- `<core-lib>\LingoFuse\...`
+- `<core-lib>\LingoFuse\r\` — this repository (the R binding)
+- `<core-lib>\LingoFuse\r\build.ps1`
+- `<core-lib>\LingoFuse\r\...`
 
 With that layout, running any script inside `r/` lets the relative probe of `../Binary/` find the
 runtime automatically — **no parameters, no environment variables**.
@@ -231,7 +231,7 @@ runtime automatically — **no parameters, no environment variables**.
 This repository provides `check_env.ps1` to check the environment in one command:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 .\check_env.ps1
 ```
 
@@ -242,11 +242,11 @@ cd D:\CoreLibrary\LingoFuse\r
 1. R installation
 ========================================================================
 [OK] R.exe found
-       C:\Program Files\R\R-4.6.1\bin\R.exe
+       <ProgramFiles>\R\R-4.6.1\bin\R.exe
 [OK] R version
        R version 4.6.1 (2026-06-24 ucrt)
 [OK] R_HOME
-       C:\PROGRA~1\R\R-46~1.1
+       <ProgramFiles>\R\R-46~1.1
 
 ========================================================================
 2. R CMD config (toolchain source of truth)
@@ -260,15 +260,15 @@ cd D:\CoreLibrary\LingoFuse\r
 3. C / C++ compilers used by R CMD SHLIB
 ========================================================================
 [OK] C compiler
-       resolved: C:\rtools45\x86_64-w64-mingw32.static.posix\bin\gcc.exe
+       resolved: <rtools>\x86_64-w64-mingw32.static.posix\bin\gcc.exe
 [OK] C++ compiler
-       resolved: C:\rtools45\...
+       resolved: <rtools>\...
 
 ========================================================================
 5. R.dll
 ========================================================================
 [OK] R.dll found
-       C:\Program Files\R\R-4.6.1\bin\x64\R.dll
+       <ProgramFiles>\R\R-4.6.1\bin\x64\R.dll
 
 ========================================================================
 Verdict
@@ -347,7 +347,7 @@ graph LR
 **The standard build flow**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 
 # 1. clear all build artifacts
 .\clean.ps1 -All
@@ -472,7 +472,7 @@ useDynLib(lingofuse, .registration = TRUE, .fixes = "C_")
 **Option A: install from the source tree (recommended during development)**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 .\build_package.ps1 -Rebuild
 ```
 
@@ -511,10 +511,10 @@ four ways** (in descending priority):
 
 Put the runtime in `<repo>/Binary/`:
 
-- `D:\CoreLibrary\LingoFuse/Binary\` — the runtime DLLs live here
-- `D:\CoreLibrary\LingoFuse/Binary\/LingoFuse64.dll`
-- `D:\CoreLibrary\LingoFuse/r\`
-- `D:\CoreLibrary\LingoFuse/r\/...`
+- `<core-lib>\LingoFuse\Binary\` — the runtime DLLs live here
+- `<core-lib>\LingoFuse\Binary\LingoFuse64.dll`
+- `<core-lib>\LingoFuse\r\`
+- `<core-lib>\LingoFuse\r\...`
 
 When a script runs from the `r/` directory or any subdirectory, **the relative probe finds it
 automatically**:
@@ -527,14 +527,14 @@ lf_load(lf_find_runtime())    # probes automatically, no arguments needed
 #### Way 2: an environment variable
 
 ```r
-Sys.setenv(LINGOFUSE_RUNTIME = "D:/CoreLibrary/LingoFuse/Binary")
+Sys.setenv(LINGOFUSE_RUNTIME = "<core-lib>/LingoFuse/Binary")
 library(lingofuse)            # loads automatically
 ```
 
 Or in PowerShell / Bash:
 
 ```powershell
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 ```
 
 ```bash
@@ -544,7 +544,7 @@ export LINGOFUSE_RUNTIME=/opt/LingoFuse/Binary
 #### Way 3: an R option
 
 ```r
-options(lingofuse.runtime = "D:/CoreLibrary/LingoFuse/Binary")
+options(lingofuse.runtime = "<core-lib>/LingoFuse/Binary")
 library(lingofuse)
 ```
 
@@ -552,7 +552,7 @@ library(lingofuse)
 
 ```r
 library(lingofuse)
-lf_load("D:/CoreLibrary/LingoFuse/Binary")
+lf_load("<core-lib>/LingoFuse/Binary")
 ```
 
 **The resolution order** (inside `lf_find_runtime()`):
@@ -1004,7 +1004,7 @@ not go over the network and needs no second process.
 library(lingofuse)
 
 # 1. load the runtime (skip if it is already configured via an env var / option)
-lf_load(lf_find_runtime())    # or lf_load("D:/CoreLibrary/LingoFuse/Binary")
+lf_load(lf_find_runtime())    # or lf_load("<core-lib>/LingoFuse/Binary")
 
 # 2. create an App
 app <- lf_create_app("CalcSelf", "self-contained demo")
@@ -1674,7 +1674,7 @@ graph LR
 **The most commonly used entry point**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 $env:LINGOFUSE_RUNTIME = (Resolve-Path "..\Binary").Path
 .\run_all_tests.ps1
 ```
@@ -1715,7 +1715,7 @@ demo server/client                       PASS
   Failed  : 0
   Skipped : 1
 
-  Logs are under: D:\CoreLibrary\LingoFuse\r\test_logs
+  Logs are under: <core-lib>\LingoFuse\r\test_logs
 ```
 
 The complete output of every step is written to a separate log file under `test_logs\`, so you can
@@ -1725,7 +1725,7 @@ inspect it afterwards.
 
 ```powershell
 # specify the runtime directory explicitly
-.\run_all_tests.ps1 -RuntimeDir "D:\CoreLibrary\LingoFuse\Binary"
+.\run_all_tests.ps1 -RuntimeDir "<core-lib>\LingoFuse\Binary"
 
 # run only the tests, skipping build/install/check (routine regression)
 .\run_all_tests.ps1 -SkipClean -SkipBuild -SkipInstall -SkipCheck

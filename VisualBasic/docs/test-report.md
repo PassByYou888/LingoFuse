@@ -2,7 +2,7 @@
 
 Run date: 2026-12-07
 Machine: Windows 10.0.26100, x64, .NET runtime 9.0.23, .NET SDK 9.0.321
-Native: `X:\lingofuse\Binary\LingoFuse64.dll` (LingoFuse v5.05, C4 v4.02,
+Native: `<lingofuse-root>\Binary\LingoFuse64.dll` (LingoFuse v5.05, C4 v4.02,
 Net v5.02, IOCP v2.00, IPC v1.05, Core v18.1)
 
 Everything below was produced by

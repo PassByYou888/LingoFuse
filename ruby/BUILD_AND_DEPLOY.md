@@ -90,9 +90,9 @@ PowerShell : 7.6.6
 OS         : Windows Server 2022 Datacenter
 Arch       : AMD64
 Ruby       : ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x64-mingw-ucrt]
-Ruby bindir: C:/Ruby40-x64/bin
-Make       : C:\Ruby40-x64\msys64\usr\bin\make.exe (GNU Make 4.4.1)
-GCC        : D:\mingw64\bin\gcc.exe (16.1.0, MinGW-Builds 项目)
+Ruby bindir: <Ruby>/bin
+Make       : <Ruby>\msys64\usr\bin\make.exe (GNU Make 4.4.1)
+GCC        : <mingw64>\bin\gcc.exe (16.1.0, MinGW-Builds 项目)
 ```
 
 ### 2.3 验证环境
@@ -100,7 +100,7 @@ GCC        : D:\mingw64\bin\gcc.exe (16.1.0, MinGW-Builds 项目)
 运行 `check_env.ps1`：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\check_env.ps1
 ```
 
@@ -128,13 +128,13 @@ cd D:\CoreLibrary\LingoFuse\ruby
 **首选**：Ruby DevKit 自带的 gcc
 
 ```
-C:\Ruby40-x64\msys64\mingw64\bin\gcc.exe
+<Ruby>\msys64\mingw64\bin\gcc.exe
 ```
 
 **当前环境实际使用**：外部 MinGW-Builds 的 gcc
 
 ```
-D:\mingw64\bin\gcc.exe
+<mingw64>\bin\gcc.exe
 ```
 
 两者都是 x86_64、seh 异常模型。**编译 `lingofuse_ext.so` 均可成功**，但有细微差别：
@@ -169,35 +169,35 @@ You have to install development tools first.
 
 ### 3.1 编译前
 
-- `D:\CoreLibrary\LingoFuse\ruby/BUILD_AND_DEPLOY.md` — 本文档
-- `D:\CoreLibrary\LingoFuse\ruby/BUILD_EXTENSION.md` — 旧版编译指南（Fiddle 时代）
-- `D:\CoreLibrary\LingoFuse\ruby/INSTALL_DEPENDENCIES.md` — 依赖安装指南
-- `D:\CoreLibrary\LingoFuse\ruby/README.md` — 主手册
-- `D:\CoreLibrary\LingoFuse\ruby/check_env.ps1` — 编译环境诊断
-- `D:\CoreLibrary\LingoFuse\ruby/check_env.rb` — 运行时诊断
-- `D:\CoreLibrary\LingoFuse\ruby/setup_build_env.ps1` — 一键编译脚本
-- `D:\CoreLibrary\LingoFuse\ruby/clean.ps1` — 清理脚本
-- `D:\CoreLibrary\LingoFuse\ruby/run_tests.ps1 / run_test_ci.ps1` — 测试脚本
-- `D:\CoreLibrary\LingoFuse\ruby/ext`
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext`
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/extconf.rb` — mkmf 配置
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.c` — 上游 C 加载器（人类提供）
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.h` — 上游 C ABI 头（人类提供）
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/lingofuse_ext.c` — Ruby C API 表面
-- `D:\CoreLibrary\LingoFuse\ruby/lib`
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse.rb`
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse`
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/binding.rb` — LF_* 常量包装
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/native_bridge.rb` — 回调注册路径
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/data_handle.rb` — RAII 数据句柄
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/app_handle.rb` — RAII 应用句柄
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/framework.rb` — 进程级门面
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/status.rb` — 状态队列
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/network_events.rb` — 网络事件
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/lf_io.rb` — 统一 I/O
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/errors.rb` — 异常层级
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/callback_error_reporter.rb 回调异常上报`
-- `D:\CoreLibrary\LingoFuse\ruby/test` — 14 个测试文件
+- `<core-lib>\LingoFuse\ruby\BUILD_AND_DEPLOY.md` — 本文档
+- `<core-lib>\LingoFuse\ruby\BUILD_EXTENSION.md` — 旧版编译指南（Fiddle 时代）
+- `<core-lib>\LingoFuse\ruby\INSTALL_DEPENDENCIES.md` — 依赖安装指南
+- `<core-lib>\LingoFuse\ruby\README.md` — 主手册
+- `<core-lib>\LingoFuse\ruby\check_env.ps1` — 编译环境诊断
+- `<core-lib>\LingoFuse\ruby\check_env.rb` — 运行时诊断
+- `<core-lib>\LingoFuse\ruby\setup_build_env.ps1` — 一键编译脚本
+- `<core-lib>\LingoFuse\ruby\clean.ps1` — 清理脚本
+- `<core-lib>\LingoFuse\ruby\run_tests.ps1 / run_test_ci.ps1` — 测试脚本
+- `<core-lib>\LingoFuse\ruby\ext`
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext`
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\extconf.rb` — mkmf 配置
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\LingoFuse.c` — 上游 C 加载器（人类提供）
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\LingoFuse.h` — 上游 C ABI 头（人类提供）
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\lingofuse_ext.c` — Ruby C API 表面
+- `<core-lib>\LingoFuse\ruby\lib`
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse.rb`
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse`
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\binding.rb` — LF_* 常量包装
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\native_bridge.rb` — 回调注册路径
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\data_handle.rb` — RAII 数据句柄
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\app_handle.rb` — RAII 应用句柄
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\framework.rb` — 进程级门面
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\status.rb` — 状态队列
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\network_events.rb` — 网络事件
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\lf_io.rb` — 统一 I/O
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\errors.rb` — 异常层级
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\callback_error_reporter.rb 回调异常上报`
+- `<core-lib>\LingoFuse\ruby\test` — 14 个测试文件
 
 ### 3.2 编译后新增
 
@@ -214,12 +214,12 @@ You have to install development tools first.
 
 ### 3.3 运行时依赖（不在项目内）
 
-- `C:\Ruby40-x64\bin/` — ★ exe 所在目录（LF_LoadLibrary 第一搜索点）
-- `C:\Ruby40-x64\bin/ruby.exe`
-- `C:\Ruby40-x64\bin/LingoFuse64.dll` — ★ 核心 RPC 库
-- `C:\Ruby40-x64\bin/z_ipc_64.dll` — ★ IPC 底层
-- `C:\Ruby40-x64\bin/mimalloc64.dll` — ★ 内存分配器
-- `C:\Ruby40-x64\bin/mimalloc-redirect.dll` — ★ mimalloc 重定向
+- `<Ruby>\bin\` — ★ exe 所在目录（LF_LoadLibrary 第一搜索点）
+- `<Ruby>\bin\ruby.exe`
+- `<Ruby>\bin\LingoFuse64.dll` — ★ 核心 RPC 库
+- `<Ruby>\bin\z_ipc_64.dll` — ★ IPC 底层
+- `<Ruby>\bin\mimalloc64.dll` — ★ 内存分配器
+- `<Ruby>\bin\mimalloc-redirect.dll` — ★ mimalloc 重定向
 
 **这四个 DLL 必须放在 `ruby.exe` 同目录**。原因见 §5.1。
 
@@ -230,14 +230,14 @@ You have to install development tools first.
 ### 4.1 一键编译（推荐）
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 ```
 
 ### 4.2 手动编译
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext
+cd <core-lib>\LingoFuse\ruby\ext\lingofuse_ext
 
 # 1. 清理旧产物
 
@@ -278,7 +278,7 @@ linking shared-object lingofuse_ext.so
 ### 4.4 编译产物
 
 ```powershell
-Get-ChildItem D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext\*.so | Format-Table Name, Length
+Get-ChildItem <core-lib>\LingoFuse\ruby\ext\lingofuse_ext\*.so | Format-Table Name, Length
 ```
 
 **期望**：
@@ -312,7 +312,7 @@ make --version
 # 临时修复（仅当前会话）
 
 > English version: [BUILD_AND_DEPLOY_en.md](BUILD_AND_DEPLOY_en.md)
-$env:PATH = "C:\Ruby40-x64\msys64\usr\bin;" + $env:PATH
+$env:PATH = "<Ruby>\msys64\usr\bin;" + $env:PATH
 make --version
 # 应输出 "GNU Make 4.4.1"
 
@@ -329,8 +329,8 @@ make --version
 
 ```c
 // 第一步：从 exe 所在目录加载
-GetModuleFileNameA(NULL, full_path, ...)   // → "C:\Ruby40-x64\bin\ruby.exe"
-                                            // → exe_dir = "C:\Ruby40-x64\bin\"
+GetModuleFileNameA(NULL, full_path, ...)   // → "<Ruby>\bin\ruby.exe"
+                                            // → exe_dir = "<Ruby>\bin\"
 LoadLibraryA(exe_dir + "\\LingoFuse64.dll")
 
 // 第二步：如果第一步失败，用 bare name
@@ -350,19 +350,19 @@ LoadLibraryA("LingoFuse64.dll")            // 依赖 PATH 搜索
 # 从权威目录拷贝到 ruby.exe 所在目录
 
 > English version: [BUILD_AND_DEPLOY_en.md](BUILD_AND_DEPLOY_en.md)
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll       C:\Ruby40-x64\bin\ -Force
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\z_ipc_64.dll          C:\Ruby40-x64\bin\ -Force
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc64.dll        C:\Ruby40-x64\bin\ -Force
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc-redirect.dll C:\Ruby40-x64\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\LingoFuse64.dll       <Ruby>\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\z_ipc_64.dll          <Ruby>\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\mimalloc64.dll        <Ruby>\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\mimalloc-redirect.dll <Ruby>\bin\ -Force
 ```
 
 ### 5.3 验证
 
 ```powershell
-Get-ChildItem C:\Ruby40-x64\bin\LingoFuse64.dll, `
-              C:\Ruby40-x64\bin\z_ipc_64.dll, `
-              C:\Ruby40-x64\bin\mimalloc64.dll, `
-              C:\Ruby40-x64\bin\mimalloc-redirect.dll |
+Get-ChildItem <Ruby>\bin\LingoFuse64.dll, `
+              <Ruby>\bin\z_ipc_64.dll, `
+              <Ruby>\bin\mimalloc64.dll, `
+              <Ruby>\bin\mimalloc-redirect.dll |
     Format-Table Name, Length
 ```
 
@@ -376,7 +376,7 @@ Get-ChildItem C:\Ruby40-x64\bin\LingoFuse64.dll, `
 | `The specified module could not be found` | 三个兄弟 DLL 缺失 | 4 个必须同目录 |
 | `[WinError 126]` | mimalloc 相关 DLL 缺失 | 确认 `mimalloc-redirect.dll` 存在 |
 
-**注意**：不要把 DLL 拷到项目根目录（`D:\CoreLibrary\LingoFuse\ruby\`）——虽然在某些场景（依赖 CWD）下碰巧可用，但**不可靠**。始终放在 `C:\Ruby40-x64\bin\`。
+**注意**：不要把 DLL 拷到项目根目录（`<core-lib>\LingoFuse\ruby\`）——虽然在某些场景（依赖 CWD）下碰巧可用，但**不可靠**。始终放在 `<Ruby>\bin\`。
 
 ---
 
@@ -387,15 +387,15 @@ Get-ChildItem C:\Ruby40-x64\bin\LingoFuse64.dll, `
 `native_bridge.rb` 和 `binding.rb` 通过 `require_relative '../lingofuse_ext'` 加载扩展，**固定位置为 `lib/lingofuse_ext.so`**。
 
 ```powershell
-Copy-Item D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext\lingofuse_ext.so `
-          D:\CoreLibrary\LingoFuse\ruby\lib\lingofuse_ext.so `
+Copy-Item <core-lib>\LingoFuse\ruby\ext\lingofuse_ext\lingofuse_ext.so `
+          <core-lib>\LingoFuse\ruby\lib\lingofuse_ext.so `
           -Force
 ```
 
 ### 6.2 验证位置
 
 ```powershell
-Test-Path D:\CoreLibrary\LingoFuse\ruby\lib\lingofuse_ext.so
+Test-Path <core-lib>\LingoFuse\ruby\lib\lingofuse_ext.so
 # 期望：True
 
 > English version: [BUILD_AND_DEPLOY_en.md](BUILD_AND_DEPLOY_en.md)
@@ -428,7 +428,7 @@ require_relative '../lingofuse_ext'
 ### 7.1 冒烟测试
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext
+cd <core-lib>\LingoFuse\ruby\ext\lingofuse_ext
 
 @'
 require "lingofuse_ext"
@@ -462,7 +462,7 @@ lf_get_option(Quiet)-> "False"
 ### 7.2 完整冒烟测试
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 
 @'
 $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
@@ -561,7 +561,7 @@ LingoFuse::Status.check_app("App")
 | 症状 | 诊断 | 修复 |
 |------|------|------|
 | `checking for -lpthread...` 失败 | CRT 不匹配 | 用当前版 `extconf.rb`（跳过 `have_library`） |
-| `No GNU Make found` | Embarcadero 遮蔽 | 前置 `C:\Ruby40-x64\msys64\usr\bin` 到 PATH |
+| `No GNU Make found` | Embarcadero 遮蔽 | 前置 `<Ruby>\msys64\usr\bin` 到 PATH |
 | `conftest.exe: Permission denied` | 残留进程锁定 | `Get-Process ruby,conftest \| Stop-Process -Force` |
 | `Fatal makefile ... No terminator` | 用错 Make | 同上 |
 | `LingoFuse.c: cast between incompatible function types` | 无害警告 | 忽略，或用 `-Wno-cast-function-type` |
@@ -616,10 +616,10 @@ LingoFuse::Status.check_app("App")
 
 ### 10.2 部署验证
 
-- [ ] `C:\Ruby40-x64\bin\LingoFuse64.dll` 存在
-- [ ] `C:\Ruby40-x64\bin\z_ipc_64.dll` 存在
-- [ ] `C:\Ruby40-x64\bin\mimalloc64.dll` 存在
-- [ ] `C:\Ruby40-x64\bin\mimalloc-redirect.dll` 存在
+- [ ] `<Ruby>\bin\LingoFuse64.dll` 存在
+- [ ] `<Ruby>\bin\z_ipc_64.dll` 存在
+- [ ] `<Ruby>\bin\mimalloc64.dll` 存在
+- [ ] `<Ruby>\bin\mimalloc-redirect.dll` 存在
 - [ ] `lib/lingofuse_ext.so` 存在
 
 ### 10.3 加载验证

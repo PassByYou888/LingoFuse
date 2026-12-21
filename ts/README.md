@@ -392,15 +392,15 @@ CommonJS。选择保留 `node10` 而非迁移到 `bundler` / `nodenext` 的
 
 ```powershell
 # 方案 A：放到运行脚本的目录
-Copy-Item D:\LingoFuse\Binary\LingoFuse64.dll C:\MyApp\
+Copy-Item <lingofuse-root>\Binary\LingoFuse64.dll <workspace>\
 
 # 方案 B：加入 PATH（仅在当前 PowerShell 会话有效）
-$env:PATH += ";D:\LingoFuse\Binary"
+$env:PATH += ";<lingofuse-root>\Binary"
 
 # 方案 C：永久加入 PATH
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    $env:PATH + ";D:\LingoFuse\Binary",
+    $env:PATH + ";<lingofuse-root>\Binary",
     "User")
 ```
 
@@ -1494,10 +1494,10 @@ target.callAsync("api", {}, (res, err) => {
 **正确**：回调内读取并拷贝数据，或直接用 Target 的 Promise 风格
 （它已经在回调内完成了拷贝）。
 
-### 13.15 用 `require("D:\\...\\ts")` 报 `Cannot find module`
+### 13.15 用 `require("<workspace>\ts")` 报 `Cannot find module`
 
 绝对路径或相对路径直接指向一个目录时，Node 不会自动补 `index.js`。
-要么写全路径（`require("D:/.../ts/dist/index.js")`），要么用包名
+要么写全路径（`require("<workspace>/ts/dist/index.js")`），要么用包名
 （`require("lingofuse-ts")`）。
 
 ---

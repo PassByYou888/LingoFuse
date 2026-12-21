@@ -132,7 +132,7 @@ You need the following files (matching the `Binary/` directory of the main Lingo
 
 ```powershell
 # Windows PowerShell (valid for the current session only)
-$env:PATH = "D:\CoreLibrary\LingoFuse\Binary;$env:PATH"
+$env:PATH = "<core-lib>\LingoFuse\Binary;$env:PATH"
 ```
 
 ### 2.4 Installing Zig
@@ -142,7 +142,7 @@ See section 3.
 ### 2.5 One-key verification
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\zig
+cd <core-lib>\LingoFuse\zig
 .\build.ps1        # build every artifact
 .\test.ps1         # run every test suite
 ```
@@ -183,11 +183,11 @@ During development this project found that **Zig 0.17 introduced several breakin
 ### 3.2 Installing Zig
 
 ```powershell
-# after downloading, unpack it anywhere, e.g. D:\zig-x86_64-windows-0.17.0\
+# after downloading, unpack it anywhere, e.g. <zig>\
 # then add it to PATH
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    "D:\zig-x86_64-windows-0.17.0;" + [Environment]::GetEnvironmentVariable("PATH", "User"),
+    "<zig>;" + [Environment]::GetEnvironmentVariable("PATH", "User"),
     "User"
 )
 
@@ -209,7 +209,7 @@ Zig bundles `zig cc` / `zig c++`, so no separate C++ compiler is needed. `build.
 | Item | Value |
 |----|-----|
 | Operating system | Windows 10 x64 |
-| Zig | 0.17.0 (`D:\zig-x86_64-windows-0.17.0\zig.exe`) |
+| Zig | 0.17.0 (`<zig>\zig.exe`) |
 | PowerShell | 5.1 |
 | Native library | `LingoFuse64.dll` (v3.10) + `z_ipc_64.dll` |
 | nlohmann/json | 3.12.0 |
@@ -476,7 +476,7 @@ response: float32 LE + string(NUL) + uint64 LE + uint32 LE + uint16 LE + uint8
 **Step one: build**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\zig
+cd <core-lib>\LingoFuse\zig
 .\build.ps1
 # or
 zig build cross-service cross-node cross-call
@@ -493,7 +493,7 @@ cross_call.exe
 **Step two: three terminals, in order**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\zig\zig-out\bin
+cd <core-lib>\LingoFuse\zig\zig-out\bin
 ```
 
 **Terminal 1 — the coordinator**:

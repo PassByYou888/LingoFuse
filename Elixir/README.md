@@ -67,9 +67,9 @@ Mix 任务里的语义完全一致。
 都成立，工作目录在哪都无所谓：
 
 ```powershell
-C:\> X:\lingofuse\Elixir\build.ps1          # 绝对路径调用
-X:\lingofuse\Elixir> .\test.ps1             # 站进去用相对路径
-D:\work> ..\copy\Elixir\check_env.ps1 -NoSave
+<system>\> <lingofuse-root>\Elixir\build.ps1          # 绝对路径调用
+<lingofuse-root>\Elixir> .\test.ps1             # 站进去用相对路径
+<workspace>> ..\copy\Elixir\check_env.ps1 -NoSave
 ```
 
 脚本之外还有两个**运行期**依赖，拷走时按需一并带上（都不是脚本能替你解决的）：

@@ -1,16 +1,16 @@
 # LingoFuse Elixir 绑定 — 测试报告
 
 测试日期：2026-12-07
-测试主机：AIBASE3（Windows x64），源码树位于 SMB 共享盘 `X:\lingofuse`
-绑定目录：`X:\lingofuse\Elixir`
+测试主机：TestHost-3（Windows x64），源码树位于 SMB 共享盘 `<lingofuse-root>`
+绑定目录：`<lingofuse-root>\Elixir`
 
 ## 1. 被测对象与环境
 
 | 项目 | 值 |
 | --- | --- |
-| Elixir | 1.20.5（otp-29 构建，`C:\tools\elixir`） |
-| Erlang/OTP | 29，erts-17.1（`C:\Program Files\Erlang OTP`） |
-| 原生库 | `X:\lingofuse\Binary\LingoFuse64.dll`，2 925 056 字节 |
+| Elixir | 1.20.5（otp-29 构建，`<tools>\elixir`） |
+| Erlang/OTP | 29，erts-17.1（`<ProgramFiles>\Erlang OTP`） |
+| 原生库 | `<lingofuse-root>\Binary\LingoFuse64.dll`，2 925 056 字节 |
 | NIF 编译器 | clang 23.1.2（`-Wl,/FORCE:UNRESOLVED`，enif_* 由 beam.smp.dll 解析） |
 | NIF 产物 | `nif/lingofuse_nif.dll`，180 224 字节（含句柄分代逻辑） |
 | Pascal 端 | Lazarus 4.8 / FPC 3.2.2，`lazbuild` 构建 `.lpi` |
@@ -25,7 +25,7 @@ ABI 契约按 59 个必需导出 + 1 个可选导出（`LF_Get_Self_UID`）实�
 ```
 $ mix lingofuse.build_nif --force
 [lingofuse_nif] building nif/lingofuse_nif.dll with clang
-[lingofuse_nif] erts include: c:/Program Files/Erlang OTP/erts-17.1/include
+[lingofuse_nif] erts include: <ProgramFiles>/Erlang OTP/erts-17.1/include
 [lingofuse_nif] built nif/lingofuse_nif.dll (180224 bytes)
 [lingofuse_nif] done
 ```
@@ -34,9 +34,9 @@ $ mix lingofuse.build_nif --force
 
 ```
 $ lazbuild --build-all --no-write-project test\support\pascal\lf_peer.lpi
-(9015) Linking X:\lingofuse\Elixir\temp\pascal\bin\lf_peer.exe
+(9015) Linking <lingofuse-root>\Elixir\temp\pascal\bin\lf_peer.exe
 $ lazbuild --build-all --no-write-project test\support\pascal\lf_client.lpi
-(9015) Linking X:\lingofuse\Elixir\temp\pascal\bin\lf_client.exe
+(9015) Linking <lingofuse-root>\Elixir\temp\pascal\bin\lf_client.exe
 ```
 
 ## 3. 总览
@@ -307,10 +307,10 @@ Mix 每次编译都递归复制 `priv/` 到 `_build/lib/<app>/priv`；X: 卷不�
 被 `:removed_failing_handler` 摘除（表现为"attach 成功但没日志"）。改用自定义键
 `min_level` 后正常。
 
-### 6.14 `D:\Temp\1\mix_lock_user0` 残留导致编译 `permission denied`
+### 6.14 `<temp>\1\mix_lock_user0` 残留导致编译 `permission denied`
 
 崩溃退出会留下 mix 锁目录，下一次编译直接失败。复跑前先
-`Remove-Item -Recurse -Force D:\Temp\1\mix_lock_user0`。
+`Remove-Item -Recurse -Force <temp>\1\mix_lock_user0`。
 
 ## 6.15 `temp/service` 未创建，干净工作区下两个反向用例必失败（测试夹具 BUG）
 
@@ -330,7 +330,7 @@ Mix 每次编译都递归复制 `priv/` 到 `_build/lib/<app>/priv`；X: 卷不�
 用 `clean.ps1 -All` 把树清到零、再走脚本重建时，暴露出两处：
 
 1. **`build.ps1` 漏了清 Mix 锁**。`mix compile` 打印了 `Generated lingofuse app`
-   之后才失败，错误是 `D:\Temp\1/mix_lock_user0/.../lock_0: permission denied`
+   之后才失败，错误是 `<temp>\1\mix_lock_user0\...\lock_0: permission denied`
    —— 崩在**释放锁**而不是编译。`test.ps1` 里有这一步，`build.ps1` 里没有，
    于是"先清空再构建"必然失败一次。修复：`build.ps1` 增加第 2 步 `mix lock`，
    与 `test.ps1` 同逻辑（`%TEMP%`/`%TMP%` 下 `mix_lock*` 目录，尽力删除）。
@@ -355,16 +355,16 @@ Mix 每次编译都递归复制 `priv/` 到 `_build/lib/<app>/priv`；X: 卷不�
 会把报告写到**调用者**所在目录，已改为脚本相对，帮助文本同步写明"相对路径解析到
 脚本目录，绝不解析到调用者当前目录"。
 
-**搬迁实测**（把 `Elixir` 与 `Binary` 复制到 `temp/relocate/`，从 `C:\` 调用）：
+**搬迁实测**（把 `Elixir` 与 `Binary` 复制到 `temp/relocate/`，从 `<system-root>` 调用）：
 
 | 场景 | 结果 |
 | --- | --- |
-| `C:\> <copy>\Elixir\check_env.ps1 -NoSave` | 29 passed / 3 skipped（`temp`、`_build` 尚未生成，判定为"按需创建"）/ exit 0 |
-| `C:\> <copy>\Elixir\build.ps1`（副本无 `_build`，冷编译） | 6 步全 `[ OK ]`，产物 180 224 字节 / exit 0 |
-| `C:\> <copy>\Elixir\test.ps1 -File test/native_test.exs` | 4 passed / exit 0，`mix test` 收到的路径是**副本内**的 `...\relocate\Elixir\test\native_test.exs`，证明 `-File` 相对脚本解析 |
+| `> <copy>\Elixir\check_env.ps1 -NoSave` | 29 passed / 3 skipped（`temp`、`_build` 尚未生成，判定为"按需创建"）/ exit 0 |
+| `> <copy>\Elixir\build.ps1`（副本无 `_build`，冷编译） | 6 步全 `[ OK ]`，产物 180 224 字节 / exit 0 |
+| `> <copy>\Elixir\test.ps1 -File test/native_test.exs` | 4 passed / exit 0，`mix test` 收到的路径是**副本内**的 `...\relocate\Elixir\test\native_test.exs`，证明 `-File` 相对脚本解析 |
 | `<copy>\> .\Elixir\check_env.ps1 -NoSave`（相对调用） | script 行显示副本路径 / exit 0 |
-| `C:\> <copy>\Elixir\test.ps1`（全量） | **47 passed / 5 skipped / exit 0** ← 见下 |
-| 同上 + `LINGOFUSE_PY_ROOT=X:\lingofuse\py` | 被跳过的 4 个 Python 用例重新运行并 **4 passed** |
+| `> <copy>\Elixir\test.ps1`（全量） | **47 passed / 5 skipped / exit 0** ← 见下 |
+| 同上 + `LINGOFUSE_PY_ROOT=<lingofuse-root>\py` | 被跳过的 4 个 Python 用例重新运行并 **4 passed** |
 | 原目录全量回归 | **52 passed / 0 skipped / 70.5s / exit 0** |
 
 **暴雷点：Python 对端的模块搜索是硬编码兄弟目录。**
@@ -389,7 +389,7 @@ Python 客户端那例断言失败 —— 一次跑出 **47/48 passed, 4 invalid
 skipped 且 exit 0**（要在副本里跑全，就带上兄弟 `py/` 或设 `LINGOFUSE_PY_ROOT`）。
 
 搬迁实验用的 `temp/relocate/` 与所有中间物已清空（文件 0 个）；它留下的**空目录
-骨架删不掉**，因为 X: 是 SMB 卷、`rmdir` 返回 0 但目录仍在（`Remove-Item` 同样
+骨架删不掉**，因为 `<core-lib>` 是 SMB 卷、`rmdir` 返回 0 但目录仍在（`Remove-Item` 同样
 如此，只有改名可行）。这是 §6.4 那条已知限制的又一处体现，不是脚本问题。
 `check_env.ps1` 第 11 段统计的是**文件**数，所以报告中 `temp/ : 0 file(s)` 是准的。
 
@@ -398,7 +398,7 @@ skipped 且 exit 0**（要在副本里跑全，就带上兄弟 `py/` 或设 `LIN
 推荐用脚本（自动清锁、按需建 NIF、解释退出码）：
 
 ```powershell
-cd X:\lingofuse\Elixir
+cd <lingofuse-root>\Elixir
 .\check_env.ps1            # 先体检：缺工具链/缺产物/残留锁一次性看清
 .\clean.ps1 -DryRun        # 先看会删什么
 .\build.ps1                # mix compile + NIF + 校验产物
@@ -409,9 +409,9 @@ cd X:\lingofuse\Elixir
 等价的原始命令：
 
 ```bash
-set PATH=C:\tools\elixir\bin;%PATH%
-cd X:\lingofuse\Elixir
-rmdir /s /q D:\Temp\1\mix_lock_user0      & rem 上次崩溃残留的 mix 锁
+set PATH=<tools>\elixir\bin;%PATH%
+cd <lingofuse-root>\Elixir
+rmdir /s /q <temp>\1\mix_lock_user0      & rem 上次崩溃残留的 mix 锁
 mix lingofuse.build_nif --force
 mix test
 ```

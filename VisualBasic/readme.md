@@ -114,7 +114,7 @@ Two behaviours come from the base library rather than from the binding, and the
 scripts handle both:
 
 * **Stale queues.** Every service leaves queue files in
-  `C:\ProgramData\boost_interprocess` (about 320 MB each) after the process
+  `<ProgramData>\boost_interprocess` (about 320 MB each) after the process
   exits, and a run that starts on top of them loses a session or two to
   time-outs. `test.ps1` therefore purges the scratch before the unit suite, and
   `build.ps1` retries a project once when MSBuild reports `MSB3021/MSB3027`
@@ -381,7 +381,7 @@ runtime can use it" are checked separately.
 ---
 ## 11.1 Environment gotcha: this share ignores directory deletion
 
-The repository lives on `\\hpc888\CoreLibrary` (X:). That share answers a
+The repository lives on `\\fileserver\CoreLibrary` (X:). That share answers a
 directory delete with success and then keeps the directory. Verified on a
 fresh three-level tree with `Directory.Delete`, `rd /s /q` and `robocopy /MOVE`:
 the files disappear, the directories stay, and a later `Test-Path` proves they
@@ -485,7 +485,7 @@ Notes:
 
 ## 13. 中文摘要
 
-这是 LingoFuse 的 Visual Basic（.NET）第一方绑定，位于 `X:\lingofuse\VisualBasic`，
+这是 LingoFuse 的 Visual Basic（.NET）第一方绑定，位于 `<lingofuse-root>\VisualBasic`，
 直接封装同一套 59 个 C ABI 导出符号，与 C++ / Pascal / Python / C# 等绑定共用
 完全一致的二进制线格式（小端整数、UTF-8 + 单个 NUL 的字符串、无长度前缀）。
 

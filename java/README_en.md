@@ -252,13 +252,13 @@ system loader can find it.
 **Recommended (the simplest)**: copy the native libraries into the project root `java/`:
 
 ```powershell
-Copy-Item "D:\CoreLibrary\LingoFuse\Binary\*.dll" .
+Copy-Item "<core-lib>\LingoFuse\Binary\*.dll" .
 ```
 
 **Or** add `Binary/` to `PATH`:
 
 ```powershell
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 ```
 
 **Linux / macOS**:
@@ -370,7 +370,7 @@ public final class CalculatorClient {
 ## 3.3 Compiling and running
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\java
+cd <core-lib>\LingoFuse\java
 .\build.ps1
 java --enable-native-access=ALL-UNNAMED `
      -cp target\classes CalculatorServer

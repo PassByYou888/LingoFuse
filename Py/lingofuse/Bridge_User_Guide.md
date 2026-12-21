@@ -1063,9 +1063,9 @@ WantedBy=multi-user.target
 ### Windows (Service via NSSM)
 
 ```bat
-nssm install LingoFuseBridge "C:\LingoFuse\bridge.exe" ^
+nssm install LingoFuseBridge "<workspace>\bridge.exe" ^
     "--endpoint" "ipc:compute_grid" ^
-    "--log-file" "C:\LingoFuse\logs\bridge.log"
+    "--log-file" "<workspace>\logs\bridge.log"
 nssm start LingoFuseBridge
 ```
 
@@ -1753,7 +1753,7 @@ After the fix:
 
 ### 14.2.1 Reading error messages all the way to the parentheses
 
-The original `ImportError: cannot import name 'LF_UID_Call' from 'lingofuse._lf_native' (D:\LingoFuse-csharpAgent\src\lingofuse\_lf_native.py)` pointed at a **different** package directory. Reading the path in the parentheses is what finally revealed the PYTHONPATH issue that was causing the L3 `setUpClass` failures.
+The original `ImportError: cannot import name 'LF_UID_Call' from 'lingofuse._lf_native' (<lingofuse-root>\src\lingofuse\_lf_native.py)` pointed at a **different** package directory. Reading the path in the parentheses is what finally revealed the PYTHONPATH issue that was causing the L3 `setUpClass` failures.
 
 **Lesson**: when an import error names a file, the file path is the truth. A wrong path means a wrong package is being imported.
 
@@ -2295,7 +2295,7 @@ LINGOFUSE_FORWARD_ONLY=1 LINGOFUSE_ENDPOINT=ipc:compute_grid ./bridge
 bridge.exe --endpoint ipc:compute_grid --no-precheck --debug
 
 :: 2. Production deployment (full mode)
-bridge.exe --endpoint ipc:compute_grid --host 127.0.0.1 --log-file C:\LingoFuse\logs\bridge.log
+bridge.exe --endpoint ipc:compute_grid --host 127.0.0.1 --log-file <workspace>\logs\bridge.log
 
 :: 3. Forward-only mode via environment variable
 set LINGOFUSE_FORWARD_ONLY=1
@@ -2310,7 +2310,7 @@ bridge.exe
 .\bridge.exe --endpoint ipc:compute_grid --no-precheck --debug
 
 # 2. Production deployment (full mode)
-.\bridge.exe --endpoint ipc:compute_grid --host 127.0.0.1 --log-file C:\LingoFuse\logs\bridge.log
+.\bridge.exe --endpoint ipc:compute_grid --host 127.0.0.1 --log-file <workspace>\logs\bridge.log
 
 # 3. Forward-only mode via environment variable
 $env:LINGOFUSE_FORWARD_ONLY = "1"

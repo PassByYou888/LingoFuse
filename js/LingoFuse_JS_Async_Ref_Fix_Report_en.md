@@ -421,7 +421,7 @@ The current `AsyncBridge` solves the `unref` problem with an "on-demand timer" s
 
 ## 9. References
 
-- **Fixed file**: `D:\CoreLibrary\LingoFuse\js\async-support.js`
+- **Fixed file**: `<core-lib>\LingoFuse\js\async-support.js`
 - **Related report**: `LingoFuse_JS_Async_Fix_Report.md` (v1.0, 2026-10-24)
 - **Related Pascal contracts**: `LingoFuse_Pascal_Complete_Guide.md` §4.7 (handle ownership), §14 (thread model)
 - **Related base-library pitfalls**: `LF-ASYNC-001`, `LF-ASYNC-002`, `LF-ASYNC-003`

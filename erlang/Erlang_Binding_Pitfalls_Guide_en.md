@@ -192,8 +192,8 @@ if (is_call) {
 **Evidence (from this run's logs)**:
 ```
 [build] output file size:
-         d:/.../priv/lingofuse_nif.dll       83005 bytes
-[build] copied to     : d:/.../_build/test/lib/lingofuse/priv/lingofuse_nif.dll
+         <workspace>/priv/lingofuse_nif.dll       83005 bytes
+[build] copied to     : <workspace>/_build/test/lib/lingofuse/priv/lingofuse_nif.dll
 [build] OK
 
 PS> ls .\priv\

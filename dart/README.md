@@ -203,13 +203,13 @@ https://storage.flutter-io.cn/dart-archive/channels/stable/release/3.6.2/sdk/dar
 
 **安装步骤**：
 
-1. 解压到 `D:\dart-sdk`（路径不要有中文和空格）
-2. 将 `D:\dart-sdk\bin` 加入系统 PATH：
+1. 解压到 `<dart-sdk>`（路径不要有中文和空格）
+2. 将 `<dart-sdk>\bin` 加入系统 PATH：
    ```powershell
    # 管理员 PowerShell
    $p = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-   if ($p -notlike '*D:\dart-sdk\bin*') {
-       [Environment]::SetEnvironmentVariable('Path', "$p;D:\dart-sdk\bin", 'Machine')
+   if ($p -notlike '*<dart-sdk>\bin*') {
+       [Environment]::SetEnvironmentVariable('Path', "$p;<dart-sdk>\bin", 'Machine')
    }
    ```
 3. **关闭并重开 PowerShell**，运行：
@@ -253,7 +253,7 @@ https://github.com/llvm/llvm-project/releases
 
 1. 运行安装程序
 2. **务必勾选** `Add LLVM to the system PATH for all users`
-3. 建议安装到 `C:\LLVM`
+3. 建议安装到 `<LLVM>`
 4. 重开 PowerShell，运行：
    ```powershell
    clang --version
@@ -279,7 +279,7 @@ https://cmake.org/download/
 **运行**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ```
 
@@ -294,7 +294,7 @@ powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ==================================================================
   1. Dart SDK
 ==================================================================
-  [OK]   dart command available: D:\dart-sdk\bin\dart.exe
+  [OK]   dart command available: <dart-sdk>\bin\dart.exe
          Dart SDK version: 3.6.2 (stable) ...
 ==================================================================
   2. VSCode
@@ -310,8 +310,8 @@ powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ==================================================================
   4. LLVM / clang
 ==================================================================
-  [OK]   clang command available: C:\LLVM\bin\clang.exe
-  [OK]   found libclang.dll: C:\LLVM\bin\libclang.dll
+  [OK]   clang command available: <LLVM>\bin\clang.exe
+  [OK]   found libclang.dll: <LLVM>\bin\libclang.dll
 ==================================================================
   5. CMake
 ==================================================================
@@ -323,16 +323,16 @@ powershell -ExecutionPolicy Bypass -File .\check-env.ps1
 ==================================================================
   7. LingoFuse native library (.dll)
 ==================================================================
-  [OK]   found LingoFuse64.dll : D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll
+  [OK]   found LingoFuse64.dll : <core-lib>\LingoFuse\Binary\LingoFuse64.dll
   [OK]   found dependency z_ipc_64.dll : ...
   [OK]   found dependency mimalloc64.dll : ...
 ==================================================================
   8. PATH key entries
 ==================================================================
-  [OK]   dart -> D:\dart-sdk\bin
-  [OK]   llvm -> C:\LLVM\bin
-  [OK]   cmake -> C:\Program Files\CMake\bin
-  [OK]   LingoFuse -> D:\CoreLibrary\LingoFuse\Binary
+  [OK]   dart -> <dart-sdk>\bin
+  [OK]   llvm -> <LLVM>\bin
+  [OK]   cmake -> <ProgramFiles>\CMake\bin
+  [OK]   LingoFuse -> <core-lib>\LingoFuse\Binary
 ==================================================================
 Summary
 ==================================================================
@@ -346,19 +346,19 @@ Summary
 - **VS2022 C++ 工作负载缺失** → 按上文步骤 3 通过 Installer 添加
 - **LLVM/libclang 缺失** → 按上文步骤 4 安装
 - **CMake 缺失** → 按上文步骤 5 安装
-- **LingoFuse64.dll 未找到** → 确认 `D:\CoreLibrary\LingoFuse\Binary\` 存在且包含三个 DLL
+- **LingoFuse64.dll 未找到** → 确认 `<core-lib>\LingoFuse\Binary\` 存在且包含三个 DLL
 
-**同时确认 `D:\CoreLibrary\LingoFuse\Binary` 已在 PATH 中**：
+**同时确认 `<core-lib>\LingoFuse\Binary` 已在 PATH 中**：
 
 ```powershell
 $env:PATH -split ';' | Select-String 'LingoFuse'
 ```
 
-应输出 `D:\CoreLibrary\LingoFuse\Binary`。如果没输出，以管理员身份运行：
+应输出 `<core-lib>\LingoFuse\Binary`。如果没输出，以管理员身份运行：
 
 ```powershell
 $p = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-[Environment]::SetEnvironmentVariable('Path', "$p;D:\CoreLibrary\LingoFuse\Binary", 'Machine')
+[Environment]::SetEnvironmentVariable('Path', "$p;<core-lib>\LingoFuse\Binary", 'Machine')
 ```
 
 然后**关闭并重开 PowerShell**。
@@ -370,7 +370,7 @@ $p = [Environment]::GetEnvironmentVariable('Path', 'Machine')
 ### 1. 拉取依赖
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 dart pub get
 ```
 
@@ -387,9 +387,9 @@ dart run ffigen
 **预期输出**：
 
 ```
-[INFO]   : Running in Directory: 'D:\CoreLibrary\LingoFuse\dart'
-[INFO]   : Input Headers: [file:///D:/CoreLibrary/LingoFuse/dart/headers/LingoFuse.h]
-[INFO]   : Finished, Bindings generated in D:\CoreLibrary\LingoFuse\dart\lib\src\bindings_generated.dart
+[INFO]   : Running in Directory: '<core-lib>\LingoFuse\dart'
+[INFO]   : Input Headers: [file:///<core-lib>/LingoFuse/dart/headers/LingoFuse.h]
+[INFO]   : Finished, Bindings generated in <core-lib>\LingoFuse\dart\lib\src\bindings_generated.dart
 ```
 
 **如果报错 `Couldn't find dynamic library in default locations`**：
@@ -400,8 +400,8 @@ dart run ffigen
 ffigen:
   # ...
   llvm-path:
-    - 'C:\LLVM'
-    - 'C:\LLVM\bin'
+    - '<LLVM>'
+    - '<LLVM>\bin'
 ```
 
 ---
@@ -444,15 +444,15 @@ sequenceDiagram
 
 **这是编译前最关键的一步。**
 
-Dart SDK 的头文件位于 `D:\dart-sdk\include\`，包括：
+Dart SDK 的头文件位于 `<dart-sdk>\include\`，包括：
 
-- `D:\dart-sdk\include/dart_api.h`
-- `D:\dart-sdk\include/dart_api_dl.h`
-- `D:\dart-sdk\include/dart_native_api.h`
-- `D:\dart-sdk\include/dart_tools_api.h`
-- `D:\dart-sdk\include/dart_version.h`
-- `D:\dart-sdk\include/internal\`
-- `D:\dart-sdk\include/internal\/dart_api_dl_impl.h`
+- `<dart-sdk>\include\dart_api.h`
+- `<dart-sdk>\include\dart_api_dl.h`
+- `<dart-sdk>\include\dart_native_api.h`
+- `<dart-sdk>\include\dart_tools_api.h`
+- `<dart-sdk>\include\dart_version.h`
+- `<dart-sdk>\include\internal\`
+- `<dart-sdk>\include\internal\dart_api_dl_impl.h`
 
 **其中 `dart_api_dl.c` 不在 SDK include 目录里**，需要从 Dart SDK 的 GitHub 源码仓库下载：
 
@@ -464,19 +464,19 @@ https://raw.githubusercontent.com/dart-lang/sdk/main/runtime/include/dart_api_dl
 
 ```powershell
 # 1. 创建 bridge 目录（如果还没有）
-New-Item -ItemType Directory -Force -Path D:\CoreLibrary\LingoFuse\dart\bridge | Out-Null
-New-Item -ItemType Directory -Force -Path D:\CoreLibrary\LingoFuse\dart\bridge\internal | Out-Null
+New-Item -ItemType Directory -Force -Path <core-lib>\LingoFuse\dart\bridge | Out-Null
+New-Item -ItemType Directory -Force -Path <core-lib>\LingoFuse\dart\bridge\internal | Out-Null
 
 # 2. 拷贝全部头文件（包括子目录 internal/）
-Copy-Item D:\dart-sdk\include\*.h    D:\CoreLibrary\LingoFuse\dart\bridge\ -Force
-Copy-Item D:\dart-sdk\include\internal\*.h D:\CoreLibrary\LingoFuse\dart\bridge\internal\ -Force
+Copy-Item <dart-sdk>\include\*.h    <core-lib>\LingoFuse\dart\bridge\ -Force
+Copy-Item <dart-sdk>\include\internal\*.h <core-lib>\LingoFuse\dart\bridge\internal\ -Force
 
 # 3. 下载 dart_api_dl.c 到 bridge\ 目录
 #    （用浏览器打开下面的链接，右键"另存为"到 bridge\ 目录）
 #    https://raw.githubusercontent.com/dart-lang/sdk/main/runtime/include/dart_api_dl.c
 
 # 4. 验证文件齐全
-Get-ChildItem D:\CoreLibrary\LingoFuse\dart\bridge\ -Recurse -File | Format-Table Name, Length
+Get-ChildItem <core-lib>\LingoFuse\dart\bridge\ -Recurse -File | Format-Table Name, Length
 ```
 
 **`bridge\` 目录最终应包含**（与 `lf_dart_bridge.*` 和 `build.ps1` 同级）：
@@ -486,12 +486,12 @@ Get-ChildItem D:\CoreLibrary\LingoFuse\dart\bridge\ -Recurse -File | Format-Tabl
 | `lf_dart_bridge.h` | 本仓库 |
 | `lf_dart_bridge.c` | 本仓库 |
 | `build.ps1` | 本仓库 |
-| `dart_api.h` | 从 `D:\dart-sdk\include\` 拷贝 |
-| `dart_api_dl.h` | 从 `D:\dart-sdk\include\` 拷贝 |
-| `dart_native_api.h` | 从 `D:\dart-sdk\include\` 拷贝 |
-| `dart_tools_api.h` | 从 `D:\dart-sdk\include\` 拷贝 |
-| `dart_version.h` | 从 `D:\dart-sdk\include\` 拷贝 |
-| `internal\dart_api_dl_impl.h` | 从 `D:\dart-sdk\include\internal\` 拷贝 |
+| `dart_api.h` | 从 `<dart-sdk>\include\` 拷贝 |
+| `dart_api_dl.h` | 从 `<dart-sdk>\include\` 拷贝 |
+| `dart_native_api.h` | 从 `<dart-sdk>\include\` 拷贝 |
+| `dart_tools_api.h` | 从 `<dart-sdk>\include\` 拷贝 |
+| `dart_version.h` | 从 `<dart-sdk>\include\` 拷贝 |
+| `internal\dart_api_dl_impl.h` | 从 `<dart-sdk>\include\internal\` 拷贝 |
 | `dart_api_dl.c` | 从 Dart SDK GitHub 下载 |
 
 **为什么要全部拷贝**：
@@ -507,7 +507,7 @@ Get-ChildItem D:\CoreLibrary\LingoFuse\dart\bridge\ -Recurse -File | Format-Tabl
 在运行编译脚本之前，先确认必需的源文件都在：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart\bridge
+cd <core-lib>\LingoFuse\dart\bridge
 
 foreach ($f in @(
     'lf_dart_bridge.h',
@@ -536,7 +536,7 @@ foreach ($f in @(
 **这是编译的核心命令**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart\bridge
+cd <core-lib>\LingoFuse\dart\bridge
 .\build.ps1
 ```
 
@@ -583,27 +583,27 @@ dart_api_dl.c               源文件
   [OK]   all 10 required files present
 
   Step 2: locating vcvars64.bat
-  [OK]   found: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat
+  [OK]   found: <ProgramFiles>\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat
 
   Step 3: cleaning previous build
          clean skipped (pass -Clean to force a full rebuild)
 
   Step 4: compiling lf_dart_bridge.dll
-  [OK]   built: D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll (~19000 bytes)
+  [OK]   built: <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll (~19000 bytes)
 
   Step 5: verifying exported symbols (dumpbin)
   [OK]   exported 103 lf_bridge_* symbols (minimum: 80)
   [OK]   all 21 critical exports present
 
   Step 6: copying to dart/ parent directory
-  [OK]   copied to: D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
+  [OK]   copied to: <core-lib>\LingoFuse\dart\lf_dart_bridge.dll
 
 ==================================================================
   Build complete
 ==================================================================
 
-  [OK]   DLL  : D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll
-  [OK]   copy : D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
+  [OK]   DLL  : <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll
+  [OK]   copy : <core-lib>\LingoFuse\dart\lf_dart_bridge.dll
 ```
 
 **常见编译错误**：
@@ -621,14 +621,14 @@ dart_api_dl.c               源文件
 `build.ps1` 会自动完成这一步。如果手动编译，需复制：
 
 ```powershell
-Copy-Item D:\CoreLibrary\LingoFuse\dart\bridge\lf_dart_bridge.dll `
-          D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll -Force
+Copy-Item <core-lib>\LingoFuse\dart\bridge\lf_dart_bridge.dll `
+          <core-lib>\LingoFuse\dart\lf_dart_bridge.dll -Force
 ```
 
 **验证 DLL 存在**：
 
 ```powershell
-Get-ChildItem D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll |
+Get-ChildItem <core-lib>\LingoFuse\dart\lf_dart_bridge.dll |
     Format-Table Name, Length, LastWriteTime
 ```
 
@@ -660,7 +660,7 @@ Get-ChildItem D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll |
 
 | 步骤 | 命令 |
 |---|---|
-| 1 | 从 `D:\dart-sdk\include\` 拷贝所有 `.h` 到 `bridge\`，包括 `internal\` 子目录 |
+| 1 | 从 `<dart-sdk>\include\` 拷贝所有 `.h` 到 `bridge\`，包括 `internal\` 子目录 |
 | 2 | 从 Dart SDK GitHub 下载 `dart_api_dl.c` 到 `bridge\` |
 | 3 | `cd bridge; .\build.ps1` |
 | 4 | `build.ps1` 自动复制到 `dart\` |
@@ -747,7 +747,7 @@ static String _selectFileName() {
 ### 运行全部测试
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 dart test
 ```
 
@@ -1624,8 +1624,8 @@ try {
 ```yaml
 ffigen:
   llvm-path:
-    - 'C:\LLVM'
-    - 'C:\LLVM\bin'
+    - '<LLVM>'
+    - '<LLVM>\bin'
 ```
 
 ### `LF_CreateData returned null`

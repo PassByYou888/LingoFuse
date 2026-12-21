@@ -132,7 +132,7 @@ cd LingoFuse\zig
 
 ```powershell
 # Windows PowerShell（仅当前会话有效）
-$env:PATH = "D:\CoreLibrary\LingoFuse\Binary;$env:PATH"
+$env:PATH = "<core-lib>\LingoFuse\Binary;$env:PATH"
 ```
 
 ### 2.4 安装 Zig
@@ -142,7 +142,7 @@ $env:PATH = "D:\CoreLibrary\LingoFuse\Binary;$env:PATH"
 ### 2.5 一键验证
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\zig
+cd <core-lib>\LingoFuse\zig
 .\build.ps1        # 编译所有产物
 .\test.ps1         # 运行所有测试套件
 ```
@@ -183,11 +183,11 @@ cd D:\CoreLibrary\LingoFuse\zig
 ### 3.2 Zig 安装
 
 ```powershell
-# 下载后解压到任意目录，例如 D:\zig-x86_64-windows-0.17.0\
+# 下载后解压到任意目录，例如 <zig>\
 # 然后加入 PATH
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    "D:\zig-x86_64-windows-0.17.0;" + [Environment]::GetEnvironmentVariable("PATH", "User"),
+    "<zig>;" + [Environment]::GetEnvironmentVariable("PATH", "User"),
     "User"
 )
 
@@ -209,7 +209,7 @@ Zig 内置 `zig cc` / `zig c++`，无需单独安装 C++ 编译器。`build.zig`
 | 项 | 值 |
 |----|-----|
 | 操作系统 | Windows 10 x64 |
-| Zig | 0.17.0（`D:\zig-x86_64-windows-0.17.0\zig.exe`） |
+| Zig | 0.17.0（`<zig>\zig.exe`） |
 | PowerShell | 5.1 |
 | Native 库 | `LingoFuse64.dll`（v3.10）+ `z_ipc_64.dll` |
 | nlohmann/json | 3.12.0 |
@@ -476,7 +476,7 @@ Cross Demo 是**跨进程、跨语言**的端到端验证。它对齐 C++ / C# /
 **第一步：编译**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\zig
+cd <core-lib>\LingoFuse\zig
 .\build.ps1
 # 或
 zig build cross-service cross-node cross-call
@@ -493,7 +493,7 @@ cross_call.exe
 **第二步：三个终端，按顺序**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\zig\zig-out\bin
+cd <core-lib>\LingoFuse\zig\zig-out\bin
 ```
 
 **终端 1 — 协调器**：

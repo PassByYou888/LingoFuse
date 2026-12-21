@@ -68,7 +68,7 @@ p2p sync SKIP (timeout)
 **Log C (diag_full.ps1)**:
 
 ```
-D:\...\priv\lingofuse_nif.dll
+<workspace>\priv\lingofuse_nif.dll
     size = 0 bytes
     LOAD : FAIL  err=0
 ```
@@ -248,8 +248,8 @@ strip_trailing_nul(Bin) ->
 
 ```
 [build] output file size:
-         d:/.../priv/lingofuse_nif.dll       83005 bytes
-[build] copied to     : d:/.../_build/test/lib/lingofuse/priv/lingofuse_nif.dll
+         <workspace>/priv/lingofuse_nif.dll       83005 bytes
+[build] copied to     : <workspace>/_build/test/lib/lingofuse/priv/lingofuse_nif.dll
 [build] OK
 
 PS> ls .\priv\

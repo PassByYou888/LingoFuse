@@ -21,19 +21,19 @@ fpc -vt 2>&1 | find "fpc.cfg"
 或者，如果你已经知道 Lazarus 自带的 FPC 位置，直接查看：
 
 ```cmd
-dir /s /b C:\lazarus\fpc\*.cfg
+dir /s /b <Lazarus>\fpc\*.cfg
 ```
 
 以你的实际环境为例，执行结果如下：
 
 ```
-C:\lazarus>dir /s /b fpc.cfg
-C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.cfg   ← 旧版 FPC 的配置文件
-C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← 新版 FPC 的配置文件（将生成）
+<Lazarus>>dir /s /b fpc.cfg
+<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.cfg   ← 旧版 FPC 的配置文件
+<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← 新版 FPC 的配置文件（将生成）
 ```
 
 **关键发现**：在 Lazarus 的 FPC 目录结构中，`fpc.cfg` **直接放在 `bin\x86_64-win64\` 目录下**，与 `fpc.exe` 同级。  
-**结论**：你为新版 FPC 3.3.1 生成的 `fpc.cfg`，也应该放在同样的位置 —— `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg`。
+**结论**：你为新版 FPC 3.3.1 生成的 `fpc.cfg`，也应该放在同样的位置 —— `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg`。
 
 ---
 
@@ -53,19 +53,19 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← 新版 FPC 的配置文件�
 
 ## 📦 你的实际目录结构
 
-- `C:\lazarus/` — Lazarus 4.8 安装根目录
-- `C:\lazarus/fpc\`
-- `C:\lazarus/fpc\/3.2.2\` — Lazarus 自带的旧版 FPC（保留不动）
-- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\`
-- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.exe`
-- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.cfg` — 旧版配置文件（参考模板）
-- `C:\lazarus/fpc\/3.3.1\` — 你手动安装的新版 FPC
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\`
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.exe`
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpcmkcfg.exe`
-- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.cfg` — ⭐ 需要生成的配置文件（放这里！与 fpc.exe 同级）
-- `C:\lazarus/components\`
-- `C:\lazarus/...`
+- `<Lazarus>\` — Lazarus 4.8 安装根目录
+- `<Lazarus>\fpc\`
+- `<Lazarus>\fpc\3.2.2\` — Lazarus 自带的旧版 FPC（保留不动）
+- `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\`
+- `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`
+- `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.cfg` — 旧版配置文件（参考模板）
+- `<Lazarus>\fpc\3.3.1\` — 你手动安装的新版 FPC
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\`
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe`
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg.exe`
+- `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` — ⭐ 需要生成的配置文件（放这里！与 fpc.exe 同级）
+- `<Lazarus>\components\`
+- `<Lazarus>\...`
 
 ---
 
@@ -73,7 +73,7 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← 新版 FPC 的配置文件�
 
 打开命令提示符，执行：
 ```cmd
-C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iV
+<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iV
 ```
 应输出 `3.3.1`。如果提示找不到文件，检查路径中 `x86_64-win64` 是否与你实际目录匹配（32位为 `i386-win32`）。
 
@@ -83,9 +83,9 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iV
 
 ### 📌 关键：`basepath` 规则说明
 
-旧版 FPC 3.2.2 的 `fpc.cfg` 位于 `C:\lazarus\fpc\3.2.2\bin\x86_64-win64\`，其 `basepath`（FPC 根目录）是 `C:\lazarus\fpc\3.2.2`。
+旧版 FPC 3.2.2 的 `fpc.cfg` 位于 `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\`，其 `basepath`（FPC 根目录）是 `<Lazarus>\fpc\3.2.2`。
 
-新版 FPC 3.3.1 的 `fpc.cfg` 应位于 `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\`，其 `basepath` 应为 `C:\lazarus\fpc\3.3.1`。
+新版 FPC 3.3.1 的 `fpc.cfg` 应位于 `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\`，其 `basepath` 应为 `<Lazarus>\fpc\3.3.1`。
 
 **`fpcmkcfg` 命令格式**：
 ```cmd
@@ -94,12 +94,12 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iV
 
 **针对你的目录，执行**：
 ```cmd
-C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 -o C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg
+<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=<Lazarus>\fpc\3.3.1 -o <Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg
 ```
 
 ### ✅ 验证生成结果
 
-用记事本打开 `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg`，搜索 `-Fu`，应该看到类似：
+用记事本打开 `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg`，搜索 `-Fu`，应该看到类似：
 ```
 -FuC:\lazarus\fpc\3.3.1\lib\fpc\3.3.1\units\x86_64-win64\*
 ```
@@ -117,8 +117,8 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 
 
    | 选项 | 路径 |
    | :--- | :--- |
-   | **`Compiler path`** | `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe` |
-   | **`Compiler config file`** | `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` |
+   | **`Compiler path`** | `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe` |
+   | **`Compiler config file`** | `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.cfg` |
 
 5. 点击 **`OK`** 保存。
 
@@ -174,7 +174,7 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 
 
 | 环境 | 检查命令 | 期望输出 |
 | :--- | :--- | :--- |
-| **Windows** | `C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iW` | 版本日期与 Linux 一致 |
+| **Windows** | `<Lazarus>\fpc\3.3.1\bin\x86_64-win64\fpc.exe -iW` | 版本日期与 Linux 一致 |
 | **Linux** | `fpc -iW` | 版本日期与 Windows 一致 |
 
 **确保两端输出的日期和 Commit ID 完全一致！** 如果不一致，请从下方清单中重新下载匹配的包。
@@ -240,7 +240,7 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 
 | `fpc -iV` 显示旧版本 | PATH 环境变量指向旧版 | 在 Lazarus 的 `Tools` → `Options` 中强制指定 `fpc.exe` 完整路径 |
 | `Can't find unit system` | `fpc.cfg` 中 `-Fu` 路径错误 | 检查 `basepath` 是否正确指向根目录，重新生成 `fpc.cfg` |
 | Windows 和 Linux 的 PPU 不兼容 | 两端 FPC 版本日期不同 | 从上述清单中下载同一批次的包，确保 `fpc -iW` 输出一致 |
-| Rebuild 后 Lazarus 启动报错 | 旧 `.ppu` 缓存未清理 | 删除 `C:\Users\你的用户名\AppData\Local\lazarus\` 下的 `.ppu` 和 `.o` 文件，重新 Clean + Build |
+| Rebuild 后 Lazarus 启动报错 | 旧 `.ppu` 缓存未清理 | 删除 `<home>\AppData\Local\lazarus\` 下的 `.ppu` 和 `.o` 文件，重新 Clean + Build |
 
 ## 🔗 相关资源
 

@@ -37,7 +37,7 @@ bindings exactly.
 From the `go/` module root:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 go build -o cross-service.exe ./cross/cross-service
 go build -o cross-node.exe    ./cross/cross-node
 go build -o cross-call.exe    ./cross/cross-call
@@ -53,7 +53,7 @@ go run ./cross/cross-call
 
 ## Run (single language: all Go)
 
-Open three terminals in `D:\CoreLibrary\LingoFuse\go`:
+Open three terminals in `<core-lib>\LingoFuse\go`:
 
 **Terminal 1 — Service**
 
@@ -90,7 +90,7 @@ Binary\CrossService.exe
 **Terminal 2 — Go CrossNode**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 go run ./cross/cross-node
 ```
 
@@ -137,7 +137,7 @@ Both `ExitMainThread` and `Shutdown` are idempotent. The node's
 在 `go/` 目录下执行：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd `<core-lib>`\LingoFuse\go
 
 # 1. 编译三个程序，检查是否有类型/导入错误
 go build ./cross/...
@@ -159,7 +159,7 @@ go vet ./...
 **终端 1：Go 协调器**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd `<core-lib>`\LingoFuse\go
 go run ./cross/cross-service
 ```
 
@@ -168,13 +168,13 @@ go run ./cross/cross-service
 **终端 2：C++ 工作节点（或 Go、C#、Pascal、JS 任选）**
 
 ```
-D:\CoreLibrary\LingoFuse\Binary\CrossNode.exe
+`<core-lib>`\LingoFuse\Binary\CrossNode.exe
 ```
 
 **终端 3：Go 压测客户端**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd `<core-lib>`\LingoFuse\go
 go run ./cross/cross-call
 ```
 

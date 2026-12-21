@@ -177,7 +177,7 @@ ___
 
 - `kotlinc` 定位顺序：`-Kotlinc` 参数 → `KOTLIN_HOME` → `PATH`；`java`：`JAVA_HOME` → `PATH`。
 - 运行必须加 `--enable-native-access=ALL-UNNAMED`；`check_env.ps1` 会显式验证 JVM 是否接受该开关。
-- 产物全部落在 `S:\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖），收尾用 `clean.ps1` 清空并自校验。
+- 产物全部落在 `<demos>\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖），收尾用 `clean.ps1` 清空并自校验。
 - 无 Gradle / Maven / JUnit：测试是自建 harness，输出与其它语言一致的 JSONL。
 ## 9. Node.js
 

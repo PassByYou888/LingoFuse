@@ -277,7 +277,7 @@ ConcClient [options]
 ### 4.1 Windows: `run_conc_ci.ps1`
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\Binary
+cd <core-lib>\LingoFuse\Binary
 .\run_conc_ci.ps1
 ```
 

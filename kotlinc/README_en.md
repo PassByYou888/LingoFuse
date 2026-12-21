@@ -102,8 +102,8 @@ is `LF_CreateData` plus locking, not the FFI hop.
 - `kotlinc/src/test/kotlin/lingofuse/test/TestMain.kt` — runner (--suite / --jsonl / --filter / --list)
 - `kotlinc/src/test/kotlin/lingofuse/test/eleven suites` — 269 cases total
 
-Artifact root: `S:\lingofuse\kotlinc\temp` by default (override with `-TempRoot` or
-`LINGOFUSE_KOTLIN_TEMP`; it degrades to `kotlinc\temp` when `S:` is absent). It only ever
+Artifact root: `<demos>\lingofuse\kotlinc\temp` by default (override with `-TempRoot` or
+`LINGOFUSE_KOTLIN_TEMP`; it degrades to `kotlinc\temp` when `<demos>` is absent). It only ever
 contains `bin\`, `build\`, `test\`, `logs\`, and **must be empty when the work is done** —
 `clean.ps1` enforces and verifies that.
 
@@ -486,7 +486,7 @@ normal path, not an exceptional one.
 ## 15. Cross-language interop
 
 ```powershell
-X:\lingofuse\Binary\CrossService.exe                      # relay (official binary)
+<lingofuse-root>\Binary\CrossService.exe                      # relay (official binary)
 java -cp ... lingofuse.demo.cross.CrossNode --endpoint=ipc:cross --app=demo --idle-seconds=60
 java -cp ... lingofuse.demo.cross.CrossCall --endpoint=ipc:cross --seconds=10 --threads=32
 ```
@@ -643,7 +643,7 @@ and needs **no** `IPC_Serv_MaxMsgSize` change (see §18).
 8. **The `LF_Get_P2P_UID` pointer expires after ~5 s**; the binding copies immediately.
 9. **Async results may carry a trailing NUL**: `decodeTextFrame()` truncates at the first
    NUL for text; binary consumers should parse `bytesOrEmpty()` by contract.
-10. **`S:` is an SMB share (`\\hpc888\Demos`) where a directory cannot be deleted
+10. **`<demos>` is an SMB share (`\\fileserver\Demos`) where a directory cannot be deleted
     at all.** `Remove-Item -Recurse` fails with "directory is not empty" (it deletes the
     parent first); `[System.IO.Directory]::Delete`, `rd /s /q` and the UNC path all report
     success while the entry stays visible (ACL grants Everyone FullControl, so this is

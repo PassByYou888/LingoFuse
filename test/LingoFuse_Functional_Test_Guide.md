@@ -547,7 +547,7 @@ Python lf_io.write_json({"a": 1})  →  7B 22 61 22 3A 31 7D 00
 **Windows**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\Binary
+cd <core-lib>\LingoFuse\Binary
 ..\Test\run_test_ci.ps1
 ```
 

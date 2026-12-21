@@ -431,7 +431,7 @@ The four DLLs **must sit in the same directory**:
 **That directory must be on PATH**:
 
 ```powershell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
 ```
 
 **That is the entire mechanism**. The runtime binding searches for the native library only via PATH; there is no binding-specific environment variable.
@@ -439,7 +439,7 @@ $env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
 **Verify**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?"
 ```
 
@@ -459,7 +459,7 @@ Two diagnostics scripts with different purposes. See [`INSTALL_DEPENDENCIES_en.m
 **Run both**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File check_env.ps1
 ruby check_env.rb
 ```
@@ -485,7 +485,7 @@ See [`BUILD_AND_DEPLOY_en.md`](BUILD_AND_DEPLOY_en.md) for details.
 ### 6.1 The one-key build
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 ```
 
@@ -524,7 +524,7 @@ flowchart TD
 6. Artifact
 ========================================================================
   [OK]   Built: lingofuse_ext.so (98304 bytes)
-  [OK]   Installed: D:\...\lib\lingofuse_ext.so (98304 bytes)
+  [OK]   Installed: <workspace>\lib\lingofuse_ext.so (98304 bytes)
 
 ========================================================================
 7. Load test
@@ -536,7 +536,7 @@ flowchart TD
 ### 6.3 Cleaning
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File clean.ps1
 ```
 
@@ -587,7 +587,7 @@ There is no need to break up the relative structure of `lib/`, `lingofuse/` and 
 
 ```powershell
 # Windows PowerShell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
 ```
 
 ```bash
@@ -605,8 +605,8 @@ export DYLD_LIBRARY_PATH="/opt/lingofuse/lib:$DYLD_LIBRARY_PATH"
 #### Option A — require by absolute path (quick verification)
 
 ```ruby
-# C:\temp\my_app.rb
-lingofuse_lib = 'D:/CoreLibrary/LingoFuse/ruby/lib'
+# <temp>\my_app.rb
+lingofuse_lib = '<core-lib>/LingoFuse/ruby/lib'
 $LOAD_PATH.unshift(lingofuse_lib) unless $LOAD_PATH.include?(lingofuse_lib)
 
 require 'lingofuse'
@@ -618,13 +618,13 @@ puts LingoFuse.platform
 
 #### Option B — copy the whole `ruby/` directory into the project (recommended)
 
-- `C:\temp\my_app/my_app.rb`
-- `C:\temp\my_app/ruby\` — copy the whole ruby/ directory here
-- `C:\temp\my_app/ruby\/lib\`
-- `C:\temp\my_app/ruby\/lib\/lingofuse.rb`
-- `C:\temp\my_app/ruby\/lib\/lingofuse_ext.so` — the C extension (already included)
-- `C:\temp\my_app/ruby\/lib\/lingofuse\`
-- `C:\temp\my_app/ruby\/...`
+- `<temp>\my_app\my_app.rb`
+- `<temp>\my_app\ruby\` — copy the whole ruby/ directory here
+- `<temp>\my_app\ruby\lib\`
+- `<temp>\my_app\ruby\lib\lingofuse.rb`
+- `<temp>\my_app\ruby\lib\lingofuse_ext.so` — the C extension (already included)
+- `<temp>\my_app\ruby\lib\lingofuse\`
+- `<temp>\my_app\ruby\...`
 
 **`my_app.rb`**:
 
@@ -639,8 +639,8 @@ puts "native bridge: #{LingoFuse::NativeBridge.available?}"
 #### Option C — a Windows directory junction
 
 ```powershell
-mkdir C:\temp\my_app\ruby -Force
-cmd /c mklink /J C:\temp\my_app\ruby\lib D:\CoreLibrary\LingoFuse\ruby\lib
+mkdir <temp>\my_app\ruby -Force
+cmd /c mklink /J <temp>\my_app\ruby\lib <core-lib>\LingoFuse\ruby\lib
 ```
 
 ### 7.5 Comparing the three options
@@ -698,8 +698,8 @@ app.dispose
 **Run it**:
 
 ```powershell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
-cd C:\temp\my_app
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
+cd <temp>\my_app
 ruby app.rb
 ```
 
@@ -800,7 +800,7 @@ flowchart TD
 ### 8.4 The expected output
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\run_test_ci.ps1
 ```
 
@@ -1381,7 +1381,7 @@ flowchart TD
 **Step one: recompile the C extension**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File clean.ps1
 powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 ```
@@ -1463,7 +1463,7 @@ Cross-language RPC **needs no transcoding layer at all**.
 
 ```powershell
 # ============ environment diagnostics ============
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 
 .\check_env.ps1                        # the build environment
 ruby check_env.rb                      # the runtime environment (including v2.0 subsystem probes)

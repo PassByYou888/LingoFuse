@@ -421,7 +421,7 @@ IPC_Buff_Handler-IO error:4
 
 ## 九、参考
 
-- **修复文件**：`D:\CoreLibrary\LingoFuse\js\async-support.js`
+- **修复文件**：`<core-lib>\LingoFuse\js\async-support.js`
 - **关联报告**：`LingoFuse_JS_Async_Fix_Report.md`（v1.0，2026-10-24）
 - **相关 Pascal 契约**：`LingoFuse_Pascal_Complete_Guide.md` §4.7（Handle 所有权）、§14（线程模型）
 - **相关基础库坑**：`LF-ASYNC-001`、`LF-ASYNC-002`、`LF-ASYNC-003`

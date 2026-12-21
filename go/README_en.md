@@ -153,7 +153,7 @@ go env -w GOPROXY=https://mirrors.tencent.com/go/,direct
 ### 3.3 Downloading the dependencies
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 go mod tidy
 ```
 
@@ -219,7 +219,7 @@ In the `go/` directory:
 ### 4.2 Building manually
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 
 # compile check only (no artifacts)
 go build ./...
@@ -292,7 +292,7 @@ It removes the `go\bin\` directory, the Go build cache and the Go test cache. It
 ### 5.2 Testing manually
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go
+cd <core-lib>\LingoFuse\go
 
 # all tests
 go test ./... -v
@@ -588,7 +588,7 @@ Run `.\build.ps1` first, then open three terminals:
 **Terminal 1 — the coordinator**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go\bin
+cd <core-lib>\LingoFuse\go\bin
 .\cross-service.exe
 ```
 
@@ -597,7 +597,7 @@ Wait for `[Service] IPC service 'ipc:cross' is running.`
 **Terminal 2 — the worker node**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go\bin
+cd <core-lib>\LingoFuse\go\bin
 .\cross-node.exe
 ```
 
@@ -606,7 +606,7 @@ Wait for `[Node] Online.`
 **Terminal 3 — the load-test client**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\go\bin
+cd <core-lib>\LingoFuse\go\bin
 .\cross-call.exe
 ```
 
@@ -1066,11 +1066,11 @@ Violating any one of them causes a crash, a deadlock or data corruption.
 
 ```
 lingofuse: failed to load the native library; tried:
-  - D:\myproj\myapp.exe (as dir) \ LingoFuse64.dll
+  - <workspace>\myapp.exe (as dir) \ LingoFuse64.dll
       error: The specified module could not be found.
-  - D:\myproj\native\LingoFuse64.dll
+  - <workspace>\native\LingoFuse64.dll
       error: The specified module could not be found.
-  - D:\myproj\LingoFuse64.dll
+  - <workspace>\LingoFuse64.dll
       error: %1 is not a valid Win32 application.
 system-loader fallback error: The specified module could not be found.
 ```

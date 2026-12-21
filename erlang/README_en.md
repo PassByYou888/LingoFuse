@@ -117,7 +117,7 @@ Its own dependencies must be on the same search path:
 Windows example:
 
 ```powershell
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 ```
 
 Linux example:
@@ -129,7 +129,7 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/lingofuse/lib"
 ### 2.4 Verifying the environment
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\erlang
+cd <core-lib>\LingoFuse\erlang
 .\build.ps1
 ```
 

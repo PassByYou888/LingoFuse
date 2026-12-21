@@ -117,7 +117,7 @@ LingoFuse 共享库必须在 BEAM 启动**之前**放到操作系统加载器搜
 Windows 示例：
 
 ```powershell
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 ```
 
 Linux 示例：
@@ -129,7 +129,7 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/lingofuse/lib"
 ### 2.4 验证环境
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\erlang
+cd <core-lib>\LingoFuse\erlang
 .\build.ps1
 ```
 

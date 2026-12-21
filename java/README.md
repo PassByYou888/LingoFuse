@@ -239,13 +239,13 @@ Java 绑定**不包含** `LingoFuse64.dll` 等原生共享库。该库需单独�
 **推荐（最简单）**：把原生库复制到项目根目录 `java/`：
 
 ```powershell
-Copy-Item "D:\CoreLibrary\LingoFuse\Binary\*.dll" .
+Copy-Item "<core-lib>\LingoFuse\Binary\*.dll" .
 ```
 
 **或者**把 `Binary/` 加入 `PATH`：
 
 ```powershell
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 ```
 
 **Linux / macOS**：
@@ -357,7 +357,7 @@ public final class CalculatorClient {
 ## 3.3 编译与运行
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\java
+cd <core-lib>\LingoFuse\java
 .\build.ps1
 java --enable-native-access=ALL-UNNAMED `
      -cp target\classes CalculatorServer

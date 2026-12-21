@@ -57,11 +57,11 @@ LingoFuse 是一个跨语言、跨进程的 RPC / IPC 地基：核心用 Delphi 
 | 项 | 要求 | 说明 |
 |---|---|---|
 | Nim | >= 2.0 | 绑定使用 ORC 内存模型与 `std/endians`；1.x 未验证 |
-| C 后端 | 可用的 mingw-w64 gcc | **注意**：FPC 自带的 `gcc 2.95`（`C:\lazarus\fpc\...\x86_64-win64`）没有 Windows SDK 头文件，不能用 |
+| C 后端 | 可用的 mingw-w64 gcc | **注意**：FPC 自带的 `gcc 2.95`（`<Lazarus>\fpc\...\x86_64-win64`）没有 Windows SDK 头文件，不能用 |
 | 运行时 | `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll` | 默认从 `<repo>/Binary` 取 |
 
 脚本不会写死任何绝对路径：`check_env.ps1` 会依次尝试 `-NimPath`、`$env:LF_NIM`、
-`$env:NIM_HOME`、PATH、`C:\nim-*\bin` 等位置；gcc 的每个候选都会**实际编译一个包含
+`$env:NIM_HOME`、PATH、`<nim>\bin` 等位置；gcc 的每个候选都会**实际编译一个包含
 `<windows.h>` 的小文件**来验证，而不是只看版本号。整个 `nim/` 目录可以整体拷到任何机器
 上直接使用。
 

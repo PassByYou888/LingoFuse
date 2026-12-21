@@ -176,7 +176,7 @@ ___
 
 - `kotlinc` resolution: `-Kotlinc` argument → `KOTLIN_HOME` → `PATH`; `java`: `JAVA_HOME` → `PATH`.
 - Runs must pass `--enable-native-access=ALL-UNNAMED`; `check_env.ps1` probes that the JVM accepts the flag.
-- All artefacts land in `S:\lingofuse\kotlinc\temp` (override with `-TempRoot` or `LINGOFUSE_KOTLIN_TEMP`); finish with `clean.ps1` to empty and verify it.
+- All artefacts land in `<demos>\lingofuse\kotlinc\temp` (override with `-TempRoot` or `LINGOFUSE_KOTLIN_TEMP`); finish with `clean.ps1` to empty and verify it.
 - No Gradle / Maven / JUnit: tests are a hand-rolled harness emitting the same JSONL as every other language.
 ## 9. Node.js
 
@@ -414,7 +414,7 @@ ___
 - [ ] Dart: `BridgeHost.start()` on the first line; `ABI_TARGET_APP` is `const`.
 - [ ] Node/TS: `AsyncBridge` timers not `unref`ed; `shutdownInstance` called.
 - [ ] Julia: `--threads=2`.
-- [ ] R: `future::plan("sequential")`; `LINGOFUSE_RUNTIME`.
+- [ ] `<repos>` `future::plan("sequential")`; `LINGOFUSE_RUNTIME`.
 - [ ] Elixir: NIF built with clang; the second `:already_started` from `prepare_done` is not a failure; poll with `Framework.api?/2`.
 - [ ] Nim: C backend is mingw-w64 gcc (not the gcc 2.95 shipped with FPC); `waitForApi` called.
 - [ ] Visual Basic: APIs registered before `PrepareClient`; `LfFramework.[Call]` keeps its brackets.

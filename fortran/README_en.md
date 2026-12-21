@@ -555,7 +555,7 @@ test_lf_tasks_f.exe ← test_lf_tasks_f.f90 + lf_fortran_tasks.o + lf_fortran_mo
 ### 5.2 Building from scratch (5 steps)
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\fortran
+cd <core-lib>\LingoFuse\fortran
 
 # step 1: diagnose the environment (optional but recommended)
 .\check_env.ps1

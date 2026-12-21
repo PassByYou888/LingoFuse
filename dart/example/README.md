@@ -86,14 +86,14 @@ dart --version
 
 > English version: [README_en.md](README_en.md)
 $env:PATH -split ';' | Select-String 'LingoFuse'
-# 应输出包含: D:\CoreLibrary\LingoFuse\Binary
+# 应输出包含: <core-lib>\LingoFuse\Binary
 
 > English version: [README_en.md](README_en.md)
 
 # 3. 桥接 DLL 已编译
 
 > English version: [README_en.md](README_en.md)
-Test-Path D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
+Test-Path <core-lib>\LingoFuse\dart\lf_dart_bridge.dll
 # 应输出: True
 
 > English version: [README_en.md](README_en.md)
@@ -109,7 +109,7 @@ Test-Path D:\CoreLibrary\LingoFuse\dart\lf_dart_bridge.dll
 所有示例的运行方式一致：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\dart
+cd <core-lib>\LingoFuse\dart
 dart run bin\<示例名>.dart
 ```
 

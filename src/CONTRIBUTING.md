@@ -417,8 +417,8 @@ ls pascal/zNetV2/source/Z.Core.pas
 **修复**：把 Lazarus 的安装目录（包含 `lazbuild.exe` 的目录）加入 `PATH`。通常是：
 
 ```
-C:\Lazarus\
-C:\lazarus\
+<Lazarus>\
+<Lazarus>\
 ```
 
 具体路径取决于你的 Lazarus 安装位置。

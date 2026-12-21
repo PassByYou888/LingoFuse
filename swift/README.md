@@ -196,17 +196,17 @@ Swift 绑定**不包含** LingoFuse 原生共享库。原生库由 Pascal 编译
 
 ```powershell
 # 方案一：加入 PATH（推荐，每次新开 PowerShell 都需执行）
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 
 # 方案二：拷贝到可执行文件目录
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll  D:\CoreLibrary\LingoFuse\swift\.build\debug\
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\z_ipc_64.dll    D:\CoreLibrary\LingoFuse\swift\.build\debug\
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc64.dll  D:\CoreLibrary\LingoFuse\swift\.build\debug\
+Copy-Item <core-lib>\LingoFuse\Binary\LingoFuse64.dll  <core-lib>\LingoFuse\swift\.build\debug\
+Copy-Item <core-lib>\LingoFuse\Binary\z_ipc_64.dll    <core-lib>\LingoFuse\swift\.build\debug\
+Copy-Item <core-lib>\LingoFuse\Binary\mimalloc64.dll  <core-lib>\LingoFuse\swift\.build\debug\
 
 # 方案三：永久加入系统 PATH
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    $env:PATH + ";D:\CoreLibrary\LingoFuse\Binary",
+    $env:PATH + ";<core-lib>\LingoFuse\Binary",
     "User"
 )
 ```
@@ -217,7 +217,7 @@ Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc64.dll  D:\CoreLibrary\LingoFu
 ### 3.3 获取源码与编译
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\swift
+cd <core-lib>\LingoFuse\swift
 swift build
 ```
 
@@ -253,13 +253,13 @@ VSCode 的 SourceKit-LSP 插件在 C/Swift 混合 target 环境下可能报大�
 1. 安装官方扩展 `swiftlang.swift-vscode`（旧扩展需卸载）。
 2. 打开设置，搜索 `swift.path`，填入 Swift 工具链的 `bin` 目录：
    ```
-   C:\Users\<用户名>\AppData\Local\Programs\Swift\Toolchains\6.4.0+Asserts\usr\bin
+   <home>\<用户名>\AppData\Local\Programs\Swift\Toolchains\6.4.0+Asserts\usr\bin
    ```
 3. 重启 VSCode。
 4. 如仍报错，在项目根目录创建 `.vscode/settings.json`：
    ```json
    {
-       "swift.path": "C:/Users/<用户名>/AppData/Local/Programs/Swift/Toolchains/6.4.0+Asserts/usr/bin"
+       "swift.path": "<home>/<用户名>/AppData/Local/Programs/Swift/Toolchains/6.4.0+Asserts/usr/bin"
    }
    ```
 
@@ -307,7 +307,7 @@ LingoFuse Swift 绑定的回调蹦床使用 **`@convention(c)` 闭包常量**，
 ### 4.2 运行测试
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\swift
+cd <core-lib>\LingoFuse\swift
 swift test
 ```
 
@@ -538,13 +538,13 @@ inv_seri  (uint8, uint16, uint32, uint64,
 三个终端：
 
 ```
-终端 1:  cd D:\CoreLibrary\LingoFuse\swift
+终端 1:  cd <core-lib>\LingoFuse\swift
          swift run CrossService
 
-终端 2:  cd D:\CoreLibrary\LingoFuse\swift
+终端 2:  cd <core-lib>\LingoFuse\swift
          swift run CrossNode                 # 等终端 1 打印 running 后
 
-终端 3:  cd D:\CoreLibrary\LingoFuse\swift
+终端 3:  cd <core-lib>\LingoFuse\swift
          swift run CrossCall                 # 等终端 2 打印 Online 后
 ```
 
@@ -567,9 +567,9 @@ inv_seri  (uint8, uint16, uint32, uint64,
 **方向 1：C++ 服务 + Swift 调用方**
 
 ```
-终端 1:  D:\CoreLibrary\LingoFuse\Binary\CrossService.exe
-终端 2:  D:\CoreLibrary\LingoFuse\Binary\CrossNode.exe
-终端 3:  cd D:\CoreLibrary\LingoFuse\swift
+终端 1:  <core-lib>\LingoFuse\Binary\CrossService.exe
+终端 2:  <core-lib>\LingoFuse\Binary\CrossNode.exe
+终端 3:  cd <core-lib>\LingoFuse\swift
          swift run CrossCall
 ```
 
@@ -578,11 +578,11 @@ inv_seri  (uint8, uint16, uint32, uint64,
 **方向 2：Swift 服务 + C++ 调用方**
 
 ```
-终端 1:  cd D:\CoreLibrary\LingoFuse\swift
+终端 1:  cd <core-lib>\LingoFuse\swift
          swift run CrossService
-终端 2:  cd D:\CoreLibrary\LingoFuse\swift
+终端 2:  cd <core-lib>\LingoFuse\swift
          swift run CrossNode
-终端 3:  D:\CoreLibrary\LingoFuse\Binary\CrossCall.exe
+终端 3:  <core-lib>\LingoFuse\Binary\CrossCall.exe
 ```
 
 **C++ `CrossCall` 调用 Swift `CrossNode`**。

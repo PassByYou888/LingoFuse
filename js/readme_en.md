@@ -157,7 +157,7 @@ All source files sit in the same directory; there is no `src/` subdirectory.
 In the `js/` directory:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\js
+cd <core-lib>\LingoFuse\js
 npm install
 ```
 
@@ -326,7 +326,7 @@ Any one of those is fine. If the library is already on the system loader path, n
 Windows: copy `LingoFuse64.dll` next to the executable, or add its directory to `PATH`:
 
 ```powershell
-$env:PATH += ";D:\CoreLibrary\LingoFuse\Binary"
+$env:PATH += ";<core-lib>\LingoFuse\Binary"
 ```
 
 Linux: copy `liblingofuse.so` into `/usr/local/lib` and run `sudo ldconfig`, or add its directory to
@@ -474,8 +474,8 @@ npm run test:all    # run both suites in sequence
 
 ## 6. Using this library in another application
 
-Suppose the library lives in `D:\CoreLibrary\LingoFuse\js\` and your application is at
-`C:\temp\test_lf.js`. This section covers four ways to reference it. **No file copying is needed**:
+Suppose the library lives in `<core-lib>\LingoFuse\js\` and your application is at
+`<temp>\test_lf.js`. This section covers four ways to reference it. **No file copying is needed**:
 copying means moving `node_modules/` too (including koffi's native binary, about 8 MB), re-copying
 on every library update, and a good chance of version drift. Any of the options below avoids those
 problems.
@@ -491,7 +491,7 @@ problems.
 
 **Recommendations**:
 - just validating something → A.
-- `C:\temp\` is a long-term project and you will not change the library often → B.
+- `<temp>\` is a long-term project and you will not change the library often → B.
 - you are debugging the library itself and want changes live immediately → C (macOS/Linux), D (Windows).
 
 ---
@@ -503,7 +503,7 @@ Write the full path directly in your script:
 ```javascript
 "use strict";
 
-const lf = require("D:/CoreLibrary/LingoFuse/js/index.js");
+const lf = require("<core-lib>/LingoFuse/js/index.js");
 
 lf.loadLibrary();
 console.log("library :", lf.libraryName());
@@ -512,7 +512,7 @@ console.log("runtime :", lf.platform().runtime);
 
 On Windows both forward slashes `/` and backslashes `\\` are accepted; forward slashes are
 recommended (no escaping). Node resolves all of the library's internal `require` calls relative to
-the directory holding `D:/CoreLibrary/LingoFuse/js/index.js`, including its lookup of
+the directory holding `<core-lib>/LingoFuse/js/index.js`, including its lookup of
 `node_modules/koffi`, so everything works.
 
 **Pros**: zero configuration; the hard-coded path is immediately obvious.
@@ -523,12 +523,12 @@ the directory holding `D:/CoreLibrary/LingoFuse/js/index.js`, including its look
 ### 6.2 Option B — npm install from a local path
 
 ```powershell
-cd C:\temp
+cd <temp>
 npm init -y                                    # if there is no package.json yet
-npm install D:\CoreLibrary\LingoFuse\js
+npm install <core-lib>\LingoFuse\js
 ```
 
-npm copies the whole `js\` directory into `C:\temp\node_modules\lingofuse-js\`. Then `test_lf.js` uses:
+npm copies the whole `js\` directory into `<temp>\node_modules\lingofuse-js\`. Then `test_lf.js` uses:
 
 ```javascript
 "use strict";
@@ -541,7 +541,7 @@ console.log("library :", lf.libraryName());
 
 **Pros**: follows the Node standard, so referencing by package name matches the way a registry
 install is used; `package.json` records the dependency version (shown as a `"file:../path"` entry).
-**Cons**: after a library update you must run `npm install D:\CoreLibrary\LingoFuse\js` again.
+**Cons**: after a library update you must run `npm install <core-lib>\LingoFuse\js` again.
 
 ---
 
@@ -552,20 +552,20 @@ Two setup steps.
 **Step 1** — register a global link in the package directory:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\js
+cd <core-lib>\LingoFuse\js
 npm link
 ```
 
 **Step 2** — link to it from your project:
 
 ```powershell
-cd C:\temp
+cd <temp>
 npm init -y
 npm link lingofuse-js
 ```
 
-`npm link` creates a symbolic link at `C:\temp\node_modules\lingofuse-js` pointing at
-`D:\CoreLibrary\LingoFuse\js\`. Then `test_lf.js` likewise uses:
+`npm link` creates a symbolic link at `<temp>\node_modules\lingofuse-js` pointing at
+`<core-lib>\LingoFuse\js\`. Then `test_lf.js` likewise uses:
 
 ```javascript
 const lf = require("lingofuse-js");
@@ -585,9 +585,9 @@ A Windows **junction** needs no administrator rights and is the more practical r
 **Step 1** — create the `node_modules` directory (if it does not exist) and the junction:
 
 ```powershell
-cd C:\temp
+cd <temp>
 mkdir node_modules -Force
-cmd /c mklink /J node_modules\lingofuse-js D:\CoreLibrary\LingoFuse\js
+cmd /c mklink /J node_modules\lingofuse-js <core-lib>\LingoFuse\js
 ```
 
 **Step 2** — reference it as usual:
@@ -602,17 +602,17 @@ console.log("library :", lf.libraryName());
 ```
 
 `node_modules/lingofuse-js` is essentially a transparent directory pointing at
-`D:\CoreLibrary\LingoFuse\js\`; reading its contents is the same as reading the original directory,
+`<core-lib>\LingoFuse\js\`; reading its contents is the same as reading the original directory,
 and so is writing.
 
 **Inspecting / deleting the junction**:
 
 ```powershell
 # inspect
-dir C:\temp\node_modules
+dir <temp>\node_modules
 
 # remove (deletes only the link itself, leaving the original directory alone)
-cmd /c rmdir C:\temp\node_modules\lingofuse-js
+cmd /c rmdir <temp>\node_modules\lingofuse-js
 ```
 
 **Pros**: no administrator rights needed; library changes take effect immediately; removing the
@@ -623,12 +623,12 @@ junction deletes only the link, which is safe.
 
 ### 6.5 A complete minimal example
 
-Using option A as the example, `C:\temp\test_lf.js`:
+Using option A as the example, `<temp>\test_lf.js`:
 
 ```javascript
 "use strict";
 
-const lf = require("D:/CoreLibrary/LingoFuse/js/index.js");
+const lf = require("<core-lib>/LingoFuse/js/index.js");
 
 // 1. load the runtime.
 lf.loadLibrary();
@@ -678,7 +678,7 @@ if (lf.framework.prepareDone() !== 1) {
 Run it:
 
 ```powershell
-cd C:\temp
+cd <temp>
 node test_lf.js
 ```
 
@@ -707,7 +707,7 @@ The rest of the code is unchanged.
 The following **always fails**:
 
 ```javascript
-const lf = require("D:/CoreLibrary/LingoFuse/js");   // ❌ error
+const lf = require("<core-lib>/LingoFuse/js");   // ❌ error
 ```
 
 Node only performs the "automatically look for index.js or package.json" directory resolution
@@ -716,7 +716,7 @@ not append `index.js` automatically.
 
 **The two correct approaches**:
 
-- in option A, write the full path: `require("D:/CoreLibrary/LingoFuse/js/index.js")`.
+- in option A, write the full path: `require("<core-lib>/LingoFuse/js/index.js")`.
 - in options B/C/D, use the package name: `require("lingofuse-js")` (that name is resolved through
   the `node_modules` directory).
 
@@ -1585,7 +1585,7 @@ deno run \
 
 The reason for each flag is in [PORTABILITY.md](PORTABILITY.md) §4.2.
 
-### 7.9 `require("D:\\...\\js")` reports `Cannot find module`
+### 7.9 `require("<workspace>\js")` reports `Cannot find module`
 
 See [§6.6](#66-a-require-path-cannot-point-at-a-directory). An absolute path must point at the
 `index.js` file, not at the `js` directory.

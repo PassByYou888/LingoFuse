@@ -102,7 +102,7 @@ Add the **full path** of this directory to the system `PATH` environment variabl
 
 1. Open **System Properties** → **Advanced** → **Environment Variables**
 2. Find `Path` under **System variables** or **User variables** and click **Edit**
-3. Click **New** and paste the full path of this directory (for example `D:\LingoFuse\Binary`)
+3. Click **New** and paste the full path of this directory (for example `<lingofuse-root>\Binary`)
 4. Click **OK** to save, then **restart the command-line window** for it to take effect
 
 Once configured, any LingoFuse program finds these DLLs automatically — **no need to copy them into every project directory**.

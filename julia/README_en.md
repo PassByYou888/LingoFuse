@@ -213,7 +213,7 @@ That way the whole `julia/` directory can be copied anywhere and the runtime is 
 # Windows (PowerShell) — permanent for the current user
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    "D:\CoreLibrary\LingoFuse\Binary;" + $env:PATH,
+    "<core-lib>\LingoFuse\Binary;" + $env:PATH,
     "User")
 ```
 
@@ -226,7 +226,7 @@ export LD_LIBRARY_PATH=/opt/lingofuse/Binary:$LD_LIBRARY_PATH
 
 ```powershell
 # Windows
-$env:LINGOFUSE_LIBRARY = "D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll"
+$env:LINGOFUSE_LIBRARY = "<core-lib>\LingoFuse\Binary\LingoFuse64.dll"
 ```
 
 ```bash
@@ -377,7 +377,7 @@ flowchart TD
 ### 5.1 The one-key build
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\julia
+cd <core-lib>\LingoFuse\julia
 .\build.ps1
 ```
 
@@ -868,7 +868,7 @@ Each type also has a `try_read_*` non-throwing version.
 ### 9.1 Running the full test suite
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\julia
+cd <core-lib>\LingoFuse\julia
 julia --threads=2 test\runtests.jl
 ```
 

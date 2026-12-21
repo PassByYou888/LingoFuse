@@ -110,7 +110,7 @@
 - `kotlinc/src/test/kotlin/lingofuse/test/LifecycleTest.kt` — 3 例（独占进程）
 - `kotlinc/src/test/kotlin/lingofuse/test/RemoteAsyncTest.kt` — 12 例（需要中转进程）
 
-**产物根目录**：`S:\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖；S: 不可用时自动退化为 `kotlinc\temp`）。里面只有四类东西：`bin\`（DLL 拷贝）、`build\`（class）、`test\`（JSONL 报告）、`logs\`（进程输出）。**任务结束时这个目录必须是空的**，`clean.ps1` 负责并自校验。
+**产物根目录**：`<demos>\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖；S: 不可用时自动退化为 `kotlinc\temp`）。里面只有四类东西：`bin\`（DLL 拷贝）、`build\`（class）、`test\`（JSONL 报告）、`logs\`（进程输出）。**任务结束时这个目录必须是空的**，`clean.ps1` 负责并自校验。
 
 ---
 
@@ -196,8 +196,8 @@ fun main() {
 
 ```powershell
 .\build.ps1
-$env:LINGOFUSE_LIBRARY = 'S:\lingofuse\kotlinc\temp\bin\LingoFuse64.dll'
-java -cp "S:\lingofuse\kotlinc\temp\build\classes;.<stdlib 路径>" `
+$env:LINGOFUSE_LIBRARY = '<demos>\lingofuse\kotlinc\temp\bin\LingoFuse64.dll'
+java -cp "<demos>\lingofuse\kotlinc\temp\build\classes;.<stdlib 路径>" `
      --enable-native-access=ALL-UNNAMED lingofuse.demo.EchoDemo
 ```
 
@@ -568,7 +568,7 @@ class LingoFuseTimeoutException(...)          // 只有显式选择"抛异常"�
 
 ```powershell
 # 中转（官方 CI 二进制即可，或用 Kotlin 版 CrossService）
-X:\lingofuse\Binary\CrossService.exe
+<lingofuse-root>\Binary\CrossService.exe
 
 # Kotlin 节点：注册 add / inv_seri / slow
 java -cp ... lingofuse.demo.cross.CrossNode --endpoint=ipc:cross --app=demo --idle-seconds=60
@@ -577,7 +577,7 @@ java -cp ... lingofuse.demo.cross.CrossNode --endpoint=ipc:cross --app=demo --id
 java -cp ... lingofuse.demo.cross.CrossCall --endpoint=ipc:cross --seconds=10 --threads=32
 ```
 
-**实测结果（本机 AIBASE1，Windows）**
+**实测结果（本机 TestHost-1，Windows）**
 
 | 方向 | 调用方 | 被调方 | 结果 | 吞吐 |
 | --- | --- | --- | --- | --- |
@@ -695,7 +695,7 @@ JSONL 报告格式（与其它语言一致，`temp\test\*.jsonl`）：
 
 9. **异步结果可能带尾部 NUL**：raw 帧的 result 有时以 `\0` 结尾，`decodeTextFrame()` 会截断到第一个 NUL；二进制消费方请用 `readAllBytes()` 后自行按契约解析。
 
-10. **`S:` 是 SMB 共享（`\\hpc888\Demos`），目录在这个共享上根本删不掉**
+10. **`<demos>` 是 SMB 共享（`\\fileserver\Demos`），目录在这个共享上根本删不掉**
    `Remove-Item -Recurse` 会因为"先删父再删子"报"目录不是空的"；`[System.IO.Directory]::Delete`、`rd /s /q`、UNC 路径三种方式都会**返回成功但目录依然存在**（ACL 里 Everyone 是 FullControl，所以是服务器侧行为，不是权限）。可用的只有**改名与搬移**。
    因此 `clean.ps1` 的验收口径是 **"不留任何文件"**：文件逐个删除并复核为 0，剩下的空目录外壳会列出并说明（实测：本次全量收尾删除 169 个文件，留 39 个空目录外壳）。`build/clean/test` 三个脚本都按此实现。
 

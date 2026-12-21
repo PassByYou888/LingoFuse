@@ -213,7 +213,7 @@ flowchart LR
 # Windows (PowerShell) — permanent for the current user
 [Environment]::SetEnvironmentVariable(
     "PATH",
-    "D:\CoreLibrary\LingoFuse\Binary;" + $env:PATH,
+    "<core-lib>\LingoFuse\Binary;" + $env:PATH,
     "User")
 ```
 
@@ -226,7 +226,7 @@ export LD_LIBRARY_PATH=/opt/lingofuse/Binary:$LD_LIBRARY_PATH
 
 ```powershell
 # Windows
-$env:LINGOFUSE_LIBRARY = "D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll"
+$env:LINGOFUSE_LIBRARY = "<core-lib>\LingoFuse\Binary\LingoFuse64.dll"
 ```
 
 ```bash
@@ -377,7 +377,7 @@ flowchart TD
 ### 5.1 一键构建
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\julia
+cd <core-lib>\LingoFuse\julia
 .\build.ps1
 ```
 
@@ -868,7 +868,7 @@ flowchart LR
 ### 9.1 运行全部测试
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\julia
+cd <core-lib>\LingoFuse\julia
 julia --threads=2 test\runtests.jl
 ```
 

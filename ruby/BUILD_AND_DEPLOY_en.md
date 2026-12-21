@@ -89,9 +89,9 @@ PowerShell : 7.6.6
 OS         : Windows Server 2022 Datacenter
 Arch       : AMD64
 Ruby       : ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x64-mingw-ucrt]
-Ruby bindir: C:/Ruby40-x64/bin
-Make       : C:\Ruby40-x64\msys64\usr\bin\make.exe (GNU Make 4.4.1)
-GCC        : D:\mingw64\bin\gcc.exe (16.1.0, MinGW-Builds project)
+Ruby bindir: <Ruby>/bin
+Make       : <Ruby>\msys64\usr\bin\make.exe (GNU Make 4.4.1)
+GCC        : <mingw64>\bin\gcc.exe (16.1.0, MinGW-Builds project)
 ```
 
 ### 2.3 Verifying the environment
@@ -99,7 +99,7 @@ GCC        : D:\mingw64\bin\gcc.exe (16.1.0, MinGW-Builds project)
 Run `check_env.ps1`:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 .\check_env.ps1
 ```
 
@@ -127,13 +127,13 @@ cd D:\CoreLibrary\LingoFuse\ruby
 **First choice**: the gcc bundled with Ruby DevKit
 
 ```
-C:\Ruby40-x64\msys64\mingw64\bin\gcc.exe
+<Ruby>\msys64\mingw64\bin\gcc.exe
 ```
 
 **Actually used in the current environment**: gcc from an external MinGW-Builds
 
 ```
-D:\mingw64\bin\gcc.exe
+<mingw64>\bin\gcc.exe
 ```
 
 Both are x86_64 with the seh exception model. **Either can compile `lingofuse_ext.so` successfully**, but with subtle differences:
@@ -168,35 +168,35 @@ That way compilation succeeds even with an external gcc.
 
 ### 3.1 Before compiling
 
-- `D:\CoreLibrary\LingoFuse\ruby/BUILD_AND_DEPLOY.md` — this document
-- `D:\CoreLibrary\LingoFuse\ruby/BUILD_EXTENSION.md` — the older build guide (Fiddle era)
-- `D:\CoreLibrary\LingoFuse\ruby/INSTALL_DEPENDENCIES.md` — dependency installation guide
-- `D:\CoreLibrary\LingoFuse\ruby/README.md` — main manual
-- `D:\CoreLibrary\LingoFuse\ruby/check_env.ps1` — build environment diagnostics
-- `D:\CoreLibrary\LingoFuse\ruby/check_env.rb` — runtime diagnostics
-- `D:\CoreLibrary\LingoFuse\ruby/setup_build_env.ps1` — one-command build script
-- `D:\CoreLibrary\LingoFuse\ruby/clean.ps1` — cleanup script
-- `D:\CoreLibrary\LingoFuse\ruby/run_tests.ps1 / run_test_ci.ps1` — test scripts
-- `D:\CoreLibrary\LingoFuse\ruby/ext`
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext`
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/extconf.rb` — mkmf configuration
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.c` — the upstream C loader (provided by a human)
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.h` — the upstream C ABI header (provided by a human)
-- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/lingofuse_ext.c` — the Ruby C API surface
-- `D:\CoreLibrary\LingoFuse\ruby/lib`
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse.rb`
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse`
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/binding.rb` — LF_* constant wrappers
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/native_bridge.rb` — the callback registration path
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/data_handle.rb` — RAII data handle
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/app_handle.rb` — RAII app handle
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/framework.rb` — the process-level facade
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/status.rb` — the status queue
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/network_events.rb` — network events
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/lf_io.rb` — unified I/O
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/errors.rb` — the exception hierarchy
-- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/callback_error_reporter.rb callback exception reporting`
-- `D:\CoreLibrary\LingoFuse\ruby/test` — 14 test files
+- `<core-lib>\LingoFuse\ruby\BUILD_AND_DEPLOY.md` — this document
+- `<core-lib>\LingoFuse\ruby\BUILD_EXTENSION.md` — the older build guide (Fiddle era)
+- `<core-lib>\LingoFuse\ruby\INSTALL_DEPENDENCIES.md` — dependency installation guide
+- `<core-lib>\LingoFuse\ruby\README.md` — main manual
+- `<core-lib>\LingoFuse\ruby\check_env.ps1` — build environment diagnostics
+- `<core-lib>\LingoFuse\ruby\check_env.rb` — runtime diagnostics
+- `<core-lib>\LingoFuse\ruby\setup_build_env.ps1` — one-command build script
+- `<core-lib>\LingoFuse\ruby\clean.ps1` — cleanup script
+- `<core-lib>\LingoFuse\ruby\run_tests.ps1 / run_test_ci.ps1` — test scripts
+- `<core-lib>\LingoFuse\ruby\ext`
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext`
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\extconf.rb` — mkmf configuration
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\LingoFuse.c` — the upstream C loader (provided by a human)
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\LingoFuse.h` — the upstream C ABI header (provided by a human)
+- `<core-lib>\LingoFuse\ruby\ext\lingofuse_ext\lingofuse_ext.c` — the Ruby C API surface
+- `<core-lib>\LingoFuse\ruby\lib`
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse.rb`
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse`
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\binding.rb` — LF_* constant wrappers
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\native_bridge.rb` — the callback registration path
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\data_handle.rb` — RAII data handle
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\app_handle.rb` — RAII app handle
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\framework.rb` — the process-level facade
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\status.rb` — the status queue
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\network_events.rb` — network events
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\lf_io.rb` — unified I/O
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\errors.rb` — the exception hierarchy
+- `<core-lib>\LingoFuse\ruby\lib\lingofuse\callback_error_reporter.rb callback exception reporting`
+- `<core-lib>\LingoFuse\ruby\test` — 14 test files
 
 ### 3.2 Added after compiling
 
@@ -213,12 +213,12 @@ That way compilation succeeds even with an external gcc.
 
 ### 3.3 Runtime dependencies (outside the project)
 
-- `C:\Ruby40-x64\bin/` — ★ the exe's directory (first search point of LF_LoadLibrary)
-- `C:\Ruby40-x64\bin/ruby.exe`
-- `C:\Ruby40-x64\bin/LingoFuse64.dll` — ★ the core RPC library
-- `C:\Ruby40-x64\bin/z_ipc_64.dll` — ★ the IPC substrate
-- `C:\Ruby40-x64\bin/mimalloc64.dll` — ★ the memory allocator
-- `C:\Ruby40-x64\bin/mimalloc-redirect.dll` — ★ the mimalloc redirect
+- `<Ruby>\bin\` — ★ the exe's directory (first search point of LF_LoadLibrary)
+- `<Ruby>\bin\ruby.exe`
+- `<Ruby>\bin\LingoFuse64.dll` — ★ the core RPC library
+- `<Ruby>\bin\z_ipc_64.dll` — ★ the IPC substrate
+- `<Ruby>\bin\mimalloc64.dll` — ★ the memory allocator
+- `<Ruby>\bin\mimalloc-redirect.dll` — ★ the mimalloc redirect
 
 **These four DLLs must sit beside `ruby.exe`**. The reason is in §5.1.
 
@@ -229,14 +229,14 @@ That way compilation succeeds even with an external gcc.
 ### 4.1 One-command build (recommended)
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File setup_build_env.ps1
 ```
 
 ### 4.2 Manual build
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext
+cd <core-lib>\LingoFuse\ruby\ext\lingofuse_ext
 
 # 1. clean old artifacts
 Remove-Item Makefile,*.o,*.so,*.def,mkmf.log -ErrorAction SilentlyContinue
@@ -271,7 +271,7 @@ linking shared-object lingofuse_ext.so
 ### 4.4 The build artifacts
 
 ```powershell
-Get-ChildItem D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext\*.so | Format-Table Name, Length
+Get-ChildItem <core-lib>\LingoFuse\ruby\ext\lingofuse_ext\*.so | Format-Table Name, Length
 ```
 
 **Expected**:
@@ -299,7 +299,7 @@ make --version
 # if it says "MAKE Version 5.43 ... Embarcadero", fix the ordering first
 
 # temporary fix (current session only)
-$env:PATH = "C:\Ruby40-x64\msys64\usr\bin;" + $env:PATH
+$env:PATH = "<Ruby>\msys64\usr\bin;" + $env:PATH
 make --version
 # should print "GNU Make 4.4.1"
 ```
@@ -314,8 +314,8 @@ The search logic of `LF_LoadLibrary` (see `LingoFuse.c`):
 
 ```c
 // step one: load from the exe's directory
-GetModuleFileNameA(NULL, full_path, ...)   // → "C:\Ruby40-x64\bin\ruby.exe"
-                                            // → exe_dir = "C:\Ruby40-x64\bin\"
+GetModuleFileNameA(NULL, full_path, ...)   // → "<Ruby>\bin\ruby.exe"
+                                            // → exe_dir = "<Ruby>\bin\"
 LoadLibraryA(exe_dir + "\\LingoFuse64.dll")
 
 // step two: if step one fails, use the bare name
@@ -333,19 +333,19 @@ LoadLibraryA("LingoFuse64.dll")            // relies on PATH search
 
 ```powershell
 # copy from the authoritative directory to ruby.exe's directory
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\LingoFuse64.dll       C:\Ruby40-x64\bin\ -Force
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\z_ipc_64.dll          C:\Ruby40-x64\bin\ -Force
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc64.dll        C:\Ruby40-x64\bin\ -Force
-Copy-Item D:\CoreLibrary\LingoFuse\Binary\mimalloc-redirect.dll C:\Ruby40-x64\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\LingoFuse64.dll       <Ruby>\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\z_ipc_64.dll          <Ruby>\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\mimalloc64.dll        <Ruby>\bin\ -Force
+Copy-Item <core-lib>\LingoFuse\Binary\mimalloc-redirect.dll <Ruby>\bin\ -Force
 ```
 
 ### 5.3 Verifying
 
 ```powershell
-Get-ChildItem C:\Ruby40-x64\bin\LingoFuse64.dll, `
-              C:\Ruby40-x64\bin\z_ipc_64.dll, `
-              C:\Ruby40-x64\bin\mimalloc64.dll, `
-              C:\Ruby40-x64\bin\mimalloc-redirect.dll |
+Get-ChildItem <Ruby>\bin\LingoFuse64.dll, `
+              <Ruby>\bin\z_ipc_64.dll, `
+              <Ruby>\bin\mimalloc64.dll, `
+              <Ruby>\bin\mimalloc-redirect.dll |
     Format-Table Name, Length
 ```
 
@@ -359,7 +359,7 @@ Get-ChildItem C:\Ruby40-x64\bin\LingoFuse64.dll, `
 | `The specified module could not be found` | the three sibling DLLs are missing | all 4 must share one directory |
 | `[WinError 126]` | a mimalloc-related DLL is missing | confirm `mimalloc-redirect.dll` exists |
 
-**Note**: do not copy the DLLs to the project root (`D:\CoreLibrary\LingoFuse\ruby\`) — although it happens to work in some scenarios (depending on CWD), it is **unreliable**. Always put them in `C:\Ruby40-x64\bin\`.
+**Note**: do not copy the DLLs to the project root (`<core-lib>\LingoFuse\ruby\`) — although it happens to work in some scenarios (depending on CWD), it is **unreliable**. Always put them in `<Ruby>\bin\`.
 
 ---
 
@@ -370,15 +370,15 @@ Get-ChildItem C:\Ruby40-x64\bin\LingoFuse64.dll, `
 `native_bridge.rb` and `binding.rb` load the extension through `require_relative '../lingofuse_ext'`, **with the path fixed at `lib/lingofuse_ext.so`**.
 
 ```powershell
-Copy-Item D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext\lingofuse_ext.so `
-          D:\CoreLibrary\LingoFuse\ruby\lib\lingofuse_ext.so `
+Copy-Item <core-lib>\LingoFuse\ruby\ext\lingofuse_ext\lingofuse_ext.so `
+          <core-lib>\LingoFuse\ruby\lib\lingofuse_ext.so `
           -Force
 ```
 
 ### 6.2 Verifying the location
 
 ```powershell
-Test-Path D:\CoreLibrary\LingoFuse\ruby\lib\lingofuse_ext.so
+Test-Path <core-lib>\LingoFuse\ruby\lib\lingofuse_ext.so
 # expected: True
 ```
 
@@ -401,7 +401,7 @@ require_relative '../lingofuse_ext'
 ### 7.1 The smoke test
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby\ext\lingofuse_ext
+cd <core-lib>\LingoFuse\ruby\ext\lingofuse_ext
 
 @'
 require "lingofuse_ext"
@@ -435,7 +435,7 @@ lf_get_option(Quiet)-> "False"
 ### 7.2 The full smoke test
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 
 @'
 $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
@@ -528,7 +528,7 @@ LingoFuse::Status.check_app("App")
 | Symptom | Diagnosis | Fix |
 |------|------|------|
 | `checking for -lpthread...` fails | CRT mismatch | use the current `extconf.rb` (skips `have_library`) |
-| `No GNU Make found` | Embarcadero shadowing | prepend `C:\Ruby40-x64\msys64\usr\bin` to PATH |
+| `No GNU Make found` | Embarcadero shadowing | prepend `<Ruby>\msys64\usr\bin` to PATH |
 | `conftest.exe: Permission denied` | a leftover process holds the file | `Get-Process ruby,conftest \| Stop-Process -Force` |
 | `Fatal makefile ... No terminator` | wrong Make used | same as above |
 | `LingoFuse.c: cast between incompatible function types` | a harmless warning | ignore it, or use `-Wno-cast-function-type` |
@@ -583,10 +583,10 @@ After finishing step one, all of the following commands should pass.
 
 ### 10.2 Deployment verification
 
-- [ ] `C:\Ruby40-x64\bin\LingoFuse64.dll` exists
-- [ ] `C:\Ruby40-x64\bin\z_ipc_64.dll` exists
-- [ ] `C:\Ruby40-x64\bin\mimalloc64.dll` exists
-- [ ] `C:\Ruby40-x64\bin\mimalloc-redirect.dll` exists
+- [ ] `<Ruby>\bin\LingoFuse64.dll` exists
+- [ ] `<Ruby>\bin\z_ipc_64.dll` exists
+- [ ] `<Ruby>\bin\mimalloc64.dll` exists
+- [ ] `<Ruby>\bin\mimalloc-redirect.dll` exists
 - [ ] `lib/lingofuse_ext.so` exists
 
 ### 10.3 Load verification

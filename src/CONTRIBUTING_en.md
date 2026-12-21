@@ -395,8 +395,8 @@ See §7.3.
 **Fix**: add the Lazarus installation directory (the one containing `lazbuild.exe`) to `PATH`. Usually:
 
 ```
-C:\Lazarus\
-C:\lazarus\
+<Lazarus>\
+<Lazarus>\
 ```
 
 The exact path depends on where you installed Lazarus.

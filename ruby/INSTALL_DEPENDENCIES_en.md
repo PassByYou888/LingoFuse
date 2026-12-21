@@ -91,7 +91,7 @@ ruby -e "require 'rbconfig'; puts RbConfig::CONFIG['bindir']"
 **Expected** (roughly):
 
 ```
-C:/Ruby40-x64/bin
+<Ruby>/bin
 ```
 
 Note this path down; you will need it when configuring VS Code or the debugger.
@@ -111,8 +111,8 @@ Get-Command gcc
 
 | Command | Expected output |
 |---|---|
-| `make` | `C:\Ruby40-x64\msys64\usr\bin\make.exe` |
-| `gcc` | `...\mingw64\bin\gcc.exe` or `D:\mingw64\bin\gcc.exe` |
+| `make` | `<Ruby>\msys64\usr\bin\make.exe` |
+| `gcc` | `...\mingw64\bin\gcc.exe` or `<mingw64>\bin\gcc.exe` |
 
 ### 3.2 Checking that make is not the Embarcadero build
 
@@ -132,7 +132,7 @@ Embarcadero's `make.exe` is incompatible with GNU Make and will make the Makefil
 
 | Fix | Command | Scope |
 |:--------:|------|----------|
-| 1 | `$env:PATH = "C:\Ruby40-x64\msys64\usr\bin;" + $env:PATH` | current session |
+| 1 | `$env:PATH = "<Ruby>\msys64\usr\bin;" + $env:PATH` | current session |
 | 2 | System settings → environment variables: move the msys64 path ahead of Embarcadero | permanent |
 | 3 | use the project's own `setup_build_env.ps1`, which handles it automatically | inside the script |
 
@@ -141,8 +141,8 @@ Embarcadero's `make.exe` is incompatible with GNU Make and will make the Makefil
 DevKit is provided through MSYS2. Check the directories:
 
 ```powershell
-Test-Path C:\Ruby40-x64\msys64\usr\bin\make.exe
-Test-Path C:\Ruby40-x64\msys64\mingw64\bin\gcc.exe
+Test-Path <Ruby>\msys64\usr\bin\make.exe
+Test-Path <Ruby>\msys64\mingw64\bin\gcc.exe
 ```
 
 Both should be `True`.
@@ -161,14 +161,14 @@ ruby -e "require 'rbconfig'; puts RbConfig::CONFIG['rubyarchhdrdir']"
 **Expected**:
 
 ```
-C:/Ruby40-x64/include/ruby-4.0.0
-C:/Ruby40-x64/include/ruby-4.0.0/x64-mingw-ucrt
+<Ruby>/include/ruby-4.0.0
+<Ruby>/include/ruby-4.0.0/x64-mingw-ucrt
 ```
 
 Confirm the key header exists:
 
 ```powershell
-Test-Path C:\Ruby40-x64\include\ruby-4.0.0\ruby\thread.h
+Test-Path <Ruby>\include\ruby-4.0.0\ruby\thread.h
 ```
 
 **Expected**: `True`
@@ -211,7 +211,7 @@ gem install rake
 **Verify**:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 rake -T
 ```
 
@@ -307,10 +307,10 @@ flowchart TD
 
 The recommendation is a dedicated directory, for example:
 
-- `D:\LingoFuse\Binary/LingoFuse64.dll`
-- `D:\LingoFuse\Binary/z_ipc_64.dll`
-- `D:\LingoFuse\Binary/mimalloc64.dll`
-- `D:\LingoFuse\Binary/mimalloc-redirect.dll`
+- `<lingofuse-root>\Binary\LingoFuse64.dll`
+- `<lingofuse-root>\Binary\z_ipc_64.dll`
+- `<lingofuse-root>\Binary\mimalloc64.dll`
+- `<lingofuse-root>\Binary\mimalloc-redirect.dll`
 
 Then add that directory to `PATH`.
 
@@ -319,14 +319,14 @@ Then add that directory to `PATH`.
 **Current PowerShell session**:
 
 ```powershell
-$env:PATH = "D:\LingoFuse\Binary;" + $env:PATH
+$env:PATH = "<lingofuse-root>\Binary;" + $env:PATH
 ```
 
 **Permanently** (Windows system settings):
 
 1. `Win + R` → `sysdm.cpl` → Advanced → Environment Variables
 2. find `Path` under "User variables" or "System variables"
-3. add `D:\LingoFuse\Binary`
+3. add `<lingofuse-root>\Binary`
 4. confirm, then restart PowerShell
 
 ```mermaid
@@ -362,12 +362,12 @@ export DYLD_LIBRARY_PATH="/opt/lingofuse/lib:$DYLD_LIBRARY_PATH"
 $env:PATH -split ';' | Select-String "LingoFuse"
 ```
 
-**Expected**: a line containing `D:\LingoFuse\Binary`.
+**Expected**: a line containing `<lingofuse-root>\Binary`.
 
 Then run the binding load:
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?; puts LingoFuse.library_name"
 ```
 
@@ -453,7 +453,7 @@ flowchart TD
 ### 6.2 `check_env.ps1` — build environment diagnostics
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 powershell -ExecutionPolicy Bypass -File check_env.ps1
 ```
 
@@ -558,7 +558,7 @@ Or take Section 6 of `check_env.ps1` as the authoritative verdict.
 ### Step 5: binding load
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\ruby
+cd <core-lib>\LingoFuse\ruby
 ruby -I lib -e "require 'lingofuse'; puts LingoFuse.loaded?"
 ```
 
@@ -638,7 +638,7 @@ Press `Ctrl + Shift + P` → `Preferences: Open User Settings (JSON)` and add:
 
 ```json
 {
-  "rdbg.ruby": "C:\\Ruby40-x64\\bin\\ruby.exe",
+  "rdbg.ruby": "<Ruby>\bin\ruby.exe",
   "rdbg.useBundler": false
 }
 ```
@@ -647,7 +647,7 @@ Adjust the path to the actual output of `RbConfig::CONFIG['bindir']`.
 
 ### 8.3 Project settings
 
-Create `D:\CoreLibrary\LingoFuse\ruby\.vscode\launch.json`:
+Create `<core-lib>\LingoFuse\ruby\.vscode\launch.json`:
 
 ```json
 {

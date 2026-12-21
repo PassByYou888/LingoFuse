@@ -132,7 +132,7 @@ The `lingofuse` crate **loads the library at runtime** and does not link against
 Windows PowerShell:
 
 ```powershell
-$env:PATH = "C:\path\to\LingoFuse\Binary;$env:PATH"
+$env:PATH = "<workspace>\to\LingoFuse\Binary;$env:PATH"
 ```
 
 Linux / macOS:

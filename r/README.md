@@ -173,7 +173,7 @@ brew install r
 **安装步骤**：
 
 1. 从对应 URL 下载 `rtools45-x86_64.exe`（或对应版本）。
-2. 运行安装程序，**默认路径即可**（`C:\rtools45\`）。
+2. 运行安装程序，**默认路径即可**（`<rtools>\`）。
 3. **勾选"Add rtools to system PATH"**（虽然 R 会通过 `R CMD config` 自己找编译器，但加上更保险）。
 4. 重启 PowerShell 让 PATH 生效。
 
@@ -196,28 +196,28 @@ R.exe CMD config CXX
 **方式 A：克隆主仓库（推荐）**
 
 ```powershell
-cd D:\CoreLibrary
+cd <core-lib>
 git clone https://github.com/PassByYou888/LingoFuse.git
-# 或下载 Release 压缩包，解压到 D:\CoreLibrary\LingoFuse
+# 或下载 Release 压缩包，解压到 <core-lib>\LingoFuse
 ```
 
 主仓库的 `Binary/` 目录包含预编译的 Windows 32/64 位 DLL。
 
 **方式 B：只下载运行时文件**
 
-从 LingoFuse Release 页面下载对应平台的 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`，放到任意目录（例如 `D:\LingoFuseRuntime\`）。
+从 LingoFuse Release 页面下载对应平台的 `LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`，放到任意目录（例如 `<lingofuse-root>\`）。
 
 **推荐布局**：
 
-- `D:\CoreLibrary/LingoFuse\` — 主仓库
-- `D:\CoreLibrary/LingoFuse\/Binary\` — 运行时 DLL 放在这里
-- `D:\CoreLibrary/LingoFuse\/Binary\/LingoFuse64.dll`
-- `D:\CoreLibrary/LingoFuse\/Binary\/z_ipc_64.dll`
-- `D:\CoreLibrary/LingoFuse\/Binary\/mimalloc64.dll`
-- `D:\CoreLibrary/LingoFuse\/...`
-- `D:\CoreLibrary/LingoFuse\r\` — 本仓库（R 绑定）
-- `D:\CoreLibrary/LingoFuse\r\/build.ps1`
-- `D:\CoreLibrary/LingoFuse\r\/...`
+- `<core-lib>\LingoFuse\` — 主仓库
+- `<core-lib>\LingoFuse\Binary\` — 运行时 DLL 放在这里
+- `<core-lib>\LingoFuse\Binary\LingoFuse64.dll`
+- `<core-lib>\LingoFuse\Binary\z_ipc_64.dll`
+- `<core-lib>\LingoFuse\Binary\mimalloc64.dll`
+- `<core-lib>\LingoFuse\...`
+- `<core-lib>\LingoFuse\r\` — 本仓库（R 绑定）
+- `<core-lib>\LingoFuse\r\build.ps1`
+- `<core-lib>\LingoFuse\r\...`
 
 这样只要在 `r/` 目录下运行任何脚本，相对探测 `../Binary/` 就会自动找到运行时，**无需任何参数或环境变量**。
 
@@ -226,7 +226,7 @@ git clone https://github.com/PassByYou888/LingoFuse.git
 本仓库提供 `check_env.ps1` 一键检查环境：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 .\check_env.ps1
 ```
 
@@ -237,11 +237,11 @@ cd D:\CoreLibrary\LingoFuse\r
 1. R installation
 ========================================================================
 [OK] R.exe found
-       C:\Program Files\R\R-4.6.1\bin\R.exe
+       <ProgramFiles>\R\R-4.6.1\bin\R.exe
 [OK] R version
        R version 4.6.1 (2026-06-24 ucrt)
 [OK] R_HOME
-       C:\PROGRA~1\R\R-46~1.1
+       <ProgramFiles>\R\R-46~1.1
 
 ========================================================================
 2. R CMD config (toolchain source of truth)
@@ -255,15 +255,15 @@ cd D:\CoreLibrary\LingoFuse\r
 3. C / C++ compilers used by R CMD SHLIB
 ========================================================================
 [OK] C compiler
-       resolved: C:\rtools45\x86_64-w64-mingw32.static.posix\bin\gcc.exe
+       resolved: <rtools>\x86_64-w64-mingw32.static.posix\bin\gcc.exe
 [OK] C++ compiler
-       resolved: C:\rtools45\...
+       resolved: <rtools>\...
 
 ========================================================================
 5. R.dll
 ========================================================================
 [OK] R.dll found
-       C:\Program Files\R\R-4.6.1\bin\x64\R.dll
+       <ProgramFiles>\R\R-4.6.1\bin\x64\R.dll
 
 ========================================================================
 Verdict
@@ -333,7 +333,7 @@ graph LR
 **标准构建流程**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 
 # 1. 清空所有构建产物
 .\clean.ps1 -All
@@ -457,7 +457,7 @@ useDynLib(lingofuse, .registration = TRUE, .fixes = "C_")
 **方式 A：从源码树安装（推荐开发用）**
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 .\build_package.ps1 -Rebuild
 ```
 
@@ -495,10 +495,10 @@ lf_find_runtime()       # 自动探测，或返回 NULL
 
 把 runtime 放在 `<repo>/Binary/`：
 
-- `D:\CoreLibrary\LingoFuse/Binary\` — runtime DLL 在这里
-- `D:\CoreLibrary\LingoFuse/Binary\/LingoFuse64.dll`
-- `D:\CoreLibrary\LingoFuse/r\`
-- `D:\CoreLibrary\LingoFuse/r\/...`
+- `<core-lib>\LingoFuse\Binary\` — runtime DLL 在这里
+- `<core-lib>\LingoFuse\Binary\LingoFuse64.dll`
+- `<core-lib>\LingoFuse\r\`
+- `<core-lib>\LingoFuse\r\...`
 
 从 `r/` 目录或任何子目录运行脚本时，**相对探测会自动找到**：
 
@@ -510,14 +510,14 @@ lf_load(lf_find_runtime())    # 自动探测，无需参数
 #### 方式 2：环境变量
 
 ```r
-Sys.setenv(LINGOFUSE_RUNTIME = "D:/CoreLibrary/LingoFuse/Binary")
+Sys.setenv(LINGOFUSE_RUNTIME = "<core-lib>/LingoFuse/Binary")
 library(lingofuse)            # 自动加载
 ```
 
 或在 PowerShell / Bash 里：
 
 ```powershell
-$env:LINGOFUSE_RUNTIME = "D:\CoreLibrary\LingoFuse\Binary"
+$env:LINGOFUSE_RUNTIME = "<core-lib>\LingoFuse\Binary"
 ```
 
 ```bash
@@ -527,7 +527,7 @@ export LINGOFUSE_RUNTIME=/opt/LingoFuse/Binary
 #### 方式 3：R option
 
 ```r
-options(lingofuse.runtime = "D:/CoreLibrary/LingoFuse/Binary")
+options(lingofuse.runtime = "<core-lib>/LingoFuse/Binary")
 library(lingofuse)
 ```
 
@@ -535,7 +535,7 @@ library(lingofuse)
 
 ```r
 library(lingofuse)
-lf_load("D:/CoreLibrary/LingoFuse/Binary")
+lf_load("<core-lib>/LingoFuse/Binary")
 ```
 
 **解析顺序**（`lf_find_runtime()` 内部）：
@@ -945,7 +945,7 @@ graph TB
 library(lingofuse)
 
 # 1. 加载 runtime（若已通过环境变量/option 配置，此步可省）
-lf_load(lf_find_runtime())    # 或者 lf_load("D:/CoreLibrary/LingoFuse/Binary")
+lf_load(lf_find_runtime())    # 或者 lf_load("<core-lib>/LingoFuse/Binary")
 
 # 2. 创建 App
 app <- lf_create_app("CalcSelf", "self-contained demo")
@@ -1595,7 +1595,7 @@ graph LR
 **最常用的入口**：
 
 ```powershell
-cd D:\CoreLibrary\LingoFuse\r
+cd <core-lib>\LingoFuse\r
 $env:LINGOFUSE_RUNTIME = (Resolve-Path "..\Binary").Path
 .\run_all_tests.ps1
 ```
@@ -1633,7 +1633,7 @@ demo server/client                       PASS
   Failed  : 0
   Skipped : 1
 
-  Logs are under: D:\CoreLibrary\LingoFuse\r\test_logs
+  Logs are under: <core-lib>\LingoFuse\r\test_logs
 ```
 
 每一步的完整输出都写在 `test_logs\` 下的独立日志文件里，可以事后查。
@@ -1642,7 +1642,7 @@ demo server/client                       PASS
 
 ```powershell
 # 显式指定 runtime 目录
-.\run_all_tests.ps1 -RuntimeDir "D:\CoreLibrary\LingoFuse\Binary"
+.\run_all_tests.ps1 -RuntimeDir "<core-lib>\LingoFuse\Binary"
 
 # 只跑测试，跳过构建/安装/检查（日常回归）
 .\run_all_tests.ps1 -SkipClean -SkipBuild -SkipInstall -SkipCheck

@@ -52,35 +52,32 @@ C/C++ 绑定**不包含** LingoFuse 原生共享库，需要单独获取并放�
 ### 1.3 获取源代码
 
 ```bash
-git clone --recursive https://github.com/PassByYou888/LingoFuse.git
+git clone https://github.com/PassByYou888/LingoFuse.git
 cd LingoFuse/cpp
 ```
 
 目录结构：
 
-```
-cpp/
-├── LingoFuse.h                 # C ABI 声明
-├── LingoFuse.c                 # C ABI 动态加载与转发
-├── LingoFuse.hpp               # C++17 RAII 封装 + 异步调用模型
-├── lf_io.hpp                   # 统一 JSON / 字符串 I/O
-├── lf_http_bridge_client.hpp   # HTTP 桥接客户端
-├── json.hpp                    # nlohmann/json 单文件
-├── CMakeLists.txt              # 顶层构建脚本
-├── LingoFuse_Cpp_Knowledge_Base.md   # C++ 知识库
-├── json.hpp.md                 # nlohmann/json 参考
-├── CrossDemo/                  # 跨进程 Demo
-├── Conc/                       # 并发 Notify 演示与 CI
-├── Stress/                     # 压力测试套件
-└── test/                       # 功能测试套件
-    ├── test_lingofuse.cpp           # C++ RAII / 网络 / 异步测试（50 项）
-    ├── test_lingofuse_json.cpp      # JSON / 线格式测试（40 项）
-    ├── test_lingofuse_capi.c        # 纯 C ABI 离线测试
-    ├── test_lingofuse_uid.c         # UID 身份注入端到端测试
-    ├── test_uid_probe.c             # UID 调用约定探针（仅 Windows）
-    ├── run_test_ci.ps1
-    └── LingoFuse_Functional_Test_Guide.md
-```
+- `cpp/LingoFuse.h` — C ABI 声明
+- `cpp/LingoFuse.c` — C ABI 动态加载与转发
+- `cpp/LingoFuse.hpp` — C++17 RAII 封装 + 异步调用模型
+- `cpp/lf_io.hpp` — 统一 JSON / 字符串 I/O
+- `cpp/lf_http_bridge_client.hpp` — HTTP 桥接客户端
+- `cpp/json.hpp` — nlohmann/json 单文件
+- `cpp/CMakeLists.txt` — 顶层构建脚本
+- `cpp/LingoFuse_Cpp_Knowledge_Base.md` — C++ 知识库
+- `cpp/json.hpp.md` — nlohmann/json 参考
+- `cpp/CrossDemo` — 跨进程 Demo
+- `cpp/Conc` — 并发 Notify 演示与 CI
+- `cpp/Stress` — 压力测试套件
+- `cpp/test` — 功能测试套件
+- `cpp/test/test_lingofuse.cpp` — C++ RAII / 网络 / 异步测试（50 项）
+- `cpp/test/test_lingofuse_json.cpp` — JSON / 线格式测试（40 项）
+- `cpp/test/test_lingofuse_capi.c` — 纯 C ABI 离线测试
+- `cpp/test/test_lingofuse_uid.c` — UID 身份注入端到端测试
+- `cpp/test/test_uid_probe.c` — UID 调用约定探针（仅 Windows）
+- `cpp/test/run_test_ci.ps1`
+- `cpp/test/LingoFuse_Functional_Test_Guide.md`
 
 ---
 

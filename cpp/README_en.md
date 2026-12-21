@@ -52,35 +52,32 @@ The C/C++ binding **does not ship** the LingoFuse native shared library; obtain 
 ### 1.3 Obtaining the source
 
 ```bash
-git clone --recursive https://github.com/PassByYou888/LingoFuse.git
+git clone https://github.com/PassByYou888/LingoFuse.git
 cd LingoFuse/cpp
 ```
 
 The directory structure:
 
-```
-cpp/
-├── LingoFuse.h                 # C ABI declarations
-├── LingoFuse.c                 # C ABI dynamic loading and forwarding
-├── LingoFuse.hpp               # C++17 RAII wrapper + asynchronous call model
-├── lf_io.hpp                   # unified JSON / string I/O
-├── lf_http_bridge_client.hpp   # HTTP bridge client
-├── json.hpp                    # nlohmann/json single header
-├── CMakeLists.txt              # top-level build script
-├── LingoFuse_Cpp_Knowledge_Base.md   # the C++ knowledge base
-├── json.hpp.md                 # the nlohmann/json reference
-├── CrossDemo/                  # cross-process demo
-├── Conc/                       # concurrent Notify demo and CI
-├── Stress/                     # the stress test suite
-└── test/                       # the functional test suite
-    ├── test_lingofuse.cpp           # C++ RAII / network / async tests (50 items)
-    ├── test_lingofuse_json.cpp      # JSON / wire-format tests (40 items)
-    ├── test_lingofuse_capi.c        # pure C ABI offline tests
-    ├── test_lingofuse_uid.c         # UID identity-injection end-to-end tests
-    ├── test_uid_probe.c             # UID calling-convention probe (Windows only)
-    ├── run_test_ci.ps1
-    └── LingoFuse_Functional_Test_Guide.md
-```
+- `cpp/LingoFuse.h` — C ABI declarations
+- `cpp/LingoFuse.c` — C ABI dynamic loading and forwarding
+- `cpp/LingoFuse.hpp` — C++17 RAII wrapper + asynchronous call model
+- `cpp/lf_io.hpp` — unified JSON / string I/O
+- `cpp/lf_http_bridge_client.hpp` — HTTP bridge client
+- `cpp/json.hpp` — nlohmann/json single header
+- `cpp/CMakeLists.txt` — top-level build script
+- `cpp/LingoFuse_Cpp_Knowledge_Base.md` — the C++ knowledge base
+- `cpp/json.hpp.md` — the nlohmann/json reference
+- `cpp/CrossDemo` — cross-process demo
+- `cpp/Conc` — concurrent Notify demo and CI
+- `cpp/Stress` — the stress test suite
+- `cpp/test` — the functional test suite
+- `cpp/test/test_lingofuse.cpp` — C++ RAII / network / async tests (50 items)
+- `cpp/test/test_lingofuse_json.cpp` — JSON / wire-format tests (40 items)
+- `cpp/test/test_lingofuse_capi.c` — pure C ABI offline tests
+- `cpp/test/test_lingofuse_uid.c` — UID identity-injection end-to-end tests
+- `cpp/test/test_uid_probe.c` — UID calling-convention probe (Windows only)
+- `cpp/test/run_test_ci.ps1`
+- `cpp/test/LingoFuse_Functional_Test_Guide.md`
 
 ---
 

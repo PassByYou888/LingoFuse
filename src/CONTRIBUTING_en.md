@@ -12,7 +12,7 @@
 
 ## Contents
 
-1. [Dependencies and submodules](#1-dependencies-and-submodules)
+1. [Dependencies and source](#1-dependencies-and-source)
 2. [Build environment](#2-build-environment)
 3. [Windows build (verified)](#3-windows-build-verified)
 4. [Build outputs](#4-build-outputs)
@@ -24,19 +24,19 @@
 
 ---
 
-## 1. Dependencies and submodules
+## 1. Dependencies and source
 
-### 1.1 The only submodule: `pascal/zNetV2`
+### 1.1 Bundled zNetV2 source: `pascal/zNetV2/source`
 
-Building the LingoFuse core dynamic library **depends on exactly one git submodule**:
+Building the LingoFuse core dynamic library uses the zNetV2 source shipped directly inside this repository; **no git submodule is used**:
 
 ```
-pascal/zNetV2
+pascal/zNetV2/source
 ```
 
-`.gitmodules` registers nothing else. `git clone --recursive` pulls it in, so nothing is missing.
+The source is available immediately after cloning this repository. You do not need `git submodule update` or `git clone --recursive`. Only the zNetV2 `source/` compilation tree is kept in this directory; the upstream `demos/`, `binary/`, `docs/` and the `source/sec/` mirror copy are not included.
 
-**What zNetV2 provides** (these are source files inside zNetV2, not separate submodules):
+**What zNetV2 provides** (all are source files inside `pascal/zNetV2/source`):
 
 - the C4 service mesh (`Z.Net.C4.pas`)
 - dual tunnels (`Z.Net.DoubleTunnelIO*.pas`)
@@ -44,10 +44,8 @@ pascal/zNetV2
 - the HPC thread pool (`Z.Net.imp_HPC_*.inc`)
 - the command bridge (`Z.Net.imp_CommandInstance.inc`)
 - the handle pool / soft sync / zero-copy / serialization family (`Z.Core.*.inc`, `Z.MemoryStream.pas`, `Z.DFE.pas` and so on)
-- the IPC engine (`Z.IPC.API.pas` / `Z.IPC.Helper.pas`; binaries in `pascal/zNetV2/binary/`)
-- memory-allocator bindings (`mimalloc4p.pas` / `jemalloc4p.pas` / `tcmalloc4p.pas`; binaries in `pascal/zNetV2/binary/`)
-
-**Historical note**: older documents may describe zIPC or mimalloc4p as "standalone submodules" — **that wording is out of date**. Their capabilities now live inside `pascal/zNetV2` and no longer need separate submodule registration. If you follow the old documents and look for commands like `git submodule update --init zIPC`, you will not find them — those entries do not exist in `.gitmodules`.
+- the IPC engine (`Z.IPC.API.pas` / `Z.IPC.Helper.pas`; runtime binaries live in the repository root `Binary/`)
+- memory-allocator bindings (`mimalloc4p.pas` / `jemalloc4p.pas` / `tcmalloc4p.pas`; runtime binaries live in the repository root `Binary/`)
 
 ### 1.2 What you do not need
 
@@ -106,7 +104,7 @@ fpc -iV
 lazbuild --version
 # expected: prints the Lazarus version
 
-# whether the submodule has been pulled
+# whether the bundled zNetV2 source is present
 ls pascal/zNetV2/source/Z.Net.C4.pas
 # expected: the file exists
 ```
@@ -195,7 +193,7 @@ Expected: all 82 functional tests PASS.
 
 **Dependencies** (must sit next to the DLL, or be on `PATH`):
 
-- `z_ipc_64.dll` / `z_ipc_32.dll` (IPC engine, from `pascal/zNetV2/binary/`)
+- `z_ipc_64.dll` / `z_ipc_32.dll` (IPC engine, provided by the repository root `Binary/`)
 - `mimalloc64.dll` / `mimalloc32.dll` (memory allocator, optional but recommended)
 - `mimalloc-redirect.dll` / `mimalloc-redirect32.dll` (redirect library, optional)
 
@@ -268,7 +266,7 @@ Edit `src/LingoFuse.lpi` and change every `..\` to `../`.
 
 ```bash
 cd src
-fpc -Fu../pascal/zNetV2/source -Fu../pascal/zNetV2/source/sec \
+fpc -Fu../pascal/zNetV2/source \
     -FE../Binary -o../Binary/liblingofuse.so \
     -Mdelphi -Sh -O3 \
     LingoFuse.lpr
@@ -310,14 +308,11 @@ Build-related files in the `src/` directory:
 
 **Dependency graph**:
 
-```
-LingoFuse.lpr
-  └── Z.LingoFuse_Export.pas
-        ├── Z.LingoFuse_Core.pas
-        │     └── Z.Net.C4.LingoFuse.pas
-        │           └── pascal/zNetV2/source/Z.Net.C4.pas and so on
-        └── Z.LingoFuse_System_ProcessID.inc
-```
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas/Z.Net.C4.LingoFuse.pas`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas/Z.Net.C4.LingoFuse.pas/pascal/zNetV2/source/Z.Net.C4.pas and so on`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas/Z.Net.C4.LingoFuse.pas/pascal/zNetV2/source/Z.Net.C4.pas and so on/Z.LingoFuse_System_ProcessID.inc`
 
 **Things to watch when modifying the code**:
 
@@ -370,17 +365,16 @@ If you need to switch FPC versions on the same machine (say from 3.3.1 to 3.3.0 
 
 ### 8.1 `Can't find unit Z.Core`
 
-**Cause**: `OtherUnitFiles` in `LingoFuse.lpi` does not include `pascal/zNetV2/source`, or the submodule was not pulled.
+**Cause**: `OtherUnitFiles` in `LingoFuse.lpi` does not include `pascal/zNetV2/source`, or the bundled source directory is incomplete.
 
 **Fix**:
 
 ```bash
-# confirm the submodule is pulled
-git submodule update --init --recursive pascal/zNetV2
-
-# confirm the source file exists
+# confirm the bundled source file exists
 ls pascal/zNetV2/source/Z.Core.pas
 ```
+
+If the source directory is missing, re-clone this repository or copy `source/` (without `sec/`) from the zNetV2 upstream repository into `pascal/zNetV2/source`.
 
 If the file exists but `lazbuild` still cannot find it, check whether `OtherUnitFiles` in `LingoFuse.lpi` contains `..\pascal\zNetV2\source`.
 
@@ -422,19 +416,18 @@ The exact path depends on where you installed Lazarus.
 
 **Fix**: see §5.2 — on Linux / macOS you must fix the paths yourself and switch to the `fpc` or `lazbuild` command line.
 
-### 8.7 Submodule pull fails
+### 8.7 Bundled zNetV2 source directory is missing
 
-**Cause**: network problems (`pascal/zNetV2` is a separate repository).
+**Cause**: the repository copy or archive is incomplete and `pascal/zNetV2/source` was not included.
 
 **Fix**:
 
 ```bash
-# pull manually
-git submodule update --init --recursive pascal/zNetV2
-
-# if it still fails, check whether the URL in .gitmodules is reachable
-cat .gitmodules
+# check that the source tree is complete
+ls pascal/zNetV2/source/Z.Core.pas
 ```
+
+If it is genuinely missing, re-clone this repository, or copy every file from zNetV2's `source/` directory except `sec/` into `pascal/zNetV2/source`. This repository no longer uses git submodules.
 
 ---
 

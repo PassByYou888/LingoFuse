@@ -189,7 +189,7 @@ String = UTF-8 + NUL; integers = little-endian; floats = IEEE 754 little-endian.
 ## Quick start
 
 ```bash
-git clone --recursive https://github.com/PassByYou888/LingoFuse.git
+git clone https://github.com/PassByYou888/LingoFuse.git
 cd LingoFuse
 ```
 

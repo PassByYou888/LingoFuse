@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 > **让 R 与其他 16 种语言直接对话。**
 > 不写 IDL，不生成桩代码，不搭 HTTP 服务。
 
@@ -198,7 +197,7 @@ R.exe CMD config CXX
 
 ```powershell
 cd D:\CoreLibrary
-git clone --recursive https://github.com/PassByYou888/LingoFuse.git
+git clone https://github.com/PassByYou888/LingoFuse.git
 # 或下载 Release 压缩包，解压到 D:\CoreLibrary\LingoFuse
 ```
 
@@ -210,18 +209,15 @@ git clone --recursive https://github.com/PassByYou888/LingoFuse.git
 
 **推荐布局**：
 
-```
-D:\CoreLibrary\
-├── LingoFuse\                 ← 主仓库
-│   ├── Binary\                ← 运行时 DLL 放在这里
-│   │   ├── LingoFuse64.dll
-│   │   ├── z_ipc_64.dll
-│   │   └── mimalloc64.dll
-│   └── ...
-└── LingoFuse\r\               ← 本仓库（R 绑定）
-    ├── build.ps1
-    └── ...
-```
+- `D:\CoreLibrary/LingoFuse\` — 主仓库
+- `D:\CoreLibrary/LingoFuse\/Binary\` — 运行时 DLL 放在这里
+- `D:\CoreLibrary/LingoFuse\/Binary\/LingoFuse64.dll`
+- `D:\CoreLibrary/LingoFuse\/Binary\/z_ipc_64.dll`
+- `D:\CoreLibrary/LingoFuse\/Binary\/mimalloc64.dll`
+- `D:\CoreLibrary/LingoFuse\/...`
+- `D:\CoreLibrary/LingoFuse\r\` — 本仓库（R 绑定）
+- `D:\CoreLibrary/LingoFuse\r\/build.ps1`
+- `D:\CoreLibrary/LingoFuse\r\/...`
 
 这样只要在 `r/` 目录下运行任何脚本，相对探测 `../Binary/` 就会自动找到运行时，**无需任何参数或环境变量**。
 
@@ -499,13 +495,10 @@ lf_find_runtime()       # 自动探测，或返回 NULL
 
 把 runtime 放在 `<repo>/Binary/`：
 
-```
-D:\CoreLibrary\LingoFuse\
-├── Binary\                    ← runtime DLL 在这里
-│   └── LingoFuse64.dll
-└── r\
-    └── ...
-```
+- `D:\CoreLibrary\LingoFuse/Binary\` — runtime DLL 在这里
+- `D:\CoreLibrary\LingoFuse/Binary\/LingoFuse64.dll`
+- `D:\CoreLibrary\LingoFuse/r\`
+- `D:\CoreLibrary\LingoFuse/r\/...`
 
 从 `r/` 目录或任何子目录运行脚本时，**相对探测会自动找到**：
 
@@ -579,73 +572,65 @@ the OS will reclaim it at process exit.
 
 ## 5. 目录结构
 
-```
-r/
-├── README.md                   本文件
-├── build.ps1                   编译桥接 DLL + C++ 测试二进制
-├── build_package.ps1           复制源文件 + roxygenise + R CMD INSTALL
-├── check_env.ps1               环境诊断
-├── check_package.ps1           R CMD build + R CMD check（离线）
-├── clean.ps1                   清理构建产物
-├── install_package.ps1         只装 R 包
-├── run_all_tests.ps1           一键跑全部测试
-├── uninstall_package.ps1       卸载 R 包
-│
-├── .vscode/
-│   └── settings.json
-│
-├── c_ext/                      原生扩展层
-│   ├── src/                    桥接层源码（唯一真相）
-│   │   ├── lf_bridge.cpp       C++ 实现（Job 队列 / async 状态机 / 三套寻址）
-│   │   ├── lf_loader.h         运行时加载器 + find_runtime_dir()
-│   │   ├── lf_r_shim.c         C shim（唯一含 R 头的文件）
-│   │   └── lf_r_shim.h         C/C++ 接口（纯 C89）
-│   └── tests/                  R 与 C++ 测试脚本
-│       ├── bridge_selftest.cpp C++ 层独立自测（86 项）
-│       ├── smoke_test.R        STEP 1 - 构建链路
-│       ├── abi_test.R          STEP 2 - C ABI 往返
-│       ├── caller_test.R       STEP 3a - R 作为客户端
-│       ├── callee_test.R       STEP 3b - R 作为服务端
-│       ├── cross_node.R        STEP 4 - 二进制协议
-│       ├── options_test.R      STEP 5 - 类型化选项
-│       ├── async_test.R        STEP 6 - 异步 R 层
-│       ├── uid_p2p_service.R   STEP 7 - UID/P2P 服务端
-│       ├── uid_p2p_client.R    STEP 7 - UID/P2P 客户端
-│       ├── lf_r_api.R          测试脚本共用的 R API
-│       ├── lf_runtime.R        测试脚本共用的 runtime 解析器
-│       ├── cross_client.cpp    配套 cross_node.R
-│       ├── echo_client.cpp     配套 callee_test.R
-│       └── test_service.cpp    配套 caller_test.R
-│
-├── demo/
-│   ├── client.R                两进程 demo 客户端
-│   └── server.R                两进程 demo 服务端
-│
-├── libs/                       生成的开发用 DLL（git 忽略）
-│   └── lfR_bridge.dll
-│
-└── lingofuse/                  标准 R 包
-    ├── DESCRIPTION
-    ├── LICENSE
-    ├── NAMESPACE               由 roxygen2 生成
-    ├── inst/
-    │   └── README.md           安装到 system.file("README.md")
-    ├── man/                    由 roxygen2 生成（136 个 .Rd）
-    ├── R/
-    │   ├── api.R               公开 API + Job 分派 + lf_find_runtime()
-    │   ├── options.R           类型化选项访问器（16 对 set/get）
-    │   ├── async.R             现代化异步层（task 对象 + then/catch/finally）
-    │   └── zzz.R               .onLoad / .onAttach / .onUnload
-    ├── src/
-    │   ├── lf_bridge.cpp       从 c_ext/src 复制
-    │   ├── lf_loader.h         从 c_ext/src 复制
-    │   ├── lf_r_shim.c         从 c_ext/src 复制
-    │   ├── lf_r_shim.h         从 c_ext/src 复制
-    │   ├── Makevars            手写
-    │   └── Makevars.win        手写
-    └── tests/
-        └── smoke.R             R CMD check 时自动运行
-```
+- `r/README.md` — 本文件
+- `r/build.ps1` — 编译桥接 DLL + C++ 测试二进制
+- `r/build_package.ps1` — 复制源文件 + roxygenise + R CMD INSTALL
+- `r/check_env.ps1` — 环境诊断
+- `r/check_package.ps1` — R CMD build + R CMD check（离线）
+- `r/clean.ps1` — 清理构建产物
+- `r/install_package.ps1` — 只装 R 包
+- `r/run_all_tests.ps1` — 一键跑全部测试
+- `r/uninstall_package.ps1` — 卸载 R 包
+- `r/.vscode`
+- `r/.vscode/settings.json`
+- `r/c_ext` — 原生扩展层
+- `r/c_ext/src` — 桥接层源码（唯一真相）
+- `r/c_ext/src/lf_bridge.cpp` — C++ 实现（Job 队列 / async 状态机 / 三套寻址）
+- `r/c_ext/src/lf_loader.h` — 运行时加载器 + find_runtime_dir()
+- `r/c_ext/src/lf_r_shim.c` — C shim（唯一含 R 头的文件）
+- `r/c_ext/src/lf_r_shim.h` — C/C++ 接口（纯 C89）
+- `r/c_ext/tests` — R 与 C++ 测试脚本
+- `r/c_ext/tests/bridge_selftest.cpp` — C++ 层独立自测（86 项）
+- `r/c_ext/tests/smoke_test.R` — STEP 1 - 构建链路
+- `r/c_ext/tests/abi_test.R` — STEP 2 - C ABI 往返
+- `r/c_ext/tests/caller_test.R` — STEP 3a - R 作为客户端
+- `r/c_ext/tests/callee_test.R` — STEP 3b - R 作为服务端
+- `r/c_ext/tests/cross_node.R` — STEP 4 - 二进制协议
+- `r/c_ext/tests/options_test.R` — STEP 5 - 类型化选项
+- `r/c_ext/tests/async_test.R` — STEP 6 - 异步 R 层
+- `r/c_ext/tests/uid_p2p_service.R` — STEP 7 - UID/P2P 服务端
+- `r/c_ext/tests/uid_p2p_client.R` — STEP 7 - UID/P2P 客户端
+- `r/c_ext/tests/lf_r_api.R` — 测试脚本共用的 R API
+- `r/c_ext/tests/lf_runtime.R` — 测试脚本共用的 runtime 解析器
+- `r/c_ext/tests/cross_client.cpp` — 配套 cross_node.R
+- `r/c_ext/tests/echo_client.cpp` — 配套 callee_test.R
+- `r/c_ext/tests/test_service.cpp` — 配套 caller_test.R
+- `r/demo`
+- `r/demo/client.R` — 两进程 demo 客户端
+- `r/demo/server.R` — 两进程 demo 服务端
+- `r/libs` — 生成的开发用 DLL（git 忽略）
+- `r/libs/lfR_bridge.dll`
+- `r/lingofuse` — 标准 R 包
+- `r/lingofuse/DESCRIPTION`
+- `r/lingofuse/LICENSE`
+- `r/lingofuse/NAMESPACE` — 由 roxygen2 生成
+- `r/lingofuse/inst`
+- `r/lingofuse/inst/README.md` — 安装到 system.file("README.md")
+- `r/lingofuse/man` — 由 roxygen2 生成（136 个 .Rd）
+- `r/lingofuse/R`
+- `r/lingofuse/R/api.R` — 公开 API + Job 分派 + lf_find_runtime()
+- `r/lingofuse/R/options.R` — 类型化选项访问器（16 对 set/get）
+- `r/lingofuse/R/async.R` — 现代化异步层（task 对象 + then/catch/finally）
+- `r/lingofuse/R/zzz.R` — .onLoad / .onAttach / .onUnload
+- `r/lingofuse/src`
+- `r/lingofuse/src/lf_bridge.cpp` — 从 c_ext/src 复制
+- `r/lingofuse/src/lf_loader.h` — 从 c_ext/src 复制
+- `r/lingofuse/src/lf_r_shim.c` — 从 c_ext/src 复制
+- `r/lingofuse/src/lf_r_shim.h` — 从 c_ext/src 复制
+- `r/lingofuse/src/Makevars` — 手写
+- `r/lingofuse/src/Makevars.win` — 手写
+- `r/lingofuse/tests`
+- `r/lingofuse/tests/smoke.R` — R CMD check 时自动运行
 
 **关键事实**：
 
@@ -752,14 +737,11 @@ graph LR
 
 **推荐布局**：把 runtime 放在 `<repo>/Binary/`，则**任何位置启动、无需任何参数**：
 
-```
-<任意目录>/
-├── Binary/                      ← 运行时 DLL（LingoFuse64.dll 等）
-└── r/                           ← 整个 R 绑定目录
-    ├── c_ext/tests/*.R
-    ├── demo/*.R
-    └── lingofuse/
-```
+- `<任意目录>/Binary` — 运行时 DLL（LingoFuse64.dll 等）
+- `<任意目录>/r` — 整个 R 绑定目录
+- `<任意目录>/r/c_ext/tests/*.R`
+- `<任意目录>/r/demo/*.R`
+- `<任意目录>/r/lingofuse`
 
 对应实现：
 

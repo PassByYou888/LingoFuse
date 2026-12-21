@@ -329,7 +329,7 @@ See the "batching" chapter of the documentation for more usage.
 | [`FPC_3.3.1_Package_Info.md`](./FPC_3.3.1_Package_Info.md) | Platform index for the prebuilt FPC packages |
 | [Project root README](../readme_en.md) | LingoFuse project overview and language-binding index |
 | [LingoFuse repository](https://github.com/PassByYou888/LingoFuse) | GitHub main repository |
-| [zIPC submodule repository](https://github.com/PassByYou888/zIPC) | Process-communication component |
+| [zIPC legacy reference repository](https://github.com/PassByYou888/zIPC) | Process-communication component |
 
 ### Official resources
 

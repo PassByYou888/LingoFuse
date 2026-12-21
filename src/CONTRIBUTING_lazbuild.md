@@ -345,7 +345,7 @@ for lpi in *.lpi; do lazbuild --build-mode=Release "$lpi"; done
 | [`FPC_3.3.1_Package_Info.md`](./FPC_3.3.1_Package_Info.md) | FPC 预编译包平台索引 |
 | [项目根目录 README](../readme.md) | LingoFuse 项目总览和语言绑定索引 |
 | [LingoFuse 项目仓库](https://github.com/PassByYou888/LingoFuse) | GitHub 主仓库 |
-| [zIPC 子模块仓库](https://github.com/PassByYou888/zIPC) | 进程通信组件 |
+| [zIPC 历史参考仓库](https://github.com/PassByYou888/zIPC) | 进程通信组件 |
 
 ### 官方资源
 

@@ -12,7 +12,7 @@
 
 ## 目录
 
-1. [依赖与子模块](#1-依赖与子模块)
+1. [依赖与源码](#1-依赖与源码)
 2. [构建环境](#2-构建环境)
 3. [Windows 构建（已验证）](#3-windows-构建已验证)
 4. [构建产物](#4-构建产物)
@@ -24,19 +24,19 @@
 
 ---
 
-## 1. 依赖与子模块
+## 1. 依赖与源码
 
-### 1.1 唯一的子模块：`pascal/zNetV2`
+### 1.1 随仓内置的 zNetV2 源码：`pascal/zNetV2/source`
 
-LingoFuse 的核心动态库构建**只依赖一个 git 子模块**：
+LingoFuse 的核心动态库构建直接使用随仓库一起分发的 zNetV2 源码，**不再使用 git 子模块**：
 
 ```
-pascal/zNetV2
+pascal/zNetV2/source
 ```
 
-`.gitmodules` 里只登记了这一条。`git clone --recursive` 会把它拉下来，不会缺件。
+克隆本仓库后源码已经就位，不需要执行 `git submodule update`，也不需要使用 `git clone --recursive`。该目录只保留 zNetV2 的 `source/` 编译源码；上游的 `demos/`、`binary/`、`docs/` 与 `source/sec/` 镜像副本均未纳入。
 
-**zNetV2 提供的能力**（这些不是独立子模块，是 zNetV2 内部的源文件）：
+**zNetV2 提供的能力**（均为 `pascal/zNetV2/source` 内的源文件）：
 
 - C4 服务网格（`Z.Net.C4.pas`）
 - 双隧道（`Z.Net.DoubleTunnelIO*.pas`）
@@ -44,10 +44,8 @@ pascal/zNetV2
 - HPC 线程池（`Z.Net.imp_HPC_*.inc`）
 - 命令桥（`Z.Net.imp_CommandInstance.inc`）
 - 句柄池 / 软同步 / 零拷贝 / 序列化族（`Z.Core.*.inc`、`Z.MemoryStream.pas`、`Z.DFE.pas` 等）
-- IPC 引擎（`Z.IPC.API.pas` / `Z.IPC.Helper.pas`；二进制在 `pascal/zNetV2/binary/`）
-- 内存分配器绑定（`mimalloc4p.pas` / `jemalloc4p.pas` / `tcmalloc4p.pas`；二进制在 `pascal/zNetV2/binary/`）
-
-**历史说明**：早期文档可能提到 zIPC、mimalloc4p 作为"独立子模块"——**这是过时表述**。它们的能力已包含在 `pascal/zNetV2` 内部，不再需要单独的子模块登记。如果你按旧文档去找 `git submodule update --init zIPC` 之类的命令，会找不到——因为 `.gitmodules` 里没有这些条目。
+- IPC 引擎（`Z.IPC.API.pas` / `Z.IPC.Helper.pas`；运行期动态库位于仓库根目录 `Binary/`）
+- 内存分配器绑定（`mimalloc4p.pas` / `jemalloc4p.pas` / `tcmalloc4p.pas`；运行期动态库位于仓库根目录 `Binary/`）
 
 ### 1.2 不需要的东西
 
@@ -116,7 +114,7 @@ lazbuild --version
 
 > English version: [CONTRIBUTING_en.md](CONTRIBUTING_en.md)
 
-# 子模块是否已拉取
+# 随仓 zNetV2 源码是否就位
 
 > English version: [CONTRIBUTING_en.md](CONTRIBUTING_en.md)
 ls pascal/zNetV2/source/Z.Net.C4.pas
@@ -215,7 +213,7 @@ cmake . && make
 
 **依赖**（必须与 DLL 同目录，或在 `PATH` 上）：
 
-- `z_ipc_64.dll` / `z_ipc_32.dll`（IPC 引擎，来自 `pascal/zNetV2/binary/`）
+- `z_ipc_64.dll` / `z_ipc_32.dll`（IPC 引擎，随仓库根目录 `Binary/` 提供）
 - `mimalloc64.dll` / `mimalloc32.dll`（内存分配器，可选但推荐）
 - `mimalloc-redirect.dll` / `mimalloc-redirect32.dll`（重定向库，可选）
 
@@ -288,7 +286,7 @@ grep -rn '{\$I \.\.\\' src/
 
 ```bash
 cd src
-fpc -Fu../pascal/zNetV2/source -Fu../pascal/zNetV2/source/sec \
+fpc -Fu../pascal/zNetV2/source \
     -FE../Binary -o../Binary/liblingofuse.so \
     -Mdelphi -Sh -O3 \
     LingoFuse.lpr
@@ -330,14 +328,11 @@ fpc -Fu../pascal/zNetV2/source -Fu../pascal/zNetV2/source/sec \
 
 **依赖关系**：
 
-```
-LingoFuse.lpr
-  └── Z.LingoFuse_Export.pas
-        ├── Z.LingoFuse_Core.pas
-        │     └── Z.Net.C4.LingoFuse.pas
-        │           └── pascal/zNetV2/source/Z.Net.C4.pas 等
-        └── Z.LingoFuse_System_ProcessID.inc
-```
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas/Z.Net.C4.LingoFuse.pas`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas/Z.Net.C4.LingoFuse.pas/pascal/zNetV2/source/Z.Net.C4.pas 等`
+- `LingoFuse.lpr/Z.LingoFuse_Export.pas/Z.LingoFuse_Core.pas/Z.Net.C4.LingoFuse.pas/pascal/zNetV2/source/Z.Net.C4.pas 等/Z.LingoFuse_System_ProcessID.inc`
 
 **修改代码时的注意事项**：
 
@@ -390,21 +385,18 @@ PPU version mismatch
 
 ### 8.1 `Can't find unit Z.Core`
 
-**原因**：`LingoFuse.lpi` 的 `OtherUnitFiles` 没包含 `pascal/zNetV2/source`，或者子模块没拉取。
+**原因**：`LingoFuse.lpi` 的 `OtherUnitFiles` 没包含 `pascal/zNetV2/source`，或者随仓源码目录不完整。
 
 **修复**：
 
 ```bash
-# 确认子模块已拉取
-
-> English version: [CONTRIBUTING_en.md](CONTRIBUTING_en.md)
-git submodule update --init --recursive pascal/zNetV2
-
-# 确认源文件存在
+# 确认随仓源文件存在
 
 > English version: [CONTRIBUTING_en.md](CONTRIBUTING_en.md)
 ls pascal/zNetV2/source/Z.Core.pas
 ```
+
+如果源码目录缺失，请重新克隆本仓库或从上一步的 zNetV2 上游仓库复制 `source/`（去掉 `sec/`）到 `pascal/zNetV2/source`。
 
 如果文件存在但 `lazbuild` 还是找不到，检查 `LingoFuse.lpi` 里的 `OtherUnitFiles` 是否包含 `..\pascal\zNetV2\source`。
 
@@ -446,23 +438,20 @@ C:\lazarus\
 
 **修复**：见 §5.2——Linux / macOS 需要自行修改路径并改用 `fpc` 或 `lazbuild` 命令行。
 
-### 8.7 子模块拉取失败
+### 8.7 随仓 zNetV2 源码目录缺失
 
-**原因**：网络问题（`pascal/zNetV2` 是独立仓库）。
+**原因**：仓库复制或打包不完整，`pascal/zNetV2/source` 未随仓库一起带出。
 
 **修复**：
 
 ```bash
-# 手动拉取
+# 确认源码目录完整
 
 > English version: [CONTRIBUTING_en.md](CONTRIBUTING_en.md)
-git submodule update --init --recursive pascal/zNetV2
-
-# 如果还是失败，检查 .gitmodules 里的 URL 是否可访问
-
-> English version: [CONTRIBUTING_en.md](CONTRIBUTING_en.md)
-cat .gitmodules
+ls pascal/zNetV2/source/Z.Core.pas
 ```
+
+如确实缺失，请重新克隆本仓库；或从 zNetV2 仓库复制其 `source/` 目录下除 `sec/` 以外的全部文件到 `pascal/zNetV2/source`。本仓库不再使用 git 子模块。
 
 ---
 

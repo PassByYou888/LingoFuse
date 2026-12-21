@@ -45,62 +45,46 @@ LingoFuse's Pascal support is a complete closed loop — **not merely "the sampl
 
 ## 2. Directory layout
 
-```text
-pascal/
-│   build_demo.bat                              # top-level one-command build script
-│   clear_.bat                                  # top-level cleanup script
-│
-│   lingofuse_import.pas                        # low-level C ABI import (function-level comments)
-│   lingofuse_helper.pas                        # high-level RAII wrapper
-│   lf_http_bridge_client.pas                   # Pascal client library for the HTTP Bridge
-│   pascal_agent_service_unit.pas               # sample Pascal Agent service unit
-│
-│   fpc_tester_for_LingoFuse.lpr / .lpi         # comprehensive unit test
-│   LingoFuseBenchServer.lpr / .lpi             # 20-API stress test server
-│   LingoFuseBenchClient.lpr / .lpi             # multithreaded concurrency stress client
-│   LingoFuseBenchClient_Run_as_10X.bat         # launch 10 stress clients in one click
-│   LingoFuseBench_API_Check.lpr / .lpi         # 20-API functional verification tool
-│
-│   LingoFuse_Pascal_Complete_Guide.md          # complete guide + pitfall knowledge base v3.0
-│   readme.md                                   # this file
-│
-├── bridge/                                     # HTTP Bridge integration demo
-│   ├── bridge_service.lpr / .lpi               #   beacon
-│   ├── bridge_compute.lpr / .lpi               #   Pascal JSON compute node
-│   ├── test_bridge_via_lf.lpr / .lpi           #   Pascal-side integration test
-│   ├── web_demo.html                           #   browser demo page
-│   ├── Pascal Service Guide for ... .md        #   Bridge development guide
-│   └── build.bat / clear_.bat
-│
-├── cross_demo/                                 # cross-language load-balancing demo
-│   ├── cross_service.lpr / .lpi                #   registry
-│   ├── cross_node.lpr / .lpi                   #   compute node (console)
-│   ├── cross_node_ui.lpr / .lpi / .res / .ico  #   compute node (LCL GUI)
-│   ├── cross_node_ui_frm.pas / .lfm            #   GUI form
-│   ├── cross_call.lpr / .lpi                   #   caller
-│   ├── cross_call_run_20x.bat                  #   launch 20 callers in one click
-│   └── build.bat / clear_.bat
-│
-├── Compute_Grid_Demo/                          # distributed compute-grid demo
-│   ├── compute_service.lpr / .lpi              #   registry
-│   ├── compute_node.lpr / .lpi                 #   expression-evaluation node
-│   ├── compute_call.lpr / .lpi                 #   caller
-│   ├── compute_call_run_20x.bat                #   launch 20 callers in one click
-│   ├── compute_node_run_10x.bat                #   launch 10 nodes in one click
-│   └── build.bat / clear_.bat
-│
-├── SequenceData/                               # sequenced notify / large-data sharding
-│   ├── sequence_serv.lpr / .lpi                #   server
-│   ├── sequence_cli.lpr / .lpi                 #   10 MB sharded client
-│   └── build.bat / clear_.bat
-│
-├── EasyCS_Demo/                                # minimal Delphi C/S sample
-│   ├── EasyServer.dpr / .dproj / .res
-│   ├── EasyClient.dpr / .dproj / .res
-│   └── EasyCS.groupproj
-│
-└── zNetV2/                                     # underlying communication framework source (submodule dependency)
-```
+- `pascal/build_demo.bat` — top-level one-command build script
+- `pascal/clear_.bat` — top-level cleanup script
+- `pascal/lingofuse_import.pas` — low-level C ABI import (function-level comments)
+- `pascal/lingofuse_helper.pas` — high-level RAII wrapper
+- `pascal/lf_http_bridge_client.pas` — Pascal client library for the HTTP Bridge
+- `pascal/pascal_agent_service_unit.pas` — sample Pascal Agent service unit
+- `pascal/LingoFuseBenchClient_Run_as_10X.bat` — launch 10 stress clients in one click
+- `pascal/LingoFuse_Pascal_Complete_Guide.md` — complete guide + pitfall knowledge base v3.0
+- `pascal/readme.md` — this file
+- `pascal/bridge` — HTTP Bridge integration demo
+- `pascal/bridge/bridge_service.lpr / .lpi` — beacon
+- `pascal/bridge/bridge_compute.lpr / .lpi` — Pascal JSON compute node
+- `pascal/bridge/test_bridge_via_lf.lpr / .lpi` — Pascal-side integration test
+- `pascal/bridge/web_demo.html` — browser demo page
+- `pascal/bridge/Pascal Service Guide for ... .md` — Bridge development guide
+- `pascal/bridge/build.bat / clear_.bat`
+- `pascal/cross_demo` — cross-language load-balancing demo
+- `pascal/cross_demo/cross_service.lpr / .lpi` — registry
+- `pascal/cross_demo/cross_node.lpr / .lpi` — compute node (console)
+- `pascal/cross_demo/cross_node_ui.lpr / .lpi / .res / .ico` — compute node (LCL GUI)
+- `pascal/cross_demo/cross_node_ui_frm.pas / .lfm` — GUI form
+- `pascal/cross_demo/cross_call.lpr / .lpi` — caller
+- `pascal/cross_demo/cross_call_run_20x.bat` — launch 20 callers in one click
+- `pascal/cross_demo/build.bat / clear_.bat`
+- `pascal/Compute_Grid_Demo` — distributed compute-grid demo
+- `pascal/Compute_Grid_Demo/compute_service.lpr / .lpi` — registry
+- `pascal/Compute_Grid_Demo/compute_node.lpr / .lpi` — expression-evaluation node
+- `pascal/Compute_Grid_Demo/compute_call.lpr / .lpi` — caller
+- `pascal/Compute_Grid_Demo/compute_call_run_20x.bat` — launch 20 callers in one click
+- `pascal/Compute_Grid_Demo/compute_node_run_10x.bat` — launch 10 nodes in one click
+- `pascal/Compute_Grid_Demo/build.bat / clear_.bat`
+- `pascal/SequenceData` — sequenced notify / large-data sharding
+- `pascal/SequenceData/sequence_serv.lpr / .lpi` — server
+- `pascal/SequenceData/sequence_cli.lpr / .lpi` — 10 MB sharded client
+- `pascal/SequenceData/build.bat / clear_.bat`
+- `pascal/EasyCS_Demo` — minimal Delphi C/S sample
+- `pascal/EasyCS_Demo/EasyServer.dpr / .dproj / .res`
+- `pascal/EasyCS_Demo/EasyClient.dpr / .dproj / .res`
+- `pascal/EasyCS_Demo/EasyCS.groupproj`
+- `pascal/zNetV2/source` — bundled underlying communication framework source (source only, no git submodule)
 
 ---
 
@@ -427,15 +411,15 @@ Delphi users can simply open the `.groupproj` and build/run it in the IDE. This 
 
 ---
 
-## 11. The dependency submodule `zNetV2/`
+## 11. Bundled dependency source `zNetV2/source/`
 
-`zNetV2/` is LingoFuse's underlying dependency (the Z framework + C4 network engine + IPC).
+`zNetV2/source/` is the underlying dependency source shipped directly inside this repository (Z framework + C4 network engine + IPC); it is no longer a git submodule.
 
-Key subdirectories:
+Key notes:
 
-- `zNetV2/source/`: all `.pas` and `.inc` sources.
-- `zNetV2/source/sec/`: a mirror copy (for old project paths).
-- `zNetV2/binary/`: IPC and memory-allocator dynamic libraries.
+- `zNetV2/source/`: the `.pas`, `.inc` and related source files needed for compilation.
+- Only the `source/` tree is kept here; the upstream demo, binary, docs and the `source/sec/` mirror copy are not included.
+- Runtime DLLs such as `z_ipc_*.dll` and `mimalloc*.dll` are provided by the repository root `Binary/`.
 
 **You must put `zNetV2/source` on the unit search path when building.**
 

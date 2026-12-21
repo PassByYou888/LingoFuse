@@ -53,21 +53,19 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← config file of the new FPC (
 
 ## 📦 Your actual directory layout
 
-```
-C:\lazarus\                       ← Lazarus 4.8 installation root
-├── fpc\
-│   ├── 3.2.2\                    ← old FPC bundled with Lazarus (leave it alone)
-│   │   └── bin\x86_64-win64\
-│   │       ├── fpc.exe
-│   │       └── fpc.cfg           ← old config file (reference template)
-│   └── 3.3.1\                    ← the new FPC you installed manually
-│       └── bin\x86_64-win64\
-│           ├── fpc.exe
-│           ├── fpcmkcfg.exe
-│           └── fpc.cfg           ← ⭐ the config file to generate (put it here! next to fpc.exe)
-├── components\
-└── ...
-```
+- `C:\lazarus/` — Lazarus 4.8 installation root
+- `C:\lazarus/fpc\`
+- `C:\lazarus/fpc\/3.2.2\` — old FPC bundled with Lazarus (leave it alone)
+- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\`
+- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.exe`
+- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.cfg` — old config file (reference template)
+- `C:\lazarus/fpc\/3.3.1\` — the new FPC you installed manually
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\`
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.exe`
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpcmkcfg.exe`
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.cfg` — ⭐ the config file to generate (put it here! next to fpc.exe)
+- `C:\lazarus/components\`
+- `C:\lazarus/...`
 
 ---
 
@@ -244,7 +242,6 @@ If the path contains `lib\fpc\3.3.1\units\x86_64-win64\`, the config was generat
 | Windows and Linux PPUs are incompatible | FPC version dates differ between the machines | Download packages from the same batch in the list above so `fpc -iW` matches |
 | Lazarus fails to start after the rebuild | Stale `.ppu` cache not cleared | Delete the `.ppu` and `.o` files under `C:\Users\yourname\AppData\Local\lazarus\`, then Clean + Build again |
 
-
 ## 🔗 Related resources
 
 ### About this project
@@ -255,7 +252,7 @@ If the path contains `lib\fpc\3.3.1\units\x86_64-win64\`, the config was generat
 | [`FPC_3.3.1_Package_Info.md`](./FPC_3.3.1_Package_Info.md) | Platform index for the prebuilt FPC packages |
 | [Project root README](../readme_en.md) | LingoFuse project overview and language-binding index |
 | [LingoFuse repository](https://github.com/PassByYou888/LingoFuse) | GitHub main repository |
-| [zIPC submodule repository](https://github.com/PassByYou888/zIPC) | Process-communication component |
+| [zIPC legacy reference repository](https://github.com/PassByYou888/zIPC) | Process-communication component |
 
 ### Official resources
 

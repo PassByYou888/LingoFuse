@@ -1,0 +1,176 @@
+(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
+type
+  MPtrUInt = NativeUInt;
+  MPtr = Pointer;
+  PMPtrUInt = ^MPtrUInt;
+
+var
+  OriginMM: TMemoryManagerEx;
+  HookMM: TMemoryManagerEx;
+  CurrentHookThread: TCore_Thread;
+
+procedure BeginMemoryHook;
+begin
+  if (MemoryHooked.V) or (CurrentHookThread <> nil) then
+      RaiseInfo('illegal BeginMemoryHook');
+
+  CurrentHookThread := TCore_Thread.CurrentThread;
+  HookPtrList.FastClear;
+  MemoryHooked.V := True;
+end;
+
+procedure BeginMemoryHook(cacheLen: Integer);
+begin
+  if (MemoryHooked.V) or (CurrentHookThread <> nil) then
+      RaiseInfo('illegal BeginMemoryHook');
+
+  CurrentHookThread := TCore_Thread.CurrentThread;
+  if length(HookPtrList.ListBuffer^) <> cacheLen then
+      HookPtrList.SetHashBlockCount(cacheLen)
+  else
+      HookPtrList.FastClear;
+
+  MemoryHooked.V := True;
+end;
+
+procedure EndMemoryHook;
+begin
+  if not MemoryHooked.V then
+      RaiseInfo('illegal EndMemoryHook');
+
+  MemoryHooked.V := False;
+  CurrentHookThread := nil;
+end;
+
+function GetHookMemorySize: NativeUInt;
+begin
+  Result := HookPtrList.Total;
+end;
+
+function GetHookMemorySize(p: Pointer): NativeUInt;
+begin
+  Result := HookPtrList[p];
+end;
+
+function GetHookMemoryMinimizePtr: Pointer;
+begin
+  Result := HookPtrList.MinimizePtr;
+end;
+
+function GetHookMemoryMaximumPtr: Pointer;
+begin
+  Result := HookPtrList.MaximumPtr;
+end;
+
+function GetHookPtrList: TPointerHashNativeUIntList;
+begin
+  Result := HookPtrList;
+end;
+
+function GetMemoryHooked: TAtomBool;
+begin
+  Result := MemoryHooked;
+end;
+
+function Hash_GetMem(Size: NativeInt): MPtr;
+begin
+  Result := OriginMM.GetMem(DeltaStep(Size, C_MH_MemoryDelta));
+  if (not MemoryHooked.V) or (not GlobalMemoryHook.V) or (Result = nil) or (CurrentHookThread <> TCore_Thread.CurrentThread) then
+      Exit;
+  MemoryHooked.V := False;
+  GlobalMemoryHook.V := False;
+  HookPtrList.Add(Result, Size, False);
+  MemoryHooked.V := True;
+  GlobalMemoryHook.V := True;
+end;
+
+function Hash_FreeMem(p: MPtr): Integer;
+begin
+  Result := OriginMM.FreeMem(p);
+  if (not MemoryHooked.V) or (not GlobalMemoryHook.V) or (p = nil) or (CurrentHookThread <> TCore_Thread.CurrentThread) then
+      Exit;
+  MemoryHooked.V := False;
+  GlobalMemoryHook.V := False;
+  HookPtrList.Delete(p);
+  MemoryHooked.V := True;
+  GlobalMemoryHook.V := True;
+end;
+
+function Hash_ReallocMem(p: MPtr; Size: NativeInt): MPtr;
+begin
+  Result := OriginMM.ReallocMem(p, DeltaStep(Size, C_MH_MemoryDelta));
+  if (not MemoryHooked.V) or (not GlobalMemoryHook.V) or (CurrentHookThread <> TCore_Thread.CurrentThread) then
+      Exit;
+  MemoryHooked.V := False;
+  GlobalMemoryHook.V := False;
+  if p <> nil then
+    begin
+      if HookPtrList.Delete(p) then
+        if Result <> nil then
+            HookPtrList.Add(Result, Size, False);
+    end
+  else if Result <> nil then
+      HookPtrList.Add(Result, Size, False);
+  MemoryHooked.V := True;
+  GlobalMemoryHook.V := True;
+end;
+
+function Hash_AllocMem(Size: NativeInt): MPtr;
+begin
+  Result := OriginMM.AllocMem(DeltaStep(Size, C_MH_MemoryDelta));
+  if (not MemoryHooked.V) or (not GlobalMemoryHook.V) or (Result = nil) or (CurrentHookThread <> TCore_Thread.CurrentThread) then
+      Exit;
+  MemoryHooked.V := False;
+  GlobalMemoryHook.V := False;
+  HookPtrList.Add(Result, Size, False);
+  MemoryHooked.V := True;
+  GlobalMemoryHook.V := True;
+end;
+
+procedure InstallMemoryHook;
+begin
+  HookPtrList := TPointerHashNativeUIntList.CustomCreate(32);
+  CurrentHookThread := nil;
+
+  GetMemoryManager(OriginMM);
+  HookMM := OriginMM;
+
+  MemoryHooked := TAtomBool.Create(False);
+
+  HookMM.GetMem := Hash_GetMem;
+  HookMM.FreeMem := Hash_FreeMem;
+  HookMM.ReallocMem := Hash_ReallocMem;
+  HookMM.AllocMem := Hash_AllocMem;
+
+  SetMemoryManager(HookMM);
+end;
+
+procedure UnInstallMemoryHook;
+begin
+  SetMemoryManager(OriginMM);
+  DisposeObject(HookPtrList);
+  MemoryHooked.Free;
+  MemoryHooked := nil;
+end;

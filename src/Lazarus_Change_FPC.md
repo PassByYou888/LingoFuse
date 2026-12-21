@@ -53,21 +53,19 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpc.cfg   ← 新版 FPC 的配置文件�
 
 ## 📦 你的实际目录结构
 
-```
-C:\lazarus\                       ← Lazarus 4.8 安装根目录
-├── fpc\
-│   ├── 3.2.2\                    ← Lazarus 自带的旧版 FPC（保留不动）
-│   │   └── bin\x86_64-win64\
-│   │       ├── fpc.exe
-│   │       └── fpc.cfg           ← 旧版配置文件（参考模板）
-│   └── 3.3.1\                    ← 你手动安装的新版 FPC
-│       └── bin\x86_64-win64\
-│           ├── fpc.exe
-│           ├── fpcmkcfg.exe
-│           └── fpc.cfg           ← ⭐ 需要生成的配置文件（放这里！与 fpc.exe 同级）
-├── components\
-└── ...
-```
+- `C:\lazarus/` — Lazarus 4.8 安装根目录
+- `C:\lazarus/fpc\`
+- `C:\lazarus/fpc\/3.2.2\` — Lazarus 自带的旧版 FPC（保留不动）
+- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\`
+- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.exe`
+- `C:\lazarus/fpc\/3.2.2\/bin\x86_64-win64\/fpc.cfg` — 旧版配置文件（参考模板）
+- `C:\lazarus/fpc\/3.3.1\` — 你手动安装的新版 FPC
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\`
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.exe`
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpcmkcfg.exe`
+- `C:\lazarus/fpc\/3.3.1\/bin\x86_64-win64\/fpc.cfg` — ⭐ 需要生成的配置文件（放这里！与 fpc.exe 同级）
+- `C:\lazarus/components\`
+- `C:\lazarus/...`
 
 ---
 
@@ -244,7 +242,6 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 
 | Windows 和 Linux 的 PPU 不兼容 | 两端 FPC 版本日期不同 | 从上述清单中下载同一批次的包，确保 `fpc -iW` 输出一致 |
 | Rebuild 后 Lazarus 启动报错 | 旧 `.ppu` 缓存未清理 | 删除 `C:\Users\你的用户名\AppData\Local\lazarus\` 下的 `.ppu` 和 `.o` 文件，重新 Clean + Build |
 
-
 ## 🔗 相关资源
 
 ### 本项目相关
@@ -255,7 +252,7 @@ C:\lazarus\fpc\3.3.1\bin\x86_64-win64\fpcmkcfg -d basepath=C:\lazarus\fpc\3.3.1 
 | [`FPC_3.3.1_Package_Info.md`](./FPC_3.3.1_Package_Info.md) | FPC 预编译包平台索引 |
 | [项目根目录 README](../readme.md) | LingoFuse 项目总览和语言绑定索引 |
 | [LingoFuse 项目仓库](https://github.com/PassByYou888/LingoFuse) | GitHub 主仓库 |
-| [zIPC 子模块仓库](https://github.com/PassByYou888/zIPC) | 进程通信组件 |
+| [zIPC 历史参考仓库](https://github.com/PassByYou888/zIPC) | 进程通信组件 |
 
 ### 官方资源
 

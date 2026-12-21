@@ -78,7 +78,7 @@ LingoFuse's positioning did not appear from nowhere; it evolved out of ZNetV2 �
 
 ### ZNetV2: an industrial-grade communication engine tempered by single-day PB-scale traffic
 
-[ZNetV2](https://github.com/PassByYou888/ZNetV2) is the communication framework in the PassByYou888 stack aimed at large-scale server-side data throughput. It has **been tempered by single-day PB-scale real production traffic** — the C4 service mesh, dual tunnels, StableIO, the HPC thread pool, command bridge, swap space, handle pool, soft sync and zero-copy mapping were all hammered out of ZNetV2's real production traffic.
+[ZNetV2](https://github.com/PassByYou888/zNetV2) is the communication framework in the PassByYou888 stack aimed at large-scale server-side data throughput. It has **been tempered by single-day PB-scale real production traffic** — the C4 service mesh, dual tunnels, StableIO, the HPC thread pool, command bridge, swap space, handle pool, soft sync and zero-copy mapping were all hammered out of ZNetV2's real production traffic.
 
 But ZNetV2 is **weak** at multi-language collaboration. It was not designed for "multi-language composition" but for "large-scale server-side data throughput". Its interface is native Pascal; other languages must write their own glue.
 
@@ -286,7 +286,7 @@ Put the libraries on `PATH` or next to the executable and run the generators. **
 **Step one: clone**
 
 ```bash
-git clone --recursive https://github.com/PassByYou888/LingoFuse.git
+git clone https://github.com/PassByYou888/LingoFuse.git
 # then add the LingoFuse/Binary directory to the system PATH
 ```
 
@@ -333,30 +333,49 @@ LingoFuse provides race-stability tests (mechanism level), not your App-layer te
 
 Each language directory has its own README, test system and examples. Pick the one you know best and click through:
 
-| Language | Directory | Status | One line |
-|------|-----|------|-------------|
-| C# / .NET | [csharp/](csharp/) | 🟢 Production ready | v5.1, ~60 tests (in-house TestCase/TestRunner), P/Invoke + RAII + unified JSON I/O + `CallbackDispatcher` + callback-style async |
-| C++ | [cpp/](cpp/) | 🟢 Production ready | Native C ABI at zero overhead, async model + side-data reading |
-| Dart | [dart/](dart/) | 🟢 Production ready | Full caller + server capability, Flutter mobile works; C bridge solves cross-thread synchronous callbacks |
-| Elixir | [Elixir/](Elixir/) | 🟢 Production ready | Elixir 1.20 / OTP 29, NIF binding, zero third-party dependencies, 52 tests, two-way interop with Pascal / Python verified |
-| Erlang | [erlang/](erlang/) | 🟢 Production ready | OTP 27+, cross-platform NIF build, full C ABI wrapping, zero runtime dependency |
-| Fortran | [fortran/](fortran/) | 🟢 Production ready | 474 assertions, `iso_c_binding` + C++ bridge, Fortran 2008 |
-| Go | [go/](go/) | 🟢 Production ready | purego without cgo, cross-compile friendly; deadlock watchdog compensating runtime misjudgement |
-| Java | [java/](java/) | 🟢 Production ready | JDK 22+ FFM API, pure Java without JNI; 145 tests, `ArenaReaper` handles timeout stubs |
-| JavaScript | [js/](js/) | 🟢 Production ready | v2.0, 223 tests, CommonJS + ESM dual entry, byte-level interop with TS |
-| Julia | [julia/](julia/) | 🟢 Production ready | C shim + `@threadcall` cross-thread callback isolation, **forces `--threads=2`** |
-| Kotlin | [kotlinc/](kotlinc/) | 🟢 Production ready | JDK 22+ FFM (`java.lang.foreign`), zero third-party dependencies (no JNA/JNI/Gradle), hand-written JSON codec, 269 cases (268 pass + 1 recorded skip) |
-| Nim | [nim/](nim/) | 🟢 Production ready | Nim 2.x, pure C ABI binding with no nimble dependency, 7 test programs with 97 assertions, full Cross trio |
-| Pascal | [pascal/](pascal/) | 🟢 Production ready | Native FFI; full guide in [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide_en.md) |
-| Python | [Py/](Py/) | 🟢 Production ready | Works after `pip install -e .`, includes `@expose` decorator and HTTP gateway; knowledge base includes handle ownership + side-data corrections |
-| R | [r/](r/) | 🟢 Production ready | Four-layer architecture + Job queue cross-thread callbacks; RAII handles; string / binary dual mode; R 4.6.1 + Rtools45 |
-| Ruby | [ruby/](ruby/) | 🟢 Production ready | v2.0, 331 tests, Fiddle + C extension, full caller / server two-way capability |
-| Rust | [rust/](rust/) | 🟢 Production ready | v2.0, 174 tests, closure-style async, `call_async_wait` returns `Vec<u8>` |
-| Swift | [swift/](swift/) | 🟢 Production ready | v1.1, 261 XCTest cases, `@convention(c)` callbacks, C++ ↔ Swift byte-level two-way interop verified |
-| TypeScript | [ts/](ts/) | 🟢 Production ready | v2.0, 223 tests, supports Node / Deno / Bun, three styles × three addressing modes |
-| Visual Basic (.NET) | [VisualBasic/](VisualBasic/) | 🟢 Production ready | .NET 9, strongly typed wrapper for 59 symbols, 81/81 unit tests + 7/7 interop matrix (VB.NET / C++ / Python / Pascal both directions) |
-| Zig | [zig/](zig/) | 🟢 Production ready | Pinned Zig 0.17.0, `c/lf_json.cpp` keeps JSON byte-identical, ~50 test blocks plus smoke programs |
-| PHP | [php/](php/) | 🟡 Caller access | Through the [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP gateway; caller only |
+**C# / .NET**: Directory: [csharp/](csharp/); 🟢 Production ready; One line: v5.1, ~60 tests (in-house TestCase/TestRunner), P/Invoke + RAII + unified JSON I/O + `CallbackDispatcher` + callback-style async.
+
+**C++**: Directory: [cpp/](cpp/); 🟢 Production ready; One line: Native C ABI at zero overhead, async model + side-data reading.
+
+**Dart**: Directory: [dart/](dart/); 🟢 Production ready; One line: Full caller + server capability, Flutter mobile works; C bridge solves cross-thread synchronous callbacks.
+
+**Elixir**: Directory: [Elixir/](Elixir/); 🟢 Production ready; One line: Elixir 1.20 / OTP 29, NIF binding, zero third-party dependencies, 52 tests, two-way interop with Pascal / Python verified.
+
+**Erlang**: Directory: [erlang/](erlang/); 🟢 Production ready; One line: OTP 27+, cross-platform NIF build, full C ABI wrapping, zero runtime dependency.
+
+**Fortran**: Directory: [fortran/](fortran/); 🟢 Production ready; One line: 474 assertions, `iso_c_binding` + C++ bridge, Fortran 2008.
+
+**Go**: Directory: [go/](go/); 🟢 Production ready; One line: purego without cgo, cross-compile friendly; deadlock watchdog compensating runtime misjudgement.
+
+**Java**: Directory: [java/](java/); 🟢 Production ready; One line: JDK 22+ FFM API, pure Java without JNI; 145 tests, `ArenaReaper` handles timeout stubs.
+
+**JavaScript**: Directory: [js/](js/); 🟢 Production ready; One line: v2.0, 223 tests, CommonJS + ESM dual entry, byte-level interop with TS.
+
+**Julia**: Directory: [julia/](julia/); 🟢 Production ready; One line: C shim + `@threadcall` cross-thread callback isolation, **forces `--threads=2`**.
+
+**Kotlin**: Directory: [kotlinc/](kotlinc/); 🟢 Production ready; One line: JDK 22+ FFM (`java.lang.foreign`), zero third-party dependencies (no JNA/JNI/Gradle), hand-written JSON codec, 269 cases (268 pass + 1 recorded skip).
+
+**Nim**: Directory: [nim/](nim/); 🟢 Production ready; One line: Nim 2.x, pure C ABI binding with no nimble dependency, 7 test programs with 97 assertions, full Cross trio.
+
+**Pascal**: Directory: [pascal/](pascal/); 🟢 Production ready; One line: Native FFI; full guide in [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide_en.md).
+
+**Python**: Directory: [Py/](Py/); 🟢 Production ready; One line: Works after `pip install -e .`, includes `@expose` decorator and HTTP gateway; knowledge base includes handle ownership + side-data corrections.
+
+**R**: Directory: [r/](r/); 🟢 Production ready; One line: Four-layer architecture + Job queue cross-thread callbacks; RAII handles; string / binary dual mode; R 4.6.1 + Rtools45.
+
+**Ruby**: Directory: [ruby/](ruby/); 🟢 Production ready; One line: v2.0, 331 tests, Fiddle + C extension, full caller / server two-way capability.
+
+**Rust**: Directory: [rust/](rust/); 🟢 Production ready; One line: v2.0, 174 tests, closure-style async, `call_async_wait` returns `Vec<u8>`.
+
+**Swift**: Directory: [swift/](swift/); 🟢 Production ready; One line: v1.1, 261 XCTest cases, `@convention(c)` callbacks, C++ ↔ Swift byte-level two-way interop verified.
+
+**TypeScript**: Directory: [ts/](ts/); 🟢 Production ready; One line: v2.0, 223 tests, supports Node / Deno / Bun, three styles × three addressing modes.
+
+**Visual Basic (.NET)**: Directory: [VisualBasic/](VisualBasic/); 🟢 Production ready; One line: .NET 9, strongly typed wrapper for 59 symbols, 81/81 unit tests + 7/7 interop matrix (VB.NET / C++ / Python / Pascal both directions).
+
+**Zig**: Directory: [zig/](zig/); 🟢 Production ready; One line: Pinned Zig 0.17.0, `c/lf_json.cpp` keeps JSON byte-identical, ~50 test blocks plus smoke programs.
+
+**PHP**: Directory: [php/](php/); 🟡 Caller access; One line: Through the [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP gateway; caller only.
 
 **The global view**: if you want to know "why a language has to do it this way" — why Julia forces `--threads=2`, why Ruby needs a hand-written C extension, why R cannot be published on CRAN, why PHP can only be a caller — [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) has 192 pitfall IDs and 21 bindings laid out one by one; [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) has per-language toolchains, hard version requirements and deployment checklists.
 
@@ -472,41 +491,63 @@ If you want all documents at once, here is the complete index of the root and do
 
 ### Root core documents
 
-| Document | Content |
-|------|------|
-| [llms.txt](llms.txt) | LLM entry point: a knowledge-base summary for AI |
-| [Z.LingoFuse.md](Z.LingoFuse_en.md) | Internal mechanism knowledge base v4.0 (source-rebuilt) |
-| [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md) | Why an equivalent LF is engineering-infeasible to replicate cheaply |
-| [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) | Multi-language complete guide (v2.0, 192 pitfall IDs) |
-| [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) | Per-language deployment guide (v3.0) |
-| [LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md) | P2P distributed load concepts |
-| [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) | Multi-language team onboarding support strategy |
-| [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md) | Ecosystem complementarity and value maximisation |
-| [LingoFuse_Private_Fork_Playbook.md](LingoFuse_Private_Fork_Playbook_en.md) | Privatisation playbook |
-| [optimal_and_correct_technology_stack_selection.md](optimal_and_correct_technology_stack_selection_en.md) | Tech-stack selection reference (the lesson of Hejlsberg choosing Go) |
+**[llms.txt](llms.txt)**: Content: LLM entry point: a knowledge-base summary for AI.
+
+**[Z.LingoFuse.md](Z.LingoFuse_en.md)**: Content: Internal mechanism knowledge base v4.0 (source-rebuilt).
+
+**[LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md)**: Content: Why an equivalent LF is engineering-infeasible to replicate cheaply.
+
+**[LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md)**: Content: Multi-language complete guide (v2.0, 192 pitfall IDs).
+
+**[LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md)**: Content: Per-language deployment guide (v3.0).
+
+**[LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md)**: Content: P2P distributed load concepts.
+
+**[LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md)**: Content: Multi-language team onboarding support strategy.
+
+**[LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md)**: Content: Ecosystem complementarity and value maximisation.
+
+**[LingoFuse_Private_Fork_Playbook.md](LingoFuse_Private_Fork_Playbook_en.md)**: Content: Privatisation playbook.
+
+**[optimal_and_correct_technology_stack_selection.md](optimal_and_correct_technology_stack_selection_en.md)**: Content: Tech-stack selection reference (the lesson of Hejlsberg choosing Go).
 
 ### doc/ directory: kernel and application notes
 
-| Document | One line |
-|------|--------|
-| [LF_Handle_Ownership.md](doc/LF_Handle_Ownership_en.md) | Synchronous handles are yours, async handles are the framework's |
-| [LF_Simulated_Main_Thread.md](doc/LF_Simulated_Main_Thread_en.md) | The simulated main thread deliberately does not drive LF_Sync |
-| [LF_WaitOnResult.md](doc/LF_WaitOnResult_en.md) | Only one Call may be in flight per IO |
-| [LF_Sequenced_FIFO.md](doc/LF_Sequenced_FIFO_en.md) | FIFO via one thread per (App, API) |
-| [LF_ZeroCopy_Decode.md](doc/LF_ZeroCopy_Decode_en.md) | Decoding does not do a single memcpy |
-| [LF_SwapUnderLock.md](doc/LF_SwapUnderLock_en.md) | Swap the container inside the lock, work outside |
-| [LF_TBigList_Iterator.md](doc/LF_TBigList_Iterator_en.md) | Next moves before it checks |
-| [LF_ThreadPool_Pick.md](doc/LF_ThreadPool_Pick_en.md) | Idle workers first; expand only when short |
-| [LF_TCritical_Reuse.md](doc/LF_TCritical_Reuse_en.md) | Critical sections have a recycle pool |
-| [LF_P2P_Identity.md](doc/LF_P2P_Identity_en.md) | UID/P2PName are side data sent by the sender |
-| [LF_Cmd_Model_Choice.md](doc/LF_Cmd_Model_Choice_en.md) | Ask whether a response is needed, then whether throughput suffices |
-| [LF_Route_Choice.md](doc/LF_Route_Choice_en.md) | App name finds a service, UID a client, P2PName a group |
-| [LF_Startup_Order.md](doc/LF_Startup_Order_en.md) | The startup order must not be scrambled |
-| [LF_Error_In_Callback.md](doc/LF_Error_In_Callback_en.md) | Throwing in a callback equals not throwing |
-| [LF_Reconnect_Strategy.md](doc/LF_Reconnect_Strategy_en.md) | Reconnecting is the application's business |
-| [LF_Concurrent_Send.md](doc/LF_Concurrent_Send_en.md) | Send* is thread-safe, handles are not |
-| [LF_Debug_Mode.md](doc/LF_Debug_Mode_en.md) | Three debug switches, each with its own area |
-| [LF_Network_Join.md](doc/LF_Network_Join_en.md) | Joining is mandatory; the password is the only credential |
+**[LF_Handle_Ownership.md](doc/LF_Handle_Ownership_en.md)**: One line: Synchronous handles are yours, async handles are the framework's.
+
+**[LF_Simulated_Main_Thread.md](doc/LF_Simulated_Main_Thread_en.md)**: One line: The simulated main thread deliberately does not drive LF_Sync.
+
+**[LF_WaitOnResult.md](doc/LF_WaitOnResult_en.md)**: One line: Only one Call may be in flight per IO.
+
+**[LF_Sequenced_FIFO.md](doc/LF_Sequenced_FIFO_en.md)**: One line: FIFO via one thread per (App, API).
+
+**[LF_ZeroCopy_Decode.md](doc/LF_ZeroCopy_Decode_en.md)**: One line: Decoding does not do a single memcpy.
+
+**[LF_SwapUnderLock.md](doc/LF_SwapUnderLock_en.md)**: One line: Swap the container inside the lock, work outside.
+
+**[LF_TBigList_Iterator.md](doc/LF_TBigList_Iterator_en.md)**: One line: Next moves before it checks.
+
+**[LF_ThreadPool_Pick.md](doc/LF_ThreadPool_Pick_en.md)**: One line: Idle workers first; expand only when short.
+
+**[LF_TCritical_Reuse.md](doc/LF_TCritical_Reuse_en.md)**: One line: Critical sections have a recycle pool.
+
+**[LF_P2P_Identity.md](doc/LF_P2P_Identity_en.md)**: One line: UID/P2PName are side data sent by the sender.
+
+**[LF_Cmd_Model_Choice.md](doc/LF_Cmd_Model_Choice_en.md)**: One line: Ask whether a response is needed, then whether throughput suffices.
+
+**[LF_Route_Choice.md](doc/LF_Route_Choice_en.md)**: One line: App name finds a service, UID a client, P2PName a group.
+
+**[LF_Startup_Order.md](doc/LF_Startup_Order_en.md)**: One line: The startup order must not be scrambled.
+
+**[LF_Error_In_Callback.md](doc/LF_Error_In_Callback_en.md)**: One line: Throwing in a callback equals not throwing.
+
+**[LF_Reconnect_Strategy.md](doc/LF_Reconnect_Strategy_en.md)**: One line: Reconnecting is the application's business.
+
+**[LF_Concurrent_Send.md](doc/LF_Concurrent_Send_en.md)**: One line: Send* is thread-safe, handles are not.
+
+**[LF_Debug_Mode.md](doc/LF_Debug_Mode_en.md)**: One line: Three debug switches, each with its own area.
+
+**[LF_Network_Join.md](doc/LF_Network_Join_en.md)**: One line: Joining is mandatory; the password is the only credential.
 
 ---
 
@@ -529,7 +570,7 @@ On branch projects going stale: the Agent runtimes above are **buildings erected
 ## Related projects
 
 - [zIPC](https://github.com/PassByYou888/zIPC) — the same-machine IPC engine underneath LingoFuse. Use it directly when you need only same-machine IPC without a full RPC mesh.
-- [ZNetV2](https://github.com/PassByYou888/ZNetV2) — LingoFuse's **technical root**. It has been tempered by single-day PB-scale real traffic and is the industrial-grade communication engine from before multi-language collaboration; LingoFuse evolved from it, swallowing IPC and multi-language collaboration with RPC's unified abstraction (see [Why it is called RPC](#why-it-is-called-rpc-where-lfs-definition-comes-from)).
+- [ZNetV2](https://github.com/PassByYou888/zNetV2) — LingoFuse's **technical root**. It has been tempered by single-day PB-scale real traffic and is the industrial-grade communication engine from before multi-language collaboration; LingoFuse evolved from it, swallowing IPC and multi-language collaboration with RPC's unified abstraction (see [Why it is called RPC](#why-it-is-called-rpc-where-lfs-definition-comes-from)).
 - [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) — the code generator system producing multi-language bindings from API declarations. Three tool lines: `code_decl_to_abi` (binary ABI), `code_decl_to_json_abi` (HTTP/JSON), `code_decl_to_mcp` (MCP tool provider).
 
 ---
@@ -556,29 +597,47 @@ LingoFuse is a combination of 21 languages × Windows / Linux / macOS × IPC / T
 
 ### Test scale at a glance
 
-| Language | Framework | Tests | Platform verified |
-|------|----------|:------:|----------|
-| Ruby | minitest | 331 | Windows x64; Linux / macOS untested |
-| Fortran | in-house assertions | 474 | Windows x64; Linux / macOS untested |
-| Julia | in-house assertions | 431 + 4 scenarios | Windows x64; Linux / macOS untested |
-| Kotlin | hand-rolled harness (JSONL) | 269 (268 pass + 1 recorded skip) | Windows x64 (JDK 26 + Kotlin 2.4.21); Linux / macOS untested |
-| Swift | XCTest | 261 | Windows; macOS / Linux untested |
-| TypeScript | Node tests | 223 | Windows / Linux / macOS |
-| JavaScript | Node tests | 223 | Windows / Linux / macOS |
-| R | in-house assertions + two-process demo | 211 + five-step chain | Windows x64 (R 4.6.1 + Rtools45) |
-| Rust | cargo test | 174 | Windows / Linux / macOS |
-| Python | pytest | 155 | Windows / Linux / macOS |
-| Java | JUnit 5 | 145 | Windows / Linux |
-| Zig | Zig test + smoke programs | ~50 test blocks | Windows x64; Linux / macOS / 32-bit untested |
-| C# | in-house TestCase/TestRunner | ~60 | Windows |
-| C++ | in-house | 82 + stress + concurrency | Windows / Linux |
-| Erlang | EUnit | four suites | Windows; Linux / macOS untested |
-| Elixir | ExUnit | 52 | Windows x64 (Elixir 1.20.5 / OTP 29); Linux / macOS untested |
-| Nim | in-house assertions | 97 checks (7 test programs) | Windows x64 (Nim 2.2.6); Linux / macOS untested |
-| Visual Basic (.NET) | in-house TestRunner (JSONL export) | 81 (plus a 7/7 interop matrix) | Windows (.NET 9.0.23) |
-| Go | go test | 18 | Windows / Linux / macOS |
-| Dart | Dart test | full suite | Windows / Linux / macOS |
-| Pascal | in-house | full development suite | Windows / Linux |
+**Ruby**: Framework: minitest; Tests: 331; Platform verified: Windows x64; Linux / macOS untested.
+
+**Fortran**: Framework: in-house assertions; Tests: 474; Platform verified: Windows x64; Linux / macOS untested.
+
+**Julia**: Framework: in-house assertions; Tests: 431 + 4 scenarios; Platform verified: Windows x64; Linux / macOS untested.
+
+**Kotlin**: Framework: hand-rolled harness (JSONL); Tests: 269 (268 pass + 1 recorded skip); Platform verified: Windows x64 (JDK 26 + Kotlin 2.4.21); Linux / macOS untested.
+
+**Swift**: Framework: XCTest; Tests: 261; Platform verified: Windows; macOS / Linux untested.
+
+**TypeScript**: Framework: Node tests; Tests: 223; Platform verified: Windows / Linux / macOS.
+
+**JavaScript**: Framework: Node tests; Tests: 223; Platform verified: Windows / Linux / macOS.
+
+**R**: Framework: in-house assertions + two-process demo; Tests: 211 + five-step chain; Platform verified: Windows x64 (R 4.6.1 + Rtools45).
+
+**Rust**: Framework: cargo test; Tests: 174; Platform verified: Windows / Linux / macOS.
+
+**Python**: Framework: pytest; Tests: 155; Platform verified: Windows / Linux / macOS.
+
+**Java**: Framework: JUnit 5; Tests: 145; Platform verified: Windows / Linux.
+
+**Zig**: Framework: Zig test + smoke programs; Tests: ~50 test blocks; Platform verified: Windows x64; Linux / macOS / 32-bit untested.
+
+**C#**: Framework: in-house TestCase/TestRunner; Tests: ~60; Platform verified: Windows.
+
+**C++**: Framework: in-house; Tests: 82 + stress + concurrency; Platform verified: Windows / Linux.
+
+**Erlang**: Framework: EUnit; Tests: four suites; Platform verified: Windows; Linux / macOS untested.
+
+**Elixir**: Framework: ExUnit; Tests: 52; Platform verified: Windows x64 (Elixir 1.20.5 / OTP 29); Linux / macOS untested.
+
+**Nim**: Framework: in-house assertions; Tests: 97 checks (7 test programs); Platform verified: Windows x64 (Nim 2.2.6); Linux / macOS untested.
+
+**Visual Basic (.NET)**: Framework: in-house TestRunner (JSONL export); Tests: 81 (plus a 7/7 interop matrix); Platform verified: Windows (.NET 9.0.23).
+
+**Go**: Framework: go test; Tests: 18; Platform verified: Windows / Linux / macOS.
+
+**Dart**: Framework: Dart test; Tests: full suite; Platform verified: Windows / Linux / macOS.
+
+**Pascal**: Framework: in-house; Tests: full development suite; Platform verified: Windows / Linux.
 
 Note on figures: the "tests" column counts test items / suites per language; the "assertion counts" in each language README (e.g. Fortran's 474 assertions) may exceed the item counts here. **Exact numbers are whatever the test code in each directory and actual runs say; the numbers here may lag code evolution, so the source is authoritative.** See each language directory for details.
 
@@ -658,13 +717,13 @@ This table lists **capabilities already built**, not "planned capabilities". LF 
 
 ---
 
-## Licence
+## Copyright and license
 
-**MIT** — take it, change it, sell it, no need to thank me.
+The core source, code generators, 20+ language bindings, tests and documentation in this repository were written by Lao Zhang (PassByYou888) and LingoFuse contributors, and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices when redistributing. The Erlang binding and R package carry their own MIT license files (`erlang/LICENSE`, `r/lingofuse/LICENSE`), which identify their respective copyright holders.
 
-**This is not a pleasantry.** LingoFuse was born to share, not to make money. MIT is the legal expression of that attitude — no extra terms, no commercial licensing, no "open-source vs enterprise" dual track. See [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
+The bundled `Binary/` directory contains the project's native libraries (`LingoFuse*.dll`, `z_ipc_*.dll`) and Microsoft **mimalloc** allocator DLLs (MIT License, Copyright (c) Microsoft Corporation), which remain under their upstream MIT notice. The JavaScript binding's development dependency `koffi` is MIT-licensed but is not bundled in the repository (no `node_modules`).
 
----
+The TCP transport's default symmetric encryption uses the `Z.Cipher` algorithm set: Blowfish is a port of the mbed TLS implementation (Apache-2.0, Copyright (c) ARM Limited); Serpent follows the official reference implementation (no explicit upstream license text is attached; treat as a residual risk); the MD5 assembly derives from public work by Peter Sawatzki / Maxim Masiutin (MPL-2.0 or LGPL-3.0-or-later dual license); the remaining algorithms without a third-party attribution notice are treated as part of this repository's MIT-licensed code. Third-party components do not change their original licenses because of the repository's overall MIT notice; verify the applicable terms before commercial redistribution.
 
 ## About the author
 
@@ -707,5 +766,4 @@ You are welcome to say hi, to criticise, to send PRs — **a Star is the best en
 *The project began in 2026 and keeps evolving. File issues for problems; for urgent matters add Q (600585).*
 
 **Before adopting, be sure to: run [test/](test/), build a PoC, verify your own scenario.**
-
 

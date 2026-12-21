@@ -45,62 +45,46 @@ LingoFuse 的 Pascal 支持已经形成完整闭环，**不是“能跑示例”
 
 ## 2. 目录结构
 
-```text
-pascal/
-│   build_demo.bat                              # 顶层一键编译脚本
-│   clear_.bat                                  # 顶层清理脚本
-│
-│   lingofuse_import.pas                        # 低级 C ABI 导入（函数级注释）
-│   lingofuse_helper.pas                        # 高级 RAII 封装
-│   lf_http_bridge_client.pas                   # HTTP Bridge 的 Pascal 客户端库
-│   pascal_agent_service_unit.pas               # Pascal Agent 服务单元示例
-│
-│   fpc_tester_for_LingoFuse.lpr / .lpi         # 综合单元测试
-│   LingoFuseBenchServer.lpr / .lpi             # 20 API 压测服务端
-│   LingoFuseBenchClient.lpr / .lpi             # 多线程并发压测客户端
-│   LingoFuseBenchClient_Run_as_10X.bat         # 一键开 10 个压测客户端
-│   LingoFuseBench_API_Check.lpr / .lpi         # 20 API 功能验证工具
-│
-│   LingoFuse_Pascal_Complete_Guide.md          # 完整指南 + 踩坑知识库 v3.0
-│   readme.md                                   # 本文件
-│
-├── bridge/                                     # HTTP Bridge 联调 Demo
-│   ├── bridge_service.lpr / .lpi               #   信标
-│   ├── bridge_compute.lpr / .lpi               #   Pascal JSON 计算节点
-│   ├── test_bridge_via_lf.lpr / .lpi           #   Pascal 侧联调测试
-│   ├── web_demo.html                           #   浏览器演示页
-│   ├── Pascal Service Guide for ... .md        #   Bridge 开发指南
-│   └── build.bat / clear_.bat
-│
-├── cross_demo/                                 # 跨语言负载均衡 Demo
-│   ├── cross_service.lpr / .lpi                #   注册中心
-│   ├── cross_node.lpr / .lpi                   #   计算节点（控制台）
-│   ├── cross_node_ui.lpr / .lpi / .res / .ico  #   计算节点（LCL GUI）
-│   ├── cross_node_ui_frm.pas / .lfm            #   GUI 窗体
-│   ├── cross_call.lpr / .lpi                   #   调用端
-│   ├── cross_call_run_20x.bat                  #   一键开 20 个调用端
-│   └── build.bat / clear_.bat
-│
-├── Compute_Grid_Demo/                          # 分布式计算网格 Demo
-│   ├── compute_service.lpr / .lpi              #   注册中心
-│   ├── compute_node.lpr / .lpi                 #   表达式求值节点
-│   ├── compute_call.lpr / .lpi                 #   调用端
-│   ├── compute_call_run_20x.bat                #   一键开 20 个调用端
-│   ├── compute_node_run_10x.bat                #   一键开 10 个节点
-│   └── build.bat / clear_.bat
-│
-├── SequenceData/                               # 序列化通知 / 大数据分片
-│   ├── sequence_serv.lpr / .lpi                #   服务端
-│   ├── sequence_cli.lpr / .lpi                 #   10MB 分片客户端
-│   └── build.bat / clear_.bat
-│
-├── EasyCS_Demo/                                # Delphi 极简 C/S 示例
-│   ├── EasyServer.dpr / .dproj / .res
-│   ├── EasyClient.dpr / .dproj / .res
-│   └── EasyCS.groupproj
-│
-└── zNetV2/                                     # 底层通信框架源码（子模块依赖）
-```
+- `pascal/build_demo.bat` — 顶层一键编译脚本
+- `pascal/clear_.bat` — 顶层清理脚本
+- `pascal/lingofuse_import.pas` — 低级 C ABI 导入（函数级注释）
+- `pascal/lingofuse_helper.pas` — 高级 RAII 封装
+- `pascal/lf_http_bridge_client.pas` — HTTP Bridge 的 Pascal 客户端库
+- `pascal/pascal_agent_service_unit.pas` — Pascal Agent 服务单元示例
+- `pascal/LingoFuseBenchClient_Run_as_10X.bat` — 一键开 10 个压测客户端
+- `pascal/LingoFuse_Pascal_Complete_Guide.md` — 完整指南 + 踩坑知识库 v3.0
+- `pascal/readme.md` — 本文件
+- `pascal/bridge` — HTTP Bridge 联调 Demo
+- `pascal/bridge/bridge_service.lpr / .lpi` — 信标
+- `pascal/bridge/bridge_compute.lpr / .lpi` — Pascal JSON 计算节点
+- `pascal/bridge/test_bridge_via_lf.lpr / .lpi` — Pascal 侧联调测试
+- `pascal/bridge/web_demo.html` — 浏览器演示页
+- `pascal/bridge/Pascal Service Guide for ... .md` — Bridge 开发指南
+- `pascal/bridge/build.bat / clear_.bat`
+- `pascal/cross_demo` — 跨语言负载均衡 Demo
+- `pascal/cross_demo/cross_service.lpr / .lpi` — 注册中心
+- `pascal/cross_demo/cross_node.lpr / .lpi` — 计算节点（控制台）
+- `pascal/cross_demo/cross_node_ui.lpr / .lpi / .res / .ico` — 计算节点（LCL GUI）
+- `pascal/cross_demo/cross_node_ui_frm.pas / .lfm` — GUI 窗体
+- `pascal/cross_demo/cross_call.lpr / .lpi` — 调用端
+- `pascal/cross_demo/cross_call_run_20x.bat` — 一键开 20 个调用端
+- `pascal/cross_demo/build.bat / clear_.bat`
+- `pascal/Compute_Grid_Demo` — 分布式计算网格 Demo
+- `pascal/Compute_Grid_Demo/compute_service.lpr / .lpi` — 注册中心
+- `pascal/Compute_Grid_Demo/compute_node.lpr / .lpi` — 表达式求值节点
+- `pascal/Compute_Grid_Demo/compute_call.lpr / .lpi` — 调用端
+- `pascal/Compute_Grid_Demo/compute_call_run_20x.bat` — 一键开 20 个调用端
+- `pascal/Compute_Grid_Demo/compute_node_run_10x.bat` — 一键开 10 个节点
+- `pascal/Compute_Grid_Demo/build.bat / clear_.bat`
+- `pascal/SequenceData` — 序列化通知 / 大数据分片
+- `pascal/SequenceData/sequence_serv.lpr / .lpi` — 服务端
+- `pascal/SequenceData/sequence_cli.lpr / .lpi` — 10MB 分片客户端
+- `pascal/SequenceData/build.bat / clear_.bat`
+- `pascal/EasyCS_Demo` — Delphi 极简 C/S 示例
+- `pascal/EasyCS_Demo/EasyServer.dpr / .dproj / .res`
+- `pascal/EasyCS_Demo/EasyClient.dpr / .dproj / .res`
+- `pascal/EasyCS_Demo/EasyCS.groupproj`
+- `pascal/zNetV2/source` — 随仓内置的底层通信框架源码（只保留 source，不再使用 git 子模块）
 
 ---
 
@@ -427,15 +411,15 @@ Pascal 测试程序
 
 ---
 
-## 11. 依赖子模块 `zNetV2/`
+## 11. 随仓依赖源码 `zNetV2/source/`
 
-`zNetV2/` 是 LingoFuse 的底层依赖（Z 框架 + C4 网络引擎 + IPC）。
+`zNetV2/source/` 是 LingoFuse 随仓库一起分发的底层依赖源码（Z 框架 + C4 网络引擎 + IPC），不再使用 git 子模块。
 
-关键子目录：
+关键说明：
 
-- `zNetV2/source/`：全部 `.pas` 与 `.inc` 源码。
-- `zNetV2/source/sec/`：镜像副本（兼容旧项目路径）。
-- `zNetV2/binary/`：IPC 与内存分配器动态库。
+- `zNetV2/source/`：编译所需的 `.pas`、`.inc` 与相关源文件。
+- 本仓库只保留 `source/` 这一层；原上游仓库的 demo、binary、docs 以及 `source/sec/` 镜像副本均未纳入。
+- 运行期所需的 `z_ipc_*.dll`、`mimalloc*.dll` 等动态库由仓库根目录 `Binary/` 提供。
 
 **编译时必须把 `zNetV2/source` 加入单元搜索路径。**
 

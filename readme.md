@@ -2,7 +2,6 @@
 
 > English version: [readme_en.md](readme_en.md)
 
-
 > **分布式系统地基。跨语言、跨进程、跨机器；同时支撑后台与前台。**
 >
 > 不写 IDL，不生成桩代码，不搭 HTTP 服务。任何语言写的函数，任何其他语言都能直接调。
@@ -79,7 +78,7 @@ LingoFuse 的定位不是凭空来的，它是从 ZNetV2 演进出来的——�
 
 ### ZNetV2：单日 PB 级洗礼的工业级通讯引擎
 
-[ZNetV2](https://github.com/PassByYou888/ZNetV2) 是 PassByYou888 技术栈中面向大规模服务器端数据吞吐的通讯框架。它有**单日 PB 级的真实生产流量洗礼**——C4 服务网格、双隧道、StableIO、HPC 线程池、命令桥、交换空间、句柄池、软同步、零拷贝映射，这些内核机制全部是从 ZNetV2 的真实生产流量中锤炼出来的。
+[ZNetV2](https://github.com/PassByYou888/zNetV2) 是 PassByYou888 技术栈中面向大规模服务器端数据吞吐的通讯框架。它有**单日 PB 级的真实生产流量洗礼**——C4 服务网格、双隧道、StableIO、HPC 线程池、命令桥、交换空间、句柄池、软同步、零拷贝映射，这些内核机制全部是从 ZNetV2 的真实生产流量中锤炼出来的。
 
 但 ZNetV2 在多语言协作环节**很弱**。它不是为"多语言组合"设计的——它是为"大规模服务器端数据吞吐"设计的。它的接口是 Pascal 原生的，其他语言要接入，得自己写胶水层。
 
@@ -287,7 +286,7 @@ LingoFuse 把应用的稳定性放在第一位，并发性能往后挪移。这�
 **第一步：克隆仓库**
 
 ```bash
-git clone --recursive https://github.com/PassByYou888/LingoFuse.git
+git clone https://github.com/PassByYou888/LingoFuse.git
 # 然后将 LingoFuse/Binary 目录加入系统 PATH
 ```
 
@@ -334,30 +333,49 @@ LingoFuse 提供的是竞态稳定性测试（机理层），不是你的 App �
 
 每个语言目录都有独立的 README、独立的测试体系、独立的示例。选你最熟悉的一种语言，点进去继续：
 
-| 语言 | 目录 | 状态 | 一句话说明 |
-|------|-----|------|-------------|
-| C# / .NET | [csharp/](csharp/) | 🟢 生产就绪 | v5.1，约 60 项测试（自研 TestCase/TestRunner），P/Invoke + RAII + 统一 JSON I/O + `CallbackDispatcher` + 回调风格异步 |
-| C++ | [cpp/](cpp/) | 🟢 生产就绪 | 原生 C ABI 零开销，异步模型 + 侧数据读取 |
-| Dart | [dart/](dart/) | 🟢 生产就绪 | 完整 caller + server 能力，Flutter 移动端可用；C 桥接解决跨线程同步回调 |
-| Elixir | [Elixir/](Elixir/) | 🟢 生产就绪 | Elixir 1.20 / OTP 29，NIF 绑定，零第三方依赖，52 例测试，与 Pascal / Python 双向互通已验证 |
-| Erlang | [erlang/](erlang/) | 🟢 生产就绪 | OTP 27+，NIF 跨平台构建，C ABI 完整封装，零运行时依赖 |
-| Fortran | [fortran/](fortran/) | 🟢 生产就绪 | 474 项断言，`iso_c_binding` + C++ 桥接层，Fortran 2008 |
-| Go | [go/](go/) | 🟢 生产就绪 | purego 无 cgo，交叉编译友好；死锁看门狗补偿 runtime 误判 |
-| Java | [java/](java/) | 🟢 生产就绪 | JDK 22+ FFM API，纯 Java 无 JNI；145 项测试，`ArenaReaper` 处理超时 stub |
-| JavaScript | [js/](js/) | 🟢 生产就绪 | v2.0，223 项测试，CommonJS + ESM 双入口，与 TS 字节级互通 |
-| Julia | [julia/](julia/) | 🟢 生产就绪 | C shim + `@threadcall` 跨线程回调隔离，**强制 `--threads=2`** |
-| Kotlin | [kotlinc/](kotlinc/) | 🟢 生产就绪 | JDK 22+ FFM（`java.lang.foreign`），零第三方依赖（无 JNA/JNI/Gradle），手写 JSON codec，269 例测试（268 通过 + 1 条记录性 skip） |
-| Nim | [nim/](nim/) | 🟢 生产就绪 | Nim 2.x，纯 C ABI 绑定、不依赖任何 nimble 包，7 个测试程序 97 条断言，Cross 三程序齐全 |
-| Pascal | [pascal/](pascal/) | 🟢 生产就绪 | 原生 FFI，完整指南见 [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide.md) |
-| Python | [Py/](Py/) | 🟢 生产就绪 | `pip install -e .` 即用，含 `@expose` 装饰器与 HTTP 网关；知识库含 Handle 所有权 + 侧数据勘误 |
-| R | [r/](r/) | 🟢 生产就绪 | 四层架构 + Job 队列跨线程回调；RAII 句柄；字符串 / 二进制双模式；R 4.6.1 + Rtools45 |
-| Ruby | [ruby/](ruby/) | 🟢 生产就绪 | v2.0，331 项测试，Fiddle + C 扩展，完整 caller / server 双向能力 |
-| Rust | [rust/](rust/) | 🟢 生产就绪 | v2.0，174 项测试，闭包式异步，`call_async_wait` 返回 `Vec<u8>` |
-| Swift | [swift/](swift/) | 🟢 生产就绪 | v1.1，261 项 XCTest，`@convention(c)` 回调，C++ ↔ Swift 双向字节级互调已验证 |
-| TypeScript | [ts/](ts/) | 🟢 生产就绪 | v2.0，223 项测试，支持 Node / Deno / Bun，三风格 × 三寻址 |
-| Visual Basic (.NET) | [VisualBasic/](VisualBasic/) | 🟢 生产就绪 | .NET 9，59 符号强类型封装，81/81 单测 + 7/7 互通矩阵（VB.NET / C++ / Python / Pascal 双向） |
-| Zig | [zig/](zig/) | 🟢 生产就绪 | 锁定 Zig 0.17.0，`c/lf_json.cpp` 保 JSON 字节一致，约 50 项 test 块 + 多项冒烟程序 |
-| PHP | [php/](php/) | 🟡 调用者接入 | 经 [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP 网关，只能作为调用者 |
+**C# / .NET**：目录：[csharp/](csharp/)；🟢 生产就绪；一句话说明：v5.1，约 60 项测试（自研 TestCase/TestRunner），P/Invoke + RAII + 统一 JSON I/O + `CallbackDispatcher` + 回调风格异步。
+
+**C++**：目录：[cpp/](cpp/)；🟢 生产就绪；一句话说明：原生 C ABI 零开销，异步模型 + 侧数据读取。
+
+**Dart**：目录：[dart/](dart/)；🟢 生产就绪；一句话说明：完整 caller + server 能力，Flutter 移动端可用；C 桥接解决跨线程同步回调。
+
+**Elixir**：目录：[Elixir/](Elixir/)；🟢 生产就绪；一句话说明：Elixir 1.20 / OTP 29，NIF 绑定，零第三方依赖，52 例测试，与 Pascal / Python 双向互通已验证。
+
+**Erlang**：目录：[erlang/](erlang/)；🟢 生产就绪；一句话说明：OTP 27+，NIF 跨平台构建，C ABI 完整封装，零运行时依赖。
+
+**Fortran**：目录：[fortran/](fortran/)；🟢 生产就绪；一句话说明：474 项断言，`iso_c_binding` + C++ 桥接层，Fortran 2008。
+
+**Go**：目录：[go/](go/)；🟢 生产就绪；一句话说明：purego 无 cgo，交叉编译友好；死锁看门狗补偿 runtime 误判。
+
+**Java**：目录：[java/](java/)；🟢 生产就绪；一句话说明：JDK 22+ FFM API，纯 Java 无 JNI；145 项测试，`ArenaReaper` 处理超时 stub。
+
+**JavaScript**：目录：[js/](js/)；🟢 生产就绪；一句话说明：v2.0，223 项测试，CommonJS + ESM 双入口，与 TS 字节级互通。
+
+**Julia**：目录：[julia/](julia/)；🟢 生产就绪；一句话说明：C shim + `@threadcall` 跨线程回调隔离，**强制 `--threads=2`**。
+
+**Kotlin**：目录：[kotlinc/](kotlinc/)；🟢 生产就绪；一句话说明：JDK 22+ FFM（`java.lang.foreign`），零第三方依赖（无 JNA/JNI/Gradle），手写 JSON codec，269 例测试（268 通过 + 1 条记录性 skip）。
+
+**Nim**：目录：[nim/](nim/)；🟢 生产就绪；一句话说明：Nim 2.x，纯 C ABI 绑定、不依赖任何 nimble 包，7 个测试程序 97 条断言，Cross 三程序齐全。
+
+**Pascal**：目录：[pascal/](pascal/)；🟢 生产就绪；一句话说明：原生 FFI，完整指南见 [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide.md)。
+
+**Python**：目录：[Py/](Py/)；🟢 生产就绪；一句话说明：`pip install -e .` 即用，含 `@expose` 装饰器与 HTTP 网关；知识库含 Handle 所有权 + 侧数据勘误。
+
+**R**：目录：[r/](r/)；🟢 生产就绪；一句话说明：四层架构 + Job 队列跨线程回调；RAII 句柄；字符串 / 二进制双模式；R 4.6.1 + Rtools45。
+
+**Ruby**：目录：[ruby/](ruby/)；🟢 生产就绪；一句话说明：v2.0，331 项测试，Fiddle + C 扩展，完整 caller / server 双向能力。
+
+**Rust**：目录：[rust/](rust/)；🟢 生产就绪；一句话说明：v2.0，174 项测试，闭包式异步，`call_async_wait` 返回 `Vec<u8>`。
+
+**Swift**：目录：[swift/](swift/)；🟢 生产就绪；一句话说明：v1.1，261 项 XCTest，`@convention(c)` 回调，C++ ↔ Swift 双向字节级互调已验证。
+
+**TypeScript**：目录：[ts/](ts/)；🟢 生产就绪；一句话说明：v2.0，223 项测试，支持 Node / Deno / Bun，三风格 × 三寻址。
+
+**Visual Basic (.NET)**：目录：[VisualBasic/](VisualBasic/)；🟢 生产就绪；一句话说明：.NET 9，59 符号强类型封装，81/81 单测 + 7/7 互通矩阵（VB.NET / C++ / Python / Pascal 双向）。
+
+**Zig**：目录：[zig/](zig/)；🟢 生产就绪；一句话说明：锁定 Zig 0.17.0，`c/lf_json.cpp` 保 JSON 字节一致，约 50 项 test 块 + 多项冒烟程序。
+
+**PHP**：目录：[php/](php/)；🟡 调用者接入；一句话说明：经 [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP 网关，只能作为调用者。
 
 **跨语言的全局视角**：如果你想知道"为什么某种语言要这么做"——比如为什么 Julia 强制 `--threads=2`、为什么 Ruby 需要自写 C 扩展、为什么 R 不能用 CRAN 发布、为什么 PHP 只能当调用者——[LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md) 有 192 条踩坑 ID 和 21 种绑定逐一展开；[LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md) 有每语言工具链、版本硬要求、部署检查清单。
 
@@ -473,41 +491,63 @@ AI 可以直接读这些生成器源码和踩坑记录来接管工具链的"使�
 
 ### 根目录核心文档
 
-| 文档 | 内容 |
-|------|------|
-| [llms.txt](llms.txt) | LLM 入口：给 AI 用的知识库摘要 |
-| [Z.LingoFuse.md](Z.LingoFuse.md) | 内部机制知识库 v4.0（源码重建版） |
-| [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems.md) | 为什么等价 LF 在工程上不可低成本复刻 |
-| [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md) | 多语言完整指南（v2.0，192 条踩坑 ID） |
-| [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md) | 逐语言部署指南（v3.0） |
-| [LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept.md) | P2P 分布式负载概念 |
-| [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy.md) | 多语言团队接入支持策略 |
-| [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy.md) | 生态互补与价值最大化策略 |
-| [LingoFuse_Private_Fork_Playbook.md](LingoFuse_Private_Fork_Playbook.md) | 私有化手册 |
-| [optimal_and_correct_technology_stack_selection.md](optimal_and_correct_technology_stack_selection.md) | 技术栈选型参考（Hejlsberg 选择 Go 的启示） |
+**[llms.txt](llms.txt)**：LLM 入口：给 AI 用的知识库摘要。
+
+**[Z.LingoFuse.md](Z.LingoFuse.md)**：内部机制知识库 v4.0（源码重建版）。
+
+**[LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems.md)**：为什么等价 LF 在工程上不可低成本复刻。
+
+**[LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md)**：多语言完整指南（v2.0，192 条踩坑 ID）。
+
+**[LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md)**：逐语言部署指南（v3.0）。
+
+**[LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept.md)**：P2P 分布式负载概念。
+
+**[LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy.md)**：多语言团队接入支持策略。
+
+**[LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy.md)**：生态互补与价值最大化策略。
+
+**[LingoFuse_Private_Fork_Playbook.md](LingoFuse_Private_Fork_Playbook.md)**：私有化手册。
+
+**[optimal_and_correct_technology_stack_selection.md](optimal_and_correct_technology_stack_selection.md)**：技术栈选型参考（Hejlsberg 选择 Go 的启示）。
 
 ### doc/ 目录：内核与应用短文
 
-| 文档 | 一句话 |
-|------|--------|
-| [LF_Handle_Ownership.md](doc/LF_Handle_Ownership.md) | 同步族句柄归你，异步族句柄归框架 |
-| [LF_Simulated_Main_Thread.md](doc/LF_Simulated_Main_Thread.md) | 模拟主线程故意不驱动 LF_Sync |
-| [LF_WaitOnResult.md](doc/LF_WaitOnResult.md) | 一个 IO 同时只能有一个 Call 在飞 |
-| [LF_Sequenced_FIFO.md](doc/LF_Sequenced_FIFO.md) | FIFO 靠每个 (App, API) 一个线程实现 |
-| [LF_ZeroCopy_Decode.md](doc/LF_ZeroCopy_Decode.md) | 解码一次 memcpy 都不做 |
-| [LF_SwapUnderLock.md](doc/LF_SwapUnderLock.md) | 锁内换容器、锁外干活 |
-| [LF_TBigList_Iterator.md](doc/LF_TBigList_Iterator.md) | Next 先移动再判断 |
-| [LF_ThreadPool_Pick.md](doc/LF_ThreadPool_Pick.md) | 空闲 worker 优先，不够才扩容 |
-| [LF_TCritical_Reuse.md](doc/LF_TCritical_Reuse.md) | 临界区有回收池 |
-| [LF_P2P_Identity.md](doc/LF_P2P_Identity.md) | UID/P2PName 是发送方送来的侧数据 |
-| [LF_Cmd_Model_Choice.md](doc/LF_Cmd_Model_Choice.md) | 先问要不要响应，再问吞吐够不够 |
-| [LF_Route_Choice.md](doc/LF_Route_Choice.md) | App 名找服务、UID 找客户端、P2PName 找一组 |
-| [LF_Startup_Order.md](doc/LF_Startup_Order.md) | 启动顺序不能乱 |
-| [LF_Error_In_Callback.md](doc/LF_Error_In_Callback.md) | 回调抛异常等于没抛 |
-| [LF_Reconnect_Strategy.md](doc/LF_Reconnect_Strategy.md) | 重连是应用自己的事 |
-| [LF_Concurrent_Send.md](doc/LF_Concurrent_Send.md) | Send* 线程安全，句柄不是 |
-| [LF_Debug_Mode.md](doc/LF_Debug_Mode.md) | 三个调试开关各管一摊 |
-| [LF_Network_Join.md](doc/LF_Network_Join.md) | 入网必须、password 是唯一凭证 |
+**[LF_Handle_Ownership.md](doc/LF_Handle_Ownership.md)**：一句话：同步族句柄归你，异步族句柄归框架。
+
+**[LF_Simulated_Main_Thread.md](doc/LF_Simulated_Main_Thread.md)**：一句话：模拟主线程故意不驱动 LF_Sync。
+
+**[LF_WaitOnResult.md](doc/LF_WaitOnResult.md)**：一句话：一个 IO 同时只能有一个 Call 在飞。
+
+**[LF_Sequenced_FIFO.md](doc/LF_Sequenced_FIFO.md)**：一句话：FIFO 靠每个 (App, API) 一个线程实现。
+
+**[LF_ZeroCopy_Decode.md](doc/LF_ZeroCopy_Decode.md)**：一句话：解码一次 memcpy 都不做。
+
+**[LF_SwapUnderLock.md](doc/LF_SwapUnderLock.md)**：一句话：锁内换容器、锁外干活。
+
+**[LF_TBigList_Iterator.md](doc/LF_TBigList_Iterator.md)**：一句话：Next 先移动再判断。
+
+**[LF_ThreadPool_Pick.md](doc/LF_ThreadPool_Pick.md)**：一句话：空闲 worker 优先，不够才扩容。
+
+**[LF_TCritical_Reuse.md](doc/LF_TCritical_Reuse.md)**：一句话：临界区有回收池。
+
+**[LF_P2P_Identity.md](doc/LF_P2P_Identity.md)**：一句话：UID/P2PName 是发送方送来的侧数据。
+
+**[LF_Cmd_Model_Choice.md](doc/LF_Cmd_Model_Choice.md)**：一句话：先问要不要响应，再问吞吐够不够。
+
+**[LF_Route_Choice.md](doc/LF_Route_Choice.md)**：一句话：App 名找服务、UID 找客户端、P2PName 找一组。
+
+**[LF_Startup_Order.md](doc/LF_Startup_Order.md)**：一句话：启动顺序不能乱。
+
+**[LF_Error_In_Callback.md](doc/LF_Error_In_Callback.md)**：一句话：回调抛异常等于没抛。
+
+**[LF_Reconnect_Strategy.md](doc/LF_Reconnect_Strategy.md)**：一句话：重连是应用自己的事。
+
+**[LF_Concurrent_Send.md](doc/LF_Concurrent_Send.md)**：一句话：Send* 线程安全，句柄不是。
+
+**[LF_Debug_Mode.md](doc/LF_Debug_Mode.md)**：一句话：三个调试开关各管一摊。
+
+**[LF_Network_Join.md](doc/LF_Network_Join.md)**：一句话：入网必须、password 是唯一凭证。
 
 ---
 
@@ -530,7 +570,7 @@ LingoFuse 是**通讯地基**。地基本身不做应用，但地基之上的建
 ## 相关项目
 
 - [zIPC](https://github.com/PassByYou888/zIPC) —— LingoFuse 底层的同机 IPC 引擎。只需要同机 IPC 不需要完整 RPC 网格时，可直接使用。
-- [ZNetV2](https://github.com/PassByYou888/ZNetV2) —— LingoFuse 的**技术根系**。它有单日 PB 级真实流量的洗礼，是多语言协作能力之前的工业级通讯引擎；LingoFuse 从它演化而来，用 RPC 的统一抽象把 IPC 和多语言协作吃进去（详见[为什么叫 RPC](#为什么叫-rpclf-的定义来源)）。
+- [ZNetV2](https://github.com/PassByYou888/zNetV2) —— LingoFuse 的**技术根系**。它有单日 PB 级真实流量的洗礼，是多语言协作能力之前的工业级通讯引擎；LingoFuse 从它演化而来，用 RPC 的统一抽象把 IPC 和多语言协作吃进去（详见[为什么叫 RPC](#为什么叫-rpclf-的定义来源)）。
 - [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) —— 代码生成器体系，从 API 声明自动产出多语言绑定。包含三条工具线：`code_decl_to_abi`（二进制 ABI）、`code_decl_to_json_abi`（HTTP/JSON）、`code_decl_to_mcp`（MCP 工具提供者）。
 
 ---
@@ -557,29 +597,47 @@ LingoFuse 是 21 种语言 × Windows / Linux / macOS × IPC / TCP / 跨机部�
 
 ### 各语言测试规模速查
 
-| 语言 | 测试框架 | 测试数 | 平台验证 |
-|------|----------|:------:|----------|
-| Ruby | minitest | 331 | Windows x64；Linux / macOS 待测 |
-| Fortran | 自研断言 | 474 | Windows x64；Linux / macOS 待测 |
-| Julia | 自研断言 | 431 + 4 场景 | Windows x64；Linux / macOS 待测 |
-| Kotlin | 自建 harness（JSONL） | 269（268 通过 + 1 条记录性 skip） | Windows x64（JDK 26 + Kotlin 2.4.21）；Linux / macOS 待测 |
-| Swift | XCTest | 261 | Windows；macOS / Linux 待测 |
-| TypeScript | Node 测试 | 223 | Windows / Linux / macOS |
-| JavaScript | Node 测试 | 223 | Windows / Linux / macOS |
-| R | 自研断言 + 双进程 demo | 211 + 五步链 | Windows x64（R 4.6.1 + Rtools45） |
-| Rust | cargo test | 174 | Windows / Linux / macOS |
-| Python | pytest | 155 | Windows / Linux / macOS |
-| Java | JUnit 5 | 145 | Windows / Linux |
-| Zig | Zig test + 冒烟程序 | 约 50 test 块 | Windows x64；Linux / macOS / 32 位待测 |
-| C# | 自研 TestCase/TestRunner | 约 60 | Windows |
-| C++ | 自研测试 | 82 + 压测 + 并发 | Windows / Linux |
-| Erlang | EUnit | 四个套件 | Windows；Linux / macOS 待测 |
-| Elixir | ExUnit | 52 | Windows x64（Elixir 1.20.5 / OTP 29）；Linux / macOS 待测 |
-| Nim | 自研断言 | 97 条 check（7 个测试程序） | Windows x64（Nim 2.2.6）；Linux / macOS 待测 |
-| Visual Basic (.NET) | 自研 TestRunner（JSONL 导出） | 81（另 7/7 互通矩阵） | Windows（.NET 9.0.23） |
-| Go | go test | 18 | Windows / Linux / macOS |
-| Dart | Dart test | 完整套件 | Windows / Linux / macOS |
-| Pascal | 自研 | 完整开发套件 | Windows / Linux |
+**Ruby**：测试框架：minitest；测试数：331；平台验证：Windows x64；Linux / macOS 待测。
+
+**Fortran**：测试框架：自研断言；测试数：474；平台验证：Windows x64；Linux / macOS 待测。
+
+**Julia**：测试框架：自研断言；测试数：431 + 4 场景；平台验证：Windows x64；Linux / macOS 待测。
+
+**Kotlin**：测试框架：自建 harness（JSONL）；测试数：269（268 通过 + 1 条记录性 skip）；平台验证：Windows x64（JDK 26 + Kotlin 2.4.21）；Linux / macOS 待测。
+
+**Swift**：测试框架：XCTest；测试数：261；平台验证：Windows；macOS / Linux 待测。
+
+**TypeScript**：测试框架：Node 测试；测试数：223；平台验证：Windows / Linux / macOS。
+
+**JavaScript**：测试框架：Node 测试；测试数：223；平台验证：Windows / Linux / macOS。
+
+**R**：测试框架：自研断言 + 双进程 demo；测试数：211 + 五步链；平台验证：Windows x64（R 4.6.1 + Rtools45）。
+
+**Rust**：测试框架：cargo test；测试数：174；平台验证：Windows / Linux / macOS。
+
+**Python**：测试框架：pytest；测试数：155；平台验证：Windows / Linux / macOS。
+
+**Java**：测试框架：JUnit 5；测试数：145；平台验证：Windows / Linux。
+
+**Zig**：测试框架：Zig test + 冒烟程序；测试数：约 50 test 块；平台验证：Windows x64；Linux / macOS / 32 位待测。
+
+**C#**：测试框架：自研 TestCase/TestRunner；测试数：约 60；平台验证：Windows。
+
+**C++**：测试框架：自研测试；测试数：82 + 压测 + 并发；平台验证：Windows / Linux。
+
+**Erlang**：测试框架：EUnit；测试数：四个套件；平台验证：Windows；Linux / macOS 待测。
+
+**Elixir**：测试框架：ExUnit；测试数：52；平台验证：Windows x64（Elixir 1.20.5 / OTP 29）；Linux / macOS 待测。
+
+**Nim**：测试框架：自研断言；测试数：97 条 check（7 个测试程序）；平台验证：Windows x64（Nim 2.2.6）；Linux / macOS 待测。
+
+**Visual Basic (.NET)**：测试框架：自研 TestRunner（JSONL 导出）；测试数：81（另 7/7 互通矩阵）；平台验证：Windows（.NET 9.0.23）。
+
+**Go**：测试框架：go test；测试数：18；平台验证：Windows / Linux / macOS。
+
+**Dart**：测试框架：Dart test；测试数：完整套件；平台验证：Windows / Linux / macOS。
+
+**Pascal**：测试框架：自研；测试数：完整开发套件；平台验证：Windows / Linux。
 
 口径说明：上表的"测试数"为各语言测试项 / 套件数；各语言 README 中的"断言数"（如 Fortran 的 474 断言）可能高于此表的测试项数。**具体数字以各语言目录中的测试代码和实际运行结果为准；本表的数字随代码演进可能滞后，请以源码为准。** 详细数字见各语言目录。
 
@@ -659,13 +717,13 @@ lazbuild LingoFuse.lpi
 
 ---
 
-## 许可证
+## 版权与授权协议
 
-**MIT** —— 拿去用，拿去改，拿去卖，都不用来谢我。
+本仓库的核心源码、代码生成器、20 余种语言绑定、测试与文档由老张（PassByYou888）及 LingoFuse 贡献者编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时保留版权声明与许可声明。Erlang 绑定与 R 包目录内另有各自的 MIT 许可文件（`erlang/LICENSE`、`r/lingofuse/LICENSE`），以其中版权人为准。
 
-**这不是一句客套话。** LingoFuse 从诞生就不是为了赚钱，而是为了分享本身。MIT 是这个态度的法律表达——没有附加条款、没有商业授权、没有"开源版 vs 企业版"的双轨制。详见[项目性质](#项目性质自用开源无目的分享本身)。
+随附的 `Binary/` 目录包含项目原生库（`LingoFuse*.dll`、`z_ipc_*.dll`）以及 Microsoft **mimalloc** 分配器 DLL（MIT License，Copyright (c) Microsoft Corporation），后者适用上游 MIT 声明。JavaScript 绑定的开发依赖 `koffi` 为 MIT 许可，但未随仓库分发（不含 `node_modules`）。
 
----
+TCP 传输层默认对称加密调用 `Z.Cipher` 算法集合：其中 Blowfish 为 mbed TLS 实现移植（Apache-2.0，Copyright (c) ARM Limited）；Serpent 参考官方参考实现移植（上游未附明确许可文本，列为残余风险）；MD5 汇编派生自 Peter Sawatzki / Maxim Masiutin 的公开实现（MPL-2.0 或 LGPL-3.0-or-later 双许可）；其余未标注第三方归属的算法按仓库整体 MIT 处理。第三方组件不因本仓库整体 MIT 声明而改变其原许可；商业分发前请自行核对相应条款。
 
 ## 关于作者
 

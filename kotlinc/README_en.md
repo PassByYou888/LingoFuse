@@ -73,37 +73,34 @@ is `LF_CreateData` plus locking, not the FFI hop.
 
 ## 2. Layout
 
-```
-kotlinc/
-├─ README.md / README_en.md      ← this knowledge base (zh / en)
-├─ check_env.ps1                 ← toolchain self-check
-├─ build.ps1                     ← compile main and test modules
-├─ test.ps1                      ← all suites + cross-process fixtures + demo acceptance
-├─ clean.ps1                     ← empty the artifact root (and verify it)
-└─ src/
-   ├─ main/kotlin/lingofuse/
-   │  ├─ Framework.kt            ← prepare / start / call / notify / async / shutdown
-   │  ├─ AppHandle.kt            ← App lifecycle and API registration
-   │  ├─ DataHandle.kt           ← payload handle: typed LE I/O, snapshot, side data
-   │  ├─ Options.kt              ← every LF_SetOption key, typed
-   │  ├─ LingoFuseStatus.kt      ← status queue, main-thread query, waitFor*
-   │  ├─ NetworkEvents.kt        ← global connect / disconnect callbacks
-   │  ├─ P2PRegistry.kt          ← process-wide P2P namespace
-   │  ├─ Json.kt                 ← JsonValue / JsonWriter / JsonParser
-   │  ├─ LfIo.kt                 ← string frame, JSON frame, raw bytes frame
-   │  ├─ address/Target.kt       ← sealed Target: App / Uid / P2p
-   │  ├─ async/Async.kt          ← AsyncTask / AsyncResult / AsyncSupport
-   │  ├─ errors/Errors.kt        ← four exception types
-   │  ├─ ffi/                    ← Linker, loader, 59 MethodHandles, upcalls, reaper
-   │  └─ demo/
-   │     ├─ EchoDemo.kt          ← single-process, every addressing mode
-   │     ├─ DemoArgs.kt          ← --key=value parsing + auto exit
-   │     └─ cross/               ← Service / Node / Call, contract-compatible
-   └─ test/kotlin/lingofuse/test/
-      ├─ Harness.kt              ← Suite / TestReporter / assertions / JSONL
-      ├─ TestMain.kt             ← runner (--suite / --jsonl / --filter / --list)
-      └─ eleven suites           ← 269 cases total
-```
+- `kotlinc/README.md / README_en.md` — this knowledge base (zh / en)
+- `kotlinc/check_env.ps1` — toolchain self-check
+- `kotlinc/build.ps1` — compile main and test modules
+- `kotlinc/test.ps1` — all suites + cross-process fixtures + demo acceptance
+- `kotlinc/clean.ps1` — empty the artifact root (and verify it)
+- `kotlinc/src`
+- `kotlinc/src/main/kotlin/lingofuse`
+- `kotlinc/src/main/kotlin/lingofuse/Framework.kt` — prepare / start / call / notify / async / shutdown
+- `kotlinc/src/main/kotlin/lingofuse/AppHandle.kt` — App lifecycle and API registration
+- `kotlinc/src/main/kotlin/lingofuse/DataHandle.kt` — payload handle: typed LE I/O, snapshot, side data
+- `kotlinc/src/main/kotlin/lingofuse/Options.kt` — every LF_SetOption key, typed
+- `kotlinc/src/main/kotlin/lingofuse/LingoFuseStatus.kt` — status queue, main-thread query, waitFor*
+- `kotlinc/src/main/kotlin/lingofuse/NetworkEvents.kt` — global connect / disconnect callbacks
+- `kotlinc/src/main/kotlin/lingofuse/P2PRegistry.kt` — process-wide P2P namespace
+- `kotlinc/src/main/kotlin/lingofuse/Json.kt` — JsonValue / JsonWriter / JsonParser
+- `kotlinc/src/main/kotlin/lingofuse/LfIo.kt` — string frame, JSON frame, raw bytes frame
+- `kotlinc/src/main/kotlin/lingofuse/address/Target.kt` — sealed Target: App / Uid / P2p
+- `kotlinc/src/main/kotlin/lingofuse/async/Async.kt` — AsyncTask / AsyncResult / AsyncSupport
+- `kotlinc/src/main/kotlin/lingofuse/errors/Errors.kt` — four exception types
+- `kotlinc/src/main/kotlin/lingofuse/ffi` — Linker, loader, 59 MethodHandles, upcalls, reaper
+- `kotlinc/src/main/kotlin/lingofuse/demo`
+- `kotlinc/src/main/kotlin/lingofuse/demo/EchoDemo.kt` — single-process, every addressing mode
+- `kotlinc/src/main/kotlin/lingofuse/demo/DemoArgs.kt` — --key=value parsing + auto exit
+- `kotlinc/src/main/kotlin/lingofuse/demo/cross` — Service / Node / Call, contract-compatible
+- `kotlinc/src/test/kotlin/lingofuse/test`
+- `kotlinc/src/test/kotlin/lingofuse/test/Harness.kt` — Suite / TestReporter / assertions / JSONL
+- `kotlinc/src/test/kotlin/lingofuse/test/TestMain.kt` — runner (--suite / --jsonl / --filter / --list)
+- `kotlinc/src/test/kotlin/lingofuse/test/eleven suites` — 269 cases total
 
 Artifact root: `S:\lingofuse\kotlinc\temp` by default (override with `-TempRoot` or
 `LINGOFUSE_KOTLIN_TEMP`; it degrades to `kotlinc\temp` when `S:` is absent). It only ever

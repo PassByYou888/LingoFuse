@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 **版本**：2.0.0
 **目标平台**：Windows 10 / 11 / Server 2019+（x64）
 **Ruby 版本**：4.0+（x64-mingw-ucrt）
@@ -252,76 +251,67 @@ flowchart TD
 
 ### 2.8 文件布局
 
-```
-ruby/
-├── README.md                      本文件
-├── BUILD_AND_DEPLOY.md            C 扩展构建与部署指南
-├── INSTALL_DEPENDENCIES.md        依赖安装指南
-├── Gemfile                        Bundler 声明
-├── lingofuse.gemspec              gem 元数据（v2.0.0）
-├── Rakefile                       rake 任务
-│
-├── setup_build_env.ps1            C 扩展一键编译
-├── clean.ps1                      清理编译产物
-├── check_env.ps1                  编译环境诊断
-├── check_env.rb                   运行时诊断
-├── run_tests.ps1                  开发测试（Windows）
-├── run_test_ci.ps1                CI 测试（Windows）
-├── run_test_ci.sh                 CI 测试（Linux / macOS）
-│
-├── .vscode/
-│   └── launch.json                VS Code 调试配置
-│
-├── lib/
-│   ├── lingofuse.rb               公共入口（v2.0.0）
-│   ├── lingofuse_ext.so           C 扩展（编译产物）
-│   └── lingofuse/
-│       ├── errors.rb              异常层级
-│       ├── callback_error_reporter.rb
-│       ├── binding.rb             C 扩展包装
-│       ├── data_handle.rb
-│       ├── app_handle.rb
-│       ├── lf_io.rb
-│       ├── framework.rb
-│       ├── status.rb
-│       ├── network_events.rb
-│       ├── native_bridge.rb
-│       ├── options.rb             v2.0：16 对类型化访问器
-│       ├── async_support.rb       v2.0：CallFuture / AsyncBridge
-│       ├── address.rb             v2.0：三寻址 Target
-│       └── p2p_registration.rb    v2.0：进程级 P2P 注册
-│
-├── ext/lingofuse_ext/
-│   ├── extconf.rb                 mkmf 配置
-│   ├── LingoFuse.h                C ABI 头（上游）
-│   ├── LingoFuse.c                加载器 + 59 forwarders
-│   └── lingofuse_ext.c            Ruby C API 表面
-│
-├── cross/
-│   ├── cross_service.rb           信标
-│   ├── cross_node.rb              工作节点
-│   └── cross_call.rb              压测客户端
-│
-└── test/                          18 个测试文件
-    ├── test_errors.rb
-    ├── test_callback_error_reporter.rb
-    ├── test_module_helpers.rb
-    ├── test_lf_io.rb
-    ├── test_lf_io_extra.rb
-    ├── test_data_handle.rb
-    ├── test_data_handle_extra.rb
-    ├── test_app_handle.rb
-    ├── test_app_handle_extra.rb
-    ├── test_status.rb
-    ├── test_network_events.rb
-    ├── test_framework.rb
-    ├── test_network.rb
-    ├── test_options.rb              v2.0
-    ├── test_address.rb              v2.0
-    ├── test_async_support.rb        v2.0
-    ├── test_p2p_registration.rb     v2.0
-    └── test_native_bridge_self_test.rb
-```
+- `ruby/README.md` — 本文件
+- `ruby/BUILD_AND_DEPLOY.md` — C 扩展构建与部署指南
+- `ruby/INSTALL_DEPENDENCIES.md` — 依赖安装指南
+- `ruby/Gemfile` — Bundler 声明
+- `ruby/lingofuse.gemspec` — gem 元数据（v2.0.0）
+- `ruby/Rakefile` — rake 任务
+- `ruby/setup_build_env.ps1` — C 扩展一键编译
+- `ruby/clean.ps1` — 清理编译产物
+- `ruby/check_env.ps1` — 编译环境诊断
+- `ruby/check_env.rb` — 运行时诊断
+- `ruby/run_tests.ps1` — 开发测试（Windows）
+- `ruby/run_test_ci.ps1` — CI 测试（Windows）
+- `ruby/run_test_ci.sh` — CI 测试（Linux / macOS）
+- `ruby/.vscode`
+- `ruby/.vscode/launch.json` — VS Code 调试配置
+- `ruby/lib`
+- `ruby/lib/lingofuse.rb` — 公共入口（v2.0.0）
+- `ruby/lib/lingofuse_ext.so` — C 扩展（编译产物）
+- `ruby/lib/lingofuse`
+- `ruby/lib/lingofuse/errors.rb` — 异常层级
+- `ruby/lib/lingofuse/callback_error_reporter.rb`
+- `ruby/lib/lingofuse/binding.rb` — C 扩展包装
+- `ruby/lib/lingofuse/data_handle.rb`
+- `ruby/lib/lingofuse/app_handle.rb`
+- `ruby/lib/lingofuse/lf_io.rb`
+- `ruby/lib/lingofuse/framework.rb`
+- `ruby/lib/lingofuse/status.rb`
+- `ruby/lib/lingofuse/network_events.rb`
+- `ruby/lib/lingofuse/native_bridge.rb`
+- `ruby/lib/lingofuse/options.rb` — v2.0：16 对类型化访问器
+- `ruby/lib/lingofuse/async_support.rb` — v2.0：CallFuture / AsyncBridge
+- `ruby/lib/lingofuse/address.rb` — v2.0：三寻址 Target
+- `ruby/lib/lingofuse/p2p_registration.rb` — v2.0：进程级 P2P 注册
+- `ruby/ext/lingofuse_ext`
+- `ruby/ext/lingofuse_ext/extconf.rb` — mkmf 配置
+- `ruby/ext/lingofuse_ext/LingoFuse.h` — C ABI 头（上游）
+- `ruby/ext/lingofuse_ext/LingoFuse.c` — 加载器 + 59 forwarders
+- `ruby/ext/lingofuse_ext/lingofuse_ext.c` — Ruby C API 表面
+- `ruby/cross`
+- `ruby/cross/cross_service.rb` — 信标
+- `ruby/cross/cross_node.rb` — 工作节点
+- `ruby/cross/cross_call.rb` — 压测客户端
+- `ruby/test` — 18 个测试文件
+- `ruby/test/test_errors.rb`
+- `ruby/test/test_callback_error_reporter.rb`
+- `ruby/test/test_module_helpers.rb`
+- `ruby/test/test_lf_io.rb`
+- `ruby/test/test_lf_io_extra.rb`
+- `ruby/test/test_data_handle.rb`
+- `ruby/test/test_data_handle_extra.rb`
+- `ruby/test/test_app_handle.rb`
+- `ruby/test/test_app_handle_extra.rb`
+- `ruby/test/test_status.rb`
+- `ruby/test/test_network_events.rb`
+- `ruby/test/test_framework.rb`
+- `ruby/test/test_network.rb`
+- `ruby/test/test_options.rb` — v2.0
+- `ruby/test/test_address.rb` — v2.0
+- `ruby/test/test_async_support.rb` — v2.0
+- `ruby/test/test_p2p_registration.rb` — v2.0
+- `ruby/test/test_native_bridge_self_test.rb`
 
 ---
 
@@ -628,16 +618,13 @@ puts LingoFuse.platform
 
 #### 方案 B — 把 `ruby/` 整体拷到项目内（推荐）
 
-```
-C:\temp\my_app\
-├── my_app.rb
-└── ruby\                          ← 整个 ruby/ 拷过来
-    ├── lib\
-    │   ├── lingofuse.rb
-    │   ├── lingofuse_ext.so       ← C 扩展（已包含）
-    │   └── lingofuse\
-    └── ...
-```
+- `C:\temp\my_app/my_app.rb`
+- `C:\temp\my_app/ruby\` — 整个 ruby/ 拷过来
+- `C:\temp\my_app/ruby\/lib\`
+- `C:\temp\my_app/ruby\/lib\/lingofuse.rb`
+- `C:\temp\my_app/ruby\/lib\/lingofuse_ext.so` — C 扩展（已包含）
+- `C:\temp\my_app/ruby\/lib\/lingofuse\`
+- `C:\temp\my_app/ruby\/...`
 
 **`my_app.rb`**：
 
@@ -1072,12 +1059,13 @@ LingoFuse::P2PNameTarget.new('workers')
 
 **状态机**：
 
-```
-PENDING ── callback fires ──> FIRED
-   │
-   ├── timeout fires ──> ABANDONED ── late callback ──> FIRED
-   │
-   └── dispatch fails ──> NOT_QUEUED
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> FIRED: callback fires
+    PENDING --> ABANDONED: timeout fires
+    ABANDONED --> FIRED: late callback
+    PENDING --> NOT_QUEUED: dispatch fails
 ```
 
 **关键设计**：

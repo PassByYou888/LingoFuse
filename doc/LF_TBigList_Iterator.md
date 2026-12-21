@@ -65,9 +65,7 @@ public:
 
     explicit Iter(BigList& list) : current(list.first) {}
 
-    // ─────────────────────────────────────────────────
     // 关键语义：Next 先移动，再判断
-    // ─────────────────────────────────────────────────
     bool Next() {
         if (current == nullptr) return false;   // 已经到底
 
@@ -100,9 +98,7 @@ public:
 ### 正确 vs 错误遍历
 
 ```cpp
-// ────────────────────────────────────────────────────────
 // ❌ 错误：do-while 之前的 while(Next) 会漏首节点
-// ────────────────────────────────────────────────────────
 void bad_traverse(BigList& list) {
     Iter it(list);
     while (it.Next()) {                // ← 第一次调用就跳到了 Second
@@ -110,9 +106,7 @@ void bad_traverse(BigList& list) {
     }
 }
 
-// ────────────────────────────────────────────────────────
 // ✅ 正确：do-while 先处理再前进
-// ────────────────────────────────────────────────────────
 void good_traverse(BigList& list) {
     Iter it(list);
     do {
@@ -120,9 +114,7 @@ void good_traverse(BigList& list) {
     } while (it.Next());               // ← 再前进
 }
 
-// ────────────────────────────────────────────────────────
 // ✅ 正确：迭代中删除（安全）
-// ────────────────────────────────────────────────────────
 void traverse_with_discard(BigList& list) {
     Iter it(list);
     do {
@@ -193,18 +185,14 @@ class BigListIterator:
             self._current.is_discard = True
 
 
-# ─────────────────────────────────────────────
 # ❌ 错误：while 会漏首节点
-# ─────────────────────────────────────────────
 def bad_traverse(big_list):
     it = BigListIterator(big_list)
     while it.next():
         process(it.data())          # 首节点永远不处理
 
 
-# ─────────────────────────────────────────────
 # ✅ 正确：先处理再前进
-# ─────────────────────────────────────────────
 def good_traverse(big_list):
     it = BigListIterator(big_list)
     if not it.valid:                  # 空链表
@@ -216,9 +204,7 @@ def good_traverse(big_list):
             break
 
 
-# ─────────────────────────────────────────────
 # ✅ 正确：迭代中删除
-# ─────────────────────────────────────────────
 def traverse_with_discard(big_list):
     it = BigListIterator(big_list)
     if not it.valid:

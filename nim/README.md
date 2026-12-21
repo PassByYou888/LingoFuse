@@ -17,38 +17,35 @@ LingoFuse 是一个跨语言、跨进程的 RPC / IPC 地基：核心用 Delphi 
 
 ## 目录结构
 
-```
-nim/
-├─ src/
-│  ├─ lingofuse.nim            顶层入口，re-export 全部子模块
-│  └─ lingofuse/
-│     ├─ sys.nim               原始 C ABI：59 个导出 + typed 读写 helper
-│     ├─ errors.nim            异常层次（LfLibraryError / LfHandleError / ...）
-│     ├─ datahandle.nim        DataHandle：RAII 包装、游标、typed 读写
-│     ├─ io.nim                JSON / 字符串 / 字节 I/O、wire 校验
-│     ├─ apphandle.nim         AppHandle：注册回调、trampoline、P2P 注册
-│     ├─ options.nim           typed 选项访问器 + 标准客户端配置
-│     ├─ framework.nim         prepare / call / notify / status / shutdown
-│     ├─ async.nim             异步调用
-│     └─ networkevents.nim     网络连接/断开事件
-├─ examples/
-│  ├─ cross_service.nim        coordinator（只建 IPC 服务，不注册 API）
-│  ├─ cross_node.nim           node（注册 add / inv_seri）
-│  └─ cross_call.nim           caller（正确性 + 负载）
-├─ tests/
-│  ├─ testutil.nim             自建断言框架（失败必须返回非 0 退出码）
-│  ├─ test_sys.nim             27 断言：字节级 wire format
-│  ├─ test_datahandle.nim      24 断言：句柄生命周期 / 大 payload
-│  ├─ test_io.nim              18 断言：JSON 契约 / 容错读
-│  ├─ test_errors.nim          10 断言：异常层次
-│  ├─ test_localcall.nim       14 断言：同进程注册 + 本地调用
-│  └─ test_e2e.nim             16 断言：真实 IPC 往返
-├─ _lf_env.ps1                 四个脚本共用的路径/工具链解析库
-├─ check_env.ps1               只探测环境
-├─ build.ps1                   只编译
-├─ clean.ps1                   只清 temp
-└─ test.ps1                    只测试
-```
+- `nim/src`
+- `nim/src/lingofuse.nim` — 顶层入口，re-export 全部子模块
+- `nim/src/lingofuse`
+- `nim/src/lingofuse/sys.nim` — 原始 C ABI：59 个导出 + typed 读写 helper
+- `nim/src/lingofuse/errors.nim` — 异常层次（LfLibraryError / LfHandleError / ...）
+- `nim/src/lingofuse/datahandle.nim` — DataHandle：RAII 包装、游标、typed 读写
+- `nim/src/lingofuse/io.nim` — JSON / 字符串 / 字节 I/O、wire 校验
+- `nim/src/lingofuse/apphandle.nim` — AppHandle：注册回调、trampoline、P2P 注册
+- `nim/src/lingofuse/options.nim` — typed 选项访问器 + 标准客户端配置
+- `nim/src/lingofuse/framework.nim` — prepare / call / notify / status / shutdown
+- `nim/src/lingofuse/async.nim` — 异步调用
+- `nim/src/lingofuse/networkevents.nim` — 网络连接/断开事件
+- `nim/examples`
+- `nim/examples/cross_service.nim` — coordinator（只建 IPC 服务，不注册 API）
+- `nim/examples/cross_node.nim` — node（注册 add / inv_seri）
+- `nim/examples/cross_call.nim` — caller（正确性 + 负载）
+- `nim/tests`
+- `nim/tests/testutil.nim` — 自建断言框架（失败必须返回非 0 退出码）
+- `nim/tests/test_sys.nim` — 27 断言：字节级 wire format
+- `nim/tests/test_datahandle.nim` — 24 断言：句柄生命周期 / 大 payload
+- `nim/tests/test_io.nim` — 18 断言：JSON 契约 / 容错读
+- `nim/tests/test_errors.nim` — 10 断言：异常层次
+- `nim/tests/test_localcall.nim` — 14 断言：同进程注册 + 本地调用
+- `nim/tests/test_e2e.nim` — 16 断言：真实 IPC 往返
+- `nim/_lf_env.ps1` — 四个脚本共用的路径/工具链解析库
+- `nim/check_env.ps1` — 只探测环境
+- `nim/build.ps1` — 只编译
+- `nim/clean.ps1` — 只清 temp
+- `nim/test.ps1` — 只测试
 
 所有产物（exe、nimcache、日志）只会出现在 `nim/temp/` 下，`src/`、`examples/`、`tests/`
 永远是干净的。

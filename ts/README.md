@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 LingoFuse 分布式 RPC 框架的 TypeScript 绑定。通过 [Koffi](https://koffi.dev/)
 调用 LingoFuse 原生库的 C ABI，支持 **Node.js 18+**、**Deno 2.x**、
 **Bun 1.x+** 三种运行时。
@@ -71,43 +70,40 @@ v2.0 补齐了完整能力，并在其上构建了**面向业务的抽象层**�
 
 ## 1. 项目结构
 
-```
-ts/
-├── package.json              项目清单
-├── tsconfig.json             开发配置（类型检查）
-├── tsconfig.build.json       构建配置（生成 dist/）
-├── README.md                 本文档
-├── .vscode/
-│   ├── launch.json           调试配置
-│   └── settings.json         VS Code 工作区设置
-├── src/                      源代码（编译输入）
-│   ├── index.ts              公开入口，re-exports
-│   ├── errors.ts             异常层级 + ErrorCode（8 类）
-│   ├── types.ts              纯类型声明（无运行时代码）
-│   ├── runtime.ts            Node / Deno / Bun 运行时探测
-│   ├── options.ts            运行时选项常量 + 16 对 typed 快捷
-│   ├── binding.ts            Koffi 声明 + 库加载 + 59 个函数
-│   ├── library-loader.ts     RAII 加载器
-│   ├── data-handle.ts        TDataHnd 的 RAII 封装（含 P2P 身份读取）
-│   ├── app-handle.ts         TAppHnd 的 RAII 封装
-│   ├── lf-io.ts              JSON / 字符串 / 字节 I/O
-│   ├── framework.ts          进程级 ABI 门面（低层）
-│   ├── network-events.ts     连接 / 断开事件
-│   ├── status.ts             状态队列与健康检查（含 UID / P2PName 检查）
-│   ├── address.ts            三寻址 Target 抽象（v2.0 新增）
-│   ├── async-support.ts      异步子系统（v2.0 新增）
-│   └── p2p-registration.ts   进程级 P2P 注册（v2.0 新增）
-├── examples/
-│   └── hello-world.ts        端到端演示（不参与编译）
-├── cross/
-│   ├── cross-service.ts      跨语言协调器
-│   ├── cross-node.ts         跨语言工作节点
-│   └── cross-call.ts         跨语言负载测试
-├── test/
-│   ├── test.ts               v1.0 基线测试套件（127 项）
-│   └── test-v2.ts            v2.0 测试套件（99 项）
-└── dist/                     编译输出（构建后生成）
-```
+- `ts/package.json` — 项目清单
+- `ts/tsconfig.json` — 开发配置（类型检查）
+- `ts/tsconfig.build.json` — 构建配置（生成 dist/）
+- `ts/README.md` — 本文档
+- `ts/.vscode`
+- `ts/.vscode/launch.json` — 调试配置
+- `ts/.vscode/settings.json` — VS Code 工作区设置
+- `ts/src` — 源代码（编译输入）
+- `ts/src/index.ts` — 公开入口，re-exports
+- `ts/src/errors.ts` — 异常层级 + ErrorCode（8 类）
+- `ts/src/types.ts` — 纯类型声明（无运行时代码）
+- `ts/src/runtime.ts` — Node / Deno / Bun 运行时探测
+- `ts/src/options.ts` — 运行时选项常量 + 16 对 typed 快捷
+- `ts/src/binding.ts` — Koffi 声明 + 库加载 + 59 个函数
+- `ts/src/library-loader.ts` — RAII 加载器
+- `ts/src/data-handle.ts` — TDataHnd 的 RAII 封装（含 P2P 身份读取）
+- `ts/src/app-handle.ts` — TAppHnd 的 RAII 封装
+- `ts/src/lf-io.ts` — JSON / 字符串 / 字节 I/O
+- `ts/src/framework.ts` — 进程级 ABI 门面（低层）
+- `ts/src/network-events.ts` — 连接 / 断开事件
+- `ts/src/status.ts` — 状态队列与健康检查（含 UID / P2PName 检查）
+- `ts/src/address.ts` — 三寻址 Target 抽象（v2.0 新增）
+- `ts/src/async-support.ts` — 异步子系统（v2.0 新增）
+- `ts/src/p2p-registration.ts` — 进程级 P2P 注册（v2.0 新增）
+- `ts/examples`
+- `ts/examples/hello-world.ts` — 端到端演示（不参与编译）
+- `ts/cross`
+- `ts/cross/cross-service.ts` — 跨语言协调器
+- `ts/cross/cross-node.ts` — 跨语言工作节点
+- `ts/cross/cross-call.ts` — 跨语言负载测试
+- `ts/test`
+- `ts/test/test.ts` — v1.0 基线测试套件（127 项）
+- `ts/test/test-v2.ts` — v2.0 测试套件（99 项）
+- `ts/dist` — 编译输出（构建后生成）
 
 `src/` 下的每个模块都是独立可导入的。`index.ts` 是公开入口，
 其余模块通过命名空间或具名导出暴露。

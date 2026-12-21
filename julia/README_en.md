@@ -874,11 +874,8 @@ julia --threads=2 test\runtests.jl
 
 `runtests.jl` is a **dispatcher**; it spawns two subprocesses in order:
 
-```
-runtests.jl
-  ├── runtests_mock.jl    (the 7 mock-group tests, depending only on the mock shim)
-  └── runtests_real.jl    (the 6 real-group tests, depending on the real library + the real shim)
-```
+- `runtests.jl/runtests_mock.jl` — (the 7 mock-group tests, depending only on the mock shim)
+- `runtests.jl/runtests_mock.jl/runtests_real.jl` — (the 6 real-group tests, depending on the real library + the real shim)
 
 ### 9.2 Why the mock group and the real group are split
 

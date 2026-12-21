@@ -77,47 +77,39 @@ JavaScript.
 
 ## 1.1 File layout
 
-```
-java/
-├── pom.xml                          the Maven project configuration
-├── build.ps1 / clean.ps1 / test.ps1  Windows helper scripts
-├── run_test_ci.ps1 / .sh            CI reporting scripts
-├── README.md                        this file
-└── src/
-    ├── main/java/lingofuse/         production code
-    │   ├── DataHandle.java          the RAII data handle
-    │   ├── AppHandle.java           the RAII application handle
-    │   ├── Framework.java           the process-level facade
-    │   ├── LfIo.java                uniform JSON / string I/O
-    │   ├── Options.java             16 typed option pairs
-    │   ├── P2PRegistry.java         process-level P2P namespace registration
-    │   ├── NetworkEvents.java       global network events
-    │   ├── LingoFuseStatus.java     the status queue + health checks
-    │   ├── address/                 the three addressing modes (the Target family)
-    │   ├── async/                   the async subsystem
-    │   ├── errors/                  5 exception types
-    │   ├── ffi/                     the FFM layer (users should not call it directly)
-    │   └── demo/                    single-process / multi-process demos
-    └── test/java/lingofuse/         145 unit tests
-```
+- `java/pom.xml` — the Maven project configuration
+- `java/build.ps1 / clean.ps1 / test.ps1` — Windows helper scripts
+- `java/run_test_ci.ps1 / .sh` — CI reporting scripts
+- `java/README.md` — this file
+- `java/src`
+- `java/src/main/java/lingofuse` — production code
+- `java/src/main/java/lingofuse/DataHandle.java` — the RAII data handle
+- `java/src/main/java/lingofuse/AppHandle.java` — the RAII application handle
+- `java/src/main/java/lingofuse/Framework.java` — the process-level facade
+- `java/src/main/java/lingofuse/LfIo.java` — uniform JSON / string I/O
+- `java/src/main/java/lingofuse/Options.java` — 16 typed option pairs
+- `java/src/main/java/lingofuse/P2PRegistry.java` — process-level P2P namespace registration
+- `java/src/main/java/lingofuse/NetworkEvents.java` — global network events
+- `java/src/main/java/lingofuse/LingoFuseStatus.java` — the status queue + health checks
+- `java/src/main/java/lingofuse/address` — the three addressing modes (the Target family)
+- `java/src/main/java/lingofuse/async` — the async subsystem
+- `java/src/main/java/lingofuse/errors` — 5 exception types
+- `java/src/main/java/lingofuse/ffi` — the FFM layer (users should not call it directly)
+- `java/src/main/java/lingofuse/demo` — single-process / multi-process demos
+- `java/src/test/java/lingofuse` — 145 unit tests
 
 ## 1.2 Dependency directions (strictly one-way)
 
-```
-LingoFuse.h (C ABI declarations, 59 symbols)
-    │
-    ├──> ffi/           FFM MethodHandle bindings
-    │       │
-    │       ├──> DataHandle / AppHandle / Framework  (the RAII layer)
-    │       │       │
-    │       │       ├──> address/     (the three addressing modes)
-    │       │       ├──> async/       (the async subsystem)
-    │       │       ├──> Options / P2PRegistry / NetworkEvents
-    │       │       └──> LingoFuseStatus
-    │       │
-    │       └──> demo/    (the application layer)
-    │
-    └──> LingoFuse64.dll / liblingofuse.so / liblingofuse.dylib
+```mermaid
+flowchart TD
+    H["LingoFuse.h (C ABI declarations, 59 symbols)"] --> F["ffi/<br/>FFM MethodHandle binding"]
+    H --> L["LingoFuse64.dll / liblingofuse.so / liblingofuse.dylib"]
+    F --> R["DataHandle / AppHandle / Framework<br/>(RAII layer)"]
+    R --> AD["address/ (three addressing modes)"]
+    R --> AS["async/ (async subsystem)"]
+    R --> OP["Options / P2PRegistry / NetworkEvents"]
+    R --> ST["LingoFuseStatus"]
+    F --> D["demo/ (application layer)"]
 ```
 
 **The only downward call chain.** User code should touch only `DataHandle`, `AppHandle`,
@@ -456,15 +448,11 @@ format.
 Understanding LingoFuse's five core abstractions is the prerequisite for understanding every
 mechanism that follows.
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  DataHnd      binary buffer + API name                    │
-│  AppHnd       API container (a logical "service")         │
-│  Service      listening endpoint (the beacon)             │
-│  Client       a node connected to a Service               │
-│  Mesh (C4)    service discovery + routing + load balance  │
-└──────────────────────────────────────────────────────────┘
-```
+- `DataHnd` — binary buffer + API name.
+- `AppHnd` — API container (a logical "service").
+- `Service` — listening endpoint (the beacon).
+- `Client` — a node connected to a Service.
+- `Mesh (C4)` — service discovery + routing + load balancing.
 
 | Abstraction | Underlying type | Lifetime | Owner |
 |------|---------|---------|------|
@@ -504,18 +492,20 @@ influence them through `prepareService` / `prepareClient` / `prepareDone`.
 
 ## 5.3 The service discovery sequence
 
-```
-Worker                  Service                  Caller
-  │                        │                        │
-  ├── prepareClient(addr) ─►                       │
-  │                        ├── record App/API       │
-  │                        ├── broadcast "demo online" ─►│
-  │                        │                        │
-  │                        │◄── call("demo","add") ─┤
-  │                        ├── look up the cache, pick a target │
-  │◄── forward the request ┤                        │
-  ├── run the callback      │                        │
-  ├── return the result ──►├── return the result ───►│
+```mermaid
+sequenceDiagram
+    participant W as Worker
+    participant S as Service
+    participant C as Caller
+    W->>S: prepareClient(addr)
+    S->>S: record App/API
+    S-->>C: broadcast "demo online"
+    C->>S: call("demo","add")
+    S->>S: look up the cache, pick a target
+    S->>W: forward the request
+    W->>W: run the callback
+    W->>S: return the result
+    S-->>C: return the result
 ```
 
 **Three core corollaries**:
@@ -650,17 +640,14 @@ try (DataHandle req = new DataHandle("process")) {
 
 ## 6.5 The decision tree for choosing a mode
 
-```
-What is the target you need to call?
-│
-├─ a fixed logical service (such as "Calculator")
-│   └─ use AppTarget
-│
-├─ one specific client (identified by a UID)
-│   └─ use UIDTarget
-│
-└─ any one of a group of homogeneous workers
-    └─ use P2PNameTarget
+```mermaid
+flowchart TD
+    Q["What is the target you need to call?"] --> A["a fixed logical service (such as Calculator)"]
+    A --> AT["use AppTarget"]
+    Q --> U["one specific client (identified by a UID)"]
+    U --> UT["use UIDTarget"]
+    Q --> P["any one of a group of homogeneous workers"]
+    P --> PT["use P2PNameTarget"]
 ```
 
 ## 6.6 The common API of the Target family
@@ -1067,26 +1054,13 @@ three pitfalls:
 
 ## 11.2 The state machine
 
-```
-         ┌─────────────┐
-         │   PENDING   │  ← created, waiting for the C-side callback
-         └──────┬──────┘
-                │
-    ┌───────────┼───────────┐
-    │           │           │
-callback fires  timeout    dispatch failure
-    │           │           │
-    ▼           ▼           ▼
-┌────────┐ ┌──────────┐ ┌──────────┐
-│ FIRED  │ │ABANDONED │ │NOT_QUEUED│
-└────────┘ └────┬─────┘ └──────────┘
-                │
-         a late callback
-                │
-                ▼
-            ┌────────┐
-            │ FIRED  │
-            └────────┘
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> FIRED: callback fires
+    PENDING --> ABANDONED: timeout
+    PENDING --> NOT_QUEUED: dispatch failure
+    ABANDONED --> FIRED: a late callback
 ```
 
 - **FIRED**: the C-side callback has finished its Java-side work. The stub is released immediately.
@@ -1881,13 +1855,13 @@ for (int i = 0; i < 30; i++) {
 
 ## 21.1 The hierarchy
 
-```
-RuntimeException
-  └── LingoFuseException
-        ├── LingoFuseIoException
-        ├── LingoFuseObjectDisposedException
-        ├── LingoFuseTimeoutException
-        └── LingoFuseRegistrationException
+```mermaid
+flowchart TD
+    R["RuntimeException"] --> L["LingoFuseException"]
+    L --> I["LingoFuseIoException"]
+    L --> O["LingoFuseObjectDisposedException"]
+    L --> T["LingoFuseTimeoutException"]
+    L --> G["LingoFuseRegistrationException"]
 ```
 
 ## 21.2 Each exception

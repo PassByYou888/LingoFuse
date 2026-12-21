@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 [LingoFuse](https://github.com/PassByYou888/LingoFuse) 分布式 RPC 框架的 Erlang NIF 绑定。
 
 任何用 Pascal、Python、C++、C#、JavaScript、Rust 或其它 LingoFuse 支持的语言编写的函数，都可以从 Erlang 直接调用。反过来，任何通过本绑定注册的 Erlang 函数，也可以被其它所有 LingoFuse 绑定调用。
@@ -83,11 +82,8 @@ erl -noshell -eval 'io:format("~s~n", [erlang:system_info(otp_release)]), halt()
 `rebar3` 是一个单一 escript。仓库根目录已经提供它，以及 Windows 的
 `rebar3.cmd` 启动器：
 
-```
-erlang/
-├── rebar3        （escript 本体）
-└── rebar3.cmd    （Windows 启动器）
-```
+- `erlang/rebar3` — （escript 本体）
+- `erlang/rebar3.cmd` — （Windows 启动器）
 
 如果克隆时缺失这两个文件，可以手动下载：
 
@@ -764,23 +760,20 @@ cross\run_call.cmd
 
 把下列内容复制到你的项目中：
 
-```
-your_project/
-├── src/
-│   ├── lingofuse.erl
-│   ├── lingofuse_app.erl
-│   ├── lingofuse_json.erl
-│   ├── lingofuse_nif.erl
-│   └── lingofuse_sup.erl
-├── c_src/
-│   ├── build.escript
-│   ├── lf_bindings.h
-│   ├── lf_loader.c
-│   ├── lf_loader.h
-│   ├── lingofuse_nif.c
-│   └── Makefile
-└── priv/             （构建时自动创建）
-```
+- `your_project/src`
+- `your_project/src/lingofuse.erl`
+- `your_project/src/lingofuse_app.erl`
+- `your_project/src/lingofuse_json.erl`
+- `your_project/src/lingofuse_nif.erl`
+- `your_project/src/lingofuse_sup.erl`
+- `your_project/c_src`
+- `your_project/c_src/build.escript`
+- `your_project/c_src/lf_bindings.h`
+- `your_project/c_src/lf_loader.c`
+- `your_project/c_src/lf_loader.h`
+- `your_project/c_src/lingofuse_nif.c`
+- `your_project/c_src/Makefile`
+- `your_project/priv` — （构建时自动创建）
 
 然后在你的 `rebar.config` 中加入：
 
@@ -928,11 +921,8 @@ Makefile **不**支持 MSVC 的 `nmake`。Windows 上请用 MSYS2 的 `mingw32-m
 
 成功构建后，NIF 位于：
 
-```
-priv/
-└── lingofuse_nif.dll      （Windows）
-└── lingofuse_nif.so       （Linux、macOS、BSD）
-```
+- `priv/lingofuse_nif.dll` — （Windows）
+- `priv/lingofuse_nif.so` — （Linux、macOS、BSD）
 
 可以在 Erlang shell 中手动加载验证：
 

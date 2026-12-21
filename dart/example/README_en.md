@@ -536,14 +536,11 @@ dart run bin\my_poc.dart
 
 ## Project structure conventions
 
-```
-dart/
-├── bin/          official probes + teaching demos + your PoCs
-├── test/         unit tests + integration tests (mechanism-layer verification)
-├── example/      this file (index and getting-started document)
-├── native/       optional native library directory (see below)
-└── tool/         auxiliary tool directory (see below)
-```
+- `dart/bin` — official probes + teaching demos + your PoCs
+- `dart/test` — unit tests + integration tests (mechanism-layer verification)
+- `dart/example` — this file (index and getting-started document)
+- `dart/native` — optional native library directory (see below)
+- `dart/tool` — auxiliary tool directory (see below)
 
 ### How `bin/` and `test/` divide the work
 

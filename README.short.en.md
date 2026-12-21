@@ -38,12 +38,17 @@ This is frontier infrastructure, not plug-and-play. It solves the hard part and 
 
 ## Where to go next
 
-| | |
-|---|---|
-| Full README | [readme_en.md](readme_en.md) |
-| Mechanism knowledge base (v4.0) | [Z.LingoFuse_en.md](Z.LingoFuse_en.md) |
-| Kernel & application notes (17 pieces) | [doc/](doc/) |
-| P2P distributed load concepts | [LingoFuse_P2P_Distributed_Load_Concept_en.md](LingoFuse_P2P_Distributed_Load_Concept_en.md) |
-| Tests and verification | [test/](test/) |
-| LLM entry point | [llms.txt](llms.txt) |
-| Why it is hard to replicate | [LF-Architecture-Unreplicable-Backend-Systems_en.md](LF-Architecture-Unreplicable-Backend-Systems_en.md) |
+**Full README**: [readme_en.md](readme_en.md).
+
+**Mechanism knowledge base (v4.0)**: [Z.LingoFuse_en.md](Z.LingoFuse_en.md).
+
+**Kernel & application notes (17 pieces)**: [doc/](doc/).
+
+**P2P distributed load concepts**: [LingoFuse_P2P_Distributed_Load_Concept_en.md](LingoFuse_P2P_Distributed_Load_Concept_en.md).
+
+**Tests and verification**: [test/](test/).
+
+**LLM entry point**: [llms.txt](llms.txt).
+
+**Why it is hard to replicate**: [LF-Architecture-Unreplicable-Backend-Systems_en.md](LF-Architecture-Unreplicable-Backend-Systems_en.md).
+

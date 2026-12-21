@@ -101,18 +101,15 @@ Do not start by changing things. First get through the official path:
 
 Recommended repository structure:
 
-```
-lingofuse-private/
-├── upstream/                 # official mirror (read-only, for syncing)
-├── private/                  # the private fork's main repository
-│   ├── branding/             # brand, namespace, copyright (owned by the branding group)
-│   ├── build/                # build scripts and CI (owned by the framework group)
-│   ├── private-api/          # private API extensions (owned by the API group)
-│   ├── core-patches/         # core patches (framework group + upstream PRs)
-│   ├── implicit-contracts/   # ★ implicit-contract knowledge base (pitfall records, source interpretation, behavioural conventions)
-│   └── tests-private/        # private acceptance tests (owned by the test group)
-└── upgrade/                  # upgrade tooling and checklists (owned by the framework group)
-```
+- `lingofuse-private/upstream` — official mirror (read-only, for syncing)
+- `lingofuse-private/private` — the private fork's main repository
+- `lingofuse-private/private/branding` — brand, namespace, copyright (owned by the branding group)
+- `lingofuse-private/private/build` — build scripts and CI (owned by the framework group)
+- `lingofuse-private/private/private-api` — private API extensions (owned by the API group)
+- `lingofuse-private/private/core-patches` — core patches (framework group + upstream PRs)
+- `lingofuse-private/private/implicit-contracts` — ★ implicit-contract knowledge base (pitfall records, source interpretation, behavioural conventions)
+- `lingofuse-private/private/tests-private` — private acceptance tests (owned by the test group)
+- `lingofuse-private/upgrade` — upgrade tooling and checklists (owned by the framework group)
 
 **The key addition**: the `implicit-contracts/` directory. This is the organisation's own implicit-contract repository — records of upstream pitfalls, source interpretations, behavioural conventions and failure cases. **It is not documentation; it is sedimented organisational experience.**
 
@@ -328,5 +325,4 @@ The internal notion of "enslavement/rule" means **using the privatised system to
 > **Does this privatisation system really make people in the organisation more efficient, more collaborative and more productive? Has the organisation truly captured, sedimented and passed on its own implicit contracts?**
 
 If the answer is yes, privatisation is worth it; if it only gives the architect a stronger sense of control, it is "playing with yourself". In the AI era compute is pervasive and people are the scarcest resource — **the ultimate goal of privatisation is to organise people, frameworks and implicit contracts better with AI assistance**. LF's non-replicable mechanism tells us: code can be copied, implicit contracts cannot. **What privatisation really needs to build is the organisation's own implicit-contract system — that is the organisation's true moat in the AI era.**
-
 

@@ -8,24 +8,21 @@ This document describes the **Cross sample** in the LingoFuse Python binding, co
 
 ## 1. Directory layout
 
-```
-Py/
-├── init_demo_env.ps1                      # Windows environment setup script
-├── cross/                                 # Cross sample root
-│   ├── cross_service.py                   # Service registry (beacon)
-│   ├── cross_node.py                      # Worker node (demo application)
-│   ├── cross_call.py                      # Concurrent test client (calls the demo node directly)
-│   ├── cross_bridge.py                    # LingoFuse adapter (JSON ↔ binary conversion)
-│   ├── nodejs/                            # Node.js client
-│   │   └── node_cross_client.js
-│   ├── php/                               # PHP client
-│   │   └── php_cross_client.php
-│   └── webjs/                             # Browser client
-│       └── web_cross_client.html
-└── lingofuse/                             # Core binding package
-    ├── bridge.py                          # Generic HTTP gateway (pure binary passthrough)
-    └── ... (other core files)
-```
+- `Py/init_demo_env.ps1` — Windows environment setup script
+- `Py/cross` — Cross sample root
+- `Py/cross/cross_service.py` — Service registry (beacon)
+- `Py/cross/cross_node.py` — Worker node (demo application)
+- `Py/cross/cross_call.py` — Concurrent test client (calls the demo node directly)
+- `Py/cross/cross_bridge.py` — LingoFuse adapter (JSON ↔ binary conversion)
+- `Py/cross/nodejs` — Node.js client
+- `Py/cross/nodejs/node_cross_client.js`
+- `Py/cross/php` — PHP client
+- `Py/cross/php/php_cross_client.php`
+- `Py/cross/webjs` — Browser client
+- `Py/cross/webjs/web_cross_client.html`
+- `Py/lingofuse` — Core binding package
+- `Py/lingofuse/bridge.py` — Generic HTTP gateway (pure binary passthrough)
+- `Py/lingofuse/... (other core files)`
 
 ---
 

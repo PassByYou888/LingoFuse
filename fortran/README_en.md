@@ -522,40 +522,35 @@ test_lf_tasks_f.exe ← test_lf_tasks_f.f90 + lf_fortran_tasks.o + lf_fortran_mo
 
 ### 5.1 Directory structure
 
-```
-fortran/
-├── README.md               this file
-├── check_env.ps1           environment diagnostics script
-├── build.ps1               build script
-├── clean.ps1               clean script
-├── test.ps1                test script
-├── run_cross_demo.ps1      one-command launcher for the cross-language demo
-├── verify_all.ps1          the full c_ext verification (clean → build → all tests)
-│
-├── c_ext/                  the C-ABI bridge layer + unit tests
-│   ├── Makefile
-│   ├── LingoFuse.h / .c    the LingoFuse C dynamic loader
-│   ├── LingoFuse.hpp       LingoFuse's C++ RAII wrapper (for reference)
-│   ├── lf_io.hpp           the uniform I/O layer (for reference)
-│   ├── json.hpp            nlohmann/json (for reference)
-│   ├── lf_fortran.h        the C ABI contract
-│   ├── lf_fortran.cpp      the C ABI implementation
-│   ├── lf_task_support.h   C atomic helper declarations
-│   ├── lf_task_support.c   C atomic helper implementation
-│   ├── lf_fortran_mod.f90  the Fortran core module
-│   ├── lf_fortran_tasks.f90 the Fortran task handle module
-│   ├── test_lf_fortran.c   the C ABI test
-│   ├── test_lf_fortran_f.f90  the Fortran binding test
-│   ├── test_lf_json_f.f90  the Fortran JSON test
-│   └── test_lf_tasks_f.f90 the Fortran task test
-│
-└── cross_demo/             the cross-language demo
-    ├── Makefile
-    ├── cross_service.f90   the Fortran beacon
-    ├── cross_node.f90      the Fortran compute node
-    ├── cross_call.f90      the Fortran caller
-    └── cross_call_cpp.cpp  the C++ caller
-```
+- `fortran/README.md` — this file
+- `fortran/check_env.ps1` — environment diagnostics script
+- `fortran/build.ps1` — build script
+- `fortran/clean.ps1` — clean script
+- `fortran/test.ps1` — test script
+- `fortran/run_cross_demo.ps1` — one-command launcher for the cross-language demo
+- `fortran/verify_all.ps1` — the full c_ext verification (clean → build → all tests)
+- `fortran/c_ext` — the C-ABI bridge layer + unit tests
+- `fortran/c_ext/Makefile`
+- `fortran/c_ext/LingoFuse.h / .c` — the LingoFuse C dynamic loader
+- `fortran/c_ext/LingoFuse.hpp` — LingoFuse's C++ RAII wrapper (for reference)
+- `fortran/c_ext/lf_io.hpp` — the uniform I/O layer (for reference)
+- `fortran/c_ext/json.hpp` — nlohmann/json (for reference)
+- `fortran/c_ext/lf_fortran.h` — the C ABI contract
+- `fortran/c_ext/lf_fortran.cpp` — the C ABI implementation
+- `fortran/c_ext/lf_task_support.h` — C atomic helper declarations
+- `fortran/c_ext/lf_task_support.c` — C atomic helper implementation
+- `fortran/c_ext/lf_fortran_mod.f90` — the Fortran core module
+- `fortran/c_ext/lf_fortran_tasks.f90 the Fortran task handle module`
+- `fortran/c_ext/test_lf_fortran.c` — the C ABI test
+- `fortran/c_ext/test_lf_fortran_f.f90` — the Fortran binding test
+- `fortran/c_ext/test_lf_json_f.f90` — the Fortran JSON test
+- `fortran/c_ext/test_lf_tasks_f.f90 the Fortran task test`
+- `fortran/cross_demo` — the cross-language demo
+- `fortran/cross_demo/Makefile`
+- `fortran/cross_demo/cross_service.f90` — the Fortran beacon
+- `fortran/cross_demo/cross_node.f90` — the Fortran compute node
+- `fortran/cross_demo/cross_call.f90` — the Fortran caller
+- `fortran/cross_demo/cross_call_cpp.cpp` — the C++ caller
 
 ### 5.2 Building from scratch (5 steps)
 
@@ -1692,12 +1687,7 @@ flowchart TD
 
 **Key category: byte-level wire format** — `{"a":1}` must produce **exactly 8 bytes**:
 
-```
-7B 22 61 22 3A 31 7D 00
-│  │  │  │  │  │  │  └── the NUL frame
-│  └──┴──┴──┴──┴──┘
-└─ {"a":1}
-```
+- Byte sequence: `7B 22 61 22 3A 31 7D 00` — the 7 UTF-8 bytes of JSON text `{"a":1}` followed by one NUL (frame terminator) byte.
 
 This is the **base contract** for interoperating with Pascal / Python / C++ / C# / Rust / Go /
 JavaScript.

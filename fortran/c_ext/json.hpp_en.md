@@ -1152,13 +1152,13 @@ void to_json(json& j, const std::shared_ptr<T>& p) {
 
 ## 15.1 The exception hierarchy
 
-```
-nlohmann::json::exception
-├── parse_error
-├── invalid_iterator
-├── type_error
-├── out_of_range
-└── other_error
+```mermaid
+flowchart TD
+    E["nlohmann::json::exception"] --> P["parse_error"]
+    E --> I["invalid_iterator"]
+    E --> T["type_error"]
+    E --> O["out_of_range"]
+    E --> X["other_error"]
 ```
 
 **Note**: none of them derives from `std::runtime_error`. Catching `json::exception` is enough.

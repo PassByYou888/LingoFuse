@@ -1153,13 +1153,13 @@ void to_json(json& j, const std::shared_ptr<T>& p) {
 
 ## 15.1 异常层次
 
-```
-nlohmann::json::exception
-├── parse_error
-├── invalid_iterator
-├── type_error
-├── out_of_range
-└── other_error
+```mermaid
+flowchart TD
+    E["nlohmann::json::exception"] --> P["parse_error"]
+    E --> I["invalid_iterator"]
+    E --> T["type_error"]
+    E --> O["out_of_range"]
+    E --> X["other_error"]
 ```
 
 **注意**：都不继承 `std::runtime_error`。只捕获 `json::exception` 即可。

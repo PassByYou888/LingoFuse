@@ -211,13 +211,7 @@ Notify throughput ≈ single-thread dispatch rate × thread count
 
 If a worker sends both Call and Notify, the Call's blocking drags the whole loop:
 
-```
-One loop:
-    20 notifies     ← fast, a few hundred microseconds
-     1 Call         ← blocks for 100+ milliseconds
-     ─────────────────────────
-     loop time      ← determined by the Call
-```
+One loop executes 20 notifies (fast, a few hundred microseconds) and 1 Call (blocks for 100+ milliseconds); the loop time is determined by the Call.
 
 **The result is that the notify sending rhythm is slowed by the Call.** That is why pure mode has higher throughput than mixed mode.
 

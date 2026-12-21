@@ -67,9 +67,7 @@ public:
 
     Iter(BigList& list) : current(nullptr), first(list.first), last(list.last) {}
 
-    // ─────────────────────────────────────────────────
     // Key semantics: Next moves first, then checks
-    // ─────────────────────────────────────────────────
     bool Next() {
         // (1) handle the Discard flag left by the previous round first
         //     if the current node is flagged discard, delete it only now
@@ -109,9 +107,7 @@ public:
 ### Correct vs incorrect traversal
 
 ```cpp
-// ────────────────────────────────────────────────────────
 // ❌ Wrong: while(Next) before do-while skips the first node
-// ────────────────────────────────────────────────────────
 void bad_traverse(BigList& list) {
     Iter it(list);
     while (it.Next()) {                // ← the very first call jumps to Second
@@ -119,9 +115,7 @@ void bad_traverse(BigList& list) {
     }
 }
 
-// ────────────────────────────────────────────────────────
 // ✅ Correct: do-while processes first, then advances
-// ────────────────────────────────────────────────────────
 void good_traverse(BigList& list) {
     Iter it(list);
     do {
@@ -129,9 +123,7 @@ void good_traverse(BigList& list) {
     } while (it.Next());               // ← then advance
 }
 
-// ────────────────────────────────────────────────────────
 // ✅ Correct: deletion during iteration (safe)
-// ────────────────────────────────────────────────────────
 void traverse_with_discard(BigList& list) {
     Iter it(list);
     do {
@@ -207,18 +199,14 @@ class BigListIterator:
             self._current.is_discard = True
 
 
-# ─────────────────────────────────────────────
 # ❌ Wrong: while skips the first node
-# ─────────────────────────────────────────────
 def bad_traverse(big_list):
     it = BigListIterator(big_list)
     while it.next():
         process(it.data())          # the first node is never processed
 
 
-# ─────────────────────────────────────────────
 # ✅ Correct: process first, then advance
-# ─────────────────────────────────────────────
 def good_traverse(big_list):
     it = BigListIterator(big_list)
     # Python has no do-while; emulate with a first manual call plus while
@@ -229,9 +217,7 @@ def good_traverse(big_list):
                 break
 
 
-# ─────────────────────────────────────────────
 # ✅ Correct: deletion during iteration
-# ─────────────────────────────────────────────
 def traverse_with_discard(big_list):
     it = BigListIterator(big_list)
     if it.next():

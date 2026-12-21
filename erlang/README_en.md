@@ -82,11 +82,8 @@ erl -noshell -eval 'io:format("~s~n", [erlang:system_info(otp_release)]), halt()
 `rebar3` is a single escript. The repository root already provides it, together with the Windows
 `rebar3.cmd` launcher:
 
-```
-erlang/
-├── rebar3        (the escript itself)
-└── rebar3.cmd    (the Windows launcher)
-```
+- `erlang/rebar3` — (the escript itself)
+- `erlang/rebar3.cmd` — (the Windows launcher)
 
 If these two files are missing after cloning, download them manually:
 
@@ -763,23 +760,20 @@ cross\run_call.cmd
 
 Copy the following into your project:
 
-```
-your_project/
-├── src/
-│   ├── lingofuse.erl
-│   ├── lingofuse_app.erl
-│   ├── lingofuse_json.erl
-│   ├── lingofuse_nif.erl
-│   └── lingofuse_sup.erl
-├── c_src/
-│   ├── build.escript
-│   ├── lf_bindings.h
-│   ├── lf_loader.c
-│   ├── lf_loader.h
-│   ├── lingofuse_nif.c
-│   └── Makefile
-└── priv/             (created automatically at build time)
-```
+- `your_project/src`
+- `your_project/src/lingofuse.erl`
+- `your_project/src/lingofuse_app.erl`
+- `your_project/src/lingofuse_json.erl`
+- `your_project/src/lingofuse_nif.erl`
+- `your_project/src/lingofuse_sup.erl`
+- `your_project/c_src`
+- `your_project/c_src/build.escript`
+- `your_project/c_src/lf_bindings.h`
+- `your_project/c_src/lf_loader.c`
+- `your_project/c_src/lf_loader.h`
+- `your_project/c_src/lingofuse_nif.c`
+- `your_project/c_src/Makefile`
+- `your_project/priv` — (created automatically at build time)
 
 Then add this to your `rebar.config`:
 
@@ -927,11 +921,8 @@ The Makefile does **not** support MSVC's `nmake`. On Windows use MSYS2's `mingw3
 
 After a successful build the NIF is at:
 
-```
-priv/
-└── lingofuse_nif.dll      (Windows)
-└── lingofuse_nif.so       (Linux, macOS, BSD)
-```
+- `priv/lingofuse_nif.dll` — (Windows)
+- `priv/lingofuse_nif.so` — (Linux, macOS, BSD)
 
 You can load it manually in the Erlang shell to verify:
 

@@ -307,13 +307,10 @@ flowchart TD
 
 The recommendation is a dedicated directory, for example:
 
-```
-D:\LingoFuse\Binary\
-├── LingoFuse64.dll
-├── z_ipc_64.dll
-├── mimalloc64.dll
-└── mimalloc-redirect.dll
-```
+- `D:\LingoFuse\Binary/LingoFuse64.dll`
+- `D:\LingoFuse\Binary/z_ipc_64.dll`
+- `D:\LingoFuse\Binary/mimalloc64.dll`
+- `D:\LingoFuse\Binary/mimalloc-redirect.dll`
 
 Then add that directory to `PATH`.
 
@@ -754,28 +751,25 @@ flowchart TD
 
 Once you are done, the project should contain the following dependency-related files:
 
-```
-ruby/
-├── Gemfile                          declares development dependencies
-├── lingofuse.gemspec                gem metadata (no runtime dependencies)
-├── Rakefile                         rake tasks
-├── check_env.ps1                    build environment diagnostics (PowerShell)
-├── check_env.rb                     runtime environment diagnostics (Ruby)
-├── setup_build_env.ps1              one-command C extension build
-├── clean.ps1                        clean build artifacts
-├── run_tests.ps1                    development test runner (Windows)
-├── run_test_ci.ps1                  CI test runner (Windows)
-├── run_test_ci.sh                   CI test runner (Linux / macOS)
-├── BUILD_EXTENSION.md               the build guide
-├── INSTALL_DEPENDENCIES.md          this file
-├── README.md                        the complete manual
-├── lib/
-│   ├── lingofuse.rb                 public entry point
-│   ├── lingofuse_ext.so             the C extension (build artifact)
-│   └── lingofuse/                   binding source
-├── ext/lingofuse_ext/               C extension source
-└── test/                            test suite (14 files)
-```
+- `ruby/Gemfile` — declares development dependencies
+- `ruby/lingofuse.gemspec` — gem metadata (no runtime dependencies)
+- `ruby/Rakefile` — rake tasks
+- `ruby/check_env.ps1` — build environment diagnostics (PowerShell)
+- `ruby/check_env.rb` — runtime environment diagnostics (Ruby)
+- `ruby/setup_build_env.ps1` — one-command C extension build
+- `ruby/clean.ps1` — clean build artifacts
+- `ruby/run_tests.ps1` — development test runner (Windows)
+- `ruby/run_test_ci.ps1` — CI test runner (Windows)
+- `ruby/run_test_ci.sh` — CI test runner (Linux / macOS)
+- `ruby/BUILD_EXTENSION.md` — the build guide
+- `ruby/INSTALL_DEPENDENCIES.md` — this file
+- `ruby/README.md` — the complete manual
+- `ruby/lib`
+- `ruby/lib/lingofuse.rb` — public entry point
+- `ruby/lib/lingofuse_ext.so` — the C extension (build artifact)
+- `ruby/lib/lingofuse` — binding source
+- `ruby/ext/lingofuse_ext` — C extension source
+- `ruby/test` — test suite (14 files)
 
 ### 10.1 Runtime dependencies versus build-time dependencies
 

@@ -38,12 +38,17 @@ Linux / macOS：从源码构建 —— [src/CONTRIBUTING.md](src/CONTRIBUTING.md
 
 ## 往下读
 
-| | |
-|---|---|
-| 完整 README | [readme.md](readme.md) |
-| 机制知识库（v4.0） | [Z.LingoFuse.md](Z.LingoFuse.md) |
-| 内核与应用短文（17 篇） | [doc/](doc/) |
-| P2P 分布式负载概念 | [LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept.md) |
-| 测试与验证 | [test/](test/) |
-| LLM 入口 | [llms.txt](llms.txt) |
-| 为什么不易被复刻 | [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems.md) |
+**完整 README**：[readme.md](readme.md)。
+
+**机制知识库（v4.0）**：[Z.LingoFuse.md](Z.LingoFuse.md)。
+
+**内核与应用短文（17 篇）**：[doc/](doc/)。
+
+**P2P 分布式负载概念**：[LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept.md)。
+
+**测试与验证**：[test/](test/)。
+
+**LLM 入口**：[llms.txt](llms.txt)。
+
+**为什么不易被复刻**：[LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems.md)。
+

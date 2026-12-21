@@ -2,7 +2,6 @@
 
 > English version: [readme_en.md](readme_en.md)
 
-
 **LingoFuse** 分布式 RPC 框架的跨平台 JavaScript 绑定。支持
 **Node.js**、**Deno**（2.x）和 **Bun**。通过 [Koffi](https://koffi.dev/)
 调用 LingoFuse 原生库的 C ABI。
@@ -104,36 +103,33 @@ v2.0 补齐了完整能力，并在其上构建了**面向业务的抽象层**�
 
 本接口库以扁平目录形式交付：
 
-```
-js/
-├── check-env.js               环境诊断脚本
-├── index.js                   CommonJS 入口
-├── index.mjs                  ESM 入口
-├── errors.js                  异常层级（v2.0：8 类）
-├── binding.js                 Koffi 声明与库加载（59 个符号）
-├── data-handle.js             TDataHnd 的 RAII 封装（含 P2P 身份访问器）
-├── app-handle.js              TAppHnd 的 RAII 封装
-├── lf-io.js                   JSON / 字符串 / 字节 I/O
-├── framework.js               进程级 ABI 门面
-├── network-events.js          连接 / 断开事件处理器
-├── status.js                  状态队列与健康检查（含 UID / P2PName 检查）
-├── options.js                 typed 运行时选项（v2.0 新增）
-├── address.js                 三种寻址抽象（v2.0 新增）
-├── async-support.js           异步子系统（v2.0 新增）
-├── p2p-registration.js        进程级 P2P 注册（v2.0 新增）
-├── package.json
-├── PORTABILITY.md             各运行时的专项说明
-├── readme.md                  本文件
-├── test/
-│   ├── test.js                v1.0 测试套件（127 项）
-│   ├── test2.js               v2.0 测试套件（96 项）
-│   └── lf_js_helloworld.js    端到端演示
-├── cross/
-│   ├── cross-service.js       信标（协调器）
-│   ├── cross-node.js          工作节点（暴露 "demo" 应用）
-│   └── cross-call.js          负载测试客户端
-└── node_modules/              已安装依赖（koffi）
-```
+- `js/check-env.js` — 环境诊断脚本
+- `js/index.js` — CommonJS 入口
+- `js/index.mjs` — ESM 入口
+- `js/errors.js` — 异常层级（v2.0：8 类）
+- `js/binding.js` — Koffi 声明与库加载（59 个符号）
+- `js/data-handle.js` — TDataHnd 的 RAII 封装（含 P2P 身份访问器）
+- `js/app-handle.js` — TAppHnd 的 RAII 封装
+- `js/lf-io.js` — JSON / 字符串 / 字节 I/O
+- `js/framework.js` — 进程级 ABI 门面
+- `js/network-events.js` — 连接 / 断开事件处理器
+- `js/status.js` — 状态队列与健康检查（含 UID / P2PName 检查）
+- `js/options.js` — typed 运行时选项（v2.0 新增）
+- `js/address.js` — 三种寻址抽象（v2.0 新增）
+- `js/async-support.js` — 异步子系统（v2.0 新增）
+- `js/p2p-registration.js` — 进程级 P2P 注册（v2.0 新增）
+- `js/package.json`
+- `js/PORTABILITY.md` — 各运行时的专项说明
+- `js/readme.md` — 本文件
+- `js/test`
+- `js/test/test.js` — v1.0 测试套件（127 项）
+- `js/test/test2.js` — v2.0 测试套件（96 项）
+- `js/test/lf_js_helloworld.js` — 端到端演示
+- `js/cross`
+- `js/cross/cross-service.js` — 信标（协调器）
+- `js/cross/cross-node.js` — 工作节点（暴露 "demo" 应用）
+- `js/cross/cross-call.js` — 负载测试客户端
+- `js/node_modules` — 已安装依赖（koffi）
 
 所有源文件都在同一目录下，没有 `src/` 子目录。
 

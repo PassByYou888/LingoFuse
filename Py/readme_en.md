@@ -1494,13 +1494,7 @@ finally:
 
 ## 11.4 PY-CASE-004 — the result of the fix
 
-```
-test_bridge_units.py        84 passed
-test_bridge_integration.py  58 passed
-test_bridge_e2e.py          13 passed
-                            ─────────
-                            155 passed
-```
+Tests: **155 passed** in total — `test_bridge_units.py` 84, `test_bridge_integration.py` 58, `test_bridge_e2e.py` 13.
 
 ## 11.5 PY-CASE-005 — the lessons
 

@@ -251,76 +251,67 @@ flowchart TD
 
 ### 2.8 The file layout
 
-```
-ruby/
-├── README.md                      this file
-├── BUILD_AND_DEPLOY_en.md            the C-extension build and deployment guide
-├── INSTALL_DEPENDENCIES_en.md        the dependency installation guide
-├── Gemfile                        the Bundler declaration
-├── lingofuse.gemspec              gem metadata (v2.0.0)
-├── Rakefile                       rake tasks
-│
-├── setup_build_env.ps1            one-key C-extension build
-├── clean.ps1                      clean build artifacts
-├── check_env.ps1                  build-environment diagnostics
-├── check_env.rb                   runtime diagnostics
-├── run_tests.ps1                  development tests (Windows)
-├── run_test_ci.ps1                CI tests (Windows)
-├── run_test_ci.sh                 CI tests (Linux / macOS)
-│
-├── .vscode/
-│   └── launch.json                the VS Code debug configuration
-│
-├── lib/
-│   ├── lingofuse.rb               the public entry point (v2.0.0)
-│   ├── lingofuse_ext.so           the C extension (build artifact)
-│   └── lingofuse/
-│       ├── errors.rb              the exception hierarchy
-│       ├── callback_error_reporter.rb
-│       ├── binding.rb             the C-extension wrapper
-│       ├── data_handle.rb
-│       ├── app_handle.rb
-│       ├── lf_io.rb
-│       ├── framework.rb
-│       ├── status.rb
-│       ├── network_events.rb
-│       ├── native_bridge.rb
-│       ├── options.rb             v2.0: 16 pairs of typed accessors
-│       ├── async_support.rb       v2.0: CallFuture / AsyncBridge
-│       ├── address.rb             v2.0: the three addressing targets
-│       └── p2p_registration.rb    v2.0: process-level P2P registration
-│
-├── ext/lingofuse_ext/
-│   ├── extconf.rb                 mkmf configuration
-│   ├── LingoFuse.h                the C ABI header (upstream)
-│   ├── LingoFuse.c                the loader + 59 forwarders
-│   └── lingofuse_ext.c            the Ruby C API surface
-│
-├── cross/
-│   ├── cross_service.rb           the beacon
-│   ├── cross_node.rb              the worker node
-│   └── cross_call.rb              the load client
-│
-└── test/                          18 test files
-    ├── test_errors.rb
-    ├── test_callback_error_reporter.rb
-    ├── test_module_helpers.rb
-    ├── test_lf_io.rb
-    ├── test_lf_io_extra.rb
-    ├── test_data_handle.rb
-    ├── test_data_handle_extra.rb
-    ├── test_app_handle.rb
-    ├── test_app_handle_extra.rb
-    ├── test_status.rb
-    ├── test_network_events.rb
-    ├── test_framework.rb
-    ├── test_network.rb
-    ├── test_options.rb              v2.0
-    ├── test_address.rb              v2.0
-    ├── test_async_support.rb        v2.0
-    ├── test_p2p_registration.rb     v2.0
-    └── test_native_bridge_self_test.rb
-```
+- `ruby/README.md` — this file
+- `ruby/BUILD_AND_DEPLOY_en.md` — the C-extension build and deployment guide
+- `ruby/INSTALL_DEPENDENCIES_en.md` — the dependency installation guide
+- `ruby/Gemfile` — the Bundler declaration
+- `ruby/lingofuse.gemspec` — gem metadata (v2.0.0)
+- `ruby/Rakefile` — rake tasks
+- `ruby/setup_build_env.ps1` — one-key C-extension build
+- `ruby/clean.ps1` — clean build artifacts
+- `ruby/check_env.ps1` — build-environment diagnostics
+- `ruby/check_env.rb` — runtime diagnostics
+- `ruby/run_tests.ps1` — development tests (Windows)
+- `ruby/run_test_ci.ps1` — CI tests (Windows)
+- `ruby/run_test_ci.sh` — CI tests (Linux / macOS)
+- `ruby/.vscode`
+- `ruby/.vscode/launch.json` — the VS Code debug configuration
+- `ruby/lib`
+- `ruby/lib/lingofuse.rb` — the public entry point (v2.0.0)
+- `ruby/lib/lingofuse_ext.so` — the C extension (build artifact)
+- `ruby/lib/lingofuse`
+- `ruby/lib/lingofuse/errors.rb` — the exception hierarchy
+- `ruby/lib/lingofuse/callback_error_reporter.rb`
+- `ruby/lib/lingofuse/binding.rb` — the C-extension wrapper
+- `ruby/lib/lingofuse/data_handle.rb`
+- `ruby/lib/lingofuse/app_handle.rb`
+- `ruby/lib/lingofuse/lf_io.rb`
+- `ruby/lib/lingofuse/framework.rb`
+- `ruby/lib/lingofuse/status.rb`
+- `ruby/lib/lingofuse/network_events.rb`
+- `ruby/lib/lingofuse/native_bridge.rb`
+- `ruby/lib/lingofuse/options.rb` — v2.0: 16 pairs of typed accessors
+- `ruby/lib/lingofuse/async_support.rb` — v2.0: CallFuture / AsyncBridge
+- `ruby/lib/lingofuse/address.rb` — v2.0: the three addressing targets
+- `ruby/lib/lingofuse/p2p_registration.rb` — v2.0: process-level P2P registration
+- `ruby/ext/lingofuse_ext`
+- `ruby/ext/lingofuse_ext/extconf.rb` — mkmf configuration
+- `ruby/ext/lingofuse_ext/LingoFuse.h` — the C ABI header (upstream)
+- `ruby/ext/lingofuse_ext/LingoFuse.c` — the loader + 59 forwarders
+- `ruby/ext/lingofuse_ext/lingofuse_ext.c` — the Ruby C API surface
+- `ruby/cross`
+- `ruby/cross/cross_service.rb` — the beacon
+- `ruby/cross/cross_node.rb` — the worker node
+- `ruby/cross/cross_call.rb` — the load client
+- `ruby/test` — 18 test files
+- `ruby/test/test_errors.rb`
+- `ruby/test/test_callback_error_reporter.rb`
+- `ruby/test/test_module_helpers.rb`
+- `ruby/test/test_lf_io.rb`
+- `ruby/test/test_lf_io_extra.rb`
+- `ruby/test/test_data_handle.rb`
+- `ruby/test/test_data_handle_extra.rb`
+- `ruby/test/test_app_handle.rb`
+- `ruby/test/test_app_handle_extra.rb`
+- `ruby/test/test_status.rb`
+- `ruby/test/test_network_events.rb`
+- `ruby/test/test_framework.rb`
+- `ruby/test/test_network.rb`
+- `ruby/test/test_options.rb` — v2.0
+- `ruby/test/test_address.rb` — v2.0
+- `ruby/test/test_async_support.rb` — v2.0
+- `ruby/test/test_p2p_registration.rb` — v2.0
+- `ruby/test/test_native_bridge_self_test.rb`
 
 ---
 
@@ -627,16 +618,13 @@ puts LingoFuse.platform
 
 #### Option B — copy the whole `ruby/` directory into the project (recommended)
 
-```
-C:\temp\my_app\
-├── my_app.rb
-└── ruby\                          ← copy the whole ruby/ directory here
-    ├── lib\
-    │   ├── lingofuse.rb
-    │   ├── lingofuse_ext.so       ← the C extension (already included)
-    │   └── lingofuse\
-    └── ...
-```
+- `C:\temp\my_app/my_app.rb`
+- `C:\temp\my_app/ruby\` — copy the whole ruby/ directory here
+- `C:\temp\my_app/ruby\/lib\`
+- `C:\temp\my_app/ruby\/lib\/lingofuse.rb`
+- `C:\temp\my_app/ruby\/lib\/lingofuse_ext.so` — the C extension (already included)
+- `C:\temp\my_app/ruby\/lib\/lingofuse\`
+- `C:\temp\my_app/ruby\/...`
 
 **`my_app.rb`**:
 
@@ -1071,12 +1059,13 @@ The modern asynchronous subsystem.
 
 **The state machine**:
 
-```
-PENDING ── callback fires ──> FIRED
-   │
-   ├── timeout fires ──> ABANDONED ── late callback ──> FIRED
-   │
-   └── dispatch fails ──> NOT_QUEUED
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> FIRED: callback fires
+    PENDING --> ABANDONED: timeout fires
+    ABANDONED --> FIRED: late callback
+    PENDING --> NOT_QUEUED: dispatch fails
 ```
 
 **Key design points**:

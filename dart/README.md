@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 > Dart 语言对 [LingoFuse](https://github.com/PassByYou888/LingoFuse) 的官方绑定。
 > 基于 Dart FFI + 一个极小的 C 桥接 DLL，提供**完整的 caller 端 + server 端能力**，覆盖 LingoFuse v5.x C ABI 全部 59 个导出函数、三套寻址模式、现代 async API、类型化运行时选项。
 >
@@ -42,21 +41,12 @@ LingoFuse 是一个跨语言 RPC 框架，核心承诺：**任何语言写的函
 
 这个 Dart 绑定通过**三层架构**实现：
 
-```
-Dart 应用代码
-    │
-    ├── 用户 API 层
-    │     DataHandle / AppHandle / Framework / LingoFuseStatus / LfIo
-    │     Target / AppTarget / UIDTarget / P2PNameTarget
-    │     CallPromise / AsyncBridge
-    │
-    ├── 桥接宿主（BridgeHost）
-    │     Protocol A：同步握手（Call / Notify）
-    │     Protocol B：fire-and-forget（async / network events）
-    │
-    └── FFI 层（双路径并存）
-          Legacy 路径：bindings_generated.dart ──→ LingoFuse64.dll
-          Bridge 路径：bridge_ffi.dart ──→ lf_dart_bridge.dll ──→ LingoFuse64.dll
+```mermaid
+flowchart TD
+    A["Dart 应用代码"]
+    A --> U["用户 API 层<br/>DataHandle / AppHandle / Framework / LingoFuseStatus / LfIo<br/>Target / AppTarget / UIDTarget / P2PNameTarget<br/>CallPromise / AsyncBridge"]
+    A --> B["桥接宿主（BridgeHost）<br/>Protocol A：同步握手（Call / Notify）<br/>Protocol B：fire-and-forget（async / network events）"]
+    A --> F["FFI 层（双路径并存）<br/>Legacy 路径：bindings_generated.dart → LingoFuse64.dll<br/>Bridge 路径：bridge_ffi.dart → lf_dart_bridge.dll → LingoFuse64.dll"]
 ```
 
 **两条路径独立运行，互不干扰**：
@@ -138,69 +128,60 @@ target.sequencedNotify('api', payload: {...});  // 保证 (app, api) 内 FIFO
 
 ## 目录结构
 
-```
-dart/
-├── pubspec.yaml                  包定义 + ffigen 配置
-├── dart_test.yaml                强制测试串行执行
-├── check-env.ps1                 环境诊断脚本（Windows）
-├── lf_dart_bridge.dll            编译产物（复制到此处）
-│
-├── bridge/                       ★ C 桥接源码
-│   ├── lf_dart_bridge.h          完整声明（~103 个导出函数）
-│   ├── lf_dart_bridge.c          完整实现
-│   ├── build.ps1                 Windows 编译脚本（MSVC + dumpbin 自检）
-│   ├── build.sh                  Linux / macOS 编译脚本（nm 自检）
-│   ├── dart_api_dl.h             ← 从 Dart SDK 拷贝
-│   ├── dart_api_dl.c             ← 从 Dart SDK GitHub 下载
-│   ├── dart_api.h                ← 从 Dart SDK 拷贝
-│   ├── dart_native_api.h         ← 从 Dart SDK 拷贝
-│   ├── dart_tools_api.h          ← 从 Dart SDK 拷贝
-│   ├── dart_version.h            ← 从 Dart SDK 拷贝
-│   └── internal/
-│       └── dart_api_dl_impl.h    ← 从 Dart SDK 拷贝
-│
-├── headers/
-│   └── LingoFuse.h               ← 从 LingoFuse 仓库拷贝（59 个 C ABI 导出）
-│
-├── lib/
-│   ├── lingofuse.dart            公开入口
-│   └── src/
-│       ├── bindings_generated.dart   ffigen 生成（Legacy FFI）
-│       ├── runtime.dart              DLL 加载（双路径：getBindings / getBridge）
-│       ├── errors.dart               8 类异常层次
-│       ├── data_handle.dart          RAII 数据句柄（+ 4 个 P2P/UID 桥接方法）
-│       ├── io.dart                   LfIo：JSON / 字符串 I/O 单一权威
-│       ├── framework.dart            进程级门面（+ 32 类型化 option + 3 套寻址快捷方法）
-│       ├── app_handle.dart           RAII 应用句柄（+ 3 个 P2P 注册方法）
-│       ├── status.dart               状态队列（+ 4 个 UID/P2P 检查）
-│       ├── async_support.dart        CallPromise / AsyncBridge
-│       ├── address.dart              Target / AppTarget / UIDTarget / P2PNameTarget
-│       └── bridge/
-│           ├── bridge_error.dart     BridgeErrorCode / BridgeException
-│           ├── bridge_ffi.dart       C 桥接的 FFI 声明（100+ 条）
-│           └── bridge_host.dart      Dart 侧双协议宿主
-│
-├── bin/
-│   ├── lf_probe.dart             最小加载测试
-│   ├── phase1_test.dart          DataHandle 层测试
-│   ├── phase2_test.dart          caller 侧测试
-│   ├── phase3_test.dart          server 端到端测试
-│   ├── phase4_bridge_probe.dart  桥接层探针（21 项）
-│   ├── phase5_framework_test.dart Framework 探针（28 项）
-│   ├── phase6_async_probe.dart   async API 探针（24 项）
-│   ├── phase7_addressing_probe.dart  三套寻址探针（25 项）
-│   └── hello_async.dart          async API 教学 demo
-│
-├── test/
-│   ├── data_handle_test.dart     DataHandle 层单元测试
-│   ├── io_test.dart              LfIo 层单元测试
-│   ├── status_test.dart          状态队列单元测试
-│   └── server_test.dart          端到端集成测试
-│
-├── example/                      完整示例（待补充）
-├── native/                       备用原生库目录
-└── tool/                         辅助工具目录
-```
+- `dart/pubspec.yaml` — 包定义 + ffigen 配置
+- `dart/dart_test.yaml` — 强制测试串行执行
+- `dart/check-env.ps1` — 环境诊断脚本（Windows）
+- `dart/lf_dart_bridge.dll` — 编译产物（复制到此处）
+- `dart/bridge` — ★ C 桥接源码
+- `dart/bridge/lf_dart_bridge.h` — 完整声明（~103 个导出函数）
+- `dart/bridge/lf_dart_bridge.c` — 完整实现
+- `dart/bridge/build.ps1` — Windows 编译脚本（MSVC + dumpbin 自检）
+- `dart/bridge/build.sh` — Linux / macOS 编译脚本（nm 自检）
+- `dart/bridge/dart_api_dl.h` — 从 Dart SDK 拷贝
+- `dart/bridge/dart_api_dl.c` — 从 Dart SDK GitHub 下载
+- `dart/bridge/dart_api.h` — 从 Dart SDK 拷贝
+- `dart/bridge/dart_native_api.h` — 从 Dart SDK 拷贝
+- `dart/bridge/dart_tools_api.h` — 从 Dart SDK 拷贝
+- `dart/bridge/dart_version.h` — 从 Dart SDK 拷贝
+- `dart/bridge/internal`
+- `dart/bridge/internal/dart_api_dl_impl.h` — 从 Dart SDK 拷贝
+- `dart/headers`
+- `dart/headers/LingoFuse.h` — 从 LingoFuse 仓库拷贝（59 个 C ABI 导出）
+- `dart/lib`
+- `dart/lib/lingofuse.dart` — 公开入口
+- `dart/lib/src`
+- `dart/lib/src/bindings_generated.dart` — ffigen 生成（Legacy FFI）
+- `dart/lib/src/runtime.dart` — DLL 加载（双路径：getBindings / getBridge）
+- `dart/lib/src/errors.dart` — 8 类异常层次
+- `dart/lib/src/data_handle.dart` — RAII 数据句柄（+ 4 个 P2P/UID 桥接方法）
+- `dart/lib/src/io.dart` — LfIo：JSON / 字符串 I/O 单一权威
+- `dart/lib/src/framework.dart` — 进程级门面（+ 32 类型化 option + 3 套寻址快捷方法）
+- `dart/lib/src/app_handle.dart` — RAII 应用句柄（+ 3 个 P2P 注册方法）
+- `dart/lib/src/status.dart` — 状态队列（+ 4 个 UID/P2P 检查）
+- `dart/lib/src/async_support.dart` — CallPromise / AsyncBridge
+- `dart/lib/src/address.dart` — Target / AppTarget / UIDTarget / P2PNameTarget
+- `dart/lib/src/bridge`
+- `dart/lib/src/bridge/bridge_error.dart` — BridgeErrorCode / BridgeException
+- `dart/lib/src/bridge/bridge_ffi.dart` — C 桥接的 FFI 声明（100+ 条）
+- `dart/lib/src/bridge/bridge_host.dart` — Dart 侧双协议宿主
+- `dart/bin`
+- `dart/bin/lf_probe.dart` — 最小加载测试
+- `dart/bin/phase1_test.dart` — DataHandle 层测试
+- `dart/bin/phase2_test.dart` — caller 侧测试
+- `dart/bin/phase3_test.dart` — server 端到端测试
+- `dart/bin/phase4_bridge_probe.dart` — 桥接层探针（21 项）
+- `dart/bin/phase5_framework_test.dart` — Framework 探针（28 项）
+- `dart/bin/phase6_async_probe.dart` — async API 探针（24 项）
+- `dart/bin/phase7_addressing_probe.dart` — 三套寻址探针（25 项）
+- `dart/bin/hello_async.dart` — async API 教学 demo
+- `dart/test`
+- `dart/test/data_handle_test.dart` — DataHandle 层单元测试
+- `dart/test/io_test.dart` — LfIo 层单元测试
+- `dart/test/status_test.dart` — 状态队列单元测试
+- `dart/test/server_test.dart` — 端到端集成测试
+- `dart/example` — 完整示例（待补充）
+- `dart/native` — 备用原生库目录
+- `dart/tool` — 辅助工具目录
 
 ---
 
@@ -440,15 +421,16 @@ LingoFuse 的 Call 回调运行在原生 worker 线程上，因此**只能**用 
 
 **C 桥接层的解决方案**：
 
-```
-LingoFuse 原生线程                    Dart 主 isolate
-     │                                    │
-     │  1. 快照 input 字节到堆              │
-     │  2. 通过 Dart_PostCObject_DL 投递 ──→  3. 收到消息，调用用户 handler
-     │                                    │  4. 通过 lf_bridge_complete 回传
-     │  5. 阻塞等待（信号量）       ←──────│
-     │  6. 把 output 写入 LingoFuse handle  │
-     │  7. 返回，LingoFuse 释放 buffer      │
+```mermaid
+sequenceDiagram
+    participant N as LingoFuse 原生线程
+    participant D as Dart 主 isolate
+    N->>N: 1. 快照 input 字节到堆
+    N->>D: 2/3. Dart_PostCObject_DL 投递，收到消息后调用用户 handler
+    D->>N: 4. lf_bridge_complete 回传
+    Note over N,D: 5. 原生线程阻塞等待（信号量），直到 Dart 处理完
+    N->>N: 6. 把 output 写入 LingoFuse handle
+    N->>N: 7. 返回，LingoFuse 释放 buffer
 ```
 
 **关键**：原生线程在第 5 步**阻塞等待**，直到 Dart 处理完才返回。这样就把异步回调转成了同步语义，与 LingoFuse 的假设一致。
@@ -464,16 +446,13 @@ LingoFuse 原生线程                    Dart 主 isolate
 
 Dart SDK 的头文件位于 `D:\dart-sdk\include\`，包括：
 
-```
-D:\dart-sdk\include\
-├── dart_api.h
-├── dart_api_dl.h
-├── dart_native_api.h
-├── dart_tools_api.h
-├── dart_version.h
-└── internal\
-    └── dart_api_dl_impl.h
-```
+- `D:\dart-sdk\include/dart_api.h`
+- `D:\dart-sdk\include/dart_api_dl.h`
+- `D:\dart-sdk\include/dart_native_api.h`
+- `D:\dart-sdk\include/dart_tools_api.h`
+- `D:\dart-sdk\include/dart_version.h`
+- `D:\dart-sdk\include/internal\`
+- `D:\dart-sdk\include/internal\/dart_api_dl_impl.h`
 
 **其中 `dart_api_dl.c` 不在 SDK include 目录里**，需要从 Dart SDK 的 GitHub 源码仓库下载：
 

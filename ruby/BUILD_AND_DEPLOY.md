@@ -54,25 +54,14 @@
 
 ### 1.3 完成后的架构
 
-```
-L0  应用代码
-     │
-L1  lib/lingofuse.rb                    入口
-     │
-L2  Framework / Status / NetworkEvents   门面
-     │
-L3  DataHandle / AppHandle / LfIo        RAII + I/O
-     │
-L4  NativeBridge (回调编组)               C 扩展的回调注册路径
-     │
-L5  lingofuse_ext.so                     自写 C 扩展
-     ├── LingoFuse.c                     加载器 + 59 forwarders
-     └── lingofuse_ext.c                 Ruby C API (rb_lf_*)
-     │
-L6  LingoFuse64.dll                      原生库
-     + z_ipc_64.dll
-     + mimalloc64.dll
-     + mimalloc-redirect.dll
+```mermaid
+flowchart TD
+    L0["L0 应用代码"] --> L1["L1 lib/lingofuse.rb — 入口"]
+    L1 --> L2["L2 Framework / Status / NetworkEvents — 门面"]
+    L2 --> L3["L3 DataHandle / AppHandle / LfIo — RAII + I/O"]
+    L3 --> L4["L4 NativeBridge（回调编组）— C 扩展的回调注册路径"]
+    L4 --> L5["L5 lingofuse_ext.so — 自写 C 扩展<br/>LingoFuse.c：加载器 + 59 forwarders<br/>lingofuse_ext.c：Ruby C API (rb_lf_*)"]
+    L5 --> L6["L6 LingoFuse64.dll — 原生库<br/>+ z_ipc_64.dll + mimalloc64.dll + mimalloc-redirect.dll"]
 ```
 
 **关键变化**：`L5` 现在是**唯一**的原生入口。`L2` 到 `L4` 都不再接触 Fiddle。
@@ -180,69 +169,57 @@ You have to install development tools first.
 
 ### 3.1 编译前
 
-```
-D:\CoreLibrary\LingoFuse\ruby\
-├── BUILD_AND_DEPLOY.md                本文档
-├── BUILD_EXTENSION.md                 旧版编译指南（Fiddle 时代）
-├── INSTALL_DEPENDENCIES.md            依赖安装指南
-├── README.md                          主手册
-├── check_env.ps1                      编译环境诊断
-├── check_env.rb                       运行时诊断
-├── setup_build_env.ps1                一键编译脚本
-├── clean.ps1                          清理脚本
-├── run_tests.ps1 / run_test_ci.ps1    测试脚本
-│
-├── ext/
-│   └── lingofuse_ext/
-│       ├── extconf.rb                 mkmf 配置
-│       ├── LingoFuse.c                上游 C 加载器（人类提供）
-│       ├── LingoFuse.h                上游 C ABI 头（人类提供）
-│       └── lingofuse_ext.c            Ruby C API 表面
-│
-├── lib/
-│   ├── lingofuse.rb
-│   └── lingofuse/
-│       ├── binding.rb                 LF_* 常量包装
-│       ├── native_bridge.rb           回调注册路径
-│       ├── data_handle.rb             RAII 数据句柄
-│       ├── app_handle.rb              RAII 应用句柄
-│       ├── framework.rb               进程级门面
-│       ├── status.rb                  状态队列
-│       ├── network_events.rb          网络事件
-│       ├── lf_io.rb                   统一 I/O
-│       ├── errors.rb                  异常层级
-│       └── callback_error_reporter.rb 回调异常上报
-│
-└── test/                              14 个测试文件
-```
+- `D:\CoreLibrary\LingoFuse\ruby/BUILD_AND_DEPLOY.md` — 本文档
+- `D:\CoreLibrary\LingoFuse\ruby/BUILD_EXTENSION.md` — 旧版编译指南（Fiddle 时代）
+- `D:\CoreLibrary\LingoFuse\ruby/INSTALL_DEPENDENCIES.md` — 依赖安装指南
+- `D:\CoreLibrary\LingoFuse\ruby/README.md` — 主手册
+- `D:\CoreLibrary\LingoFuse\ruby/check_env.ps1` — 编译环境诊断
+- `D:\CoreLibrary\LingoFuse\ruby/check_env.rb` — 运行时诊断
+- `D:\CoreLibrary\LingoFuse\ruby/setup_build_env.ps1` — 一键编译脚本
+- `D:\CoreLibrary\LingoFuse\ruby/clean.ps1` — 清理脚本
+- `D:\CoreLibrary\LingoFuse\ruby/run_tests.ps1 / run_test_ci.ps1` — 测试脚本
+- `D:\CoreLibrary\LingoFuse\ruby/ext`
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext`
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/extconf.rb` — mkmf 配置
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.c` — 上游 C 加载器（人类提供）
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.h` — 上游 C ABI 头（人类提供）
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/lingofuse_ext.c` — Ruby C API 表面
+- `D:\CoreLibrary\LingoFuse\ruby/lib`
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse.rb`
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse`
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/binding.rb` — LF_* 常量包装
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/native_bridge.rb` — 回调注册路径
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/data_handle.rb` — RAII 数据句柄
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/app_handle.rb` — RAII 应用句柄
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/framework.rb` — 进程级门面
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/status.rb` — 状态队列
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/network_events.rb` — 网络事件
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/lf_io.rb` — 统一 I/O
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/errors.rb` — 异常层级
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/callback_error_reporter.rb 回调异常上报`
+- `D:\CoreLibrary\LingoFuse\ruby/test` — 14 个测试文件
 
 ### 3.2 编译后新增
 
-```
-ruby/
-├── lib/
-│   ├── lingofuse_ext.so               ★ 编译产物（拷贝过来的）
-│   └── ...
-│
-└── ext/lingofuse_ext/
-    ├── LingoFuse.o                    ★ 中间产物
-    ├── lingofuse_ext.o                ★ 中间产物
-    ├── lingofuse_ext.so               ★ 编译产物
-    ├── lingofuse_ext-x64-mingw-ucrt.def ★ mkmf 生成
-    ├── Makefile                       ★ mkmf 生成
-    └── mkmf.log                       ★ mkmf 日志
-```
+- `ruby/lib`
+- `ruby/lib/lingofuse_ext.so` — ★ 编译产物（拷贝过来的）
+- `ruby/lib/...`
+- `ruby/ext/lingofuse_ext`
+- `ruby/ext/lingofuse_ext/LingoFuse.o` — ★ 中间产物
+- `ruby/ext/lingofuse_ext/lingofuse_ext.o` — ★ 中间产物
+- `ruby/ext/lingofuse_ext/lingofuse_ext.so` — ★ 编译产物
+- `ruby/ext/lingofuse_ext/lingofuse_ext-x64-mingw-ucrt.def ★ mkmf 生成`
+- `ruby/ext/lingofuse_ext/Makefile` — ★ mkmf 生成
+- `ruby/ext/lingofuse_ext/mkmf.log` — ★ mkmf 日志
 
 ### 3.3 运行时依赖（不在项目内）
 
-```
-C:\Ruby40-x64\bin\                     ★ exe 所在目录（LF_LoadLibrary 第一搜索点）
-├── ruby.exe
-├── LingoFuse64.dll                    ★ 核心 RPC 库
-├── z_ipc_64.dll                       ★ IPC 底层
-├── mimalloc64.dll                     ★ 内存分配器
-└── mimalloc-redirect.dll              ★ mimalloc 重定向
-```
+- `C:\Ruby40-x64\bin/` — ★ exe 所在目录（LF_LoadLibrary 第一搜索点）
+- `C:\Ruby40-x64\bin/ruby.exe`
+- `C:\Ruby40-x64\bin/LingoFuse64.dll` — ★ 核心 RPC 库
+- `C:\Ruby40-x64\bin/z_ipc_64.dll` — ★ IPC 底层
+- `C:\Ruby40-x64\bin/mimalloc64.dll` — ★ 内存分配器
+- `C:\Ruby40-x64\bin/mimalloc-redirect.dll` — ★ mimalloc 重定向
 
 **这四个 DLL 必须放在 `ruby.exe` 同目录**。原因见 §5.1。
 

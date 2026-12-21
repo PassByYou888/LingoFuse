@@ -548,14 +548,11 @@ dart run bin\my_poc.dart
 
 ## 项目结构约定
 
-```
-dart/
-├── bin/          官方探针 + 教学 demo + 你的 PoC
-├── test/         单元测试 + 集成测试（机制层验证）
-├── example/      本文件（索引与上手文档）
-├── native/       备用原生库目录（见下方说明）
-└── tool/         辅助工具目录（见下方说明）
-```
+- `dart/bin` — 官方探针 + 教学 demo + 你的 PoC
+- `dart/test` — 单元测试 + 集成测试（机制层验证）
+- `dart/example` — 本文件（索引与上手文档）
+- `dart/native` — 备用原生库目录（见下方说明）
+- `dart/tool` — 辅助工具目录（见下方说明）
 
 ### `bin/` 与 `test/` 的分工
 

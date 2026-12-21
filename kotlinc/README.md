@@ -61,57 +61,54 @@
 
 ## 2. 目录结构
 
-```
-kotlinc/
-├─ README.md                  ← 本文件（中文知识库）
-├─ README_en.md               ← English mirror
-├─ check_env.ps1              ← 工具链自检（java / kotlinc / DLL / 可写目录）
-├─ build.ps1                  ← 编译主模块与测试模块
-├─ test.ps1                   ← 全量测试 + 跨进程夹具 + Demo 验收
-├─ clean.ps1                  ← 清空产物根目录（任务要求可验证）
-└─ src/
-   ├─ main/kotlin/lingofuse/
-   │  ├─ Framework.kt          ← prepare / start / call / notify / async / shutdown
-   │  ├─ AppHandle.kt          ← App 生命周期与 API 注册
-   │  ├─ DataHandle.kt         ← 载荷句柄：typed LE 读写、快照、P2P side data
-   │  ├─ Options.kt            ← 全部 LF_SetOption 键 + 类型化读写
-   │  ├─ LingoFuseStatus.kt    ← status 队列、main thread 查询、waitFor*
-   │  ├─ NetworkEvents.kt      ← 全局 connect / disconnect 回调
-   │  ├─ P2PRegistry.kt        ← 进程级 P2P 命名空间注册
-   │  ├─ Json.kt               ← JsonValue / JsonWriter / JsonParser
-   │  ├─ LfIo.kt               ← 字符串帧、JSON 帧、原始字节帧
-   │  ├─ address/Target.kt     ← sealed Target：App / Uid / P2p
-   │  ├─ async/Async.kt        ← AsyncTask / AsyncResult / AsyncSupport
-   │  ├─ errors/Errors.kt      ← 4 个异常类型
-   │  ├─ ffi/
-   │  │  ├─ NativeTypes.kt     ← Linker、布局、回调 FunctionDescriptor、C 字符串工具
-   │  │  ├─ LibraryLoader.kt   ← DLL 定位与加载（多级搜索顺序）
-   │  │  ├─ NativeMethods.kt   ← 59 个 MethodHandle + 导出表校验
-   │  │  ├─ NativeCall.kt      ← downcall 封装
-   │  │  ├─ Upcalls.kt         ← upcall stub 注册 / 退场 / 错误派发
-   │  │  └─ ArenaReaper.kt     ← native 返回指针的延迟释放
-   │  └─ demo/
-   │     ├─ EchoDemo.kt        ← 单进程全量演示
-   │     ├─ DemoArgs.kt        ← --key=value 解析 + 自动退出
-   │     └─ cross/             ← 跨进程三件套（Service / Node / Call）
-   │        ├─ CrossService.kt
-   │        ├─ CrossNode.kt
-   │        └─ CrossCall.kt
-   └─ test/kotlin/lingofuse/test/
-      ├─ Harness.kt            ← Suite / beforeEach / afterEach / awaitUntil / 断言 / JSONL
-      ├─ TestMain.kt           ← runner（--suite / --jsonl / --filter / --list）
-      ├─ DataHandleTest.kt     ← 51 例
-      ├─ StringFrameTest.kt    ← 14 例
-      ├─ JsonTest.kt           ← 40 例
-      ├─ LfIoTest.kt           ← 25 例
-      ├─ OptionsTest.kt        ← 24 例
-      ├─ AsyncStateTest.kt     ← 21 例
-      ├─ ConcurrencyTest.kt    ← 10 例 + 1 skip
-      ├─ NegativeTest.kt       ← 19 例（独占进程）
-      ├─ IntegrationTest.kt    ← 37 例（独占进程）
-      ├─ LifecycleTest.kt      ← 3 例（独占进程）
-      └─ RemoteAsyncTest.kt    ← 12 例（需要中转进程）
-```
+- `kotlinc/README.md` — 本文件（中文知识库）
+- `kotlinc/README_en.md` — English mirror
+- `kotlinc/check_env.ps1` — 工具链自检（java / kotlinc / DLL / 可写目录）
+- `kotlinc/build.ps1` — 编译主模块与测试模块
+- `kotlinc/test.ps1` — 全量测试 + 跨进程夹具 + Demo 验收
+- `kotlinc/clean.ps1` — 清空产物根目录（任务要求可验证）
+- `kotlinc/src`
+- `kotlinc/src/main/kotlin/lingofuse`
+- `kotlinc/src/main/kotlin/lingofuse/Framework.kt` — prepare / start / call / notify / async / shutdown
+- `kotlinc/src/main/kotlin/lingofuse/AppHandle.kt` — App 生命周期与 API 注册
+- `kotlinc/src/main/kotlin/lingofuse/DataHandle.kt` — 载荷句柄：typed LE 读写、快照、P2P side data
+- `kotlinc/src/main/kotlin/lingofuse/Options.kt` — 全部 LF_SetOption 键 + 类型化读写
+- `kotlinc/src/main/kotlin/lingofuse/LingoFuseStatus.kt` — status 队列、main thread 查询、waitFor*
+- `kotlinc/src/main/kotlin/lingofuse/NetworkEvents.kt` — 全局 connect / disconnect 回调
+- `kotlinc/src/main/kotlin/lingofuse/P2PRegistry.kt` — 进程级 P2P 命名空间注册
+- `kotlinc/src/main/kotlin/lingofuse/Json.kt` — JsonValue / JsonWriter / JsonParser
+- `kotlinc/src/main/kotlin/lingofuse/LfIo.kt` — 字符串帧、JSON 帧、原始字节帧
+- `kotlinc/src/main/kotlin/lingofuse/address/Target.kt` — sealed Target：App / Uid / P2p
+- `kotlinc/src/main/kotlin/lingofuse/async/Async.kt` — AsyncTask / AsyncResult / AsyncSupport
+- `kotlinc/src/main/kotlin/lingofuse/errors/Errors.kt` — 4 个异常类型
+- `kotlinc/src/main/kotlin/lingofuse/ffi`
+- `kotlinc/src/main/kotlin/lingofuse/ffi/NativeTypes.kt` — Linker、布局、回调 FunctionDescriptor、C 字符串工具
+- `kotlinc/src/main/kotlin/lingofuse/ffi/LibraryLoader.kt` — DLL 定位与加载（多级搜索顺序）
+- `kotlinc/src/main/kotlin/lingofuse/ffi/NativeMethods.kt` — 59 个 MethodHandle + 导出表校验
+- `kotlinc/src/main/kotlin/lingofuse/ffi/NativeCall.kt` — downcall 封装
+- `kotlinc/src/main/kotlin/lingofuse/ffi/Upcalls.kt` — upcall stub 注册 / 退场 / 错误派发
+- `kotlinc/src/main/kotlin/lingofuse/ffi/ArenaReaper.kt` — native 返回指针的延迟释放
+- `kotlinc/src/main/kotlin/lingofuse/demo`
+- `kotlinc/src/main/kotlin/lingofuse/demo/EchoDemo.kt` — 单进程全量演示
+- `kotlinc/src/main/kotlin/lingofuse/demo/DemoArgs.kt` — --key=value 解析 + 自动退出
+- `kotlinc/src/main/kotlin/lingofuse/demo/cross` — 跨进程三件套（Service / Node / Call）
+- `kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossService.kt`
+- `kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossNode.kt`
+- `kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossCall.kt`
+- `kotlinc/src/test/kotlin/lingofuse/test`
+- `kotlinc/src/test/kotlin/lingofuse/test/Harness.kt` — Suite / beforeEach / afterEach / awaitUntil / 断言 / JSONL
+- `kotlinc/src/test/kotlin/lingofuse/test/TestMain.kt` — runner（--suite / --jsonl / --filter / --list）
+- `kotlinc/src/test/kotlin/lingofuse/test/DataHandleTest.kt` — 51 例
+- `kotlinc/src/test/kotlin/lingofuse/test/StringFrameTest.kt` — 14 例
+- `kotlinc/src/test/kotlin/lingofuse/test/JsonTest.kt` — 40 例
+- `kotlinc/src/test/kotlin/lingofuse/test/LfIoTest.kt` — 25 例
+- `kotlinc/src/test/kotlin/lingofuse/test/OptionsTest.kt` — 24 例
+- `kotlinc/src/test/kotlin/lingofuse/test/AsyncStateTest.kt` — 21 例
+- `kotlinc/src/test/kotlin/lingofuse/test/ConcurrencyTest.kt` — 10 例 + 1 skip
+- `kotlinc/src/test/kotlin/lingofuse/test/NegativeTest.kt` — 19 例（独占进程）
+- `kotlinc/src/test/kotlin/lingofuse/test/IntegrationTest.kt` — 37 例（独占进程）
+- `kotlinc/src/test/kotlin/lingofuse/test/LifecycleTest.kt` — 3 例（独占进程）
+- `kotlinc/src/test/kotlin/lingofuse/test/RemoteAsyncTest.kt` — 12 例（需要中转进程）
 
 **产物根目录**：`S:\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖；S: 不可用时自动退化为 `kotlinc\temp`）。里面只有四类东西：`bin\`（DLL 拷贝）、`build\`（class）、`test\`（JSONL 报告）、`logs\`（进程输出）。**任务结束时这个目录必须是空的**，`clean.ps1` 负责并自校验。
 

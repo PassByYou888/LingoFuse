@@ -8,24 +8,21 @@
 
 ## 1. 目录结构
 
-```
-Py/
-├── init_demo_env.ps1                      # Windows 环境初始化脚本
-├── cross/                                 # Cross 示例根目录
-│   ├── cross_service.py                   # 服务注册中心（信标）
-│   ├── cross_node.py                      # 工作节点（demo 应用）
-│   ├── cross_call.py                      # 并发测试客户端（直接调用 demo 节点）
-│   ├── cross_bridge.py                    # LingoFuse 适配器（JSON ↔ 二进制转换）
-│   ├── nodejs/                            # Node.js 客户端
-│   │   └── node_cross_client.js
-│   ├── php/                               # PHP 客户端
-│   │   └── php_cross_client.php
-│   └── webjs/                             # 浏览器客户端
-│       └── web_cross_client.html
-└── lingofuse/                             # 核心绑定包
-    ├── bridge.py                          # 通用 HTTP 网关（纯二进制转发）
-    └── ... （其他核心文件）
-```
+- `Py/init_demo_env.ps1` — Windows 环境初始化脚本
+- `Py/cross` — Cross 示例根目录
+- `Py/cross/cross_service.py` — 服务注册中心（信标）
+- `Py/cross/cross_node.py` — 工作节点（demo 应用）
+- `Py/cross/cross_call.py` — 并发测试客户端（直接调用 demo 节点）
+- `Py/cross/cross_bridge.py` — LingoFuse 适配器（JSON ↔ 二进制转换）
+- `Py/cross/nodejs` — Node.js 客户端
+- `Py/cross/nodejs/node_cross_client.js`
+- `Py/cross/php` — PHP 客户端
+- `Py/cross/php/php_cross_client.php`
+- `Py/cross/webjs` — 浏览器客户端
+- `Py/cross/webjs/web_cross_client.html`
+- `Py/lingofuse` — 核心绑定包
+- `Py/lingofuse/bridge.py` — 通用 HTTP 网关（纯二进制转发）
+- `Py/lingofuse/...` — 其他核心文件
 
 ---
 

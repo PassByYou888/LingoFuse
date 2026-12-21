@@ -51,56 +51,47 @@ The LingoFuse C# binding forms a complete closed loop — **not merely "the exam
 
 ## 2. Directory structure
 
-```text
-csharp/
-├── src/
-│   └── LingoFuse_cs/                  # the main binding library
-│       ├── LingoFuse_cs.csproj        # the library project
-│       ├── Async.cs                   # ★ v5.1  the callback-style async facade
-│       ├── AsyncResult.cs             # ★ v5.1  the read-only callback result value type
-│       ├── P2PUid.cs                  # ★ v5.0  the 32-byte UID value type
-│       ├── CallbackDispatcher.cs      # ★ v5.0  the callback thread dispatch abstraction
-│       ├── RuntimeOptions.cs          # ★ v5.0  strongly typed runtime options
-│       ├── DataHandle.cs              # the RAII data handle (including the v5.0 GetSenderUid / GetSenderP2PName)
-│       ├── AppHandle.cs               # the RAII app handle (including the v5.0 dispatcher overloads)
-│       ├── Framework.cs               # the process-level facade (including v5.0 UID / P2PName / Async / P2P registration)
-│       ├── LfIo.cs                    # unified JSON / string I/O
-│       ├── NetworkEvents.cs           # global network events
-│       ├── LingoFuseStatus.cs         # the status queue + health checks
-│       ├── LingoFuseException.cs      # the exception hierarchy
-│       └── Native/
-│           ├── NativeMethods.cs       # P/Invoke declarations (the only native call site)
-│           ├── NativeTypes.cs         # opaque handles + TUIDNative + callback prototypes
-│           ├── Utf8Marshal.cs         # UTF-8 NUL-terminated string marshalling
-│           └── AsyncCallbackBridge.cs # ★ v5.0  Task ↔ C ABI holder/trampoline
-│
-├── test/                              # the v4.0 regression suite (about 60 cases, home-grown TestCase/TestRunner)
-│   ├── Program.cs
-│   └── test.csproj
-│
-├── test2/                             # ★ the v5.0 / v5.1 suite (about 58 cases, home-grown TestCase/TestRunner)
-│   ├── Program.cs
-│   └── test2.csproj
-│
-├── CrossCall/                         # the load-test client
-│   ├── CrossCall.cs                   # 32 threads × 10 seconds
-│   └── CrossCall.csproj
-│
-├── CrossNode/                         # the worker node
-│   ├── CrossNode.cs                   # registers the add / inv_seri APIs
-│   └── CrossNode.csproj
-│
-├── CrossService/                      # the coordinator / beacon
-│   ├── CrossService.cs
-│   └── crossService.csproj
-│
-├── build.ps1                          # one-key build (supports -Target Test / Pack)
-├── clean.ps1                          # one-key clean (including publish/ and artifacts/)
-├── publish.ps1                        # one-key publish (supports -SkipTests)
-├── lf_csharp.sln                      # the Visual Studio solution
-├── LingoFuse_CSharp_Complete_Guide.md # the complete guide (v5.1, 17 chapters + 4 appendices)
-└── readme.md                          # this file
-```
+- `csharp/src`
+- `csharp/src/LingoFuse_cs` — the main binding library
+- `csharp/src/LingoFuse_cs/LingoFuse_cs.csproj` — the library project
+- `csharp/src/LingoFuse_cs/Async.cs` — ★ v5.1  the callback-style async facade
+- `csharp/src/LingoFuse_cs/AsyncResult.cs` — ★ v5.1  the read-only callback result value type
+- `csharp/src/LingoFuse_cs/P2PUid.cs` — ★ v5.0  the 32-byte UID value type
+- `csharp/src/LingoFuse_cs/CallbackDispatcher.cs` — ★ v5.0  the callback thread dispatch abstraction
+- `csharp/src/LingoFuse_cs/RuntimeOptions.cs` — ★ v5.0  strongly typed runtime options
+- `csharp/src/LingoFuse_cs/DataHandle.cs` — the RAII data handle (including the v5.0 GetSenderUid / GetSenderP2PName)
+- `csharp/src/LingoFuse_cs/AppHandle.cs` — the RAII app handle (including the v5.0 dispatcher overloads)
+- `csharp/src/LingoFuse_cs/Framework.cs` — the process-level facade (including v5.0 UID / P2PName / Async / P2P registration)
+- `csharp/src/LingoFuse_cs/LfIo.cs` — unified JSON / string I/O
+- `csharp/src/LingoFuse_cs/NetworkEvents.cs` — global network events
+- `csharp/src/LingoFuse_cs/LingoFuseStatus.cs` — the status queue + health checks
+- `csharp/src/LingoFuse_cs/LingoFuseException.cs` — the exception hierarchy
+- `csharp/src/LingoFuse_cs/Native`
+- `csharp/src/LingoFuse_cs/Native/NativeMethods.cs` — P/Invoke declarations (the only native call site)
+- `csharp/src/LingoFuse_cs/Native/NativeTypes.cs` — opaque handles + TUIDNative + callback prototypes
+- `csharp/src/LingoFuse_cs/Native/Utf8Marshal.cs` — UTF-8 NUL-terminated string marshalling
+- `csharp/src/LingoFuse_cs/Native/AsyncCallbackBridge.cs` — ★ v5.0; Task ↔ C ABI holder/trampoline
+- `csharp/test` — the v4.0 regression suite (about 60 cases, home-grown TestCase/TestRunner)
+- `csharp/test/Program.cs`
+- `csharp/test/test.csproj`
+- `csharp/test2` — ★ the v5.0 / v5.1 suite (about 58 cases, home-grown TestCase/TestRunner)
+- `csharp/test2/Program.cs`
+- `csharp/test2/test2.csproj`
+- `csharp/CrossCall` — the load-test client
+- `csharp/CrossCall/CrossCall.cs` — 32 threads × 10 seconds
+- `csharp/CrossCall/CrossCall.csproj`
+- `csharp/CrossNode` — the worker node
+- `csharp/CrossNode/CrossNode.cs` — registers the add / inv_seri APIs
+- `csharp/CrossNode/CrossNode.csproj`
+- `csharp/CrossService` — the coordinator / beacon
+- `csharp/CrossService/CrossService.cs`
+- `csharp/CrossService/crossService.csproj`
+- `csharp/build.ps1` — one-key build (supports -Target Test / Pack)
+- `csharp/clean.ps1` — one-key clean (including publish/ and artifacts/)
+- `csharp/publish.ps1` — one-key publish (supports -SkipTests)
+- `csharp/lf_csharp.sln` — the Visual Studio solution
+- `csharp/LingoFuse_CSharp_Complete_Guide.md` — the complete guide (v5.1, 17 chapters + 4 appendices)
+- `csharp/readme.md` — this file
 
 ---
 
@@ -457,12 +448,12 @@ Awaiting `CallAsync("LocalApp", ...)` on the UI thread leaves the continuation *
 
 ### 3.14 `LingoFuseException.cs` — the exception hierarchy
 
-```text
-LingoFuseException
-├── LingoFuseLibraryLoadException    (loading failed — not currently thrown)
-├── LingoFuseCallException           (remote call failed — TargetApp/TargetApi)
-├── LingoFuseIoException             (short read / short write — Operation)
-└── LingoFuseObjectDisposedException (use after dispose — ObjectName)
+```mermaid
+flowchart TD
+    L["LingoFuseException"] --> LL["LingoFuseLibraryLoadException<br/>(loading failed — not currently thrown)"]
+    L --> C["LingoFuseCallException<br/>(remote call failed — TargetApp/TargetApi)"]
+    L --> I["LingoFuseIoException<br/>(short read / short write — Operation)"]
+    L --> O["LingoFuseObjectDisposedException<br/>(use after dispose — ObjectName)"]
 ```
 
 ### 3.15 `Async.cs` / `AsyncResult.cs` — callback-style async (★ v5.1)

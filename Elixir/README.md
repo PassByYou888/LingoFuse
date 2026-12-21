@@ -6,15 +6,10 @@ C++、Python、Pascal、Go、Rust、Erlang 等二十种语言的绑定。本目�
 在字节层面完全互通 —— 一个 Elixir 节点可以被 Python、Pascal、C++ 的客户端
 调用，反之亦然。
 
-```
-Elixir 代码
-   LingoFuse / Framework / AppHandle / DataHandle / Dispatcher
-        │
-        │  NIF（c_src/lingofuse_nif.c，含自身的关系表与回调派发）
-        ▼
-   lf_loader.c  ── 运行时加载并校验 60 个导出符号
-        ▼
-   LingoFuse64.dll  ── 与所有其它语言共用同一个原生库
+```mermaid
+flowchart TD
+    E["Elixir 代码<br/>LingoFuse / Framework / AppHandle / DataHandle / Dispatcher"] -->|"NIF（c_src/lingofuse_nif.c，含自身的关系表与回调派发）"| L["lf_loader.c<br/>运行时加载并校验 60 个导出符号"]
+    L --> D["LingoFuse64.dll<br/>与所有其它语言共用同一个原生库"]
 ```
 
 ## 环境要求

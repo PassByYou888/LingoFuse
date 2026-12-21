@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 > **跨语言通讯地基 LingoFuse 的 Swift 官方绑定。**
 >
 > Swift 侧完整实现 C ABI 导入、RAII 句柄封装、统一 JSON I/O、三层寻址、进程级门面、
@@ -79,95 +78,76 @@ flowchart TD
 
 Swift Package Manager 要求严格区分 C 目标与 Swift 目标：
 
-```
-swift/
-├── Package.swift
-├── Sources/
-│   ├── CLingoFuse/              # C target：只放 .c / .h
-│   │   ├── LingoFuse.c
-│   │   └── include/
-│   │       └── LingoFuse.h
-│   ├── LingoFuse/               # Swift target：只放 .swift
-│   │   ├── LingoFuse.swift          模块入口（re-export CLingoFuse）
-│   │   ├── Errors.swift             异常层次
-│   │   ├── CallbackError.swift      回调错误报告器
-│   │   ├── Uid.swift                32 字节 UID 值类型
-│   │   ├── DataHandle.swift         RAII 数据句柄
-│   │   ├── DataHandle+P2PIdentity.swift  侧数据访问扩展
-│   │   ├── AppHandle.swift          RAII 应用句柄 + C 回调蹦床
-│   │   ├── LfIo.swift               统一 JSON I/O
-│   │   ├── Options.swift            16 对类型化运行时选项
-│   │   ├── P2P.swift                进程级 P2P 注册
-│   │   ├── Target.swift             三层寻址抽象
-│   │   ├── AsyncSupport.swift       async/await 桥接
-│   │   ├── Framework.swift          进程级门面
-│   │   ├── Framework+GetOption.swift   字符串逃生舱
-│   │   ├── Framework+UidP2PName.swift  UID / P2PName 便捷方法
-│   │   ├── NetworkEvents.swift      网络事件
-│   │   ├── Status.swift             状态队列
-│   │   └── Status+UidP2PName.swift  UID / P2PName 探活
-│   ├── CrossService/            # 可执行文件：信标
-│   │   └── main.swift
-│   ├── CrossNode/               # 可执行文件：工作节点
-│   │   └── main.swift
-│   └── CrossCall/               # 可执行文件：负载测试客户端
-│       └── main.swift
-└── Tests/
-    └── LingoFuseTests/          # 测试目标（14 个测试套件）
-        ├── CAbiTests.swift              66 项
-        ├── DataHandleTests.swift        20 项
-        ├── LfIoTests.swift              18 项
-        ├── UidTests.swift               17 项
-        ├── OptionsTests.swift           22 项
-        ├── P2PTests.swift               13 项
-        ├── TargetTests.swift            20 项
-        ├── AsyncSupportTests.swift      13 项
-        ├── P2PSideDataTests.swift       11 项
-        ├── AppHandleTests.swift         12 项
-        ├── FrameworkTests.swift         24 项
-        ├── NetworkEventsTests.swift      7 项
-        ├── StatusTests.swift            13 项
-        └── IntegrationTests.swift        5 项
-```
+- `swift/Package.swift`
+- `swift/Sources`
+- `swift/Sources/CLingoFuse` — C target：只放 .c / .h
+- `swift/Sources/CLingoFuse/LingoFuse.c`
+- `swift/Sources/CLingoFuse/include`
+- `swift/Sources/CLingoFuse/include/LingoFuse.h`
+- `swift/Sources/LingoFuse` — Swift target：只放 .swift
+- `swift/Sources/LingoFuse/LingoFuse.swift` — 模块入口（re-export CLingoFuse）
+- `swift/Sources/LingoFuse/Errors.swift` — 异常层次
+- `swift/Sources/LingoFuse/CallbackError.swift` — 回调错误报告器
+- `swift/Sources/LingoFuse/Uid.swift` — 32 字节 UID 值类型
+- `swift/Sources/LingoFuse/DataHandle.swift` — RAII 数据句柄
+- `swift/Sources/LingoFuse/DataHandle+P2PIdentity.swift` — 侧数据访问扩展
+- `swift/Sources/LingoFuse/AppHandle.swift` — RAII 应用句柄 + C 回调蹦床
+- `swift/Sources/LingoFuse/LfIo.swift` — 统一 JSON I/O
+- `swift/Sources/LingoFuse/Options.swift` — 16 对类型化运行时选项
+- `swift/Sources/LingoFuse/P2P.swift` — 进程级 P2P 注册
+- `swift/Sources/LingoFuse/Target.swift` — 三层寻址抽象
+- `swift/Sources/LingoFuse/AsyncSupport.swift` — async/await 桥接
+- `swift/Sources/LingoFuse/Framework.swift` — 进程级门面
+- `swift/Sources/LingoFuse/Framework+GetOption.swift` — 字符串逃生舱
+- `swift/Sources/LingoFuse/Framework+UidP2PName.swift` — UID / P2PName 便捷方法
+- `swift/Sources/LingoFuse/NetworkEvents.swift` — 网络事件
+- `swift/Sources/LingoFuse/Status.swift` — 状态队列
+- `swift/Sources/LingoFuse/Status+UidP2PName.swift` — UID / P2PName 探活
+- `swift/Sources/CrossService` — 可执行文件：信标
+- `swift/Sources/CrossService/main.swift`
+- `swift/Sources/CrossNode` — 可执行文件：工作节点
+- `swift/Sources/CrossNode/main.swift`
+- `swift/Sources/CrossCall` — 可执行文件：负载测试客户端
+- `swift/Sources/CrossCall/main.swift`
+- `swift/Tests`
+- `swift/Tests/LingoFuseTests` — 测试目标（14 个测试套件）
+- `swift/Tests/LingoFuseTests/CAbiTests.swift` — 66 项
+- `swift/Tests/LingoFuseTests/DataHandleTests.swift` — 20 项
+- `swift/Tests/LingoFuseTests/LfIoTests.swift` — 18 项
+- `swift/Tests/LingoFuseTests/UidTests.swift` — 17 项
+- `swift/Tests/LingoFuseTests/OptionsTests.swift` — 22 项
+- `swift/Tests/LingoFuseTests/P2PTests.swift` — 13 项
+- `swift/Tests/LingoFuseTests/TargetTests.swift` — 20 项
+- `swift/Tests/LingoFuseTests/AsyncSupportTests.swift` — 13 项
+- `swift/Tests/LingoFuseTests/P2PSideDataTests.swift` — 11 项
+- `swift/Tests/LingoFuseTests/AppHandleTests.swift` — 12 项
+- `swift/Tests/LingoFuseTests/FrameworkTests.swift` — 24 项
+- `swift/Tests/LingoFuseTests/NetworkEventsTests.swift` — 7 项
+- `swift/Tests/LingoFuseTests/StatusTests.swift` — 13 项
+- `swift/Tests/LingoFuseTests/IntegrationTests.swift` — 5 项
 
 ### 2.3 回调桥接机制
 
 Swift 的 C 回调**必须是 C ABI 兼容的函数指针**。LingoFuse Swift 绑定使用 **`@convention(c)` 闭包常量**（不是 `@_cdecl` 函数，见 §3.6），配合 `Unmanaged` 传递上下文：
 
-```
-Swift 闭包（(DataHandle, DataHandle) -> Void）
-    │
-    ▼
-LfCallContext 盒（boxed）
-    │  Unmanaged.passUnretained
-    ▼
-trigger 指针（void*）→ C4 网络 → native worker 线程
-    │  Unmanaged.fromOpaque
-    ▼
-LfCallContext 恢复 → 调用用户闭包
+```mermaid
+flowchart TD
+    C["Swift 闭包（(DataHandle, DataHandle) -&gt; Void）"] --> B["LfCallContext 盒（boxed）"]
+    B -->|"Unmanaged.passUnretained"| T["trigger 指针（void*）→ C4 网络 → native worker 线程"]
+    T -->|"Unmanaged.fromOpaque"| R["LfCallContext 恢复 → 调用用户闭包"]
 ```
 
 这与 Pascal 的 `LF_EventPool` + `TMethod`、C++ 的 `trigger` 指针、C# 的 `Delegate` 一一对应。
 
 **现代异步桥接**（`AsyncSupport.swift`）：
 
-```
-async let result = try await target.callAsync(...)
-    │
-    ▼
-withCheckedThrowingContinuation { cont in
-    AsyncCallContext（堆分配）--Unmanaged.passRetained--> void*
-        │
-        ▼  C ABI 分派
-    LF_Async_Call（C4 worker 线程上执行）
-        │
-        ▼  回调触发
-    swiftAsyncCallTrampoline（@convention(c) 闭包）
-        │  1. takeRetainedValue 取回 AsyncCallContext
-        │  2. 拷贝 framework 拥有的结果句柄到新建 DataHandle
-        │  3. cont.resume(returning: newHandle)
-        ▼
-用户看到的是普通 Swift DataHandle
+```mermaid
+flowchart TD
+    A["async let result = try await target.callAsync(...)"] --> B["withCheckedThrowingContinuation { cont in ... }"]
+    B --> C["AsyncCallContext（堆分配）<br/>Unmanaged.passRetained → void*"]
+    C -->|"C ABI 分派"| D["LF_Async_Call（C4 worker 线程上执行）"]
+    D -->|"回调触发"| E["swiftAsyncCallTrampoline（@convention(c) 闭包）<br/>1. takeRetainedValue 取回 AsyncCallContext<br/>2. 拷贝结果句柄到新建 DataHandle<br/>3. cont.resume(returning: newHandle)"]
+    E --> F["用户看到的是普通 Swift DataHandle"]
 ```
 
 **用户视角无感**：不需要接触 `LF_AsyncCallOnResult`、`Unmanaged`、`CheckedContinuation`、蹦床。
@@ -243,13 +223,10 @@ swift build
 
 首次编译约 5-10 秒。构建产物：
 
-```
-.build/debug/
-├── CrossService.exe
-├── CrossNode.exe
-├── CrossCall.exe
-└── LingoFusePackageTests.exe
-```
+- `.build/debug/CrossService.exe`
+- `.build/debug/CrossNode.exe`
+- `.build/debug/CrossCall.exe`
+- `.build/debug/LingoFusePackageTests.exe`
 
 ### 3.4 编译模式
 
@@ -1376,57 +1353,54 @@ LF_FreeLibrary()
 
 ## 8. 目录参考
 
-```
-swift/
-├── Package.swift                    SPM 包定义
-├── README.md                        本文件
-├── build.ps1 / test.ps1 / clean.ps1 PowerShell 构建脚本
-├── Sources/
-│   ├── CLingoFuse/                  C target
-│   │   ├── LingoFuse.c              C ABI wrapper（59 个转发函数）
-│   │   └── include/LingoFuse.h      C ABI 声明
-│   ├── LingoFuse/                   Swift target
-│   │   ├── LingoFuse.swift          模块入口（re-export CLingoFuse）
-│   │   ├── Errors.swift             异常层次
-│   │   ├── CallbackError.swift      回调错误报告器
-│   │   ├── Uid.swift                32 字节 UID 值类型
-│   │   ├── DataHandle.swift         RAII 数据句柄
-│   │   ├── DataHandle+P2PIdentity.swift  侧数据访问
-│   │   ├── AppHandle.swift          RAII 应用句柄 + C 回调蹦床
-│   │   ├── LfIo.swift               统一 JSON I/O
-│   │   ├── Options.swift            16 对类型化运行时选项
-│   │   ├── P2P.swift                进程级 P2P 注册
-│   │   ├── Target.swift             三层寻址抽象
-│   │   ├── AsyncSupport.swift       async/await 桥接
-│   │   ├── Framework.swift          进程级门面
-│   │   ├── Framework+GetOption.swift   字符串逃生舱
-│   │   ├── Framework+UidP2PName.swift  UID / P2PName 便捷方法
-│   │   ├── NetworkEvents.swift      网络事件
-│   │   ├── Status.swift             状态队列
-│   │   └── Status+UidP2PName.swift  UID / P2PName 探活
-│   ├── CrossService/                Cross Demo：信标
-│   │   └── main.swift
-│   ├── CrossNode/                   Cross Demo：工作节点
-│   │   └── main.swift
-│   └── CrossCall/                   Cross Demo：负载测试客户端
-│       └── main.swift
-└── Tests/
-    └── LingoFuseTests/              XCTest 测试套件（14 个）
-        ├── CAbiTests.swift          66 项
-        ├── DataHandleTests.swift    20 项
-        ├── LfIoTests.swift          18 项
-        ├── UidTests.swift           17 项
-        ├── OptionsTests.swift       22 项
-        ├── P2PTests.swift           13 项
-        ├── TargetTests.swift        20 项
-        ├── AsyncSupportTests.swift  13 项
-        ├── P2PSideDataTests.swift   11 项
-        ├── AppHandleTests.swift     12 项
-        ├── FrameworkTests.swift     24 项
-        ├── NetworkEventsTests.swift  7 项
-        ├── StatusTests.swift        13 项
-        └── IntegrationTests.swift    5 项
-```
+- `swift/Package.swift` — SPM 包定义
+- `swift/README.md` — 本文件
+- `swift/build.ps1 / test.ps1 / clean.ps1 PowerShell 构建脚本`
+- `swift/Sources`
+- `swift/Sources/CLingoFuse` — C target
+- `swift/Sources/CLingoFuse/LingoFuse.c` — C ABI wrapper（59 个转发函数）
+- `swift/Sources/CLingoFuse/include/LingoFuse.h` — C ABI 声明
+- `swift/Sources/LingoFuse` — Swift target
+- `swift/Sources/LingoFuse/LingoFuse.swift` — 模块入口（re-export CLingoFuse）
+- `swift/Sources/LingoFuse/Errors.swift` — 异常层次
+- `swift/Sources/LingoFuse/CallbackError.swift` — 回调错误报告器
+- `swift/Sources/LingoFuse/Uid.swift` — 32 字节 UID 值类型
+- `swift/Sources/LingoFuse/DataHandle.swift` — RAII 数据句柄
+- `swift/Sources/LingoFuse/DataHandle+P2PIdentity.swift` — 侧数据访问
+- `swift/Sources/LingoFuse/AppHandle.swift` — RAII 应用句柄 + C 回调蹦床
+- `swift/Sources/LingoFuse/LfIo.swift` — 统一 JSON I/O
+- `swift/Sources/LingoFuse/Options.swift` — 16 对类型化运行时选项
+- `swift/Sources/LingoFuse/P2P.swift` — 进程级 P2P 注册
+- `swift/Sources/LingoFuse/Target.swift` — 三层寻址抽象
+- `swift/Sources/LingoFuse/AsyncSupport.swift` — async/await 桥接
+- `swift/Sources/LingoFuse/Framework.swift` — 进程级门面
+- `swift/Sources/LingoFuse/Framework+GetOption.swift` — 字符串逃生舱
+- `swift/Sources/LingoFuse/Framework+UidP2PName.swift` — UID / P2PName 便捷方法
+- `swift/Sources/LingoFuse/NetworkEvents.swift` — 网络事件
+- `swift/Sources/LingoFuse/Status.swift` — 状态队列
+- `swift/Sources/LingoFuse/Status+UidP2PName.swift` — UID / P2PName 探活
+- `swift/Sources/CrossService` — Cross Demo：信标
+- `swift/Sources/CrossService/main.swift`
+- `swift/Sources/CrossNode` — Cross Demo：工作节点
+- `swift/Sources/CrossNode/main.swift`
+- `swift/Sources/CrossCall` — Cross Demo：负载测试客户端
+- `swift/Sources/CrossCall/main.swift`
+- `swift/Tests`
+- `swift/Tests/LingoFuseTests` — XCTest 测试套件（14 个）
+- `swift/Tests/LingoFuseTests/CAbiTests.swift` — 66 项
+- `swift/Tests/LingoFuseTests/DataHandleTests.swift` — 20 项
+- `swift/Tests/LingoFuseTests/LfIoTests.swift` — 18 项
+- `swift/Tests/LingoFuseTests/UidTests.swift` — 17 项
+- `swift/Tests/LingoFuseTests/OptionsTests.swift` — 22 项
+- `swift/Tests/LingoFuseTests/P2PTests.swift` — 13 项
+- `swift/Tests/LingoFuseTests/TargetTests.swift` — 20 项
+- `swift/Tests/LingoFuseTests/AsyncSupportTests.swift` — 13 项
+- `swift/Tests/LingoFuseTests/P2PSideDataTests.swift` — 11 项
+- `swift/Tests/LingoFuseTests/AppHandleTests.swift` — 12 项
+- `swift/Tests/LingoFuseTests/FrameworkTests.swift` — 24 项
+- `swift/Tests/LingoFuseTests/NetworkEventsTests.swift` — 7 项
+- `swift/Tests/LingoFuseTests/StatusTests.swift` — 13 项
+- `swift/Tests/LingoFuseTests/IntegrationTests.swift` — 5 项
 
 ---
 

@@ -67,43 +67,40 @@ v2.0 completes the full capability set and builds a **business-oriented abstract
 
 ## 1. Project structure
 
-```
-ts/
-├── package.json              the project manifest
-├── tsconfig.json             the development configuration (type checking)
-├── tsconfig.build.json       the build configuration (produces dist/)
-├── README.md                 this document
-├── .vscode/
-│   ├── launch.json           the debug configuration
-│   └── settings.json         VS Code workspace settings
-├── src/                      the source code (the compiler input)
-│   ├── index.ts              the public entry point, re-exports
-│   ├── errors.ts             the exception hierarchy + ErrorCode (8 classes)
-│   ├── types.ts              pure type declarations (no runtime code)
-│   ├── runtime.ts            Node / Deno / Bun runtime detection
-│   ├── options.ts            runtime option constants + 16 typed shortcut pairs
-│   ├── binding.ts            Koffi declarations + library loading + the 59 functions
-│   ├── library-loader.ts     the RAII loader
-│   ├── data-handle.ts        the RAII wrapper around TDataHnd (including P2P identity reads)
-│   ├── app-handle.ts         the RAII wrapper around TAppHnd
-│   ├── lf-io.ts              JSON / string / byte I/O
-│   ├── framework.ts          the process-level ABI facade (low level)
-│   ├── network-events.ts     connect / disconnect events
-│   ├── status.ts             the status queue and health checks (including UID / P2PName checks)
-│   ├── address.ts            the three-addressing Target abstraction (new in v2.0)
-│   ├── async-support.ts      the async subsystem (new in v2.0)
-│   └── p2p-registration.ts   process-level P2P registration (new in v2.0)
-├── examples/
-│   └── hello-world.ts        an end-to-end demo (not part of the build)
-├── cross/
-│   ├── cross-service.ts      the cross-language coordinator
-│   ├── cross-node.ts         the cross-language worker node
-│   └── cross-call.ts         the cross-language load test
-├── test/
-│   ├── test.ts               the v1.0 baseline suite (127 cases)
-│   └── test-v2.ts            the v2.0 suite (99 cases)
-└── dist/                     the build output (produced by the build)
-```
+- `ts/package.json` — the project manifest
+- `ts/tsconfig.json` — the development configuration (type checking)
+- `ts/tsconfig.build.json` — the build configuration (produces dist/)
+- `ts/README.md` — this document
+- `ts/.vscode`
+- `ts/.vscode/launch.json` — the debug configuration
+- `ts/.vscode/settings.json` — VS Code workspace settings
+- `ts/src` — the source code (the compiler input)
+- `ts/src/index.ts` — the public entry point, re-exports
+- `ts/src/errors.ts` — the exception hierarchy + ErrorCode (8 classes)
+- `ts/src/types.ts` — pure type declarations (no runtime code)
+- `ts/src/runtime.ts` — Node / Deno / Bun runtime detection
+- `ts/src/options.ts` — runtime option constants + 16 typed shortcut pairs
+- `ts/src/binding.ts` — Koffi declarations + library loading + the 59 functions
+- `ts/src/library-loader.ts` — the RAII loader
+- `ts/src/data-handle.ts` — the RAII wrapper around TDataHnd (including P2P identity reads)
+- `ts/src/app-handle.ts` — the RAII wrapper around TAppHnd
+- `ts/src/lf-io.ts` — JSON / string / byte I/O
+- `ts/src/framework.ts` — the process-level ABI facade (low level)
+- `ts/src/network-events.ts` — connect / disconnect events
+- `ts/src/status.ts` — the status queue and health checks (including UID / P2PName checks)
+- `ts/src/address.ts` — the three-addressing Target abstraction (new in v2.0)
+- `ts/src/async-support.ts` — the async subsystem (new in v2.0)
+- `ts/src/p2p-registration.ts` — process-level P2P registration (new in v2.0)
+- `ts/examples`
+- `ts/examples/hello-world.ts` — an end-to-end demo (not part of the build)
+- `ts/cross`
+- `ts/cross/cross-service.ts` — the cross-language coordinator
+- `ts/cross/cross-node.ts` — the cross-language worker node
+- `ts/cross/cross-call.ts` — the cross-language load test
+- `ts/test`
+- `ts/test/test.ts` — the v1.0 baseline suite (127 cases)
+- `ts/test/test-v2.ts` — the v2.0 suite (99 cases)
+- `ts/dist` — the build output (produced by the build)
 
 Every module under `src/` is independently importable. `index.ts` is the public entry point; the other modules are exposed through namespaces or named exports.
 

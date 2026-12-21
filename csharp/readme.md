@@ -2,7 +2,6 @@
 
 > English version: [readme_en.md](readme_en.md)
 
-
 > **跨语言通讯地基的 C# 官方绑定、完整测试、三方向 HTTP Bridge、跨语言 ABI 互操作、UID / P2PName 寻址、Task 化异步调用、回调风格异步、可插拔回调线程调度。**
 >
 > 本目录是 .NET 开发者使用 LingoFuse 的唯一起点。读完本 README 即可知道：
@@ -52,56 +51,47 @@ LingoFuse 的 C# 绑定已经形成完整闭环，**不是"能跑示例"的水�
 
 ## 2. 目录结构
 
-```text
-csharp/
-├── src/
-│   └── LingoFuse_cs/                  # 主绑定库
-│       ├── LingoFuse_cs.csproj        # 库工程
-│       ├── Async.cs                   # ★ v5.1  回调风格异步门面
-│       ├── AsyncResult.cs             # ★ v5.1  回调结果只读值类型
-│       ├── P2PUid.cs                  # ★ v5.0  32 字节 UID 值类型
-│       ├── CallbackDispatcher.cs      # ★ v5.0  回调线程调度抽象
-│       ├── RuntimeOptions.cs          # ★ v5.0  强类型运行时选项
-│       ├── DataHandle.cs              # RAII 数据句柄（含 v5.0 GetSenderUid / GetSenderP2PName）
-│       ├── AppHandle.cs               # RAII 应用句柄（含 v5.0 dispatcher 重载）
-│       ├── Framework.cs               # 进程级门面（含 v5.0 UID / P2PName / Async / P2P 注册）
-│       ├── LfIo.cs                    # 统一 JSON / 字符串 I/O
-│       ├── NetworkEvents.cs           # 全局网络事件
-│       ├── LingoFuseStatus.cs         # 状态队列 + 健康检查
-│       ├── LingoFuseException.cs      # 异常层次
-│       └── Native/
-│           ├── NativeMethods.cs       # P/Invoke 声明（唯一 native 调用点）
-│           ├── NativeTypes.cs         # 不透明句柄 + TUIDNative + 回调原型
-│           ├── Utf8Marshal.cs         # UTF-8 NUL 终止字符串编组
-│           └── AsyncCallbackBridge.cs # ★ v5.0  Task ↔ C ABI holder/trampoline
-│
-├── test/                              # v4.0 回归测试套件（约 60 项，自研 TestCase/TestRunner）
-│   ├── Program.cs
-│   └── test.csproj
-│
-├── test2/                             # ★ v5.0 / v5.1 测试套件（约 58 项，自研 TestCase/TestRunner）
-│   ├── Program.cs
-│   └── test2.csproj
-│
-├── CrossCall/                         # 负载测试客户端
-│   ├── CrossCall.cs                   # 32 线程 × 10 秒
-│   └── CrossCall.csproj
-│
-├── CrossNode/                         # 工作节点
-│   ├── CrossNode.cs                   # 注册 add / inv_seri API
-│   └── CrossNode.csproj
-│
-├── CrossService/                      # 协调者 / 信标
-│   ├── CrossService.cs
-│   └── crossService.csproj
-│
-├── build.ps1                          # 一键编译（支持 -Target Test / Pack）
-├── clean.ps1                          # 一键清理（含 publish/ 与 artifacts/）
-├── publish.ps1                        # 一键发布（支持 -SkipTests）
-├── lf_csharp.sln                      # Visual Studio 解决方案
-├── LingoFuse_CSharp_Complete_Guide.md # 完整指南（v5.1，17 章 + 4 附录）
-└── readme.md                          # 本文件
-```
+- `csharp/src`
+- `csharp/src/LingoFuse_cs` — 主绑定库
+- `csharp/src/LingoFuse_cs/LingoFuse_cs.csproj` — 库工程
+- `csharp/src/LingoFuse_cs/Async.cs` — ★ v5.1  回调风格异步门面
+- `csharp/src/LingoFuse_cs/AsyncResult.cs` — ★ v5.1  回调结果只读值类型
+- `csharp/src/LingoFuse_cs/P2PUid.cs` — ★ v5.0  32 字节 UID 值类型
+- `csharp/src/LingoFuse_cs/CallbackDispatcher.cs` — ★ v5.0  回调线程调度抽象
+- `csharp/src/LingoFuse_cs/RuntimeOptions.cs` — ★ v5.0  强类型运行时选项
+- `csharp/src/LingoFuse_cs/DataHandle.cs` — RAII 数据句柄（含 v5.0 GetSenderUid / GetSenderP2PName）
+- `csharp/src/LingoFuse_cs/AppHandle.cs` — RAII 应用句柄（含 v5.0 dispatcher 重载）
+- `csharp/src/LingoFuse_cs/Framework.cs` — 进程级门面（含 v5.0 UID / P2PName / Async / P2P 注册）
+- `csharp/src/LingoFuse_cs/LfIo.cs` — 统一 JSON / 字符串 I/O
+- `csharp/src/LingoFuse_cs/NetworkEvents.cs` — 全局网络事件
+- `csharp/src/LingoFuse_cs/LingoFuseStatus.cs` — 状态队列 + 健康检查
+- `csharp/src/LingoFuse_cs/LingoFuseException.cs` — 异常层次
+- `csharp/src/LingoFuse_cs/Native`
+- `csharp/src/LingoFuse_cs/Native/NativeMethods.cs` — P/Invoke 声明（唯一 native 调用点）
+- `csharp/src/LingoFuse_cs/Native/NativeTypes.cs` — 不透明句柄 + TUIDNative + 回调原型
+- `csharp/src/LingoFuse_cs/Native/Utf8Marshal.cs` — UTF-8 NUL 终止字符串编组
+- `csharp/src/LingoFuse_cs/Native/AsyncCallbackBridge.cs` — ★ v5.0；Task ↔ C ABI holder/trampoline
+- `csharp/test` — v4.0 回归测试套件（约 60 项，自研 TestCase/TestRunner）
+- `csharp/test/Program.cs`
+- `csharp/test/test.csproj`
+- `csharp/test2` — ★ v5.0 / v5.1 测试套件（约 58 项，自研 TestCase/TestRunner）
+- `csharp/test2/Program.cs`
+- `csharp/test2/test2.csproj`
+- `csharp/CrossCall` — 负载测试客户端
+- `csharp/CrossCall/CrossCall.cs` — 32 线程 × 10 秒
+- `csharp/CrossCall/CrossCall.csproj`
+- `csharp/CrossNode` — 工作节点
+- `csharp/CrossNode/CrossNode.cs` — 注册 add / inv_seri API
+- `csharp/CrossNode/CrossNode.csproj`
+- `csharp/CrossService` — 协调者 / 信标
+- `csharp/CrossService/CrossService.cs`
+- `csharp/CrossService/crossService.csproj`
+- `csharp/build.ps1` — 一键编译（支持 -Target Test / Pack）
+- `csharp/clean.ps1` — 一键清理（含 publish/ 与 artifacts/）
+- `csharp/publish.ps1` — 一键发布（支持 -SkipTests）
+- `csharp/lf_csharp.sln` — Visual Studio 解决方案
+- `csharp/LingoFuse_CSharp_Complete_Guide.md` — 完整指南（v5.1，17 章 + 4 附录）
+- `csharp/readme.md` — 本文件
 
 ---
 
@@ -458,12 +448,12 @@ new JsonSerializerOptions
 
 ### 3.14 `LingoFuseException.cs` — 异常层次
 
-```text
-LingoFuseException
-├── LingoFuseLibraryLoadException    (加载失败——目前不抛)
-├── LingoFuseCallException           (远程调用失败——TargetApp/TargetApi)
-├── LingoFuseIoException             (短读 / 短写——Operation)
-└── LingoFuseObjectDisposedException (已释放后使用——ObjectName)
+```mermaid
+flowchart TD
+    L["LingoFuseException"] --> LL["LingoFuseLibraryLoadException<br/>(加载失败——目前不抛)"]
+    L --> C["LingoFuseCallException<br/>(远程调用失败——TargetApp/TargetApi)"]
+    L --> I["LingoFuseIoException<br/>(短读 / 短写——Operation)"]
+    L --> O["LingoFuseObjectDisposedException<br/>(已释放后使用——ObjectName)"]
 ```
 
 ### 3.15 `Async.cs` / `AsyncResult.cs` — 回调风格异步（★ v5.1）

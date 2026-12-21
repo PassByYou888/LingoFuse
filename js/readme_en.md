@@ -103,36 +103,33 @@ toolchain.
 
 The library is delivered as a flat directory:
 
-```
-js/
-├── check-env.js               environment diagnostic script
-├── index.js                   CommonJS entry point
-├── index.mjs                  ESM entry point
-├── errors.js                  exception hierarchy (v2.0: 8 classes)
-├── binding.js                 Koffi declarations and library loading (59 symbols)
-├── data-handle.js             the RAII wrapper for TDataHnd (with the P2P identity accessors)
-├── app-handle.js              the RAII wrapper for TAppHnd
-├── lf-io.js                   JSON / string / byte I/O
-├── framework.js               the process-level ABI facade
-├── network-events.js          connect / disconnect event handlers
-├── status.js                  the status queue and health checks (including UID / P2PName checks)
-├── options.js                 typed runtime options (new in v2.0)
-├── address.js                 the three addressing abstractions (new in v2.0)
-├── async-support.js           the async subsystem (new in v2.0)
-├── p2p-registration.js        process-level P2P registration (new in v2.0)
-├── package.json
-├── PORTABILITY.md             runtime-specific notes
-├── readme.md                  this file
-├── test/
-│   ├── test.js                the v1.0 test suite (127 items)
-│   ├── test2.js               the v2.0 test suite (96 items)
-│   └── lf_js_helloworld.js    end-to-end demo
-├── cross/
-│   ├── cross-service.js        the beacon (coordinator)
-│   ├── cross-node.js           a worker node (exposes the "demo" application)
-│   └── cross-call.js           the load-test client
-└── node_modules/               installed dependencies (koffi)
-```
+- `js/check-env.js` — environment diagnostic script
+- `js/index.js` — CommonJS entry point
+- `js/index.mjs` — ESM entry point
+- `js/errors.js` — exception hierarchy (v2.0: 8 classes)
+- `js/binding.js` — Koffi declarations and library loading (59 symbols)
+- `js/data-handle.js` — the RAII wrapper for TDataHnd (with the P2P identity accessors)
+- `js/app-handle.js` — the RAII wrapper for TAppHnd
+- `js/lf-io.js` — JSON / string / byte I/O
+- `js/framework.js` — the process-level ABI facade
+- `js/network-events.js` — connect / disconnect event handlers
+- `js/status.js` — the status queue and health checks (including UID / P2PName checks)
+- `js/options.js` — typed runtime options (new in v2.0)
+- `js/address.js` — the three addressing abstractions (new in v2.0)
+- `js/async-support.js` — the async subsystem (new in v2.0)
+- `js/p2p-registration.js` — process-level P2P registration (new in v2.0)
+- `js/package.json`
+- `js/PORTABILITY.md` — runtime-specific notes
+- `js/readme.md` — this file
+- `js/test`
+- `js/test/test.js` — the v1.0 test suite (127 items)
+- `js/test/test2.js` — the v2.0 test suite (96 items)
+- `js/test/lf_js_helloworld.js` — end-to-end demo
+- `js/cross`
+- `js/cross/cross-service.js` — the beacon (coordinator)
+- `js/cross/cross-node.js` — a worker node (exposes the "demo" application)
+- `js/cross/cross-call.js` — the load-test client
+- `js/node_modules` — installed dependencies (koffi)
 
 All source files sit in the same directory; there is no `src/` subdirectory.
 

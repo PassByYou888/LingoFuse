@@ -79,95 +79,76 @@ flowchart TD
 
 Swift Package Manager requires a strict separation between C targets and Swift targets:
 
-```
-swift/
-├── Package.swift
-├── Sources/
-│   ├── CLingoFuse/              # C target: only .c / .h
-│   │   ├── LingoFuse.c
-│   │   └── include/
-│   │       └── LingoFuse.h
-│   ├── LingoFuse/               # Swift target: only .swift
-│   │   ├── LingoFuse.swift          module entry point (re-exports CLingoFuse)
-│   │   ├── Errors.swift             the exception hierarchy
-│   │   ├── CallbackError.swift      the callback error reporter
-│   │   ├── Uid.swift                the 32-byte UID value type
-│   │   ├── DataHandle.swift         the RAII data handle
-│   │   ├── DataHandle+P2PIdentity.swift  the side-data access extension
-│   │   ├── AppHandle.swift          the RAII app handle + C callback trampolines
-│   │   ├── LfIo.swift               unified JSON I/O
-│   │   ├── Options.swift            16 pairs of typed runtime options
-│   │   ├── P2P.swift                process-level P2P registration
-│   │   ├── Target.swift             the three-layer addressing abstraction
-│   │   ├── AsyncSupport.swift       the async/await bridge
-│   │   ├── Framework.swift          the process-level facade
-│   │   ├── Framework+GetOption.swift   the string escape hatch
-│   │   ├── Framework+UidP2PName.swift  UID / P2PName convenience methods
-│   │   ├── NetworkEvents.swift      network events
-│   │   ├── Status.swift             the status queue
-│   │   └── Status+UidP2PName.swift  UID / P2PName liveness probes
-│   ├── CrossService/            # executable: the beacon
-│   │   └── main.swift
-│   ├── CrossNode/               # executable: the worker node
-│   │   └── main.swift
-│   └── CrossCall/               # executable: the load-test client
-│       └── main.swift
-└── Tests/
-    └── LingoFuseTests/          # the test target (14 test suites)
-        ├── CAbiTests.swift              66 cases
-        ├── DataHandleTests.swift        20 cases
-        ├── LfIoTests.swift              18 cases
-        ├── UidTests.swift               17 cases
-        ├── OptionsTests.swift           22 cases
-        ├── P2PTests.swift               13 cases
-        ├── TargetTests.swift            20 cases
-        ├── AsyncSupportTests.swift      13 cases
-        ├── P2PSideDataTests.swift       11 cases
-        ├── AppHandleTests.swift         12 cases
-        ├── FrameworkTests.swift         24 cases
-        ├── NetworkEventsTests.swift      7 cases
-        ├── StatusTests.swift            13 cases
-        └── IntegrationTests.swift        5 cases
-```
+- `swift/Package.swift`
+- `swift/Sources`
+- `swift/Sources/CLingoFuse` — C target: only .c / .h
+- `swift/Sources/CLingoFuse/LingoFuse.c`
+- `swift/Sources/CLingoFuse/include`
+- `swift/Sources/CLingoFuse/include/LingoFuse.h`
+- `swift/Sources/LingoFuse` — Swift target: only .swift
+- `swift/Sources/LingoFuse/LingoFuse.swift` — module entry point (re-exports CLingoFuse)
+- `swift/Sources/LingoFuse/Errors.swift` — the exception hierarchy
+- `swift/Sources/LingoFuse/CallbackError.swift` — the callback error reporter
+- `swift/Sources/LingoFuse/Uid.swift` — the 32-byte UID value type
+- `swift/Sources/LingoFuse/DataHandle.swift` — the RAII data handle
+- `swift/Sources/LingoFuse/DataHandle+P2PIdentity.swift` — the side-data access extension
+- `swift/Sources/LingoFuse/AppHandle.swift` — the RAII app handle + C callback trampolines
+- `swift/Sources/LingoFuse/LfIo.swift` — unified JSON I/O
+- `swift/Sources/LingoFuse/Options.swift` — 16 pairs of typed runtime options
+- `swift/Sources/LingoFuse/P2P.swift` — process-level P2P registration
+- `swift/Sources/LingoFuse/Target.swift` — the three-layer addressing abstraction
+- `swift/Sources/LingoFuse/AsyncSupport.swift` — the async/await bridge
+- `swift/Sources/LingoFuse/Framework.swift` — the process-level facade
+- `swift/Sources/LingoFuse/Framework+GetOption.swift` — the string escape hatch
+- `swift/Sources/LingoFuse/Framework+UidP2PName.swift` — UID / P2PName convenience methods
+- `swift/Sources/LingoFuse/NetworkEvents.swift` — network events
+- `swift/Sources/LingoFuse/Status.swift` — the status queue
+- `swift/Sources/LingoFuse/Status+UidP2PName.swift` — UID / P2PName liveness probes
+- `swift/Sources/CrossService` — executable: the beacon
+- `swift/Sources/CrossService/main.swift`
+- `swift/Sources/CrossNode` — executable: the worker node
+- `swift/Sources/CrossNode/main.swift`
+- `swift/Sources/CrossCall` — executable: the load-test client
+- `swift/Sources/CrossCall/main.swift`
+- `swift/Tests`
+- `swift/Tests/LingoFuseTests` — the test target (14 test suites)
+- `swift/Tests/LingoFuseTests/CAbiTests.swift` — 66 cases
+- `swift/Tests/LingoFuseTests/DataHandleTests.swift` — 20 cases
+- `swift/Tests/LingoFuseTests/LfIoTests.swift` — 18 cases
+- `swift/Tests/LingoFuseTests/UidTests.swift` — 17 cases
+- `swift/Tests/LingoFuseTests/OptionsTests.swift` — 22 cases
+- `swift/Tests/LingoFuseTests/P2PTests.swift` — 13 cases
+- `swift/Tests/LingoFuseTests/TargetTests.swift` — 20 cases
+- `swift/Tests/LingoFuseTests/AsyncSupportTests.swift` — 13 cases
+- `swift/Tests/LingoFuseTests/P2PSideDataTests.swift` — 11 cases
+- `swift/Tests/LingoFuseTests/AppHandleTests.swift` — 12 cases
+- `swift/Tests/LingoFuseTests/FrameworkTests.swift` — 24 cases
+- `swift/Tests/LingoFuseTests/NetworkEventsTests.swift` — 7 cases
+- `swift/Tests/LingoFuseTests/StatusTests.swift` — 13 cases
+- `swift/Tests/LingoFuseTests/IntegrationTests.swift` — 5 cases
 
 ### 2.3 The callback bridging mechanism
 
 A Swift C callback **must be a C ABI-compatible function pointer**. The LingoFuse Swift binding uses **`@convention(c)` closure constants** (not `@_cdecl` functions; see §3.6), together with `Unmanaged` to pass the context:
 
-```
-Swift closure ((DataHandle, DataHandle) -> Void)
-    │
-    ▼
-the LfCallContext box (boxed)
-    │  Unmanaged.passUnretained
-    ▼
-the trigger pointer (void*) → C4 network → a native worker thread
-    │  Unmanaged.fromOpaque
-    ▼
-LfCallContext recovered → the user closure is invoked
+```mermaid
+flowchart TD
+    C["Swift closure ((DataHandle, DataHandle) -&gt; Void)"] --> B["the LfCallContext box (boxed)"]
+    B -->|"Unmanaged.passUnretained"| T["the trigger pointer (void*) → C4 network → a native worker thread"]
+    T -->|"Unmanaged.fromOpaque"| R["LfCallContext recovered → the user closure is invoked"]
 ```
 
 This corresponds one for one with Pascal's `LF_EventPool` + `TMethod`, C++'s `trigger` pointer and C#'s `Delegate`.
 
 **The modern async bridge** (`AsyncSupport.swift`):
 
-```
-async let result = try await target.callAsync(...)
-    │
-    ▼
-withCheckedThrowingContinuation { cont in
-    AsyncCallContext (heap allocated) --Unmanaged.passRetained--> void*
-        │
-        ▼  C ABI dispatch
-    LF_Async_Call (executes on a C4 worker thread)
-        │
-        ▼  callback fires
-    swiftAsyncCallTrampoline (a @convention(c) closure)
-        │  1. takeRetainedValue recovers the AsyncCallContext
-        │  2. copy the framework-owned result handle into a new DataHandle
-        │  3. cont.resume(returning: newHandle)
-        ▼
-what the user sees is an ordinary Swift DataHandle
+```mermaid
+flowchart TD
+    A["async let result = try await target.callAsync(...)"] --> B["withCheckedThrowingContinuation { cont in ... }"]
+    B --> C["AsyncCallContext (heap allocated)<br/>Unmanaged.passRetained → void*"]
+    C -->|"C ABI dispatch"| D["LF_Async_Call (executes on a C4 worker thread)"]
+    D -->|"callback fires"| E["swiftAsyncCallTrampoline (a @convention(c) closure)<br/>1. takeRetainedValue recovers the AsyncCallContext<br/>2. copy the framework-owned result handle into a new DataHandle<br/>3. cont.resume(returning: newHandle)"]
+    E --> F["what the user sees is an ordinary Swift DataHandle"]
 ```
 
 **Invisible from the user's point of view**: no need to touch `LF_AsyncCallOnResult`, `Unmanaged`, `CheckedContinuation` or trampolines.
@@ -242,13 +223,10 @@ swift build
 
 The first build takes about 5-10 seconds. Build artifacts:
 
-```
-.build/debug/
-├── CrossService.exe
-├── CrossNode.exe
-├── CrossCall.exe
-└── LingoFusePackageTests.exe
-```
+- `.build/debug/CrossService.exe`
+- `.build/debug/CrossNode.exe`
+- `.build/debug/CrossCall.exe`
+- `.build/debug/LingoFusePackageTests.exe`
 
 ### 3.4 Build modes
 
@@ -1344,57 +1322,54 @@ LF_FreeLibrary()
 
 ## 8. Directory reference
 
-```
-swift/
-├── Package.swift                    the SPM package definition
-├── README.md                        this file
-├── build.ps1 / test.ps1 / clean.ps1 PowerShell build scripts
-├── Sources/
-│   ├── CLingoFuse/                  the C target
-│   │   ├── LingoFuse.c              the C ABI wrapper (59 forwarding functions)
-│   │   └── include/LingoFuse.h      the C ABI declarations
-│   ├── LingoFuse/                   the Swift target
-│   │   ├── LingoFuse.swift          the module entry point (re-exports CLingoFuse)
-│   │   ├── Errors.swift             the exception hierarchy
-│   │   ├── CallbackError.swift      the callback error reporter
-│   │   ├── Uid.swift                the 32-byte UID value type
-│   │   ├── DataHandle.swift         the RAII data handle
-│   │   ├── DataHandle+P2PIdentity.swift  side data access
-│   │   ├── AppHandle.swift          the RAII app handle + C callback trampolines
-│   │   ├── LfIo.swift               unified JSON I/O
-│   │   ├── Options.swift            16 pairs of typed runtime options
-│   │   ├── P2P.swift                process-level P2P registration
-│   │   ├── Target.swift             the three-layer addressing abstraction
-│   │   ├── AsyncSupport.swift       the async/await bridge
-│   │   ├── Framework.swift          the process-level facade
-│   │   ├── Framework+GetOption.swift   the string escape hatch
-│   │   ├── Framework+UidP2PName.swift  UID / P2PName convenience methods
-│   │   ├── NetworkEvents.swift      network events
-│   │   ├── Status.swift             the status queue
-│   │   └── Status+UidP2PName.swift  UID / P2PName liveness probes
-│   ├── CrossService/                Cross Demo: the beacon
-│   │   └── main.swift
-│   ├── CrossNode/                   Cross Demo: the worker node
-│   │   └── main.swift
-│   └── CrossCall/                   Cross Demo: the load-test client
-│       └── main.swift
-└── Tests/
-    └── LingoFuseTests/              the XCTest suites (14)
-        ├── CAbiTests.swift          66 cases
-        ├── DataHandleTests.swift    20 cases
-        ├── LfIoTests.swift          18 cases
-        ├── UidTests.swift           17 cases
-        ├── OptionsTests.swift       22 cases
-        ├── P2PTests.swift           13 cases
-        ├── TargetTests.swift        20 cases
-        ├── AsyncSupportTests.swift  13 cases
-        ├── P2PSideDataTests.swift   11 cases
-        ├── AppHandleTests.swift     12 cases
-        ├── FrameworkTests.swift     24 cases
-        ├── NetworkEventsTests.swift  7 cases
-        ├── StatusTests.swift        13 cases
-        └── IntegrationTests.swift    5 cases
-```
+- `swift/Package.swift` — the SPM package definition
+- `swift/README.md` — this file
+- `swift/build.ps1 / test.ps1 / clean.ps1 PowerShell build scripts`
+- `swift/Sources`
+- `swift/Sources/CLingoFuse` — the C target
+- `swift/Sources/CLingoFuse/LingoFuse.c` — the C ABI wrapper (59 forwarding functions)
+- `swift/Sources/CLingoFuse/include/LingoFuse.h` — the C ABI declarations
+- `swift/Sources/LingoFuse` — the Swift target
+- `swift/Sources/LingoFuse/LingoFuse.swift` — the module entry point (re-exports CLingoFuse)
+- `swift/Sources/LingoFuse/Errors.swift` — the exception hierarchy
+- `swift/Sources/LingoFuse/CallbackError.swift` — the callback error reporter
+- `swift/Sources/LingoFuse/Uid.swift` — the 32-byte UID value type
+- `swift/Sources/LingoFuse/DataHandle.swift` — the RAII data handle
+- `swift/Sources/LingoFuse/DataHandle+P2PIdentity.swift` — side data access
+- `swift/Sources/LingoFuse/AppHandle.swift` — the RAII app handle + C callback trampolines
+- `swift/Sources/LingoFuse/LfIo.swift` — unified JSON I/O
+- `swift/Sources/LingoFuse/Options.swift` — 16 pairs of typed runtime options
+- `swift/Sources/LingoFuse/P2P.swift` — process-level P2P registration
+- `swift/Sources/LingoFuse/Target.swift` — the three-layer addressing abstraction
+- `swift/Sources/LingoFuse/AsyncSupport.swift` — the async/await bridge
+- `swift/Sources/LingoFuse/Framework.swift` — the process-level facade
+- `swift/Sources/LingoFuse/Framework+GetOption.swift` — the string escape hatch
+- `swift/Sources/LingoFuse/Framework+UidP2PName.swift` — UID / P2PName convenience methods
+- `swift/Sources/LingoFuse/NetworkEvents.swift` — network events
+- `swift/Sources/LingoFuse/Status.swift` — the status queue
+- `swift/Sources/LingoFuse/Status+UidP2PName.swift` — UID / P2PName liveness probes
+- `swift/Sources/CrossService` — Cross Demo: the beacon
+- `swift/Sources/CrossService/main.swift`
+- `swift/Sources/CrossNode` — Cross Demo: the worker node
+- `swift/Sources/CrossNode/main.swift`
+- `swift/Sources/CrossCall` — Cross Demo: the load-test client
+- `swift/Sources/CrossCall/main.swift`
+- `swift/Tests`
+- `swift/Tests/LingoFuseTests` — the XCTest suites (14)
+- `swift/Tests/LingoFuseTests/CAbiTests.swift` — 66 cases
+- `swift/Tests/LingoFuseTests/DataHandleTests.swift` — 20 cases
+- `swift/Tests/LingoFuseTests/LfIoTests.swift` — 18 cases
+- `swift/Tests/LingoFuseTests/UidTests.swift` — 17 cases
+- `swift/Tests/LingoFuseTests/OptionsTests.swift` — 22 cases
+- `swift/Tests/LingoFuseTests/P2PTests.swift` — 13 cases
+- `swift/Tests/LingoFuseTests/TargetTests.swift` — 20 cases
+- `swift/Tests/LingoFuseTests/AsyncSupportTests.swift` — 13 cases
+- `swift/Tests/LingoFuseTests/P2PSideDataTests.swift` — 11 cases
+- `swift/Tests/LingoFuseTests/AppHandleTests.swift` — 12 cases
+- `swift/Tests/LingoFuseTests/FrameworkTests.swift` — 24 cases
+- `swift/Tests/LingoFuseTests/NetworkEventsTests.swift` — 7 cases
+- `swift/Tests/LingoFuseTests/StatusTests.swift` — 13 cases
+- `swift/Tests/LingoFuseTests/IntegrationTests.swift` — 5 cases
 
 ---
 

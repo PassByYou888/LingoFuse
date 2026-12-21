@@ -44,9 +44,7 @@ flowchart LR
 Sketching the skeleton in C++ pseudo-code is more direct than prose:
 
 ```cpp
-// ─────────────────────────────────────────────────────────
 // Anti-pattern: iterate under the lock (will deadlock)
-// ─────────────────────────────────────────────────────────
 void bad_process() {
     std::lock_guard lk(mtx);
     for (auto& item : queue) {         // ← iteration inside the lock
@@ -56,9 +54,7 @@ void bad_process() {
     }
 }
 
-// ─────────────────────────────────────────────────────────
 // Correct pattern: swap the container inside the lock, work outside
-// ─────────────────────────────────────────────────────────
 void good_process() {
     std::deque<Item> local;             // ← local temporary container
 

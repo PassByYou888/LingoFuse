@@ -70,47 +70,39 @@
 
 ## 1.1 文件布局
 
-```
-java/
-├── pom.xml                          Maven 项目配置
-├── build.ps1 / clean.ps1 / test.ps1  Windows 辅助脚本
-├── run_test_ci.ps1 / .sh            CI 报告脚本
-├── README.md                        本文件
-└── src/
-    ├── main/java/lingofuse/         生产代码
-    │   ├── DataHandle.java          RAII 数据句柄
-    │   ├── AppHandle.java           RAII 应用句柄
-    │   ├── Framework.java           进程级门面
-    │   ├── LfIo.java                统一 JSON / 字符串 I/O
-    │   ├── Options.java             16 对类型化选项
-    │   ├── P2PRegistry.java         进程级 P2P 命名空间注册
-    │   ├── NetworkEvents.java       全局网络事件
-    │   ├── LingoFuseStatus.java     状态队列 + 健康检查
-    │   ├── address/                 三寻址模式（Target 家族）
-    │   ├── async/                   异步子系统
-    │   ├── errors/                  5 个异常类型
-    │   ├── ffi/                     FFM 层（用户不应直接调用）
-    │   └── demo/                    单进程 / 多进程 demo
-    └── test/java/lingofuse/         145 项单元测试
-```
+- `java/pom.xml` — Maven 项目配置
+- `java/build.ps1 / clean.ps1 / test.ps1` — Windows 辅助脚本
+- `java/run_test_ci.ps1 / .sh` — CI 报告脚本
+- `java/README.md` — 本文件
+- `java/src`
+- `java/src/main/java/lingofuse` — 生产代码
+- `java/src/main/java/lingofuse/DataHandle.java` — RAII 数据句柄
+- `java/src/main/java/lingofuse/AppHandle.java` — RAII 应用句柄
+- `java/src/main/java/lingofuse/Framework.java` — 进程级门面
+- `java/src/main/java/lingofuse/LfIo.java` — 统一 JSON / 字符串 I/O
+- `java/src/main/java/lingofuse/Options.java` — 16 对类型化选项
+- `java/src/main/java/lingofuse/P2PRegistry.java` — 进程级 P2P 命名空间注册
+- `java/src/main/java/lingofuse/NetworkEvents.java` — 全局网络事件
+- `java/src/main/java/lingofuse/LingoFuseStatus.java` — 状态队列 + 健康检查
+- `java/src/main/java/lingofuse/address` — 三寻址模式（Target 家族）
+- `java/src/main/java/lingofuse/async` — 异步子系统
+- `java/src/main/java/lingofuse/errors` — 5 个异常类型
+- `java/src/main/java/lingofuse/ffi` — FFM 层（用户不应直接调用）
+- `java/src/main/java/lingofuse/demo` — 单进程 / 多进程 demo
+- `java/src/test/java/lingofuse` — 145 项单元测试
 
 ## 1.2 依赖方向（严格单向）
 
-```
-LingoFuse.h（C ABI 声明，59 个符号）
-    │
-    ├──> ffi/           FFM MethodHandle 绑定
-    │       │
-    │       ├──> DataHandle / AppHandle / Framework  （RAII 层）
-    │       │       │
-    │       │       ├──> address/     （三寻址模式）
-    │       │       ├──> async/       （异步子系统）
-    │       │       ├──> Options / P2PRegistry / NetworkEvents
-    │       │       └──> LingoFuseStatus
-    │       │
-    │       └──> demo/    （应用层）
-    │
-    └──> LingoFuse64.dll / liblingofuse.so / liblingofuse.dylib
+```mermaid
+flowchart TD
+    H["LingoFuse.h（C ABI 声明，59 个符号）"] --> F["ffi/<br/>FFM MethodHandle 绑定"]
+    H --> L["LingoFuse64.dll / liblingofuse.so / liblingofuse.dylib"]
+    F --> R["DataHandle / AppHandle / Framework<br/>（RAII 层）"]
+    R --> AD["address/（三寻址模式）"]
+    R --> AS["async/（异步子系统）"]
+    R --> OP["Options / P2PRegistry / NetworkEvents"]
+    R --> ST["LingoFuseStatus"]
+    F --> D["demo/（应用层）"]
 ```
 
 **唯一向下的调用链**。用户代码只应触碰 `DataHandle`、`AppHandle`、`Framework`、`LfIo`、`Options`、`P2PRegistry`、`NetworkEvents`、`LingoFuseStatus`、`address/`、`async/` 这些层。`ffi/` 是内部实现，不要直接调用。
@@ -432,15 +424,11 @@ LingoFuse **不做接口约定**。它只提供：
 
 理解 LingoFuse 的五个核心抽象，是理解后续一切机制的前提。
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  DataHnd      二进制缓冲区 + API 名                       │
-│  AppHnd       API 容器（逻辑上的"服务"）                 │
-│  Service      监听端点（信标）                            │
-│  Client       连接到 Service 的节点                       │
-│  Mesh（C4）   服务发现 + 路由 + 负载均衡                  │
-└──────────────────────────────────────────────────────────┘
-```
+- `DataHnd` — 二进制缓冲区 + API 名。
+- `AppHnd` — API 容器（逻辑上的“服务”）。
+- `Service` — 监听端点（信标）。
+- `Client` — 连接到 Service 的节点。
+- `Mesh（C4）` — 服务发现 + 路由 + 负载均衡。
 
 | 抽象 | 底层类型 | 生命周期 | 归属 |
 |------|---------|---------|------|
@@ -475,18 +463,20 @@ LingoFuse **不做接口约定**。它只提供：
 
 ## 5.3 Service Discovery 时序
 
-```
-Worker                  Service                  Caller
-  │                        │                        │
-  ├── prepareClient(addr) ─►                       │
-  │                        ├── 记录 App/API        │
-  │                        ├── 广播 "demo online" ─►│
-  │                        │                        │
-  │                        │◄── call("demo","add") ─┤
-  │                        ├── 查缓存、选目标        │
-  │◄── 转发请求 ────────────┤                        │
-  ├── 执行回调              │                        │
-  ├── 返回结果 ────────────►├── 返回结果 ───────────►│
+```mermaid
+sequenceDiagram
+    participant W as Worker
+    participant S as Service
+    participant C as Caller
+    W->>S: prepareClient(addr)
+    S->>S: 记录 App/API
+    S-->>C: 广播 "demo online"
+    C->>S: call("demo","add")
+    S->>S: 查缓存、选目标
+    S->>W: 转发请求
+    W->>W: 执行回调
+    W->>S: 返回结果
+    S-->>C: 返回结果
 ```
 
 **三个核心推论**：
@@ -611,17 +601,14 @@ try (DataHandle req = new DataHandle("process")) {
 
 ## 6.5 三种模式的选择决策树
 
-```
-你需要调用的目标是什么？
-│
-├─ 一个固定的逻辑服务（如 "Calculator"）
-│   └─ 用 AppTarget
-│
-├─ 具体某一个客户端（从 UID 来）
-│   └─ 用 UIDTarget
-│
-└─ 一组同质 Worker 中的任意一个
-    └─ 用 P2PNameTarget
+```mermaid
+flowchart TD
+    Q["你需要调用的目标是什么？"] --> A["一个固定的逻辑服务（如 Calculator）"]
+    A --> AT["用 AppTarget"]
+    Q --> U["具体某一个客户端（从 UID 来）"]
+    U --> UT["用 UIDTarget"]
+    Q --> P["一组同质 Worker 中的任意一个"]
+    P --> PT["用 P2PNameTarget"]
 ```
 
 ## 6.6 Target 家族的公共 API
@@ -996,26 +983,13 @@ C ABI 层的 `LF_Async_Call` 是裸函数指针 + `void* user_data` 的组合。
 
 ## 11.2 状态机
 
-```
-         ┌─────────────┐
-         │   PENDING   │  ← 已创建，等待 C 侧回调
-         └──────┬──────┘
-                │
-    ┌───────────┼───────────┐
-    │           │           │
-  回调触发    超时触发    dispatch 失败
-    │           │           │
-    ▼           ▼           ▼
-┌────────┐ ┌──────────┐ ┌──────────┐
-│ FIRED  │ │ABANDONED │ │NOT_QUEUED│
-└────────┘ └────┬─────┘ └──────────┘
-                │
-            迟到回调
-                │
-                ▼
-            ┌────────┐
-            │ FIRED  │
-            └────────┘
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> FIRED: 回调触发
+    PENDING --> ABANDONED: 超时触发
+    PENDING --> NOT_QUEUED: dispatch 失败
+    ABANDONED --> FIRED: 迟到回调
 ```
 
 - **FIRED**：C 侧回调已完成 Java 侧工作。立即调度释放 stub。
@@ -1776,13 +1750,13 @@ for (int i = 0; i < 30; i++) {
 
 ## 21.1 层次
 
-```
-RuntimeException
-  └── LingoFuseException
-        ├── LingoFuseIoException
-        ├── LingoFuseObjectDisposedException
-        ├── LingoFuseTimeoutException
-        └── LingoFuseRegistrationException
+```mermaid
+flowchart TD
+    R["RuntimeException"] --> L["LingoFuseException"]
+    L --> I["LingoFuseIoException"]
+    L --> O["LingoFuseObjectDisposedException"]
+    L --> T["LingoFuseTimeoutException"]
+    L --> G["LingoFuseRegistrationException"]
 ```
 
 ## 21.2 每个异常

@@ -300,12 +300,10 @@ The Pascal-side type `TP2P_UID___` is `array[0..31] of Byte`. On the C ABI, the 
 
 `LF_Get_P2P_UID` and `LF_Get_P2P_Name` do NOT read a property of the handle. They read the "side data" that the SENDER'S transport layer writes into every request payload BEFORE transmission:
 
-```
-sender: TC40_LF_Client.Send_*
-           └── TMemory_Param_Tool.Rebuild_UID_and_P2PName
-               └── writes  [FromUID: 32 bytes]
-                           [FromP2PName: UTF-8 string]
-                           into the payload header
+```mermaid
+flowchart TD
+    S["sender: TC40_LF_Client.Send_*"] --> T["TMemory_Param_Tool.Rebuild_UID_and_P2PName"]
+    T --> W["写入 payload header<br/>[FromUID: 32 bytes]<br/>[FromP2PName: UTF-8 string]"]
 ```
 
 The receiver side therefore sees these two fields inside the `Data_Param` of the INPUT handle it receives from the framework. Consequences:
@@ -564,20 +562,17 @@ The C++ layer is a thin wrapper over the Pascal core. Understanding this explain
 
 ### 2.1 Directory Structure
 
-```
-LingoFuse/cpp/
-├── CMakeLists.txt
-├── json.hpp
-├── LingoFuse.h
-├── LingoFuse.c
-├── LingoFuse.hpp
-├── lf_io.hpp
-├── lf_http_bridge_client.hpp
-├── CrossDemo/
-├── Conc/
-├── Stress/
-└── test/
-```
+- `LingoFuse/cpp/CMakeLists.txt`
+- `LingoFuse/cpp/json.hpp`
+- `LingoFuse/cpp/LingoFuse.h`
+- `LingoFuse/cpp/LingoFuse.c`
+- `LingoFuse/cpp/LingoFuse.hpp`
+- `LingoFuse/cpp/lf_io.hpp`
+- `LingoFuse/cpp/lf_http_bridge_client.hpp`
+- `LingoFuse/cpp/CrossDemo`
+- `LingoFuse/cpp/Conc`
+- `LingoFuse/cpp/Stress`
+- `LingoFuse/cpp/test`
 
 ### 2.2 CMake Targets
 
@@ -4191,13 +4186,10 @@ The runtime library must be discoverable by the OS loader. Because `LF_LoadLibra
 
 **Strategy A — next to the executable**:
 
-```
-build/
-├── my_service_test           (or .exe on Windows)
-├── my_call_test              (or .exe on Windows)
-├── LingoFuse64.dll           (Windows)  /  liblingofuse.so (Linux)  /  liblingofuse.dylib (macOS)
-└── ...
-```
+- `build/my_service_test` — (or .exe on Windows)
+- `build/my_call_test` — (or .exe on Windows)
+- `build/LingoFuse64.dll` — (Windows)  /  liblingofuse.so (Linux)  /  liblingofuse.dylib (macOS)
+- `build/...`
 
 **Strategy B — on the loader search path**:
 

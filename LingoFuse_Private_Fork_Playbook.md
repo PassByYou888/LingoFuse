@@ -101,18 +101,15 @@ LF 知识库里的 192 条踩坑 ID、21 种语言的真实踩坑记录、Julia 
 
 推荐仓库结构：
 
-```
-lingofuse-private/
-├── upstream/                 # 官方镜像（只读，用于同步）
-├── private/                  # 私有 fork 主仓库
-│   ├── branding/             # 品牌、命名空间、版权（品牌组负责）
-│   ├── build/                # 构建脚本与 CI（框架组负责）
-│   ├── private-api/          # 私有 API 扩展（API 组负责）
-│   ├── core-patches/         # 核心补丁（框架组 + 上游 PR）
-│   ├── implicit-contracts/   # ★ 隐性契约知识库（踩坑记录、源码解读、行为约定）
-│   └── tests-private/        # 私有验收测试（测试组负责）
-└── upgrade/                  # 升级工具与检查表（框架组负责）
-```
+- `lingofuse-private/upstream` — 官方镜像（只读，用于同步）
+- `lingofuse-private/private` — 私有 fork 主仓库
+- `lingofuse-private/private/branding` — 品牌、命名空间、版权（品牌组负责）
+- `lingofuse-private/private/build` — 构建脚本与 CI（框架组负责）
+- `lingofuse-private/private/private-api` — 私有 API 扩展（API 组负责）
+- `lingofuse-private/private/core-patches` — 核心补丁（框架组 + 上游 PR）
+- `lingofuse-private/private/implicit-contracts` — ★ 隐性契约知识库（踩坑记录、源码解读、行为约定）
+- `lingofuse-private/private/tests-private` — 私有验收测试（测试组负责）
+- `lingofuse-private/upgrade` — 升级工具与检查表（框架组负责）
 
 **关键新增**：`implicit-contracts/` 目录。这是组织自己的隐性契约仓库——记录上游踩坑、源码解读、行为约定、失败案例。**它不是文档，是组织经验的沉淀。**
 

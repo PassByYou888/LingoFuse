@@ -29,59 +29,52 @@
 
 ## 1. Project structure
 
-```
-zig/
-├── build.zig                    # build script
-├── build.zig.zon                # package description
-├── build.ps1                    # one-key build
-├── test.ps1                     # one-key test
-├── clean.ps1                    # one-key clean
-├── README.md                    # this file
-│
-├── c/                           # C / C++ dependencies
-│   ├── LingoFuse.h              # LingoFuse C ABI header
-│   ├── LingoFuse.c              # LingoFuse dynamic loader
-│   ├── LingoFuse_Opt.h          # (new in v0.4) the C wrapper layer for typed set_opt_* / get_opt_*
-│   ├── lf_json.h                # the C ABI header for nlohmann/json
-│   ├── lf_json.cpp              # the C ABI implementation of nlohmann/json
-│   └── json.hpp                 # nlohmann/json single-file build (external dependency)
-│
-├── src/                         # the binding source
-│   ├── lingofuse.zig            # module root: top-level re-exports
-│   ├── sys.zig                  # hand-written extern declarations for 59 C ABI functions
-│   ├── error.zig                # the error set
-│   ├── util.zig                 # (new in v0.4) shared helpers (dupeZ / copyCstr)
-│   ├── uid.zig                  # (new in v0.4) the 32-byte UID value type
-│   ├── data_handle.zig          # RAII data handle (including P2P identity accessors)
-│   ├── app_handle.zig           # RAII app handle + callback trampoline
-│   ├── framework.zig            # the process-level facade (three addressing schemes)
-│   ├── io.zig                   # unified JSON / string / byte I/O
-│   ├── json_c.zig               # extern declarations for the lf_json C ABI
-│   ├── network_events.zig       # process-level network events
-│   ├── status.zig               # the status queue
-│   ├── options.zig              # (new in v0.4) typed options
-│   ├── p2p.zig                  # (new in v0.4) process-level P2P registration
-│   └── async_call.zig           # (new in v0.4) modern async calls
-│
-├── examples/                    # executable examples / tests
-│   ├── abi_smoke.zig            # ABI smoke test (35 steps)
-│   ├── io_smoke.zig             # unified I/O smoke test (18 steps)
-│   ├── json_smoke.zig           # lf_json C ABI smoke test (43 steps)
-│   ├── network_events_smoke.zig # network-events smoke test (6 steps)
-│   ├── status_smoke.zig         # status-queue smoke test (5 steps)
-│   ├── uid_smoke.zig            # (v0.4) UID value-type smoke test (10 steps)
-│   ├── identity_smoke.zig       # (v0.4) P2P identity side-data smoke test (2 steps)
-│   ├── options_smoke.zig        # (v0.4) typed-options smoke test (9 steps)
-│   ├── async_smoke.zig          # (v0.4) async call family smoke test (6 steps)
-│   ├── p2p_smoke.zig            # (v0.4) process-level P2P registration smoke test (6 steps)
-│   ├── addressing_smoke.zig     # (v0.4) three addressing schemes smoke test (7 steps)
-│   ├── cross_service.zig        # Cross Demo coordinator
-│   ├── cross_node.zig           # Cross Demo worker node
-│   └── cross_call.zig           # Cross Demo load client
-│
-└── tests/
-    └── test_abi.zig             # Zig-native unit tests (pure logic only, about 24 `test` blocks)
-```
+- `zig/build.zig` — build script
+- `zig/build.zig.zon` — package description
+- `zig/build.ps1` — one-key build
+- `zig/test.ps1` — one-key test
+- `zig/clean.ps1` — one-key clean
+- `zig/README.md` — this file
+- `zig/c` — C / C++ dependencies
+- `zig/c/LingoFuse.h` — LingoFuse C ABI header
+- `zig/c/LingoFuse.c` — LingoFuse dynamic loader
+- `zig/c/LingoFuse_Opt.h` — (new in v0.4) the C wrapper layer for typed set_opt_* / get_opt_*
+- `zig/c/lf_json.h` — the C ABI header for nlohmann/json
+- `zig/c/lf_json.cpp` — the C ABI implementation of nlohmann/json
+- `zig/c/json.hpp` — nlohmann/json single-file build (external dependency)
+- `zig/src` — the binding source
+- `zig/src/lingofuse.zig` — module root: top-level re-exports
+- `zig/src/sys.zig` — hand-written extern declarations for 59 C ABI functions
+- `zig/src/error.zig` — the error set
+- `zig/src/util.zig` — (new in v0.4) shared helpers (dupeZ / copyCstr)
+- `zig/src/uid.zig` — (new in v0.4) the 32-byte UID value type
+- `zig/src/data_handle.zig` — RAII data handle (including P2P identity accessors)
+- `zig/src/app_handle.zig` — RAII app handle + callback trampoline
+- `zig/src/framework.zig` — the process-level facade (three addressing schemes)
+- `zig/src/io.zig` — unified JSON / string / byte I/O
+- `zig/src/json_c.zig` — extern declarations for the lf_json C ABI
+- `zig/src/network_events.zig` — process-level network events
+- `zig/src/status.zig` — the status queue
+- `zig/src/options.zig` — (new in v0.4) typed options
+- `zig/src/p2p.zig` — (new in v0.4) process-level P2P registration
+- `zig/src/async_call.zig` — (new in v0.4) modern async calls
+- `zig/examples` — executable examples / tests
+- `zig/examples/abi_smoke.zig` — ABI smoke test (35 steps)
+- `zig/examples/io_smoke.zig` — unified I/O smoke test (18 steps)
+- `zig/examples/json_smoke.zig` — lf_json C ABI smoke test (43 steps)
+- `zig/examples/network_events_smoke.zig` — network-events smoke test (6 steps)
+- `zig/examples/status_smoke.zig` — status-queue smoke test (5 steps)
+- `zig/examples/uid_smoke.zig` — (v0.4) UID value-type smoke test (10 steps)
+- `zig/examples/identity_smoke.zig` — (v0.4) P2P identity side-data smoke test (2 steps)
+- `zig/examples/options_smoke.zig` — (v0.4) typed-options smoke test (9 steps)
+- `zig/examples/async_smoke.zig` — (v0.4) async call family smoke test (6 steps)
+- `zig/examples/p2p_smoke.zig` — (v0.4) process-level P2P registration smoke test (6 steps)
+- `zig/examples/addressing_smoke.zig` — (v0.4) three addressing schemes smoke test (7 steps)
+- `zig/examples/cross_service.zig` — Cross Demo coordinator
+- `zig/examples/cross_node.zig` — Cross Demo worker node
+- `zig/examples/cross_call.zig` — Cross Demo load client
+- `zig/tests`
+- `zig/tests/test_abi.zig` — Zig-native unit tests (pure logic only, about 24 `test` blocks)
 
 **The layering principle**:
 

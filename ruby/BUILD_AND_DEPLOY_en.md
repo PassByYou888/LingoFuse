@@ -53,25 +53,14 @@ The original Ruby binding used the Ruby standard-library `Fiddle` to load 37 `LF
 
 ### 1.3 The architecture once completed
 
-```
-L0  application code
-     │
-L1  lib/lingofuse.rb                     entry point
-     │
-L2  Framework / Status / NetworkEvents   facades
-     │
-L3  DataHandle / AppHandle / LfIo        RAII + I/O
-     │
-L4  NativeBridge (callback marshalling)  the C extension's callback registration path
-     │
-L5  lingofuse_ext.so                     the self-written C extension
-     ├── LingoFuse.c                     loader + 59 forwarders
-     └── lingofuse_ext.c                 Ruby C API (rb_lf_*)
-     │
-L6  LingoFuse64.dll                      the native library
-     + z_ipc_64.dll
-     + mimalloc64.dll
-     + mimalloc-redirect.dll
+```mermaid
+flowchart TD
+    L0["L0 application code"] --> L1["L1 lib/lingofuse.rb — entry point"]
+    L1 --> L2["L2 Framework / Status / NetworkEvents — facade"]
+    L2 --> L3["L3 DataHandle / AppHandle / LfIo — RAII + I/O"]
+    L3 --> L4["L4 NativeBridge (callback marshalling) — C extension callback registration path"]
+    L4 --> L5["L5 lingofuse_ext.so — custom C extension<br/>LingoFuse.c: loader + 59 forwarders<br/>lingofuse_ext.c: Ruby C API (rb_lf_*)"]
+    L5 --> L6["L6 LingoFuse64.dll — native library<br/>+ z_ipc_64.dll + mimalloc64.dll + mimalloc-redirect.dll"]
 ```
 
 **The key change**: `L5` is now the **only** native entry point. Levels `L2` through `L4` no longer touch Fiddle.
@@ -179,69 +168,57 @@ That way compilation succeeds even with an external gcc.
 
 ### 3.1 Before compiling
 
-```
-D:\CoreLibrary\LingoFuse\ruby\
-├── BUILD_AND_DEPLOY.md                this document
-├── BUILD_EXTENSION.md                 the older build guide (Fiddle era)
-├── INSTALL_DEPENDENCIES.md            dependency installation guide
-├── README.md                          main manual
-├── check_env.ps1                      build environment diagnostics
-├── check_env.rb                       runtime diagnostics
-├── setup_build_env.ps1                one-command build script
-├── clean.ps1                          cleanup script
-├── run_tests.ps1 / run_test_ci.ps1    test scripts
-│
-├── ext/
-│   └── lingofuse_ext/
-│       ├── extconf.rb                 mkmf configuration
-│       ├── LingoFuse.c                the upstream C loader (provided by a human)
-│       ├── LingoFuse.h                the upstream C ABI header (provided by a human)
-│       └── lingofuse_ext.c            the Ruby C API surface
-│
-├── lib/
-│   ├── lingofuse.rb
-│   └── lingofuse/
-│       ├── binding.rb                 LF_* constant wrappers
-│       ├── native_bridge.rb           the callback registration path
-│       ├── data_handle.rb             RAII data handle
-│       ├── app_handle.rb              RAII app handle
-│       ├── framework.rb               the process-level facade
-│       ├── status.rb                  the status queue
-│       ├── network_events.rb          network events
-│       ├── lf_io.rb                   unified I/O
-│       ├── errors.rb                  the exception hierarchy
-│       └── callback_error_reporter.rb callback exception reporting
-│
-└── test/                              14 test files
-```
+- `D:\CoreLibrary\LingoFuse\ruby/BUILD_AND_DEPLOY.md` — this document
+- `D:\CoreLibrary\LingoFuse\ruby/BUILD_EXTENSION.md` — the older build guide (Fiddle era)
+- `D:\CoreLibrary\LingoFuse\ruby/INSTALL_DEPENDENCIES.md` — dependency installation guide
+- `D:\CoreLibrary\LingoFuse\ruby/README.md` — main manual
+- `D:\CoreLibrary\LingoFuse\ruby/check_env.ps1` — build environment diagnostics
+- `D:\CoreLibrary\LingoFuse\ruby/check_env.rb` — runtime diagnostics
+- `D:\CoreLibrary\LingoFuse\ruby/setup_build_env.ps1` — one-command build script
+- `D:\CoreLibrary\LingoFuse\ruby/clean.ps1` — cleanup script
+- `D:\CoreLibrary\LingoFuse\ruby/run_tests.ps1 / run_test_ci.ps1` — test scripts
+- `D:\CoreLibrary\LingoFuse\ruby/ext`
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext`
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/extconf.rb` — mkmf configuration
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.c` — the upstream C loader (provided by a human)
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/LingoFuse.h` — the upstream C ABI header (provided by a human)
+- `D:\CoreLibrary\LingoFuse\ruby/ext/lingofuse_ext/lingofuse_ext.c` — the Ruby C API surface
+- `D:\CoreLibrary\LingoFuse\ruby/lib`
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse.rb`
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse`
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/binding.rb` — LF_* constant wrappers
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/native_bridge.rb` — the callback registration path
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/data_handle.rb` — RAII data handle
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/app_handle.rb` — RAII app handle
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/framework.rb` — the process-level facade
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/status.rb` — the status queue
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/network_events.rb` — network events
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/lf_io.rb` — unified I/O
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/errors.rb` — the exception hierarchy
+- `D:\CoreLibrary\LingoFuse\ruby/lib/lingofuse/callback_error_reporter.rb callback exception reporting`
+- `D:\CoreLibrary\LingoFuse\ruby/test` — 14 test files
 
 ### 3.2 Added after compiling
 
-```
-ruby/
-├── lib/
-│   ├── lingofuse_ext.so               ★ build artifact (copied here)
-│   └── ...
-│
-└── ext/lingofuse_ext/
-    ├── LingoFuse.o                    ★ intermediate artifact
-    ├── lingofuse_ext.o                ★ intermediate artifact
-    ├── lingofuse_ext.so               ★ build artifact
-    ├── lingofuse_ext-x64-mingw-ucrt.def ★ generated by mkmf
-    ├── Makefile                       ★ generated by mkmf
-    └── mkmf.log                       ★ mkmf log
-```
+- `ruby/lib`
+- `ruby/lib/lingofuse_ext.so` — ★ build artifact (copied here)
+- `ruby/lib/...`
+- `ruby/ext/lingofuse_ext`
+- `ruby/ext/lingofuse_ext/LingoFuse.o` — ★ intermediate artifact
+- `ruby/ext/lingofuse_ext/lingofuse_ext.o` — ★ intermediate artifact
+- `ruby/ext/lingofuse_ext/lingofuse_ext.so` — ★ build artifact
+- `ruby/ext/lingofuse_ext/lingofuse_ext-x64-mingw-ucrt.def ★ generated by mkmf`
+- `ruby/ext/lingofuse_ext/Makefile` — ★ generated by mkmf
+- `ruby/ext/lingofuse_ext/mkmf.log` — ★ mkmf log
 
 ### 3.3 Runtime dependencies (outside the project)
 
-```
-C:\Ruby40-x64\bin\                     ★ the exe's directory (first search point of LF_LoadLibrary)
-├── ruby.exe
-├── LingoFuse64.dll                    ★ the core RPC library
-├── z_ipc_64.dll                       ★ the IPC substrate
-├── mimalloc64.dll                     ★ the memory allocator
-└── mimalloc-redirect.dll              ★ the mimalloc redirect
-```
+- `C:\Ruby40-x64\bin/` — ★ the exe's directory (first search point of LF_LoadLibrary)
+- `C:\Ruby40-x64\bin/ruby.exe`
+- `C:\Ruby40-x64\bin/LingoFuse64.dll` — ★ the core RPC library
+- `C:\Ruby40-x64\bin/z_ipc_64.dll` — ★ the IPC substrate
+- `C:\Ruby40-x64\bin/mimalloc64.dll` — ★ the memory allocator
+- `C:\Ruby40-x64\bin/mimalloc-redirect.dll` — ★ the mimalloc redirect
 
 **These four DLLs must sit beside `ruby.exe`**. The reason is in §5.1.
 

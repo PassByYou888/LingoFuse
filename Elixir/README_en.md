@@ -7,15 +7,10 @@ Go, Rust, Erlang, ...). This directory is the **Elixir binding**: it drives
 every other binding - an Elixir node can be called by a Python, Pascal or C++
 client, and the other way round.
 
-```
-Elixir code
-   LingoFuse / Framework / AppHandle / DataHandle / Dispatcher
-        │
-        │  NIF (c_src/lingofuse_nif.c, own registry + callback dispatch)
-        ▼
-   lf_loader.c  ── loads the library at run time, verifies 60 exports
-        ▼
-   LingoFuse64.dll  ── the same native library every language uses
+```mermaid
+flowchart TD
+    E["Elixir code<br/>LingoFuse / Framework / AppHandle / DataHandle / Dispatcher"] -->|"NIF (c_src/lingofuse_nif.c, own registry + callback dispatch)"| L["lf_loader.c<br/>loads the library at run time, verifies 60 exports"]
+    L --> D["LingoFuse64.dll<br/>the same native library every language uses"]
 ```
 
 ## Requirements

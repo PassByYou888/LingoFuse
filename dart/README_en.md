@@ -41,21 +41,12 @@ LingoFuse is a cross-language RPC framework whose core promise is: **a function 
 
 This Dart binding achieves that through a **three-layer architecture**:
 
-```
-Dart application code
-    │
-    ├── user API layer
-    │     DataHandle / AppHandle / Framework / LingoFuseStatus / LfIo
-    │     Target / AppTarget / UIDTarget / P2PNameTarget
-    │     CallPromise / AsyncBridge
-    │
-    ├── bridge host (BridgeHost)
-    │     Protocol A: synchronous handshake (Call / Notify)
-    │     Protocol B: fire-and-forget (async / network events)
-    │
-    └── FFI layer (two paths coexist)
-          Legacy path: bindings_generated.dart ──→ LingoFuse64.dll
-          Bridge path: bridge_ffi.dart ──→ lf_dart_bridge.dll ──→ LingoFuse64.dll
+```mermaid
+flowchart TD
+    A["Dart application code"]
+    A --> U["user API layer<br/>DataHandle / AppHandle / Framework / LingoFuseStatus / LfIo<br/>Target / AppTarget / UIDTarget / P2PNameTarget<br/>CallPromise / AsyncBridge"]
+    A --> B["bridge host (BridgeHost)<br/>Protocol A: synchronous handshake (Call / Notify)<br/>Protocol B: fire-and-forget (async / network events)"]
+    A --> F["FFI layer (two paths coexist)<br/>Legacy path: bindings_generated.dart → LingoFuse64.dll<br/>Bridge path: bridge_ffi.dart → lf_dart_bridge.dll → LingoFuse64.dll"]
 ```
 
 **The two paths run independently and do not interfere**:
@@ -137,69 +128,60 @@ target.sequencedNotify('api', payload: {...});  // FIFO within (app, api) guaran
 
 ## Directory layout
 
-```
-dart/
-├── pubspec.yaml                  package definition + ffigen configuration
-├── dart_test.yaml               forces serial test execution
-├── check-env.ps1                 environment diagnostic script (Windows)
-├── lf_dart_bridge.dll             build artifact (copied here)
-│
-├── bridge/                       ★ C bridge source
-│   ├── lf_dart_bridge.h          full declarations (~103 exported functions)
-│   ├── lf_dart_bridge.c          full implementation
-│   ├── build.ps1                 Windows build script (MSVC + dumpbin self-check)
-│   ├── build.sh                  Linux / macOS build script (nm self-check)
-│   ├── dart_api_dl.h             ← copied from the Dart SDK
-│   ├── dart_api_dl.c             ← downloaded from Dart SDK GitHub
-│   ├── dart_api.h                ← copied from the Dart SDK
-│   ├── dart_native_api.h         ← copied from the Dart SDK
-│   ├── dart_tools_api.h          ← copied from the Dart SDK
-│   ├── dart_version.h            ← copied from the Dart SDK
-│   └── internal/
-│       └── dart_api_dl_impl.h    ← copied from the Dart SDK
-│
-├── headers/
-│   └── LingoFuse.h               ← copied from the LingoFuse repo (59 C ABI exports)
-│
-├── lib/
-│   ├── lingofuse.dart            public entry point
-│   └── src/
-│       ├── bindings_generated.dart   ffigen-generated (Legacy FFI)
-│       ├── runtime.dart              DLL loading (two paths: getBindings / getBridge)
-│       ├── errors.dart               the 8-class exception hierarchy
-│       ├── data_handle.dart          the RAII data handle (+ 4 P2P/UID bridge methods)
-│       ├── io.dart                   LfIo: the single authority for JSON / string I/O
-│       ├── framework.dart            the process-level facade (+ 32 typed options + 3 addressing shortcuts)
-│       ├── app_handle.dart           the RAII application handle (+ 3 P2P registration methods)
-│       ├── status.dart               the status queue (+ 4 UID/P2P checks)
-│       ├── async_support.dart        CallPromise / AsyncBridge
-│       ├── address.dart              Target / AppTarget / UIDTarget / P2PNameTarget
-│       └── bridge/
-│           ├── bridge_error.dart     BridgeErrorCode / BridgeException
-│           ├── bridge_ffi.dart       FFI declarations for the C bridge (100+)
-│           └── bridge_host.dart      the Dart-side dual-protocol host
-│
-├── bin/
-│   ├── lf_probe.dart             minimal load test
-│   ├── phase1_test.dart          DataHandle layer test
-│   ├── phase2_test.dart          caller-side test
-│   ├── phase3_test.dart          server end-to-end test
-│   ├── phase4_bridge_probe.dart  bridge layer probe (21 items)
-│   ├── phase5_framework_test.dart Framework probe (28 items)
-│   ├── phase6_async_probe.dart   async API probe (24 items)
-│   ├── phase7_addressing_probe.dart  three-addressing-mode probe (25 items)
-│   └── hello_async.dart          async API teaching demo
-│
-├── test/
-│   ├── data_handle_test.dart     DataHandle layer unit tests
-│   ├── io_test.dart              LfIo layer unit tests
-│   ├── status_test.dart          status queue unit tests
-│   └── server_test.dart          end-to-end integration tests
-│
-├── example/                      full examples (to be completed)
-├── native/                       backup native library directory
-└── tool/                         helper tool directory
-```
+- `dart/pubspec.yaml` — package definition + ffigen configuration
+- `dart/dart_test.yaml` — forces serial test execution
+- `dart/check-env.ps1` — environment diagnostic script (Windows)
+- `dart/lf_dart_bridge.dll` — build artifact (copied here)
+- `dart/bridge` — ★ C bridge source
+- `dart/bridge/lf_dart_bridge.h` — full declarations (~103 exported functions)
+- `dart/bridge/lf_dart_bridge.c` — full implementation
+- `dart/bridge/build.ps1` — Windows build script (MSVC + dumpbin self-check)
+- `dart/bridge/build.sh` — Linux / macOS build script (nm self-check)
+- `dart/bridge/dart_api_dl.h` — copied from the Dart SDK
+- `dart/bridge/dart_api_dl.c` — downloaded from Dart SDK GitHub
+- `dart/bridge/dart_api.h` — copied from the Dart SDK
+- `dart/bridge/dart_native_api.h` — copied from the Dart SDK
+- `dart/bridge/dart_tools_api.h` — copied from the Dart SDK
+- `dart/bridge/dart_version.h` — copied from the Dart SDK
+- `dart/bridge/internal`
+- `dart/bridge/internal/dart_api_dl_impl.h` — copied from the Dart SDK
+- `dart/headers`
+- `dart/headers/LingoFuse.h` — copied from the LingoFuse repo (59 C ABI exports)
+- `dart/lib`
+- `dart/lib/lingofuse.dart` — public entry point
+- `dart/lib/src`
+- `dart/lib/src/bindings_generated.dart` — ffigen-generated (Legacy FFI)
+- `dart/lib/src/runtime.dart` — DLL loading (two paths: getBindings / getBridge)
+- `dart/lib/src/errors.dart` — the 8-class exception hierarchy
+- `dart/lib/src/data_handle.dart` — the RAII data handle (+ 4 P2P/UID bridge methods)
+- `dart/lib/src/io.dart` — LfIo: the single authority for JSON / string I/O
+- `dart/lib/src/framework.dart` — the process-level facade (+ 32 typed options + 3 addressing shortcuts)
+- `dart/lib/src/app_handle.dart` — the RAII application handle (+ 3 P2P registration methods)
+- `dart/lib/src/status.dart` — the status queue (+ 4 UID/P2P checks)
+- `dart/lib/src/async_support.dart` — CallPromise / AsyncBridge
+- `dart/lib/src/address.dart` — Target / AppTarget / UIDTarget / P2PNameTarget
+- `dart/lib/src/bridge`
+- `dart/lib/src/bridge/bridge_error.dart` — BridgeErrorCode / BridgeException
+- `dart/lib/src/bridge/bridge_ffi.dart` — FFI declarations for the C bridge (100+)
+- `dart/lib/src/bridge/bridge_host.dart` — the Dart-side dual-protocol host
+- `dart/bin`
+- `dart/bin/lf_probe.dart` — minimal load test
+- `dart/bin/phase1_test.dart` — DataHandle layer test
+- `dart/bin/phase2_test.dart` — caller-side test
+- `dart/bin/phase3_test.dart` — server end-to-end test
+- `dart/bin/phase4_bridge_probe.dart` — bridge layer probe (21 items)
+- `dart/bin/phase5_framework_test.dart` — Framework probe (28 items)
+- `dart/bin/phase6_async_probe.dart` — async API probe (24 items)
+- `dart/bin/phase7_addressing_probe.dart` — three-addressing-mode probe (25 items)
+- `dart/bin/hello_async.dart` — async API teaching demo
+- `dart/test`
+- `dart/test/data_handle_test.dart` — DataHandle layer unit tests
+- `dart/test/io_test.dart` — LfIo layer unit tests
+- `dart/test/status_test.dart` — status queue unit tests
+- `dart/test/server_test.dart` — end-to-end integration tests
+- `dart/example` — full examples (to be completed)
+- `dart/native` — backup native library directory
+- `dart/tool` — helper tool directory
 
 ---
 
@@ -439,15 +421,16 @@ LingoFuse's Call callbacks run on native worker threads, so it can **only** use 
 
 **The C bridge layer's solution**:
 
-```
-LingoFuse native thread                    Dart main isolate
-     │                                    │
-     │  1. snapshot the input bytes onto the heap
-     │  2. post via Dart_PostCObject_DL ──→  3. receive the message, call the user handler
-     │                                    │  4. send back via lf_bridge_complete
-     │  5. block and wait (semaphore) ←──────│
-     │  6. write the output into the LingoFuse handle
-     │  7. return; LingoFuse releases the buffer
+```mermaid
+sequenceDiagram
+    participant N as LingoFuse native thread
+    participant D as Dart main isolate
+    N->>N: 1. snapshot the input bytes onto the heap
+    N->>D: 2/3. post via Dart_PostCObject_DL; receive the message and call the user handler
+    D->>N: 4. send back via lf_bridge_complete
+    Note over N,D: 5. native thread blocks and waits (semaphore) until Dart finishes
+    N->>N: 6. write the output into the LingoFuse handle
+    N->>N: 7. return; LingoFuse releases the buffer
 ```
 
 **The key**: the native thread **blocks and waits** at step 5, returning only once Dart has finished. That turns an asynchronous callback into synchronous semantics, matching LingoFuse's assumptions.
@@ -463,16 +446,13 @@ LingoFuse native thread                    Dart main isolate
 
 The Dart SDK headers live in `D:\dart-sdk\include\` and include:
 
-```
-D:\dart-sdk\include\
-├── dart_api.h
-├── dart_api_dl.h
-├── dart_native_api.h
-├── dart_tools_api.h
-├── dart_version.h
-└── internal\
-    └── dart_api_dl_impl.h
-```
+- `D:\dart-sdk\include/dart_api.h`
+- `D:\dart-sdk\include/dart_api_dl.h`
+- `D:\dart-sdk\include/dart_native_api.h`
+- `D:\dart-sdk\include/dart_tools_api.h`
+- `D:\dart-sdk\include/dart_version.h`
+- `D:\dart-sdk\include/internal\`
+- `D:\dart-sdk\include/internal\/dart_api_dl_impl.h`
 
 **Note that `dart_api_dl.c` is not in the SDK include directory**; it has to be downloaded from the Dart SDK's GitHub source repository:
 

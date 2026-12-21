@@ -76,57 +76,49 @@ The main repository's `Binary/` directory already ships the Windows native libra
 
 ## 2. Directory structure
 
-```
-go/
-├── go.mod                      # module definition
-├── go.sum                      # dependency checksums
-├── README.md                   # this file
-├── LingoFuse64.dll             # native library (placed manually, see §3)
-│
-├── sys/                        # ① the low-level FFI layer
-│   ├── bindings.go             #   the 59 C export function pointers
-│   ├── uid.go                  #   the TP2P_UID type + Parse/Format/IsNull helpers
-│   ├── loader.go               #   purego dynamic loading + per-symbol resolution + per-path error collection
-│   ├── loader_windows.go       #   Windows platform bindings
-│   ├── loader_unix.go          #   Unix platform bindings
-│   ├── callbacks.go            #   callback bridging (trigger ID ↔ Go function) + deadlock watchdog
-│   └── strings.go              #   C string helpers (CStringScope / GoString)
-│
-├── lingofuse/                  # ② the high-level RAII layer
-│   ├── errors.go               #   the Error / ErrorCode hierarchy
-│   ├── data_handle.go          #   the RAII DataHandle (with side-data accessors)
-│   ├── app_handle.go           #   the RAII AppHandle
-│   ├── io.go                   #   unified JSON / string / byte I/O
-│   ├── framework.go            #   the process-level facade + watchdog control
-│   ├── options.go              #   typed option shortcuts (SetOpt* / GetOpt*)
-│   ├── status.go               #   the status queue + health checks (including UID / P2PName)
-│   ├── network_events.go       #   process-level network event callbacks
-│   ├── p2p_registration.go     #   process-level P2P API registration
-│   ├── address.go              #   the Target interface + the three addressing modes
-│   ├── async.go                #   AsyncResult + the async dispatch primitives
-│   └── client.go               #   the high-level Client facade + the process-level connection
-│
-├── cross/                      # ③ the cross-language demos
-│   ├── cross-service/main.go   #   the coordinator
-│   ├── cross-node/main.go      #   the worker node (registers add / inv_seri)
-│   ├── cross-call/main.go      #   the concurrent load client
-│   └── README.md
-│
-├── test/                       # ④ tests
-│   ├── abi_smoke_test.go       #   library load + handle create/read/write/free
-│   ├── abi_probe_test.go       #   the UID-argument ABI probe
-│   ├── data_handle_test.go     #   scalar I/O, the three NUL states, JSON, JsonOrBytes
-│   ├── errors_test.go          #   ErrorCode classification, errors.Is/As/Unwrap
-│   ├── options_test.go         #   option round trips
-│   ├── address_test.go         #   Target / UID helpers / the three addressing classes
-│   ├── async_test.go           #   async argument validation + context + dispatch failure paths
-│   └── e2e_test.go             #   the full in-process service+client flow
-│
-├── build.ps1                   # build script
-├── test.ps1                    # test script
-├── dev_test.ps1                # fast development feedback loop
-└── clean.ps1                   # clean script
-```
+- `go/go.mod` — module definition
+- `go/go.sum` — dependency checksums
+- `go/README.md` — this file
+- `go/LingoFuse64.dll` — native library (placed manually, see §3)
+- `go/sys` — ① the low-level FFI layer
+- `go/sys/bindings.go` — the 59 C export function pointers
+- `go/sys/uid.go` — the TP2P_UID type + Parse/Format/IsNull helpers
+- `go/sys/loader.go` — purego dynamic loading + per-symbol resolution + per-path error collection
+- `go/sys/loader_windows.go` — Windows platform bindings
+- `go/sys/loader_unix.go` — Unix platform bindings
+- `go/sys/callbacks.go` — callback bridging (trigger ID ↔ Go function) + deadlock watchdog
+- `go/sys/strings.go` — C string helpers (CStringScope / GoString)
+- `go/lingofuse` — ② the high-level RAII layer
+- `go/lingofuse/errors.go` — the Error / ErrorCode hierarchy
+- `go/lingofuse/data_handle.go` — the RAII DataHandle (with side-data accessors)
+- `go/lingofuse/app_handle.go` — the RAII AppHandle
+- `go/lingofuse/io.go` — unified JSON / string / byte I/O
+- `go/lingofuse/framework.go` — the process-level facade + watchdog control
+- `go/lingofuse/options.go` — typed option shortcuts (SetOpt* / GetOpt*)
+- `go/lingofuse/status.go` — the status queue + health checks (including UID / P2PName)
+- `go/lingofuse/network_events.go` — process-level network event callbacks
+- `go/lingofuse/p2p_registration.go` — process-level P2P API registration
+- `go/lingofuse/address.go` — the Target interface + the three addressing modes
+- `go/lingofuse/async.go` — AsyncResult + the async dispatch primitives
+- `go/lingofuse/client.go` — the high-level Client facade + the process-level connection
+- `go/cross` — ③ the cross-language demos
+- `go/cross/cross-service/main.go` — the coordinator
+- `go/cross/cross-node/main.go` — the worker node (registers add / inv_seri)
+- `go/cross/cross-call/main.go` — the concurrent load client
+- `go/cross/README.md`
+- `go/test` — ④ tests
+- `go/test/abi_smoke_test.go` — library load + handle create/read/write/free
+- `go/test/abi_probe_test.go` — the UID-argument ABI probe
+- `go/test/data_handle_test.go` — scalar I/O, the three NUL states, JSON, JsonOrBytes
+- `go/test/errors_test.go` — ErrorCode classification, errors.Is/As/Unwrap
+- `go/test/options_test.go` — option round trips
+- `go/test/address_test.go` — Target / UID helpers / the three addressing classes
+- `go/test/async_test.go` — async argument validation + context + dispatch failure paths
+- `go/test/e2e_test.go` — the full in-process service+client flow
+- `go/build.ps1` — build script
+- `go/test.ps1` — test script
+- `go/dev_test.ps1` — fast development feedback loop
+- `go/clean.ps1` — clean script
 
 **The layering principle**: `sys` is the only layer that calls native code directly. `lingofuse` depends only on `sys` and never touches `purego` itself.
 

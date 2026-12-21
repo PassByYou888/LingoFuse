@@ -2376,17 +2376,14 @@ Async.Call("App", request,
 
 C# 绑定现在提供**两种**异步风格：
 
-```
-                      NativeMethods.LF_Async_*
-                                │
-            ┌───────────────────┴───────────────────┐
-            │                                       │
-   AsyncCallbackBridge                    Async (callback style)
-   (await style, internal)                       (public)
-            │                                       │
-   TaskCompletionSource<DataHandle>         Action<AsyncResult>
-            │                                       │
-   Framework.CallAsync(...)                 Async.Call(..., r => { ... })
+```mermaid
+flowchart TD
+    N["NativeMethods.LF_Async_*"] --> A["AsyncCallbackBridge<br/>(await style, internal)"]
+    N --> B["Async (callback style)<br/>(public)"]
+    A --> TCS["TaskCompletionSource&lt;DataHandle&gt;"]
+    TCS --> FC["Framework.CallAsync(...)"]
+    B --> AC["Action&lt;AsyncResult&gt;"]
+    AC --> CALL["Async.Call(..., r =&gt; { ... })"]
 ```
 
 两套 trampoline 独立，互不影响：
@@ -2396,13 +2393,13 @@ C# 绑定现在提供**两种**异步风格：
 
 语义不同，不应强行统一。
 
-```
-System.Exception
-└── LingoFuseException                     (base class)
-    ├── LingoFuseCallException             (remote call failed)
-    ├── LingoFuseIoException               (short read or write)
-    ├── LingoFuseObjectDisposedException   (use after Dispose)
-    └── LingoFuseLibraryLoadException      (native library could not be loaded)
+```mermaid
+flowchart TD
+    S["System.Exception"] --> L["LingoFuseException<br/>(base class)"]
+    L --> C["LingoFuseCallException<br/>(remote call failed)"]
+    L --> I["LingoFuseIoException<br/>(short read or write)"]
+    L --> O["LingoFuseObjectDisposedException<br/>(use after Dispose)"]
+    L --> LL["LingoFuseLibraryLoadException<br/>(native library could not be loaded)"]
 ```
 
 ### 13.2 `LingoFuseException`

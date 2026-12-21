@@ -307,13 +307,10 @@ flowchart TD
 
 推荐放到一个独立目录，例如：
 
-```
-D:\LingoFuse\Binary\
-├── LingoFuse64.dll
-├── z_ipc_64.dll
-├── mimalloc64.dll
-└── mimalloc-redirect.dll
-```
+- `D:\LingoFuse\Binary/LingoFuse64.dll`
+- `D:\LingoFuse\Binary/z_ipc_64.dll`
+- `D:\LingoFuse\Binary/mimalloc64.dll`
+- `D:\LingoFuse\Binary/mimalloc-redirect.dll`
 
 然后把这个目录加到 `PATH` 上。
 
@@ -754,28 +751,25 @@ flowchart TD
 
 完成后，项目应该包含以下与依赖相关的文件：
 
-```
-ruby/
-├── Gemfile                          声明开发依赖
-├── lingofuse.gemspec                gem 元数据（不含 runtime 依赖）
-├── Rakefile                         rake 任务
-├── check_env.ps1                    编译环境诊断（PowerShell）
-├── check_env.rb                     运行时环境诊断（Ruby）
-├── setup_build_env.ps1              一键编译 C 扩展
-├── clean.ps1                        清理编译产物
-├── run_tests.ps1                    开发测试运行器（Windows）
-├── run_test_ci.ps1                  CI 测试运行器（Windows）
-├── run_test_ci.sh                   CI 测试运行器（Linux / macOS）
-├── BUILD_EXTENSION.md               编译指南
-├── INSTALL_DEPENDENCIES.md          本文件
-├── README.md                        完整手册
-├── lib/
-│   ├── lingofuse.rb                 公共入口
-│   ├── lingofuse_ext.so             C 扩展（编译产物）
-│   └── lingofuse/                   绑定源码
-├── ext/lingofuse_ext/               C 扩展源码
-└── test/                            测试套件（14 个文件）
-```
+- `ruby/Gemfile` — 声明开发依赖
+- `ruby/lingofuse.gemspec` — gem 元数据（不含 runtime 依赖）
+- `ruby/Rakefile` — rake 任务
+- `ruby/check_env.ps1` — 编译环境诊断（PowerShell）
+- `ruby/check_env.rb` — 运行时环境诊断（Ruby）
+- `ruby/setup_build_env.ps1` — 一键编译 C 扩展
+- `ruby/clean.ps1` — 清理编译产物
+- `ruby/run_tests.ps1` — 开发测试运行器（Windows）
+- `ruby/run_test_ci.ps1` — CI 测试运行器（Windows）
+- `ruby/run_test_ci.sh` — CI 测试运行器（Linux / macOS）
+- `ruby/BUILD_EXTENSION.md` — 编译指南
+- `ruby/INSTALL_DEPENDENCIES.md` — 本文件
+- `ruby/README.md` — 完整手册
+- `ruby/lib`
+- `ruby/lib/lingofuse.rb` — 公共入口
+- `ruby/lib/lingofuse_ext.so` — C 扩展（编译产物）
+- `ruby/lib/lingofuse` — 绑定源码
+- `ruby/ext/lingofuse_ext` — C 扩展源码
+- `ruby/test` — 测试套件（14 个文件）
 
 ### 10.1 运行时依赖与编译时依赖
 

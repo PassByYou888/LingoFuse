@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 > **跨语言 RPC 框架 LingoFuse 的 Julia 官方绑定。**
 >
 > Julia 写的函数可以被任何其他语言直接调用，Julia 也可以直接调用任何其他语言写的 LingoFuse 服务。
@@ -875,11 +874,8 @@ julia --threads=2 test\runtests.jl
 
 `runtests.jl` 是**调度器**，它依次 spawn 两个子进程：
 
-```
-runtests.jl
-  ├── runtests_mock.jl    （7 个 mock 组测试，仅依赖 mock shim）
-  └── runtests_real.jl    （6 个 real 组测试，依赖真库 + real shim）
-```
+- `runtests.jl/runtests_mock.jl` — （7 个 mock 组测试，仅依赖 mock shim）
+- `runtests.jl/runtests_mock.jl/runtests_real.jl` — （6 个 real 组测试，依赖真库 + real shim）
 
 ### 9.2 为什么分 mock 组和 real 组
 

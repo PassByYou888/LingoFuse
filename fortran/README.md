@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 > 用 Fortran 直接调用其它语言写的函数，也让其它语言直接调用 Fortran 函数。
 > 不需要写 IDL，不需要生成桩代码，不需要手写 HTTP 服务。
 
@@ -497,40 +496,35 @@ test_lf_tasks_f.exe ← test_lf_tasks_f.f90 + lf_fortran_tasks.o + lf_fortran_mo
 
 ### 5.1 目录结构
 
-```
-fortran/
-├── README.md               本文件
-├── check_env.ps1           环境诊断脚本
-├── build.ps1               构建脚本
-├── clean.ps1               清理脚本
-├── test.ps1                测试脚本
-├── run_cross_demo.ps1      跨语言 demo 一键启动
-├── verify_all.ps1          c_ext 全套验证（清 → 构建 → 全测试）
-│
-├── c_ext/                  C-ABI 桥接层 + 单元测试
-│   ├── Makefile
-│   ├── LingoFuse.h / .c    LingoFuse C 动态加载器
-│   ├── LingoFuse.hpp       LingoFuse C++ RAII 封装（参考用）
-│   ├── lf_io.hpp           统一 I/O 层（参考用）
-│   ├── json.hpp            nlohmann/json（参考用）
-│   ├── lf_fortran.h        C ABI 契约
-│   ├── lf_fortran.cpp      C ABI 实现
-│   ├── lf_task_support.h   C 原子辅助声明
-│   ├── lf_task_support.c   C 原子辅助实现
-│   ├── lf_fortran_mod.f90  Fortran 核心模块
-│   ├── lf_fortran_tasks.f90 Fortran 任务句柄模块
-│   ├── test_lf_fortran.c   C ABI 测试
-│   ├── test_lf_fortran_f.f90  Fortran 绑定测试
-│   ├── test_lf_json_f.f90  Fortran JSON 测试
-│   └── test_lf_tasks_f.f90 Fortran 任务测试
-│
-└── cross_demo/             跨语言 Demo
-    ├── Makefile
-    ├── cross_service.f90   Fortran 信标
-    ├── cross_node.f90      Fortran 计算节点
-    ├── cross_call.f90      Fortran 调用端
-    └── cross_call_cpp.cpp  C++ 调用端
-```
+- `fortran/README.md` — 本文件
+- `fortran/check_env.ps1` — 环境诊断脚本
+- `fortran/build.ps1` — 构建脚本
+- `fortran/clean.ps1` — 清理脚本
+- `fortran/test.ps1` — 测试脚本
+- `fortran/run_cross_demo.ps1` — 跨语言 demo 一键启动
+- `fortran/verify_all.ps1` — c_ext 全套验证（清 → 构建 → 全测试）
+- `fortran/c_ext` — C-ABI 桥接层 + 单元测试
+- `fortran/c_ext/Makefile`
+- `fortran/c_ext/LingoFuse.h / .c` — LingoFuse C 动态加载器
+- `fortran/c_ext/LingoFuse.hpp` — LingoFuse C++ RAII 封装（参考用）
+- `fortran/c_ext/lf_io.hpp` — 统一 I/O 层（参考用）
+- `fortran/c_ext/json.hpp` — nlohmann/json（参考用）
+- `fortran/c_ext/lf_fortran.h` — C ABI 契约
+- `fortran/c_ext/lf_fortran.cpp` — C ABI 实现
+- `fortran/c_ext/lf_task_support.h` — C 原子辅助声明
+- `fortran/c_ext/lf_task_support.c` — C 原子辅助实现
+- `fortran/c_ext/lf_fortran_mod.f90` — Fortran 核心模块
+- `fortran/c_ext/lf_fortran_tasks.f90 Fortran 任务句柄模块`
+- `fortran/c_ext/test_lf_fortran.c` — C ABI 测试
+- `fortran/c_ext/test_lf_fortran_f.f90` — Fortran 绑定测试
+- `fortran/c_ext/test_lf_json_f.f90` — Fortran JSON 测试
+- `fortran/c_ext/test_lf_tasks_f.f90 Fortran 任务测试`
+- `fortran/cross_demo` — 跨语言 Demo
+- `fortran/cross_demo/Makefile`
+- `fortran/cross_demo/cross_service.f90` — Fortran 信标
+- `fortran/cross_demo/cross_node.f90` — Fortran 计算节点
+- `fortran/cross_demo/cross_call.f90` — Fortran 调用端
+- `fortran/cross_demo/cross_call_cpp.cpp` — C++ 调用端
 
 ### 5.2 从零构建（5 步）
 
@@ -1627,12 +1621,7 @@ flowchart TD
 
 **关键类别：字节级 wire format** —— `{"a":1}` 必须产生**精确的 8 个字节**：
 
-```
-7B 22 61 22 3A 31 7D 00
-│  │  │  │  │  │  │  └── NUL 帧
-│  └──┴──┴──┴──┴──┘
-└─ {"a":1}
-```
+- 字节序列：`7B 22 61 22 3A 31 7D 00`，对应 JSON 文本 `{"a":1}` 的 7 个 UTF-8 字节，加末尾 1 个 NUL（帧结束）字节。
 
 这是与 Pascal / Python / C++ / C# / Rust / Go / JavaScript 互通的**基础契约**。
 

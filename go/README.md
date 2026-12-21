@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 [LingoFuse](https://github.com/PassByYou888/LingoFuse) 是一个跨语言、跨进程、跨机器的分布式 RPC 框架，
 底层基于 C4 服务网格。本目录是 LingoFuse 的 **Go 语言官方绑定**，提供与 C++ / C# / Pascal / Python / JavaScript
 实现**逐字节兼容**的线格式，可与这些语言的进程在同一个网格中自由混搭。
@@ -76,57 +75,49 @@ Go 绑定在运行时通过 `purego` 加载原生动态库，**不参与编译�
 
 ## 二、目录结构
 
-```
-go/
-├── go.mod                      # 模块定义
-├── go.sum                      # 依赖校验
-├── README.md                   # 本文件
-├── LingoFuse64.dll             # 原生库（手动放置，见 §3）
-│
-├── sys/                        # ① 低层 FFI 层
-│   ├── bindings.go             #   59 个 C 导出函数指针
-│   ├── uid.go                  #   TP2P_UID 类型 + Parse/Format/IsNull 辅助
-│   ├── loader.go               #   purego 动态加载 + 逐符号解析 + 逐路径错误收集
-│   ├── loader_windows.go       #   Windows 平台绑定
-│   ├── loader_unix.go          #   Unix 平台绑定
-│   ├── callbacks.go            #   回调桥接（trigger ID ↔ Go 函数）+ 死锁看门狗
-│   └── strings.go              #   C 字符串辅助（CStringScope / GoString）
-│
-├── lingofuse/                  # ② 高层 RAII 层
-│   ├── errors.go               #   Error / ErrorCode 层级
-│   ├── data_handle.go          #   RAII DataHandle（含侧数据访问器）
-│   ├── app_handle.go           #   RAII AppHandle
-│   ├── io.go                   #   JSON / 字符串 / 字节统一 I/O
-│   ├── framework.go            #   进程级 Facade + 看门狗控制
-│   ├── options.go              #   类型化选项快捷方式（SetOpt* / GetOpt*）
-│   ├── status.go               #   状态队列 + 健康检查（含 UID / P2PName）
-│   ├── network_events.go       #   进程级网络事件回调
-│   ├── p2p_registration.go     #   进程级 P2P API 注册
-│   ├── address.go              #   Target 接口 + 三种寻址模式
-│   ├── async.go                #   AsyncResult + 异步分派原语
-│   └── client.go               #   Client 高层门面 + 进程级连接
-│
-├── cross/                      # ③ 跨语言演示
-│   ├── cross-service/main.go   #   协调器
-│   ├── cross-node/main.go      #   工作节点（注册 add / inv_seri）
-│   ├── cross-call/main.go      #   并发压测客户端
-│   └── README.md
-│
-├── test/                       # ④ 测试
-│   ├── abi_smoke_test.go       #   库加载 + 句柄创建/读写/释放
-│   ├── abi_probe_test.go       #   UID 参数 ABI 探针
-│   ├── data_handle_test.go     #   标量 I/O、NUL 三态、JSON、JsonOrBytes
-│   ├── errors_test.go          #   ErrorCode 分类、errors.Is/As/Unwrap
-│   ├── options_test.go         #   选项 round-trip
-│   ├── address_test.go         #   Target / UID 辅助 / 三个寻址类
-│   ├── async_test.go           #   异步参数校验 + context + 分派失败路径
-│   └── e2e_test.go             #   同进程 service+client 全流程
-│
-├── build.ps1                   # 编译脚本
-├── test.ps1                    # 测试脚本
-├── dev_test.ps1                # 快速开发反馈循环
-└── clean.ps1                   # 清理脚本
-```
+- `go/go.mod` — 模块定义
+- `go/go.sum` — 依赖校验
+- `go/README.md` — 本文件
+- `go/LingoFuse64.dll` — 原生库（手动放置，见 §3）
+- `go/sys` — ① 低层 FFI 层
+- `go/sys/bindings.go` — 59 个 C 导出函数指针
+- `go/sys/uid.go` — TP2P_UID 类型 + Parse/Format/IsNull 辅助
+- `go/sys/loader.go` — purego 动态加载 + 逐符号解析 + 逐路径错误收集
+- `go/sys/loader_windows.go` — Windows 平台绑定
+- `go/sys/loader_unix.go` — Unix 平台绑定
+- `go/sys/callbacks.go` — 回调桥接（trigger ID ↔ Go 函数）+ 死锁看门狗
+- `go/sys/strings.go` — C 字符串辅助（CStringScope / GoString）
+- `go/lingofuse` — ② 高层 RAII 层
+- `go/lingofuse/errors.go` — Error / ErrorCode 层级
+- `go/lingofuse/data_handle.go` — RAII DataHandle（含侧数据访问器）
+- `go/lingofuse/app_handle.go` — RAII AppHandle
+- `go/lingofuse/io.go` — JSON / 字符串 / 字节统一 I/O
+- `go/lingofuse/framework.go` — 进程级 Facade + 看门狗控制
+- `go/lingofuse/options.go` — 类型化选项快捷方式（SetOpt* / GetOpt*）
+- `go/lingofuse/status.go` — 状态队列 + 健康检查（含 UID / P2PName）
+- `go/lingofuse/network_events.go` — 进程级网络事件回调
+- `go/lingofuse/p2p_registration.go` — 进程级 P2P API 注册
+- `go/lingofuse/address.go` — Target 接口 + 三种寻址模式
+- `go/lingofuse/async.go` — AsyncResult + 异步分派原语
+- `go/lingofuse/client.go` — Client 高层门面 + 进程级连接
+- `go/cross` — ③ 跨语言演示
+- `go/cross/cross-service/main.go` — 协调器
+- `go/cross/cross-node/main.go` — 工作节点（注册 add / inv_seri）
+- `go/cross/cross-call/main.go` — 并发压测客户端
+- `go/cross/README.md`
+- `go/test` — ④ 测试
+- `go/test/abi_smoke_test.go` — 库加载 + 句柄创建/读写/释放
+- `go/test/abi_probe_test.go` — UID 参数 ABI 探针
+- `go/test/data_handle_test.go` — 标量 I/O、NUL 三态、JSON、JsonOrBytes
+- `go/test/errors_test.go` — ErrorCode 分类、errors.Is/As/Unwrap
+- `go/test/options_test.go` — 选项 round-trip
+- `go/test/address_test.go` — Target / UID 辅助 / 三个寻址类
+- `go/test/async_test.go` — 异步参数校验 + context + 分派失败路径
+- `go/test/e2e_test.go` — 同进程 service+client 全流程
+- `go/build.ps1` — 编译脚本
+- `go/test.ps1` — 测试脚本
+- `go/dev_test.ps1` — 快速开发反馈循环
+- `go/clean.ps1` — 清理脚本
 
 **分层原则**：`sys` 是唯一直接调用原生代码的层。`lingofuse` 只依赖 `sys`，不直接碰 `purego`。
 

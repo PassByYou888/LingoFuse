@@ -2,7 +2,6 @@
 
 > English version: [README_en.md](README_en.md)
 
-
 > **Zig 语言官方绑定，与 Pascal / C++ / C# / Rust / Go / Python / JavaScript 实现逐字节兼容的线格式。**
 >
 > 版本：v1.1（阶段 1–7 + v0.4 增量升级：UID 类型、P2P 身份、typed options、进程级 P2P 注册、异步调用家族）
@@ -30,59 +29,52 @@
 
 ## 1. 项目结构
 
-```
-zig/
-├── build.zig                    # 构建脚本
-├── build.zig.zon                # 包描述
-├── build.ps1                    # 一键编译
-├── test.ps1                     # 一键测试
-├── clean.ps1                    # 一键清理
-├── README.md                    # 本文件
-│
-├── c/                           # C / C++ 依赖
-│   ├── LingoFuse.h              # LingoFuse C ABI 头文件
-│   ├── LingoFuse.c              # LingoFuse 动态加载器
-│   ├── LingoFuse_Opt.h          # (v0.4 新增) typed set_opt_* / get_opt_* 的 C 封装层
-│   ├── lf_json.h                # nlohmann/json 的 C ABI 头文件
-│   ├── lf_json.cpp              # nlohmann/json 的 C ABI 实现
-│   └── json.hpp                 # nlohmann/json 单文件版（外部依赖）
-│
-├── src/                         # 绑定源码
-│   ├── lingofuse.zig            # 模块根：顶层 re-export
-│   ├── sys.zig                  # 59 个 C ABI 函数的手写 extern 声明
-│   ├── error.zig                # 错误集
-│   ├── util.zig                 # (v0.4 新增) 共享 helper（dupeZ / copyCstr）
-│   ├── uid.zig                  # (v0.4 新增) 32 字节 UID 值类型
-│   ├── data_handle.zig          # RAII 数据句柄（含 P2P 身份访问器）
-│   ├── app_handle.zig           # RAII 应用句柄 + 回调 trampoline
-│   ├── framework.zig            # 进程级 facade（三套寻址）
-│   ├── io.zig                   # 统一 JSON / 字符串 / 字节 I/O
-│   ├── json_c.zig               # lf_json C ABI 的 extern 声明
-│   ├── network_events.zig       # 进程级网络事件
-│   ├── status.zig               # 状态队列
-│   ├── options.zig              # (v0.4 新增) 类型化选项
-│   ├── p2p.zig                  # (v0.4 新增) 进程级 P2P 注册
-│   └── async_call.zig           # (v0.4 新增) 现代化异步调用
-│
-├── examples/                    # 可执行示例 / 测试
-│   ├── abi_smoke.zig            # ABI 冒烟测试（35 步）
-│   ├── io_smoke.zig             # 统一 I/O 冒烟测试（18 步）
-│   ├── json_smoke.zig           # lf_json C ABI 冒烟测试（43 步）
-│   ├── network_events_smoke.zig # 网络事件冒烟测试（6 步）
-│   ├── status_smoke.zig         # 状态队列冒烟测试（5 步）
-│   ├── uid_smoke.zig            # (v0.4) UID 值类型冒烟测试（10 步）
-│   ├── identity_smoke.zig       # (v0.4) P2P 身份侧数据冒烟测试（2 步）
-│   ├── options_smoke.zig        # (v0.4) 类型化选项冒烟测试（9 步）
-│   ├── async_smoke.zig          # (v0.4) 异步调用家族冒烟测试（6 步）
-│   ├── p2p_smoke.zig            # (v0.4) 进程级 P2P 注册冒烟测试（6 步）
-│   ├── addressing_smoke.zig     # (v0.4) 三套寻址冒烟测试（7 步）
-│   ├── cross_service.zig        # Cross Demo 协调器
-│   ├── cross_node.zig           # Cross Demo 工作节点
-│   └── cross_call.zig           # Cross Demo 负载客户端
-│
-└── tests/
-    └── test_abi.zig             # Zig 原生单元测试（仅纯逻辑，约 24 个 `test` 块）
-```
+- `zig/build.zig` — 构建脚本
+- `zig/build.zig.zon` — 包描述
+- `zig/build.ps1` — 一键编译
+- `zig/test.ps1` — 一键测试
+- `zig/clean.ps1` — 一键清理
+- `zig/README.md` — 本文件
+- `zig/c` — C / C++ 依赖
+- `zig/c/LingoFuse.h` — LingoFuse C ABI 头文件
+- `zig/c/LingoFuse.c` — LingoFuse 动态加载器
+- `zig/c/LingoFuse_Opt.h` — (v0.4 新增) typed set_opt_* / get_opt_* 的 C 封装层
+- `zig/c/lf_json.h` — nlohmann/json 的 C ABI 头文件
+- `zig/c/lf_json.cpp` — nlohmann/json 的 C ABI 实现
+- `zig/c/json.hpp` — nlohmann/json 单文件版（外部依赖）
+- `zig/src` — 绑定源码
+- `zig/src/lingofuse.zig` — 模块根：顶层 re-export
+- `zig/src/sys.zig` — 59 个 C ABI 函数的手写 extern 声明
+- `zig/src/error.zig` — 错误集
+- `zig/src/util.zig` — (v0.4 新增) 共享 helper（dupeZ / copyCstr）
+- `zig/src/uid.zig` — (v0.4 新增) 32 字节 UID 值类型
+- `zig/src/data_handle.zig` — RAII 数据句柄（含 P2P 身份访问器）
+- `zig/src/app_handle.zig` — RAII 应用句柄 + 回调 trampoline
+- `zig/src/framework.zig` — 进程级 facade（三套寻址）
+- `zig/src/io.zig` — 统一 JSON / 字符串 / 字节 I/O
+- `zig/src/json_c.zig` — lf_json C ABI 的 extern 声明
+- `zig/src/network_events.zig` — 进程级网络事件
+- `zig/src/status.zig` — 状态队列
+- `zig/src/options.zig` — (v0.4 新增) 类型化选项
+- `zig/src/p2p.zig` — (v0.4 新增) 进程级 P2P 注册
+- `zig/src/async_call.zig` — (v0.4 新增) 现代化异步调用
+- `zig/examples` — 可执行示例 / 测试
+- `zig/examples/abi_smoke.zig` — ABI 冒烟测试（35 步）
+- `zig/examples/io_smoke.zig` — 统一 I/O 冒烟测试（18 步）
+- `zig/examples/json_smoke.zig` — lf_json C ABI 冒烟测试（43 步）
+- `zig/examples/network_events_smoke.zig` — 网络事件冒烟测试（6 步）
+- `zig/examples/status_smoke.zig` — 状态队列冒烟测试（5 步）
+- `zig/examples/uid_smoke.zig` — (v0.4) UID 值类型冒烟测试（10 步）
+- `zig/examples/identity_smoke.zig` — (v0.4) P2P 身份侧数据冒烟测试（2 步）
+- `zig/examples/options_smoke.zig` — (v0.4) 类型化选项冒烟测试（9 步）
+- `zig/examples/async_smoke.zig` — (v0.4) 异步调用家族冒烟测试（6 步）
+- `zig/examples/p2p_smoke.zig` — (v0.4) 进程级 P2P 注册冒烟测试（6 步）
+- `zig/examples/addressing_smoke.zig` — (v0.4) 三套寻址冒烟测试（7 步）
+- `zig/examples/cross_service.zig` — Cross Demo 协调器
+- `zig/examples/cross_node.zig` — Cross Demo 工作节点
+- `zig/examples/cross_call.zig` — Cross Demo 负载客户端
+- `zig/tests`
+- `zig/tests/test_abi.zig` — Zig 原生单元测试（仅纯逻辑，约 24 个 `test` 块）
 
 **分层原则**：
 

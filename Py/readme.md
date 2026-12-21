@@ -1495,13 +1495,7 @@ finally:
 
 ## 11.4 PY-CASE-004 — 修复结果
 
-```
-test_bridge_units.py        84 passed
-test_bridge_integration.py  58 passed
-test_bridge_e2e.py          13 passed
-                            ─────────
-                            155 passed
-```
+测试合计 **155 项通过**：`test_bridge_units.py` 84 项、`test_bridge_integration.py` 58 项、`test_bridge_e2e.py` 13 项。
 
 ## 11.5 PY-CASE-005 — 教训总结
 

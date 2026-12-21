@@ -948,7 +948,7 @@ s.size();   // 6（UTF-8 每汉字 3 字节）
 
 ```cpp
 json j = std::string("a\0b", 3);   // 3 字节字符串
-j.dump();                          // "\"a\\u0000b\""
+j.dump();                          // "\"a\u0000b\""
 ```
 
 ## 12.7 BOM

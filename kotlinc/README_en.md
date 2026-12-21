@@ -643,7 +643,7 @@ and needs **no** `IPC_Serv_MaxMsgSize` change (see §18).
 8. **The `LF_Get_P2P_UID` pointer expires after ~5 s**; the binding copies immediately.
 9. **Async results may carry a trailing NUL**: `decodeTextFrame()` truncates at the first
    NUL for text; binary consumers should parse `bytesOrEmpty()` by contract.
-10. **`<demos>` is an SMB share (`\\fileserver\Demos`) where a directory cannot be deleted
+10. **`<demos>` is an SMB share (`<demos>`) where a directory cannot be deleted
     at all.** `Remove-Item -Recurse` fails with "directory is not empty" (it deletes the
     parent first); `[System.IO.Directory]::Delete`, `rd /s /q` and the UNC path all report
     success while the entry stays visible (ACL grants Everyone FullControl, so this is

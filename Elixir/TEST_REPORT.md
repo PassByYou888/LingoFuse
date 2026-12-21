@@ -1,7 +1,7 @@
 # LingoFuse Elixir 绑定 — 测试报告
 
 测试日期：2026-12-07
-测试主机：TestHost-3（Windows x64），源码树位于 SMB 共享盘 `<lingofuse-root>`
+测试主机：CPU 环境（Windows x64），源码树位于 SMB 共享盘 `<lingofuse-root>`
 绑定目录：`<lingofuse-root>\Elixir`
 
 ## 1. 被测对象与环境

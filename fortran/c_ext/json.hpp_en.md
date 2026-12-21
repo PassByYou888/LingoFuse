@@ -947,7 +947,7 @@ A `std::string` may contain `\0`, which dump escapes as `\u0000`. Construction f
 
 ```cpp
 json j = std::string("a\0b", 3);   // a 3-byte string
-j.dump();                          // "\"a\\u0000b\""
+j.dump();                          // "\"a\u0000b\""
 ```
 
 ## 12.7 BOM

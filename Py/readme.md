@@ -1273,7 +1273,7 @@ finally:
 
 ```python
 # ❌ 错误：会转义非 ASCII
-body = json.dumps({"msg": "你好"}).encode()  # '{"msg": "\\u4f60\\u597d"}'
+body = json.dumps({"msg": "你好"}).encode()  # '{"msg": "\u4f60\u597d"}'
 
 # ✅ 正确：保持字面量
 from lingofuse.lf_io import dumps_json

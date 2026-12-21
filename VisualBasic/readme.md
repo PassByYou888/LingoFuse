@@ -381,7 +381,7 @@ runtime can use it" are checked separately.
 ---
 ## 11.1 Environment gotcha: this share ignores directory deletion
 
-The repository lives on `\\fileserver\CoreLibrary` (X:). That share answers a
+The repository lives on `<core-lib>` (X:). That share answers a
 directory delete with success and then keeps the directory. Verified on a
 fresh three-level tree with `Directory.Delete`, `rd /s /q` and `robocopy /MOVE`:
 the files disappear, the directories stay, and a later `Test-Path` proves they

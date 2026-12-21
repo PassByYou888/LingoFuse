@@ -577,7 +577,7 @@ java -cp ... lingofuse.demo.cross.CrossNode --endpoint=ipc:cross --app=demo --id
 java -cp ... lingofuse.demo.cross.CrossCall --endpoint=ipc:cross --seconds=10 --threads=32
 ```
 
-**实测结果（本机 TestHost-1，Windows）**
+**实测结果（本机 CPU 环境，Windows）**
 
 | 方向 | 调用方 | 被调方 | 结果 | 吞吐 |
 | --- | --- | --- | --- | --- |
@@ -695,7 +695,7 @@ JSONL 报告格式（与其它语言一致，`temp\test\*.jsonl`）：
 
 9. **异步结果可能带尾部 NUL**：raw 帧的 result 有时以 `\0` 结尾，`decodeTextFrame()` 会截断到第一个 NUL；二进制消费方请用 `readAllBytes()` 后自行按契约解析。
 
-10. **`<demos>` 是 SMB 共享（`\\fileserver\Demos`），目录在这个共享上根本删不掉**
+10. **`<demos>` 是 SMB 共享（`<demos>`），目录在这个共享上根本删不掉**
    `Remove-Item -Recurse` 会因为"先删父再删子"报"目录不是空的"；`[System.IO.Directory]::Delete`、`rd /s /q`、UNC 路径三种方式都会**返回成功但目录依然存在**（ACL 里 Everyone 是 FullControl，所以是服务器侧行为，不是权限）。可用的只有**改名与搬移**。
    因此 `clean.ps1` 的验收口径是 **"不留任何文件"**：文件逐个删除并复核为 0，剩下的空目录外壳会列出并说明（实测：本次全量收尾删除 169 个文件，留 39 个空目录外壳）。`build/clean/test` 三个脚本都按此实现。
 

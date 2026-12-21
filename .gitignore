@@ -1,0 +1,10 @@
+# Lazarus / Free Pascal build outputs
+src/LingoFuse.dll
+Binary/lib/
+*.ppu
+*.o
+*.compiled
+*.or
+*.rst
+*.rsj
+*.lps

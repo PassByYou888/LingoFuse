@@ -569,14 +569,6 @@ LingoFuse 是**通讯地基**。地基本身不做应用，但地基之上的建
 
 ---
 
-## 相关项目
-
-- [zIPC](https://github.com/PassByYou888/zIPC) —— LingoFuse 底层的同机 IPC 引擎。只需要同机 IPC 不需要完整 RPC 网格时，可直接使用。
-- [ZNetV2](https://github.com/PassByYou888/zNetV2) —— LingoFuse 的**技术根系**。它有单日 PB 级真实流量的洗礼，是多语言协作能力之前的工业级通讯引擎；LingoFuse 从它演化而来，用 RPC 的统一抽象把 IPC 和多语言协作吃进去（详见[为什么叫 RPC](#为什么叫-rpclf-的定义来源)）。
-- [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) —— 代码生成器体系，从 API 声明自动产出多语言绑定。包含三条工具线：`code_decl_to_abi`（二进制 ABI）、`code_decl_to_json_abi`（HTTP/JSON）、`code_decl_to_mcp`（MCP 工具提供者）。
-
----
-
 ## 测试与验证
 
 **以 [test/](test/) 为准。**
@@ -657,24 +649,6 @@ Cross Demo 位置：Pascal 在 [pascal/cross_demo/](pascal/cross_demo/)、C++ �
 
 ---
 
-## 依赖库
-
-### 预构建动态库（Windows，推荐）
-
-到 [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build) 下载 Windows 平台预构建动态库：Windows 64 位需要 `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`；Windows 32 位需要 `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`。
-
-**Linux / macOS 动态库**需要按 [src/CONTRIBUTING.md](src/CONTRIBUTING.md) 自己编译。[Binary/](Binary/) 目录中的预编译库与 `release pre_build` 的 Windows 产物一致；如果你已经从 `pre_build` 下载，不需要再从 [Binary/](Binary/) 复制。
-
-### 仓库内 Binary/ 目录
-
-[Binary/](Binary/) 目录提供 Windows 32/64 位预编译库（与 pre_build 同源），Linux 平台是 `liblingofuse.so` + `libz_ipc.so` + `libmimalloc.so`（可选），macOS 平台是 `liblingofuse.dylib` + `libz_ipc.dylib` + `libmimalloc.dylib`（可选）。
-
-**部署方式**：将 [Binary/](Binary/) 目录加入系统 `PATH`，或把动态库复制到可执行文件同目录。
-
-Windows 下需安装 **VC++ 2015-2022 可再发行程序包**（[最新受支持的 Visual C++ 可再发行程序包](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)、[vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)、[vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)）。详细的运行时依赖说明见 [Binary/readme.md](Binary/readme.md)。
-
----
-
 ## 构建核心动态库
 
 如果你需要的平台 / 架构没有被 `release pre_build` 或 [Binary/](Binary/) 覆盖（例如 Linux / macOS 动态库、特定架构的生成器工具），你需要从源码构建。
@@ -727,6 +701,70 @@ lazbuild LingoFuse.lpi
 
 TCP 传输层默认对称加密调用 `Z.Cipher` 算法集合：其中 Blowfish 为 mbed TLS 实现移植（Apache-2.0，Copyright (c) ARM Limited）；Serpent 参考官方参考实现移植（上游未附明确许可文本，列为残余风险）；MD5 汇编派生自 Peter Sawatzki / Maxim Masiutin 的公开实现（MPL-2.0 或 LGPL-3.0-or-later 双许可）；其余未标注第三方归属的算法按仓库整体 MIT 处理。第三方组件不因本仓库整体 MIT 声明而改变其原许可；商业分发前请自行核对相应条款。
 
+---
+
+## 相关项目
+
+- [zIPC](https://github.com/PassByYou888/zIPC) —— LingoFuse 底层的同机 IPC 引擎。只需要同机 IPC 不需要完整 RPC 网格时，可直接使用。
+- [ZNetV2](https://github.com/PassByYou888/zNetV2) —— LingoFuse 的**技术根系**。它有单日 PB 级真实流量的洗礼，是多语言协作能力之前的工业级通讯引擎；LingoFuse 从它演化而来，用 RPC 的统一抽象把 IPC 和多语言协作吃进去（详见[为什么叫 RPC](#为什么叫-rpclf-的定义来源)）。
+- [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) —— 代码生成器体系，从 API 声明自动产出多语言绑定。包含三条工具线：`code_decl_to_abi`（二进制 ABI）、`code_decl_to_json_abi`（HTTP/JSON）、`code_decl_to_mcp`（MCP 工具提供者）。
+
+---
+
+## 依赖库
+
+### 预构建动态库（Windows，推荐）
+
+到 [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build) 下载 Windows 平台预构建动态库：Windows 64 位需要 `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`；Windows 32 位需要 `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`。
+
+**Linux / macOS 动态库**需要按 [src/CONTRIBUTING.md](src/CONTRIBUTING.md) 自己编译。[Binary/](Binary/) 目录中的预编译库与 `release pre_build` 的 Windows 产物一致；如果你已经从 `pre_build` 下载，不需要再从 [Binary/](Binary/) 复制。
+
+### 仓库内 Binary/ 目录
+
+[Binary/](Binary/) 目录提供 Windows 32/64 位预编译库（与 pre_build 同源），Linux 平台是 `liblingofuse.so` + `libz_ipc.so` + `libmimalloc.so`（可选），macOS 平台是 `liblingofuse.dylib` + `libz_ipc.dylib` + `libmimalloc.dylib`（可选）。
+
+**部署方式**：将 [Binary/](Binary/) 目录加入系统 `PATH`，或把动态库复制到可执行文件同目录。
+
+Windows 下需安装 **VC++ 2015-2022 可再发行程序包**（[最新受支持的 Visual C++ 可再发行程序包](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)、[vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)、[vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)）。详细的运行时依赖说明见 [Binary/readme.md](Binary/readme.md)。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 跨语言 RPC 与分布式体系（S07）
+- 服务器体系：网络底层与 IO 引擎（S03）、传统 ZNet 直连网络（S04）、C4 服务器（S05）、服务器 VM（S06）
+- 基础库体系（S01）
+- 对象数据与存储体系（S02）
+- 脚本引擎与 Pascal VM 体系（S08）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：588,138 行
+- 物理行：808,303 行
+- 代码文件：1,062 个
+- 语言构成：Pascal 342,911 行（58.3%）；C/C++ 91,534 行（15.6%）；Other 39,871 行（6.8%）；Shell/Bat/PS 19,017 行（3.2%）；Python 17,645 行（3.0%）；其余语言合计 77,160 行（13.1%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 7,947,646 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 158,952,920 tokens、输出约 63,581,168 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,147（$443）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥6,771（$954）
+- GPT（GPT-6.2 Sol）：约 ¥6,771（$954）
+
+---
+
 ## 关于作者
 
 **老张（QQ: 600585）**
@@ -768,37 +806,3 @@ GitHub 星标数不是衡量一个基础设施项目的正确指标。LF 的星�
 *项目始于 2026 年，持续进化中。有问题提 Issue，急事加 Q（600585）。*
 
 **采用前请务必：跑 [test/](test/)，做 PoC，验证你自己的场景。**
-
----
-
-## 技术体系构成
-
-按项目源码文件归类：
-
-- 跨语言 RPC 与分布式体系（S07）
-- 服务器体系：网络底层与 IO 引擎（S03）、传统 ZNet 直连网络（S04）、C4 服务器（S05）、服务器 VM（S06）
-- 基础库体系（S01）
-- 对象数据与存储体系（S02）
-- 脚本引擎与 Pascal VM 体系（S08）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：588,138 行
-- 物理行：808,303 行
-- 代码文件：1,062 个
-- 语言构成：Pascal 342,911 行（58.3%）；C/C++ 91,534 行（15.6%）；Other 39,871 行（6.8%）；Shell/Bat/PS 19,017 行（3.2%）；Python 17,645 行（3.0%）；其余语言合计 77,160 行（13.1%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 7,947,646 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 158,952,920 tokens、输出约 63,581,168 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,147（$443）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥6,771（$954）
-- GPT（GPT-6.2 Sol）：约 ¥6,771（$954）

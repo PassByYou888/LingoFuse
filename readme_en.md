@@ -569,14 +569,6 @@ On branch projects going stale: the Agent runtimes above are **buildings erected
 
 ---
 
-## Related projects
-
-- [zIPC](https://github.com/PassByYou888/zIPC) — the same-machine IPC engine underneath LingoFuse. Use it directly when you need only same-machine IPC without a full RPC mesh.
-- [ZNetV2](https://github.com/PassByYou888/zNetV2) — LingoFuse's **technical root**. It has been tempered by single-day PB-scale real traffic and is the industrial-grade communication engine from before multi-language collaboration; LingoFuse evolved from it, swallowing IPC and multi-language collaboration with RPC's unified abstraction (see [Why it is called RPC](#why-it-is-called-rpc-where-lfs-definition-comes-from)).
-- [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) — the code generator system producing multi-language bindings from API declarations. Three tool lines: `code_decl_to_abi` (binary ABI), `code_decl_to_json_abi` (HTTP/JSON), `code_decl_to_mcp` (MCP tool provider).
-
----
-
 ## Tests and verification
 
 **The [test/](test/) directory is authoritative.**
@@ -657,24 +649,6 @@ Verified interop directions: Swift ↔ C++, Zig ↔ C++ / C# / Rust / Go / Pytho
 
 ---
 
-## Dependencies
-
-### Prebuilt dynamic libraries (Windows, recommended)
-
-Download the Windows prebuilt libraries from [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build): Windows 64-bit needs `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`; Windows 32-bit needs `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`.
-
-**Linux / macOS libraries** must be built yourself per [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md). The prebuilt libraries in [Binary/](Binary/) match the Windows artefacts from `release pre_build`; if you already downloaded from `pre_build` you need not copy from [Binary/](Binary/).
-
-### The in-repo Binary/ directory
-
-[Binary/](Binary/) provides Windows 32/64-bit prebuilt libraries (same origin as pre_build); on Linux the artefacts are `liblingofuse.so` + `libz_ipc.so` + `libmimalloc.so` (optional), on macOS `liblingofuse.dylib` + `libz_ipc.dylib` + `libmimalloc.dylib` (optional).
-
-**Deployment**: add [Binary/](Binary/) to the system `PATH`, or copy the libraries next to the executable.
-
-On Windows you need the **VC++ 2015-2022 redistributable** ([latest supported Visual C++ redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170), [vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe), [vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)). Detailed runtime dependency notes are in [Binary/readme.md](Binary/readme_en.md).
-
----
-
 ## Building the core dynamic library
 
 If your platform / architecture is not covered by `release pre_build` or [Binary/](Binary/) (e.g. Linux / macOS libraries, generator tools for a specific architecture), build from source.
@@ -727,6 +701,70 @@ The bundled `Binary/` directory contains the project's native libraries (`LingoF
 
 The TCP transport's default symmetric encryption uses the `Z.Cipher` algorithm set: Blowfish is a port of the mbed TLS implementation (Apache-2.0, Copyright (c) ARM Limited); Serpent follows the official reference implementation (no explicit upstream license text is attached; treat as a residual risk); the MD5 assembly derives from public work by Peter Sawatzki / Maxim Masiutin (MPL-2.0 or LGPL-3.0-or-later dual license); the remaining algorithms without a third-party attribution notice are treated as part of this repository's MIT-licensed code. Third-party components do not change their original licenses because of the repository's overall MIT notice; verify the applicable terms before commercial redistribution.
 
+---
+
+## Related projects
+
+- [zIPC](https://github.com/PassByYou888/zIPC) — the same-machine IPC engine underneath LingoFuse. Use it directly when you need only same-machine IPC without a full RPC mesh.
+- [ZNetV2](https://github.com/PassByYou888/zNetV2) — LingoFuse's **technical root**. It has been tempered by single-day PB-scale real traffic and is the industrial-grade communication engine from before multi-language collaboration; LingoFuse evolved from it, swallowing IPC and multi-language collaboration with RPC's unified abstraction (see [Why it is called RPC](#why-it-is-called-rpc-where-lfs-definition-comes-from)).
+- [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) — the code generator system producing multi-language bindings from API declarations. Three tool lines: `code_decl_to_abi` (binary ABI), `code_decl_to_json_abi` (HTTP/JSON), `code_decl_to_mcp` (MCP tool provider).
+
+---
+
+## Dependencies
+
+### Prebuilt dynamic libraries (Windows, recommended)
+
+Download the Windows prebuilt libraries from [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build): Windows 64-bit needs `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`; Windows 32-bit needs `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`.
+
+**Linux / macOS libraries** must be built yourself per [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md). The prebuilt libraries in [Binary/](Binary/) match the Windows artefacts from `release pre_build`; if you already downloaded from `pre_build` you need not copy from [Binary/](Binary/).
+
+### The in-repo Binary/ directory
+
+[Binary/](Binary/) provides Windows 32/64-bit prebuilt libraries (same origin as pre_build); on Linux the artefacts are `liblingofuse.so` + `libz_ipc.so` + `libmimalloc.so` (optional), on macOS `liblingofuse.dylib` + `libz_ipc.dylib` + `libmimalloc.dylib` (optional).
+
+**Deployment**: add [Binary/](Binary/) to the system `PATH`, or copy the libraries next to the executable.
+
+On Windows you need the **VC++ 2015-2022 redistributable** ([latest supported Visual C++ redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170), [vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe), [vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)). Detailed runtime dependency notes are in [Binary/readme.md](Binary/readme_en.md).
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
+- Core Library (S01)
+- Object Data & Storage (S02)
+- Script Engine & Pascal VM (S08)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 588,138
+- Physical lines: 808,303
+- Code files: 1,062
+- Language breakdown: Pascal 342,911 (58.3%); C/C++ 91,534 (15.6%); Other 39,871 (6.8%); Shell/Bat/PS 19,017 (3.2%); Python 17,645 (3.0%); Other languages 77,160 (13.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 7,947,646 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 158,952,920 input tokens, about 63,581,168 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥3,147 ($443)
+- Claude (Claude Sonnet 5.5/5.6): about ¥6,771 ($954)
+- GPT (GPT-6.2 Sol): about ¥6,771 ($954)
+
+---
+
 ## About the author
 
 **Lao Zhang (QQ: 600585)**
@@ -768,37 +806,3 @@ You are welcome to say hi, to criticise, to send PRs — **a Star is the best en
 *The project began in 2026 and keeps evolving. File issues for problems; for urgent matters add Q (600585).*
 
 **Before adopting, be sure to: run [test/](test/), build a PoC, verify your own scenario.**
-
----
-
-## Technology Systems
-
-Classified by source files:
-
-- Cross-Language RPC & Distributed Systems (S07)
-- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
-- Core Library (S01)
-- Object Data & Storage (S02)
-- Script Engine & Pascal VM (S08)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 588,138
-- Physical lines: 808,303
-- Code files: 1,062
-- Language breakdown: Pascal 342,911 (58.3%); C/C++ 91,534 (15.6%); Other 39,871 (6.8%); Shell/Bat/PS 19,017 (3.2%); Python 17,645 (3.0%); Other languages 77,160 (13.1%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 7,947,646 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 158,952,920 input tokens, about 63,581,168 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥3,147 ($443)
-- Claude (Claude Sonnet 5.5/5.6): about ¥6,771 ($954)
-- GPT (GPT-6.2 Sol): about ¥6,771 ($954)

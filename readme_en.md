@@ -767,3 +767,22 @@ You are welcome to say hi, to criticise, to send PRs — **a Star is the best en
 
 **Before adopting, be sure to: run [test/](test/), build a PoC, verify your own scenario.**
 
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Cross-Language RPC & Distributed Systems (S07)
+- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
+- Core Library (S01)
+- Object Data & Storage (S02)
+- Script Engine & Pascal VM (S08)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 588,138
+- Physical lines: 808,303
+- Code files: 1,062
+- Language breakdown: Pascal 342,911 (58.3%); C/C++ 91,534 (15.6%); Other 39,871 (6.8%); Shell/Bat/PS 19,017 (3.2%); Python 17,645 (3.0%); Other languages 77,160 (13.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.

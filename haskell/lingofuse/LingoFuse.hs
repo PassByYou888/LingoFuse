@@ -96,6 +96,10 @@ foreign import ccall "lfx_notify" c_notify :: CString -> Ptr () -> IO ()
 foreign import ccall "lfx_sequenced_notify" c_sequenced_notify :: CString -> Ptr () -> IO ()
 foreign import ccall "lfx_uid_call" c_uid_call :: Ptr Word8 -> Ptr () -> Word64 -> IO (Ptr ())
 foreign import ccall "lfx_p2pname_call" c_p2pname_call :: CString -> Ptr () -> Word64 -> IO (Ptr ())
+foreign import ccall "lfx_uid_notify" c_uid_notify :: Ptr Word8 -> Ptr () -> IO ()
+foreign import ccall "lfx_p2pname_notify" c_p2pname_notify :: CString -> Ptr () -> IO ()
+foreign import ccall "lfx_uid_async_call" c_uid_async_call :: Ptr Word8 -> Ptr () -> Int32 -> IO CInt
+foreign import ccall "lfx_p2pname_async_call" c_p2pname_async_call :: CString -> Ptr () -> Int32 -> IO CInt
 
 foreign import ccall "lfx_check_app" c_check_app :: CString -> IO CInt
 foreign import ccall "lfx_check_api" c_check_api :: CString -> CString -> IO CInt
@@ -278,6 +282,7 @@ data Framework = Framework
     , fwCallIds        :: IORef (M.Map String Int)
     , fwNotifyIds      :: IORef (M.Map String Int)
     , fwNextId         :: IORef Int
+    , fwAsyncHandlers  :: IORef (IM.IntMap (Int32 -> DataHandle -> IO ()))
     }
 
 newFramework :: IO Framework
@@ -287,7 +292,8 @@ newFramework = do
     ci <- newIORef M.empty
     ni <- newIORef M.empty
     nx <- newIORef (100 :: Int)
-    return (Framework c n ci ni nx)
+    ah <- newIORef IM.empty
+    return (Framework c n ci ni nx ah)
 
 allocId :: Framework -> IO Int
 allocId fw = do
@@ -386,6 +392,7 @@ pumpOnce fw timeout = allocaBytes 288 $ \buf -> do
         eid     <- peekByteOff buf 8  :: IO Int32
         inp     <- peekByteOff buf 16 :: IO (Ptr ())
         outp    <- peekByteOff buf 24 :: IO (Ptr ())
+        st      <- peekByteOff buf 12 :: IO Int32
         case kind of
             1 -> do
                 let din = DataHandle inp ""
@@ -400,6 +407,15 @@ pumpOnce fw timeout = allocaBytes 288 $ \buf -> do
                 hs <- readIORef (fwNotifyHandlers fw)
                 case IM.lookup (fromIntegral handler) hs of
                     Just cb -> cb (DataHandle inp "")
+                    Nothing -> return ()
+                _ <- c_event_release eid
+                return ()
+            3 -> do
+                hs <- readIORef (fwAsyncHandlers fw)
+                case IM.lookup (fromIntegral handler) hs of
+                    Just cb -> do
+                        modifyIORef' (fwAsyncHandlers fw) (IM.delete (fromIntegral handler))
+                        cb st (DataHandle inp "")
                     Nothing -> return ()
                 _ <- c_event_release eid
                 return ()
@@ -507,3 +523,40 @@ waitForApi app api timeout step = go 0
 
 shutdown :: IO ()
 shutdown = c_shutdown
+
+registerAsync :: Framework -> Int32 -> (Int32 -> DataHandle -> IO ()) -> IO ()
+registerAsync fw tag cb = modifyIORef' (fwAsyncHandlers fw) (IM.insert (fromIntegral tag) cb)
+
+callUid :: Framework -> BS.ByteString -> DataHandle -> Word64 -> IO DataHandle
+callUid _ uid param timeout = BU.unsafeUseAsCString uid $ \u -> do
+    p <- c_uid_call (castPtr u) (dhPtr param) timeout
+    return (DataHandle p (dhMethod param))
+
+notifyUid :: Framework -> BS.ByteString -> DataHandle -> IO ()
+notifyUid _ uid param = BU.unsafeUseAsCString uid $ \u -> c_uid_notify (castPtr u) (dhPtr param)
+
+asyncCallUid :: Framework -> BS.ByteString -> DataHandle -> Int32 -> IO Bool
+asyncCallUid _ uid param tag = BU.unsafeUseAsCString uid $ \u -> (/= 0) <$> c_uid_async_call (castPtr u) (dhPtr param) tag
+
+callP2p :: Framework -> String -> DataHandle -> Word64 -> IO DataHandle
+callP2p _ name param timeout = withCString name $ \n -> do
+    p <- c_p2pname_call n (dhPtr param) timeout
+    return (DataHandle p (dhMethod param))
+
+notifyP2p :: Framework -> String -> DataHandle -> IO ()
+notifyP2p _ name param = withCString name $ \n -> c_p2pname_notify n (dhPtr param)
+
+asyncCallP2p :: Framework -> String -> DataHandle -> Int32 -> IO Bool
+asyncCallP2p _ name param tag = withCString name $ \n -> (/= 0) <$> c_p2pname_async_call n (dhPtr param) tag
+
+resetPrepare :: IO ()
+resetPrepare = c_reset_prepare
+
+prepareService :: String -> String -> IO Bool
+prepareService a b = withC2 a b (\ca cb -> (/= 0) <$> c_prepare_service ca cb)
+
+prepareClient :: String -> AppHandle -> IO Bool
+prepareClient a app = withCString a $ \ca -> (/= 0) <$> c_prepare_client ca (appPtr app)
+
+prepareDone :: IO Bool
+prepareDone = (/= 0) <$> c_prepare_done

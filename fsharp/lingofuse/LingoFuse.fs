@@ -49,6 +49,10 @@ module Native =
     [<DllImport("lf_bridge.dll", CallingConvention = CallingConvention.Cdecl)>]
     extern nativeint lfx_data_buffer(nativeint h)
     [<DllImport("lf_bridge.dll", CallingConvention = CallingConvention.Cdecl)>]
+    extern int64 lfx_data_write(nativeint h, byte[] buf, int64 size)
+    [<DllImport("lf_bridge.dll", CallingConvention = CallingConvention.Cdecl)>]
+    extern int64 lfx_data_read(nativeint h, byte[] buf, int64 size)
+    [<DllImport("lf_bridge.dll", CallingConvention = CallingConvention.Cdecl)>]
     extern int64 lfx_data_pos(nativeint h)
     [<DllImport("lf_bridge.dll", CallingConvention = CallingConvention.Cdecl)>]
     extern void lfx_data_setpos(nativeint h, int64 pos)
@@ -287,6 +291,13 @@ type DataHandle(raw: nativeint, api: string, owned: bool) =
     member _.WriteF64(v: double) = Native.lfx_write_f64(raw, v) = 1
     member _.WriteString(v: string) = Native.lfx_write_string(raw, utz v) = 1
     member _.WriteBytesZ(data: byte[]) = Native.lfx_write_bytes_z(raw, data, data.Length) = 1
+    member _.WriteBuffer(data: byte[]) = Native.lfx_data_write(raw, data, int64 data.Length) = int64 data.Length
+    member _.ReadBuffer(n: int) : byte[] =
+        if n <= 0 then [||]
+        else
+            let buf = Array.zeroCreate<byte> n
+            let got = Native.lfx_data_read(raw, buf, int64 n)
+            if got <= 0L then [||] else Array.sub buf 0 (int got)
     member _.WriteUid(uid: byte[]) = Native.lfx_write_uid(raw, uid) = 1
 
     member _.ReadI8() = let mutable v = 0 in Native.lfx_read_i8(raw, &v) |> ignore; sbyte v

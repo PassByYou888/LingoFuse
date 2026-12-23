@@ -2,7 +2,9 @@
 
 > Chinese version: [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md)
 
-> **Scope**: 21 first-party bindings = 21 native FFIs (PHP is not counted as a binding: its FFI binding was removed and it only acts as a caller through the bridge). Browser JavaScript and Delphi go over HTTP/JSON + bridge. Kotlin / Elixir / Nim / Visual Basic are hand-written; Tools does not cover them yet.
+> **Scope**: 26 first-party bindings = 26 native FFIs (PHP is not counted as a binding: its FFI binding was removed and it only acts as a caller through the bridge). Browser JavaScript and Delphi go over HTTP/JSON + bridge. Kotlin / Elixir / Nim / Visual Basic, V / Odin / Lean 4 / Gleam / MoonBit are hand-written; Tools does not cover them yet.
+>
+> **Updated 2026-12-23**: added five verified bindings — V / Odin / Lean 4 / Gleam / MoonBit (sections 25–29).
 
 ---
 
@@ -34,6 +36,11 @@
 | 22 | [Elixir](#22-elixir) | [VS Code](https://code.visualstudio.com/) + [ElixirLS](https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls) | `iex` / `mix` | Elixir 1.20+ / OTP 29 + clang | [⬇️](#22-elixir) |
 | 23 | [Nim](#23-nim) | [VS Code](https://code.visualstudio.com/) + [Nim extension](https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang) | any editor + `nim c` | Nim 2.0+ + mingw-w64 gcc | [⬇️](#23-nim) |
 | 24 | [Visual Basic (.NET)](#24-visual-basic-net) | [VS Code](https://code.visualstudio.com/) + [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) (VB support included) | [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/) | .NET SDK 9.0+ | [⬇️](#24-visual-basic-net) |
+| 25 | [V](#25-v) | [VS Code](https://code.visualstudio.com/) + V extension | `v` CLI + MSVC | V 0.5.x (tested 0.5.3) | [⬇️](#25-v) |
+| 26 | [Odin](#26-odin) | [VS Code](https://code.visualstudio.com/) + Odin extension | `odin` CLI + MSVC linker | Odin dev-2026-12+ | [⬇️](#26-odin) |
+| 27 | [Lean 4](#27-lean-4) | [VS Code](https://code.visualstudio.com/) + Lean 4 extension | `lean` / `leanc` CLI | Lean 4.37.1+ | [⬇️](#27-lean-4) |
+| 28 | [Gleam](#28-gleam) | [VS Code](https://code.visualstudio.com/) + Gleam extension | `gleam` CLI + Erlang/OTP | Gleam 1.19.2+ / OTP 29 | [⬇️](#28-gleam) |
+| 29 | [MoonBit](#29-moonbit) | [VS Code](https://code.visualstudio.com/) + MoonBit extension | `moon` CLI + MSVC | moon 0.1.20261207+ / core | [⬇️](#29-moonbit) |
 
 ---
 
@@ -62,6 +69,11 @@
 | Elixir | elixir / erl | 1.20.5 / OTP 29 (erts-17.1) OK | [Elixir](#22-elixir) |
 | Nim | nim | 2.2.6 windows/amd64 OK | [Nim](#23-nim) |
 | Visual Basic (.NET) | dotnet | 9.0.321 OK | [Visual Basic (.NET)](#24-visual-basic-net) |
+| V | v | 0.5.3 verified (temporary toolchain cleaned up after this round) | [V](#25-v) |
+| Odin | odin | dev-2026-12-nightly verified (temporary toolchain cleaned up) | [Odin](#26-odin) |
+| Lean 4 | lean / leanc | 4.37.1 verified (temporary toolchain cleaned up) | [Lean 4](#27-lean-4) |
+| Gleam | gleam / erl | 1.19.2 / OTP 29 verified (temporary toolchain cleaned up) | [Gleam](#28-gleam) |
+| MoonBit | moon | 0.1.20261207 + core verified (temporary toolchain cleaned up) | [MoonBit](#29-moonbit) |
 
 > PHP, browser JavaScript, Delphi JSON Call and the `bridge.py` runtime are outside that script's scope and must be verified separately. PHP 8.5.11 (ZTS) was confirmed runnable here, but it is a caller only.
 
@@ -176,7 +188,7 @@ ___
 
 - `kotlinc` resolution: `-Kotlinc` argument → `KOTLIN_HOME` → `PATH`; `java`: `JAVA_HOME` → `PATH`.
 - Runs must pass `--enable-native-access=ALL-UNNAMED`; `check_env.ps1` probes that the JVM accepts the flag.
-- All artefacts land in `<demos>\lingofuse\kotlinc\temp` (override with `-TempRoot` or `LINGOFUSE_KOTLIN_TEMP`); finish with `clean.ps1` to empty and verify it.
+- All artefacts land in `<temp>\lingofuse\kotlinc\temp` (override with `-TempRoot` or `LINGOFUSE_KOTLIN_TEMP`); finish with `clean.ps1` to empty and verify it.
 - No Gradle / Maven / JUnit: tests are a hand-rolled harness emitting the same JSONL as every other language.
 ## 9. Node.js
 
@@ -399,6 +411,77 @@ ___
 - **Verify**: `dotnet --version`; `.\test.ps1` (81/81 unit cases + 7/7 interop matrix).
 - **Download/docs**: [.NET SDK](https://dotnet.microsoft.com/download), [VB binding README](VisualBasic/readme.md), [complete guide](VisualBasic/LingoFuse_VB_Complete_Guide.md).
 
+
+___
+
+## 25. V
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + V language extension.
+- **Option two**: `v` CLI with the MSVC backend (Visual Studio Build Tools).
+- **Hard version**: V 0.5.x (verified here on `V 0.5.3`); the MSVC backend (`-cc msvc`) is required, so Visual Studio Build Tools must be available.
+- **Additional notes**:
+  - **Extra libraries**: no third-party packages; only `LingoFuse64.dll` / `z_ipc_64.dll` / `mimalloc64.dll` (taken from `<repo>/Binary` by default). The single-file `lingofuse/lf_bridge.c` is compiled inline through `#include`; no separate bridge build is needed.
+  - **Caveats**: polling event model (`pump_once` / `pump_for`); callbacks run inside `pump_once`, so handlers must not call blocking LF functions; the `string` returned by `read_string` is owned by the caller and must be `delete`d; pass the runtime path via `--runtime:` or `$env:LF_RUNTIME`; Windows x64 verified, Linux / macOS untested.
+  - **Scripts**: `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`; tool lookup `-VPath` → `$env:LF_V` → `PATH` → common install roots; artefacts stay under `lf\v` in the system temp directory and never touch the repository.
+- **Verify**: `v version`; `.\test.ps1` (58/58 unit + 17/17 e2e + C++ / Pascal / Python 17/17 each + 21 Pascal-caller sums).
+- **Download/docs**: [V website](https://vlang.io/), [V binding README](v/README.md).
+
+___
+
+## 26. Odin
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + Odin extension.
+- **Option two**: `odin` CLI with the default MSVC linker.
+- **Hard version**: Odin dev-2026-12 (verified here on `dev-2026-12-nightly:709b1cf`); also requires LLVM `clang.exe` and `llvm-lib.exe` to compile `lf_bridge.c` into the MSVC-ABI static library `lf_bridge.lib`.
+- **Additional notes**:
+  - **Extra libraries**: no third-party packages; only the three LingoFuse runtime DLLs.
+  - **Caveats**: polling event model; Odin procs are not closures, so registration accepts a `user: rawptr` context; `read_string` returns an Odin-owned string that the caller must `delete`; handlers must not call blocking LF functions; tool lookup `-OdinPath` / `$env:LF_ODIN` / `PATH`; artefacts stay under `lf\odin` in the temp directory.
+  - **Scripts**: `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`.
+- **Verify**: `odin version`; `.\test.ps1` (59/59 unit + 17/17 e2e + C++ / Pascal / Python 17/17 each + 21 Pascal-caller sums).
+- **Download/docs**: [Odin](https://odin-lang.org/docs/install/), [Odin binding README](odin/README.md).
+
+___
+
+## 27. Lean 4
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + Lean 4 extension.
+- **Option two**: `lean` / `leanc` CLI (no Lake project; the scripts compile directly).
+- **Hard version**: Lean 4.37.1 (verified x86_64 windows-gnu); also requires LLVM `clang.exe` to build `lf_bridge.dll`.
+- **Additional notes**:
+  - **Extra libraries**: no Lake dependency and no `.lake` directory; needs `lean.h` from the Lean toolchain plus the three LingoFuse runtime DLLs.
+  - **Caveats**: three-layer stack `Binding.lean` → `lf_shim.c` → `lf_bridge.dll`; polling event model; floats cross the boundary as IEEE bit patterns (`writeF32Bits` / `readF32Bits` etc.); typed readers return `IO (Option α)`; **this revision does not expose UID calls, P2P-name calls, network connect/disconnect callbacks or `Float` convenience wrappers** (the underlying bridge supports them; the shim has not added externs yet); build artefacts stay under `lf\lean4` in the temp directory, never in the repository.
+  - **Scripts**: `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`; tool lookup `-LeanPath` / `$env:LF_LEAN` / `PATH` / default unpacked path.
+- **Verify**: `lean --version`; `.\test.ps1` (35/35 unit + 17/17 e2e + C++ / Pascal / Python 17/17 each + 21 Pascal-caller sums).
+- **Download/docs**: [Lean 4 install](https://leanprover-community.github.io/install/windows.html), [Lean 4 binding README](lean4/README.md).
+
+___
+
+## 28. Gleam
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + Gleam extension.
+- **Option two**: `gleam` CLI + Erlang/OTP.
+- **Hard version**: Gleam 1.19.2 (verified here); Erlang/OTP 29 (erts 17.1, with `erl_nif.h`); LLVM `clang.exe` to build `lf_nif.dll` for the MSVC target.
+- **Additional notes**:
+  - **Extra libraries**: `gleam.toml` has zero external dependencies; Gleam has no C FFI of its own, so the binding is a pure Gleam API plus an Erlang NIF (`lf_nif.erl` / `lf_nif.c` / `lf_bridge.c`); needs the three LingoFuse runtime DLLs.
+  - **Caveats**: blocking bridge calls are registered as `ERL_NIF_DIRTY_JOB_IO_BOUND` so they do not block normal schedulers; `gleam build` replaces the output directory, so `lf_nif.dll` lives in the temp build directory and is located through `LF_NIF_DIR`; mutable test cells use `lf_nif.erl`'s `cell_*` helpers (process dictionary, single-process use only); the C++ 32-thread load test asserts a success rate ≥ 85% (measured 88.2% here; stock C++ node baseline ~94%); artefacts stay under `lf\gleam` in the temp directory.
+  - **Scripts**: `_lf_env.ps1` / `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`; tool lookup `-GleamPath` / `-ErlPath` / `-ClangPath` or `$env:LF_GLEAM` / `$env:LF_ERL` / `$env:LF_CLANG`.
+- **Verify**: `gleam --version`; `.\test.ps1` (59/59 unit + 17/17 e2e + C++ / Pascal / Python 17/17 each + 22 Pascal-caller sums + C++ caller 1408/1597).
+- **Download/docs**: [Gleam](https://gleam.run/getting-started/installing/), [Erlang/OTP](https://www.erlang.org/downloads), [Gleam binding README](gleam/README.md).
+
+___
+
+## 29. MoonBit
+
+- **Option one**: [VS Code](https://code.visualstudio.com/) + MoonBit extension.
+- **Option two**: `moon` CLI + MSVC toolchain (`moon build --target native` auto-detects it).
+- **Hard version**: MoonBit `moon 0.1.20261207` + matching `core` (verified here); requires the MSVC linker; set `MOON_HOME` to the install root containing `bin`, `lib\core` and `include`, and add `bin` to `PATH`.
+- **Additional notes**:
+  - **Extra libraries**: no third-party packages; sources live in `moonbit/`, and the build script copies the project to the temp directory before running `moon build --target native`; runtime DLLs are copied into the build directory and the source tree never gets `_build`.
+  - **Caveats**: MoonBit `String` is UTF-16, so `lf_mbt_stub.c` converts to/from UTF-8 with Win32 `WideCharToMultiByte` / `MultiByteToWideChar`; UIDs cross as 32-byte `Bytes`; events are copied into a heap snapshot by `lf_mbt_poll` which returns an Int64 pointer, and MoonBit frees it after reading fields; typed-read failures use the global `last_read_ok()` flag; FFI pointer parameters need `#borrow(...)` annotations; `moon.mod` replaces the old `moon.mod.json`, and the package manifest is `moon.pkg`; tool lookup `-MoonPath` / `$env:LF_MOON` / `PATH` / unpacked temp path / `$env:MOON_HOME\bin`.
+  - **Scripts**: `_lf_env.ps1` / `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`; artefacts stay under `lf\moonbit` in the temp directory.
+- **Verify**: `moon version`; `.\test.ps1` (60/60 unit + 17/17 e2e + C++ / Pascal / Python 17/17 each + 21 Pascal-caller sums + C++ caller 1490/1581 = 94.2%).
+- **Download/docs**: [MoonBit install](https://www.moonbitlang.com/download/), [MoonBit binding README](moonbit/README.md).
+
 ___
 
 ## Appendix: general deployment checklist
@@ -414,10 +497,15 @@ ___
 - [ ] Dart: `BridgeHost.start()` on the first line; `ABI_TARGET_APP` is `const`.
 - [ ] Node/TS: `AsyncBridge` timers not `unref`ed; `shutdownInstance` called.
 - [ ] Julia: `--threads=2`.
-- [ ] `<repos>` `future::plan("sequential")`; `LINGOFUSE_RUNTIME`.
+- [ ] R: `future::plan("sequential")`; `LINGOFUSE_RUNTIME`.
 - [ ] Elixir: NIF built with clang; the second `:already_started` from `prepare_done` is not a failure; poll with `Framework.api?/2`.
 - [ ] Nim: C backend is mingw-w64 gcc (not the gcc 2.95 shipped with FPC); `waitForApi` called.
 - [ ] Visual Basic: APIs registered before `PrepareClient`; `LfFramework.[Call]` keeps its brackets.
+- [ ] V: MSVC backend; `v.exe` found via `LF_V` / PATH; runtime path passed as argument or via `LF_RUNTIME`.
+- [ ] Odin: LLVM `clang.exe` / `llvm-lib.exe` available; `LF_ODIN` locates `odin.exe`.
+- [ ] Lean 4: Lean 4.37.1+ headers available; `LF_LEAN` locates `lean.exe`; use only the currently exposed App-call scope.
+- [ ] Gleam: Erlang OTP 29 `erl_nif.h` available; `LF_GLEAM` / `LF_ERL` / `LF_CLANG` resolve; `LF_NIF_DIR` points at the build output.
+- [ ] MoonBit: `MOON_HOME` contains `bin`, `lib\core`, `include`; `moon` and the MSVC toolchain work.
 - [ ] PHP/browser/Delphi JSON: `bridge.py` / `bridge.exe` running; endpoint matching; CORS.
 - [ ] No conflict on port 9898 or the IPC address; `Overlap_Connection` set as needed.
 - [ ] Cleanup order: `ExitMainThread → FreeApp → Shutdown`; stop any dispatcher first.

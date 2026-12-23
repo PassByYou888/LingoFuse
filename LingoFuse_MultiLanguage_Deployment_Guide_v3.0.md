@@ -3,7 +3,9 @@
 > English version: [LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md)
 
 
-> **口径**：21 种一方绑定 = 21 种原生 FFI（PHP 不计入绑定：它的 FFI 绑定已删除，只作调用者经 bridge 接入）。浏览器 JavaScript、Delphi 走 HTTP/JSON + bridge。Kotlin / Elixir / Nim / Visual Basic 为手写绑定，Tools 暂未覆盖。  
+> **口径**：26 种一方绑定 = 26 种原生 FFI（PHP 不计入绑定：它的 FFI 绑定已删除，只作调用者经 bridge 接入）。浏览器 JavaScript、Delphi 走 HTTP/JSON + bridge。Kotlin / Elixir / Nim / Visual Basic、V / Odin / Lean 4 / Gleam / MoonBit 为手写绑定，Tools 暂未覆盖。  
+>
+> **2026-12-23 更新**：新增 V / Odin / Lean 4 / Gleam / MoonBit 五门已验证绑定（第 25–29 节）。
 
 ---
 
@@ -35,6 +37,11 @@
 | 22 | [Elixir](#22-elixir) | [VS Code](https://code.visualstudio.com/) + [ElixirLS](https://marketplace.visualstudio.com/items?itemName=JakeBecker.elixir-ls) | `iex` / `mix` | Elixir 1.20+ / OTP 29 + clang | [⬇️](#22-elixir) |
 | 23 | [Nim](#23-nim) | [VS Code](https://code.visualstudio.com/) + [Nim 插件](https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang) | 任意编辑器 + `nim c` | Nim 2.0+ + mingw-w64 gcc | [⬇️](#23-nim) |
 | 24 | [Visual Basic (.NET)](#24-visual-basic-net) | [VS Code](https://code.visualstudio.com/) + [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)（含 VB 支持） | [Visual Studio 2022](https://visualstudio.microsoft.com/vs/community/) | .NET SDK 9.0+ | [⬇️](#24-visual-basic-net) |
+| 25 | [V](#25-v) | [VS Code](https://code.visualstudio.com/) + V 插件 | `v` CLI + MSVC | V 0.5.x（实测 0.5.3） | [⬇️](#25-v) |
+| 26 | [Odin](#26-odin) | [VS Code](https://code.visualstudio.com/) + Odin 插件 | `odin` CLI + MSVC linker | Odin dev-2026-12+ | [⬇️](#26-odin) |
+| 27 | [Lean 4](#27-lean-4) | [VS Code](https://code.visualstudio.com/) + Lean 4 插件 | `lean` / `leanc` CLI | Lean 4.37.1+ | [⬇️](#27-lean-4) |
+| 28 | [Gleam](#28-gleam) | [VS Code](https://code.visualstudio.com/) + Gleam 插件 | `gleam` CLI + Erlang/OTP | Gleam 1.19.2+ / OTP 29 | [⬇️](#28-gleam) |
+| 29 | [MoonBit](#29-moonbit) | [VS Code](https://code.visualstudio.com/) + MoonBit 插件 | `moon` CLI + MSVC | moon 0.1.20261207+ / core | [⬇️](#29-moonbit) |
 
 ---
 
@@ -63,6 +70,11 @@
 | Elixir | elixir / erl | 1.20.5 / OTP 29（erts-17.1）OK | [Elixir](#22-elixir) |
 | Nim | nim | 2.2.6 windows/amd64 OK | [Nim](#23-nim) |
 | Visual Basic (.NET) | dotnet | 9.0.321 OK | [Visual Basic (.NET)](#24-visual-basic-net) |
+| V | v | 0.5.3 验证通过（本轮临时工具链已清理） | [V](#25-v) |
+| Odin | odin | dev-2026-12-nightly 验证通过（本轮临时工具链已清理） | [Odin](#26-odin) |
+| Lean 4 | lean / leanc | 4.37.1 验证通过（本轮临时工具链已清理） | [Lean 4](#27-lean-4) |
+| Gleam | gleam / erl | 1.19.2 / OTP 29 验证通过（本轮临时工具链已清理） | [Gleam](#28-gleam) |
+| MoonBit | moon | 0.1.20261207 + core 验证通过（本轮临时工具链已清理） | [MoonBit](#29-moonbit) |
 
 > PHP、浏览器 JavaScript、Delphi JSON Call、`bridge.py` 运行状态不在该脚本检查范围内，需单独验证。PHP 8.5.11（ZTS）已在本机确认可执行，但它只作调用者。
 
@@ -177,7 +189,7 @@ ___
 
 - `kotlinc` 定位顺序：`-Kotlinc` 参数 → `KOTLIN_HOME` → `PATH`；`java`：`JAVA_HOME` → `PATH`。
 - 运行必须加 `--enable-native-access=ALL-UNNAMED`；`check_env.ps1` 会显式验证 JVM 是否接受该开关。
-- 产物全部落在 `<demos>\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖），收尾用 `clean.ps1` 清空并自校验。
+- 产物全部落在 `<temp>\lingofuse\kotlinc\temp`（可由 `-TempRoot` 或 `LINGOFUSE_KOTLIN_TEMP` 覆盖），收尾用 `clean.ps1` 清空并自校验。
 - 无 Gradle / Maven / JUnit：测试是自建 harness，输出与其它语言一致的 JSONL。
 ## 9. Node.js
 
@@ -400,6 +412,77 @@ ___
 - **验证**：`dotnet --version`；`.\test.ps1`（81/81 单测 + 7/7 互通矩阵）。
 - **下载/文档**：[.NET SDK](https://dotnet.microsoft.com/download)、[VB 绑定 README](VisualBasic/readme.md)、[完整指南](VisualBasic/LingoFuse_VB_Complete_Guide.md)。
 
+
+___
+
+## 25. V
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + V 语言插件。 
+- **方案二**：`v` CLI + MSVC 后端（Visual Studio Build Tools）。
+- **硬性版本**：V 0.5.x（本机实测 `V 0.5.3`）；必须使用 MSVC 后端（`-cc msvc`），需要可用的 Visual Studio Build Tools。
+- **附加说明**：
+  - **额外库**：无第三方包；只依赖 `LingoFuse64.dll` / `z_ipc_64.dll` / `mimalloc64.dll`（默认取 `<repo>/Binary`）。单文件 `lingofuse/lf_bridge.c` 通过 `#include` 内联编译，无需单独构建 bridge。
+  - **注意事项**：轮询事件模型（`pump_once` / `pump_for`）；回调在 `pump_once` 内执行，不能在回调里调用阻塞 LF 函数；`read_string` 返回的 string 由调用方 `delete`；runtime 路径经 `--runtime:` 或 `$env:LF_RUNTIME` 传入；Windows x64 已验证，Linux / macOS 未测。
+  - **脚本**：`check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`；工具链查找顺序 `-VPath` → `$env:LF_V` → `PATH` → 常见安装目录；产物只落系统临时目录下的 `lf\v`，不写仓库。
+- **验证**：`v version`；`.\test.ps1`（58/58 单测 + 17/17 端到端 + C++ / Pascal / Python 各 17/17 + Pascal caller 21 组）。
+- **下载/文档**：[V 官网](https://vlang.io/)、[V 绑定 README](v/README.md)。
+
+___
+
+## 26. Odin
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + Odin 插件。 
+- **方案二**：`odin` CLI + 默认 MSVC linker。
+- **硬性版本**：Odin dev-2026-12（本机实测 `dev-2026-12-nightly:709b1cf`）；另需 LLVM `clang.exe` 与 `llvm-lib.exe`，把 `lf_bridge.c` 编译成 MSVC-ABI 静态库 `lf_bridge.lib`。
+- **附加说明**：
+  - **额外库**：无第三方包；只依赖 LingoFuse 三件套 DLL。
+  - **注意事项**：轮询事件模型；Odin proc 不是闭包，注册时通过 `user: rawptr` 传上下文；`read_string` 返回 Odin 自有 string，调用方 `delete`；回调里不能调阻塞 LF 函数；工具链查找 `-OdinPath` / `$env:LF_ODIN` / `PATH`；产物只落临时目录下的 `lf\odin`。
+  - **脚本**：`check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`。
+- **验证**：`odin version`；`.\test.ps1`（59/59 单测 + 17/17 端到端 + C++ / Pascal / Python 各 17/17 + Pascal caller 21 组）。
+- **下载/文档**：[Odin](https://odin-lang.org/docs/install/)、[Odin 绑定 README](odin/README.md)。
+
+___
+
+## 27. Lean 4
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + Lean 4 插件。
+- **方案二**：`lean` / `leanc` CLI（不使用 Lake 工程，脚本直接编译）。
+- **硬性版本**：Lean 4.37.1（x86_64 windows-gnu 实测）；另需 LLVM `clang.exe` 构建 `lf_bridge.dll`。
+- **附加说明**：
+  - **额外库**：无 Lake 依赖、不生成 `.lake` 目录；依赖 `lean.h`（来自 Lean 工具链）与 LingoFuse 三件套 DLL。
+  - **注意事项**：三层结构 `Binding.lean` → `lf_shim.c` → `lf_bridge.dll`；轮询事件模型；浮点以 IEEE 位模式跨边界（`writeF32Bits` / `readF32Bits` 等）；typed reader 返回 `IO (Option α)`；**当前 revision 未暴露 UID 调用、P2P name 调用、网络 connect / disconnect 回调和 `Float` 便捷封装**（底层 bridge 已支持，shim 尚未加 extern）；脚本把构建产物写到临时目录下的 `lf\lean4`，不写仓库。
+  - **脚本**：`check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`；工具链查找 `-LeanPath` / `$env:LF_LEAN` / `PATH` / 默认解压路径。
+- **验证**：`lean --version`；`.\test.ps1`（35/35 单测 + 17/17 端到端 + C++ / Pascal / Python 各 17/17 + Pascal caller 21 组）。
+- **下载/文档**：[Lean 4 安装](https://leanprover-community.github.io/install/windows.html)、[Lean 4 绑定 README](lean4/README.md)。
+
+___
+
+## 28. Gleam
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + Gleam 插件。 
+- **方案二**：`gleam` CLI + Erlang/OTP。
+- **硬性版本**：Gleam 1.19.2（本机实测）；Erlang/OTP 29（erts 17.1，含 `erl_nif.h`）；LLVM `clang.exe` 构建 `lf_nif.dll`（MSVC 目标）。
+- **附加说明**：
+  - **额外库**：`gleam.toml` 零外部依赖；Gleam 无 C FFI，绑定是纯 Gleam API + Erlang NIF（`lf_nif.erl` / `lf_nif.c` / `lf_bridge.c`）；依赖 LingoFuse 三件套 DLL。
+  - **注意事项**：阻塞 bridge 调用注册为 `ERL_NIF_DIRTY_JOB_IO_BOUND`，不阻塞普通调度器；`gleam build` 会替换输出目录，`lf_nif.dll` 放临时构建目录并经 `LF_NIF_DIR` 指定；测试期可变单元用 `lf_nif.erl` 的 `cell_*` 辅助（依赖进程字典，仅单进程使用）；C++ 32 线程负载测试阈值 ≥ 85%（本机实测 88.2%，stock C++ node 基线约 94%）；产物落临时目录下的 `lf\gleam`。
+  - **脚本**：`_lf_env.ps1` / `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`；工具链查找 `-GleamPath` / `-ErlPath` / `-ClangPath` 或 `$env:LF_GLEAM` / `$env:LF_ERL` / `$env:LF_CLANG`。
+- **验证**：`gleam --version`；`.\test.ps1`（59/59 单测 + 17/17 端到端 + C++ / Pascal / Python 各 17/17 + Pascal caller 22 组 + C++ caller 1408/1597）。
+- **下载/文档**：[Gleam](https://gleam.run/getting-started/installing/)、[Erlang/OTP](https://www.erlang.org/downloads)、[Gleam 绑定 README](gleam/README.md)。
+
+___
+
+## 29. MoonBit
+
+- **方案一**：[VS Code](https://code.visualstudio.com/) + MoonBit 插件。 
+- **方案二**：`moon` CLI + MSVC 工具链（`moon build --target native` 自动探测）。
+- **硬性版本**：MoonBit `moon 0.1.20261207` + 对应 `core`（本机实测）；需要 MSVC 链接器；设置 `MOON_HOME` 指向包含 `bin`、`lib\core`、`include` 的安装根，并把 `bin` 加入 `PATH`。
+- **附加说明**：
+  - **额外库**：无第三方包；源码在仓库 `moonbit/`，构建时脚本把工程拷到临时目录再 `moon build --target native`，运行时 DLL 复制到 build 目录，源码目录不落 `_build`。
+  - **注意事项**：MoonBit `String` 为 UTF-16，`lf_mbt_stub.c` 用 Win32 `WideCharToMultiByte` / `MultiByteToWideChar` 与 UTF-8 互转；UID 以 32 字节 `Bytes` 传递；事件由 `lf_mbt_poll` 复制快照返回 Int64 指针，MoonBit 读字段后释放；typed read 失败用全局 `last_read_ok()` 标志；FFI 指针参数需 `#borrow(...)` 注解；`moon.mod` 取代旧的 `moon.mod.json`，包清单为 `moon.pkg`；工具链查找 `-MoonPath` / `$env:LF_MOON` / `PATH` / 临时解压路径 / `$env:MOON_HOME\bin`。
+  - **脚本**：`_lf_env.ps1` / `check_env.ps1` / `build.ps1` / `test.ps1` / `clean.ps1`；产物落临时目录下的 `lf\moonbit`。
+- **验证**：`moon version`；`.\test.ps1`（60/60 单测 + 17/17 端到端 + C++ / Pascal / Python 各 17/17 + Pascal caller 21 组 + C++ caller 1490/1581 = 94.2%）。
+- **下载/文档**：[MoonBit 安装](https://www.moonbitlang.com/download/)、[MoonBit 绑定 README](moonbit/README.md)。
+
 ___
 
 ## 附：通用部署检查清单
@@ -419,6 +502,11 @@ ___
 - [ ] Elixir：NIF 已用 clang 构建；`prepare_done` 的第二次 `:already_started` 不算失败；`Framework.api?/2` 轮询。
 - [ ] Nim：C 后端是 mingw-w64 gcc（不是 FPC 自带 gcc 2.95）；`waitForApi` 已调用。
 - [ ] Visual Basic：API 注册早于 `PrepareClient`；`LfFramework.[Call]` 带方括号。
+- [ ] V：MSVC 后端；`LF_V` / PATH 能找到 `v.exe`；runtime 路径用参数或 `LF_RUNTIME`。
+- [ ] Odin：LLVM `clang.exe` / `llvm-lib.exe` 可用；`LF_ODIN` 能找到 `odin.exe`。
+- [ ] Lean 4：Lean 4.37.1+ 头文件可用；`LF_LEAN` 能找到 `lean.exe`；仅使用当前已暴露的 App 调用范围。
+- [ ] Gleam：Erlang OTP 29 的 `erl_nif.h` 可用；`LF_GLEAM` / `LF_ERL` / `LF_CLANG` 可解析；`LF_NIF_DIR` 指向构建输出。
+- [ ] MoonBit：`MOON_HOME` 含 `bin`、`lib\core`、`include`；`moon` 与 MSVC 工具链可用。
 - [ ] PHP/浏览器/Delphi JSON：`bridge.py` / `bridge.exe` 正在运行；endpoint 一致；CORS。
 - [ ] 端口 9898 或 IPC 地址无冲突；`Overlap_Connection` 按需设置。
 - [ ] 清理顺序：`ExitMainThread → FreeApp → Shutdown`；有 dispatcher 先停。

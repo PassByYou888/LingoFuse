@@ -4,7 +4,7 @@
 
 **File name**: `LingoFuse_Team_Support_Strategy.md`
 
-> This strategy was rebuilt after a deep analysis of the READMEs of LingoFuse's 21 language bindings (Kotlin / Elixir / Nim / Visual Basic included), `LingoFuse_MultiLanguage_Complete_Guide.md`, the main repository README and the LingoFuse-Tools knowledge base. Core position: **support does not mean doing everything for a team; it means respecting the capability boundaries of the target language, using LF to patch the weaknesses, connect the strengths, and state the contracts clearly**.
+> This strategy was rebuilt after a deep analysis of the READMEs of LingoFuse's 26 language bindings (Kotlin / Elixir / Nim / Visual Basic, V / Odin / Lean 4 / Gleam / MoonBit included), `LingoFuse_MultiLanguage_Complete_Guide.md`, the main repository README and the LingoFuse-Tools knowledge base. Core position: **support does not mean doing everything for a team; it means respecting the capability boundaries of the target language, using LF to patch the weaknesses, connect the strengths, and state the contracts clearly**.
 
 ---
 
@@ -14,12 +14,12 @@ Six facts distilled from the LF knowledge base that directly constrain the suppo
 
 | # | Insight | Implication for the support strategy |
 |:-:|------|------------------|
-| 1 | **Only C++ has GitHub-hosted CI among the 21 bindings**; the rest rely on local test scripts | The support strategy must front-load "CI is missing"; teams must own regression verification themselves |
+| 1 | **Only C++ has GitHub-hosted CI among the 26 bindings**; the rest rely on local test scripts | The support strategy must front-load "CI is missing"; teams must own regression verification themselves |
 | 2 | **Large test suites ≠ production validation** (Ruby 331, Fortran 474, Julia 431); they validate binding compatibility, not business load | What support delivers is a "mechanism PoC path", not a "production-ready promise" |
 | 3 | **Callback threading model, handle ownership and cleanup order are cross-language shared contracts**; only the API names differ | Support must include "shared-contract training", otherwise any language team hits the same set of pitfalls |
 | 4 | **Platform hard limits are dense**: Java JDK 22+, Julia `--threads=2`, Zig pinned to 0.17.0, Erlang OTP 27+, PHP Caller only, Flutter Web unusable | The first screen of the support checklist must list the limits so teams do not invest in the wrong stack |
 | 5 | **iOS/Android/WASM cannot run a Service**; mobile can only act as a Caller | When Dart/Swift builds the front end, the Service must be deployed on a server, and the support strategy must say so |
-| 6 | **The three tool lines in LingoFuse-Tools cover 17 native FFIs + 20 JSON flavours**, but the generators run no CI and output must be verified manually | Toolchain support must distinguish "code generation" from "production validation" |
+| 6 | **The three tool lines in LingoFuse-Tools cover 26 native FFIs + 29 JSON flavours**, but the generators run no CI and output must be verified manually | Toolchain support must distinguish "code generation" from "production validation" |
 
 ---
 
@@ -80,7 +80,7 @@ Clustering is based not on "language strength" alone but on **ecosystem structur
 
 ### Cluster six: toolchain and service side — Pascal backend form, LingoFuse-Tools
 
-**Knowledge-base facts**: Pascal is LF's home ground (native FFI, source of the core engine); LingoFuse-Tools covers 17 native FFIs + 20 JSON flavours, but the generators run no CI and output requires manual verification.
+**Knowledge-base facts**: Pascal is LF's home ground (native FFI, source of the core engine); LingoFuse-Tools covers 26 native FFIs + 20 JSON flavours, but the generators run no CI and output requires manual verification.
 
 **Support strategy: toolchain supply + mechanism PoC path**
 - **Pascal backend form**: supported as an API node (Python-like wrappers + EasyCS backend examples).

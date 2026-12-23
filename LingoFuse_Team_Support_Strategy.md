@@ -4,7 +4,7 @@
 
 **文件名**：`LingoFuse_Team_Support_Strategy.md`
 
-> 本策略基于对 LingoFuse 21 种语言绑定 README（含 Kotlin / Elixir / Nim / Visual Basic）、`LingoFuse_MultiLanguage_Complete_Guide.md`、主仓库 README 与 LingoFuse-Tools 知识库的深度分析后重建。核心立场：**支持不是包办，而是尊重目标语言的能力边界，用 LF 把短板补上、长板接上、契约讲清楚**。
+> 本策略基于对 LingoFuse 26 种语言绑定 README（含 Kotlin / Elixir / Nim / Visual Basic、V / Odin / Lean 4 / Gleam / MoonBit）、`LingoFuse_MultiLanguage_Complete_Guide.md`、主仓库 README 与 LingoFuse-Tools 知识库的深度分析后重建。核心立场：**支持不是包办，而是尊重目标语言的能力边界，用 LF 把短板补上、长板接上、契约讲清楚**。
 
 ---
 
@@ -14,12 +14,12 @@
 
 | # | 洞察 | 对支持策略的含义 |
 |:-:|------|------------------|
-| 1 | **21 种绑定中仅 C++ 有 GitHub 托管 CI**，其余为本地测试脚本 | 支持策略必须把“CI 缺失”前置，团队需自行承担回归验证 |
+| 1 | **26 种绑定中仅 C++ 有 GitHub 托管 CI**，其余为本地测试脚本 | 支持策略必须把“CI 缺失”前置，团队需自行承担回归验证 |
 | 2 | **测试规模大 ≠ 生产验证**（Ruby 331、Fortran 474、Julia 431），验证的是绑定层兼容性而非业务负载 | 支持交付的是“机理 PoC 路径”，不是“生产可用承诺” |
 | 3 | **回调线程模型、Handle 所有权、清理顺序是跨语言共性契约**，各语言只是 API 名不同 | 支持必须包含“共性契约培训”，否则任何语言团队都会踩同一组坑 |
 | 4 | **平台硬门槛密集**：Java JDK 22+、Julia `--threads=2`、Zig 锁定 0.17.0、Erlang OTP 27+、PHP 仅 Caller、Flutter Web 不可用 | 支持清单首屏必须列限制，避免团队在错误栈上投入 |
 | 5 | **iOS/Android/WASM 无法运行 Service**，移动端只能作为 Caller | Dart/Swift 做前端时，Service 必须部署在服务器，支持策略要明确 |
-| 6 | **LingoFuse-Tools 三条工具线覆盖 17 种原生 FFI + 20 种 JSON**，但生成器不跑 CI、产物需人工验证 | 工具链支持要区分“代码生成”与“生产验证”两件事 |
+| 6 | **LingoFuse-Tools 三条工具线覆盖 26 种原生 FFI + 29 种 JSON**，但生成器不跑 CI、产物需人工验证 | 工具链支持要区分“代码生成”与“生产验证”两件事 |
 
 ---
 
@@ -80,7 +80,7 @@
 
 ### 群六：工具链与服务方 —— Pascal 后台形态、LingoFuse-Tools
 
-**知识库事实**：Pascal 是 LF 主场（原生 FFI、核心引擎来源）；LingoFuse-Tools 覆盖 17 种原生 FFI + 20 种 JSON，但生成器不跑 CI、产物需人工验证。
+**知识库事实**：Pascal 是 LF 主场（原生 FFI、核心引擎来源）；LingoFuse-Tools 覆盖 26 种原生 FFI + 29 种 JSON，但生成器不跑 CI、产物需人工验证。
 
 **支持策略：工具链供给 + 机理 PoC 路径**
 - **Pascal 后台形态**：作为 API 节点支持（类 Python 封装 + EasyCS 后台示例）。

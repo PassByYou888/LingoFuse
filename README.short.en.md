@@ -1,7 +1,7 @@
 # LingoFuse
 
 **Cross-language RPC foundation — no IDL, no stubs, no HTTP service.**
-Call a function written in any of 21 languages from any other language, on the same machine or across machines. MIT.
+Call a function written in any of 26 languages from any other language, on the same machine or across machines. MIT.
 
 ```cpp
 // C++
@@ -15,10 +15,10 @@ print(LF_Call("math", "Add", 1, 2))   # => 3
 
 ## What you get
 
-- **21 first-party bindings** — Pascal, C++, Rust, Go, Java, Kotlin, Python, C#, TypeScript, JavaScript, Swift, Zig, Erlang, Elixir, Ruby, Fortran, Julia, R, Dart, Nim, Visual Basic (.NET). All on one C ABI, one wire format, one handle-ownership model. PHP has no FFI binding: it participates as a caller through the HTTP/JSON bridge.
+- **26 first-party bindings** — Pascal, C++, Rust, Go, Java, Kotlin, Python, C#, TypeScript, JavaScript, Swift, Zig, Erlang, Elixir, Ruby, Fortran, Julia, R, Dart, Nim, V, Odin, Lean 4, Gleam, MoonBit, Visual Basic (.NET). All on one C ABI, one wire format, one handle-ownership model. PHP has no FFI binding: it participates as a caller through the HTTP/JSON bridge.
 - **Two transports, one API** — same-machine shared-memory IPC, and a TCP mesh with built-in service discovery, load balancing, FIFO ordering and reconnect.
 - **Zero IDL** — declare a normal function; other languages call it by name. No `.proto`, no generated stubs, no gateway per language pair.
-- **Generators** — 17 native-FFI languages, 20 JSON-ABI languages, plus declaration-to-MCP (Kotlin / Elixir / Nim / Visual Basic have no generator backend yet).
+- **Generators** — 26 native-FFI languages, 29 JSON-ABI languages, plus declaration-to-MCP (all 26 first-party native languages now have ABI and JSON ABI generator coverage).
 
 ## Try it in 60 seconds (Windows, nothing to compile)
 

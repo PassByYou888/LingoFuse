@@ -1,8 +1,8 @@
-# LingoFuse 多语言完整指南（v2.0 · 权威知识库）
+# LingoFuse 多语言完整指南（v2.1 · 权威知识库）
 
 > English version: [LingoFuse_MultiLanguage_Complete_Guide_en.md](LingoFuse_MultiLanguage_Complete_Guide_en.md)
 
-> **定位**：面向 AI 与人类开发者的权威参考，覆盖 LingoFuse 核心运行时、21 种语言绑定、两套代码生成工具链（`code_decl_to_abi` / `code_decl_to_json_abi`）与完整的踩坑知识库。
+> **定位**：面向 AI 与人类开发者的权威参考，覆盖 LingoFuse 核心运行时、26 种语言绑定、两套代码生成工具链（`code_decl_to_abi` / `code_decl_to_json_abi`）与完整的踩坑知识库。
 >
 > **本版原则**：本文档只收录**有源文档直接依据**的内容。**不确定的内容已全部移到独立的不确定知识库**（`LingoFuse_Uncertain_Knowledge_Base.md`）。读者可以默认本文档中的每一条断言都可直接采信。
 
@@ -41,7 +41,7 @@
 - [第 19 章 路由优化：本地短路与服务器本地处理](#第-19-章-路由优化本地短路与服务器本地处理)
 
 **第六部分 多语言绑定深度解析**
-- [第 20 章 二十一种绑定逐一展开](#第-20-章-二十一种绑定逐一展开)
+- [第 20 章 二十六种绑定逐一展开](#第-20-章-二十六种绑定逐一展开)
 
 **第七部分 工具链**
 - [第 21 章 code_decl_to_abi 二进制 ABI 工具链](#第-21-章-code_decl_to_abi-二进制-abi-工具链)
@@ -69,15 +69,15 @@
 
 ### 0.1 一句话定位
 
-**LingoFuse 是跨语言 RPC 总线**。它用 C ABI 把 Pascal 侧的 RPC 能力暴露给 21 种语言（21 种原生 FFI；另有 PHP 只作调用者经 bridge 接入，无 FFI 绑定），同时自身也是完整的分布式 RPC 引擎，支持**三套寻址**（App 名 / UID / P2PName）、**自动发送方身份识别**、**本地短路路由**、**服务器本地处理**、**C4 服务网格**、**序列化族**和 **P2P 分布式负载**。
+**LingoFuse 是跨语言 RPC 总线**。它用 C ABI 把 Pascal 侧的 RPC 能力暴露给 26 种语言（26 种原生 FFI；另有 PHP 只作调用者经 bridge 接入，无 FFI 绑定），同时自身也是完整的分布式 RPC 引擎，支持**三套寻址**（App 名 / UID / P2PName）、**自动发送方身份识别**、**本地短路路由**、**服务器本地处理**、**C4 服务网格**、**序列化族**和 **P2P 分布式负载**。
 
 **LingoFuse 的生态由三块构成**：
 
 | 层 | 组件 | 说明 |
 |----|------|------|
 | **核心运行时** | `LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` | C ABI 导出层 + C4 分布式层 + 核心 RPC 层 |
-| **语言绑定** | 21 种原生 FFI（Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / R / Visual Basic (.NET)）+ 1 种只作调用者的 PHP（经 bridge.py） | 每种语言独立的 FFI 封装 |
-| **工具链** | `code_decl_to_abi`（17 种目标语言）、`code_decl_to_json_abi`（20 种目标语言） | 从声明文件生成多语言 Service/Call/Test 代码 |
+| **语言绑定** | 26 种原生 FFI（Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET)）+ 1 种只作调用者的 PHP（经 bridge.py） | 每种语言独立的 FFI 封装 |
+| **工具链** | `code_decl_to_abi`（26 种目标语言）、`code_decl_to_json_abi`（29 种目标语言） | 从声明文件生成多语言 Service/Call/Test 代码 |
 
 ### 0.2 口径澄清
 
@@ -85,10 +85,10 @@ LingoFuse 的「支持多少种语言」有四个不同的数字，含义不同�
 
 | 口径 | 数字 | 具体含义 |
 |------|:----:|----------|
-| **`readme.md` 一方绑定** | **21** | 21 种原生 FFI；PHP 不计入绑定（只作调用者经 bridge.py 接入） |
-| **原生 FFI 绑定** | **21** | Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / R / Visual Basic (.NET) |
-| **`code_decl_to_abi` 支持** | **17** | Tools 当前覆盖的 17 种原生 FFI（尚未包含手写的 Kotlin / Elixir / Nim / Visual Basic 绑定） |
-| **`code_decl_to_json_abi` 支持** | **20** | `code_decl_to_abi` 的 17 种 + JavaScript（浏览器）+ PHP + Delphi + Bridge 启动脚本 |
+| **`readme.md` 一方绑定** | **26** | 26 种原生 FFI；PHP 不计入绑定（只作调用者经 bridge.py 接入） |
+| **原生 FFI 绑定** | **26** | Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET) |
+| **`code_decl_to_abi` 支持** | **26** | 已覆盖全部 26 种原生 FFI 绑定（含 2026-12-23 补齐的 Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit） |
+| **`code_decl_to_json_abi` 支持** | **20** | 原 ABI 17 种 + JavaScript（浏览器）+ PHP + Delphi + Bridge 启动脚本 |
 
 ### 0.3 先记住十句话
 
@@ -138,7 +138,7 @@ LingoFuse 的「支持多少种语言」有四个不同的数字，含义不同�
 
 ```mermaid
 flowchart TD
-    L4["工具链层<br/>code_decl_to_abi / code_decl_to_json_abi"] --> L3["应用层<br/>业务代码 / 21 种语言"]
+    L4["工具链层<br/>code_decl_to_abi / code_decl_to_json_abi"] --> L3["应用层<br/>业务代码 / 26 种语言"]
     L3 --> L2["C ABI 导出层<br/>59 个 LF_* 函数（Z.LingoFuse_Export.pas）"]
     L2 --> L1["C4 分布式层<br/>TC40_LF_Service / TC40_LF_Client（Z.Net.C4.LingoFuse.pas）"]
     L1 --> L0["核心 RPC 层<br/>TLF_App / TLF_Engine / TLF_Data（Z.LingoFuse_Core.pas）"]
@@ -246,6 +246,11 @@ flowchart TD
 | Fortran | Fortran 2008 + C++17 | C++ 与 Fortran 编译器必须同源 |
 | Dart | Dart 3.0+ | Flutter 移动端可用；Flutter Web 不可用 |
 | R | R 4.0+ / Rtools45 | `LF_Call` 不可重入，单进程自测需 `lf_local_call` |
+| V | V 0.5.x（实测 0.5.3） | MSVC 后端（`-cc msvc`）+ Visual Studio Build Tools |
+| Odin | dev-2026-12+ | 默认 MSVC linker；需 LLVM `clang` / `llvm-lib` 构建 `lf_bridge.lib` |
+| Lean 4 | 4.37.1（x86_64 windows-gnu） | 需 `lean.h` 与 LLVM `clang` 构建 `lf_bridge.dll` |
+| Gleam | 1.19.2+ / Erlang OTP 29 | Erlang target，需 `erl_nif.h` 与 LLVM `clang` |
+| MoonBit | moon 0.1.20261207+ + core | 原生目标 `moon build --target native`；`MOON_HOME` + MSVC |
 
 ### 0.9 平台支持矩阵
 
@@ -268,6 +273,11 @@ flowchart TD
 | Fortran | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | Windows 已验证 |
 | Dart | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | Flutter Web 不可用 |
 | R | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | R 4.0+ |
+| V | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | V 0.5.3 + MSVC 后端 |
+| Odin | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | Odin dev-2026-12 + LLVM clang / llvm-lib |
+| Lean 4 | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | Lean 4.37.1；当前仅 App 名调用与本地派发 |
+| Gleam | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | Gleam 1.19.2 / OTP 29 + clang NIF |
+| MoonBit | ✅ | 🟡 需自行验证 | 🟡 需自行验证 | moon 0.1.20261207 + core，原生目标 |
 
 **口径**：Windows x64 已验证；Linux / macOS 构建路径和测试路径需用户自行验证。`Binary/` 目录只提供 Windows 预编译库；Linux / macOS 需从源码构建（构建路径未系统验证，见 `src/CONTRIBUTING.md`）。跨平台的多语言编程支持暂缺。
 **关键结论**：LingoFuse 本身不支持 iOS / Android / WASM / 嵌入式。这些平台的语言绑定（Dart for Flutter、Swift for iOS 等）无法使用 Service 侧。如果需要在移动端提供接口，**把 Service 部署在服务器上，让移动端作为 Call 通过 bridge 访问**。
@@ -308,7 +318,7 @@ flowchart LR
 
 | 取舍 | 好处 | 代价 |
 |------|------|------|
-| **C ABI 而非 COM/C++** | 21 种语言通用 | 无类型安全，无 ABI 版本管理 |
+| **C ABI 而非 COM/C++** | 26 种语言通用 | 无类型安全，无 ABI 版本管理 |
 | **句柄而非对象** | 跨语言无类型依赖 | 用户必须显式管理生命周期 |
 | **自动回收 + 手动释放双轨** | 兼顾便利与安全 | 用户易误解自动回收是保证 |
 | **`TLF_Data` 用 record 而非 class** | 二级内存池可复用，减少堆碎片 | 需要 `New` / `Dispose`，不能继承 |
@@ -345,6 +355,11 @@ flowchart LR
 | Nim | `nim/` | 🟢 生产就绪 | Nim 2.x，纯 C ABI、零 nimble 依赖，97 条断言 |
 | R | `r/` | 🟢 生产就绪 | 四层架构 + Job 队列 |
 | Visual Basic (.NET) | `VisualBasic/` | 🟢 生产就绪 | .NET 9，59 符号强类型封装，81 例单测 |
+| V | `v/` | 🟢 已验证（新增） | V 0.5.3，MSVC 后端；58 单测 + 17 端到端 + 与 C++ / Pascal / Python 各 17/17 |
+| Odin | `odin/` | 🟢 已验证（新增） | Odin dev-2026-12；59 单测 + 17 端到端 + 与 C++ / Pascal / Python 各 17/17 |
+| Lean 4 | `lean4/` | 🟢 已验证（新增，App 调用范围） | Lean 4.37.1；35 单测 + 17 端到端；当前 revision 未暴露 UID / P2P 网络调用与网络回调 |
+| Gleam | `gleam/` | 🟢 已验证（新增） | Gleam 1.19.2 / OTP 29；59 单测 + 17 端到端 + 与 C++ / Pascal / Python 各 17/17 + Pascal caller 22 组 |
+| MoonBit | `moonbit/` | 🟢 已验证（新增） | moon 0.1.20261207 + core；60 单测 + 17 端到端 + 与 C++ / Pascal / Python 各 17/17 + C++ 32 线程负载 94.2% |
 | **PHP** | `php/` | 🟡 调用者接入 | **经 `bridge.py` HTTP 网关，只能作为调用者**。不是原生 FFI |
 
 **经代码生成器 / 桥接支持**：
@@ -352,16 +367,16 @@ flowchart LR
 | 语言 / 平台 | 方式 | 成熟度 |
 |-------------|------|--------|
 | Node.js / 浏览器 | `bridge.py` HTTP 网关 | 可用，非原生 |
-| 生成器覆盖的 20 种目标语言 | 经 LingoFuse-Tools 代码生成器接入 | 生成代码可用，需自行验证 |
-| Kotlin / Elixir / Nim / Visual Basic | **无生成器后端**，只有手写第一方绑定 | 见上表，手写绑定本身生产就绪 |
+| 生成器覆盖的 26 种原生 ABI 语言 + 29 种 JSON-ABI 目标 | 经 LingoFuse-Tools 代码生成器接入 | 生成代码可用，需自行验证 |
+| 全部 26 种原生 FFI 语言 | 手写绑定 + `code_decl_to_abi` 生成器双通道 | Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit 9 门生成器已于 2026-12-23 补齐并验收 |
 | aarch64 / loongarch64 / RISC-V | 边缘设备移植计划 | 持续推进中，未生产就绪 |
 
 ### 1.5 工具链生态
 
 | 工具链 | 定位 | 输入 | 输出 | 支持语言 |
 |--------|------|------|------|---------|
-| **code_decl_to_abi** | 二进制 ABI 生成器 | Pascal 单元 / C 头文件 | Service/Call/Test 源码 + 构建脚本 | **17 种** |
-| **code_decl_to_json_abi** | HTTP/JSON ABI 生成器 | Pascal 单元 / C 头文件 | Service/Call/Test 源码 + 构建脚本 | **20 种** |
+| **code_decl_to_abi** | 二进制 ABI 生成器 | Pascal 单元 / C 头文件 | Service/Call/Test 源码 + 构建脚本 | **26 种** |
+| **code_decl_to_json_abi** | HTTP/JSON ABI 生成器 | Pascal 单元 / C 头文件 | Service/Call/Test 源码 + 构建脚本 | **29 种** |
 
 **关键差异**：
 
@@ -3904,11 +3919,11 @@ typedef void (*TLF_Async_Call_OnResult)(void* Data, TDataHnd___ Result_);
 
 ### 16.8 多语言绑定的共性
 
-**所有 21 种原生 FFI 绑定的共同点**：
+**所有 26 种原生 FFI 绑定的共同点**：
 
-1. **都封装 C ABI**：Pascal / Python / C++ / C# / Rust / Go / Java / Kotlin / Node.js / TS / Erlang / Elixir / Julia / Zig / Swift / Ruby / Fortran / Dart / Nim / R / Visual Basic (.NET) 都是 C ABI 的包装。
+1. **都封装 C ABI**：Pascal / Python / C++ / C# / Rust / Go / Java / Kotlin / Node.js / TS / Erlang / Elixir / Julia / Zig / Swift / Ruby / Fortran / Dart / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET) 都是 C ABI 的包装。
 2. **都提供 `DataHandle` / `AppHandle` 类型**：名字可能不同，语义一致。
-3. **都支持三套寻址**：App 名 / UID / P2PName。
+3. **都支持三套寻址**：App 名 / UID / P2PName（例外：Lean 4 当前 revision 只暴露 App 名寻址与本地派发，UID / P2PName 与网络回调尚未暴露）。
 4. **都支持同步调用与异步调用**：形式不同，语义一致。
 5. **都暴露发送方身份**：从回调 Input 读取 UID / P2PName。
 6. **都有 `register_call` / `register_notify`**：形式不同，语义一致。
@@ -4279,7 +4294,9 @@ flowchart TB
 
 > English version: [LingoFuse_MultiLanguage_Complete_Guide_en.md](LingoFuse_MultiLanguage_Complete_Guide_en.md)
 
-## 第 20 章 二十一种绑定逐一展开
+## 第 20 章 二十六种绑定逐一展开
+
+> 本章覆盖 26 种原生 FFI 绑定 + 1 种仅调用者形态的 PHP。20.23–20.27 为 2026-12 新增并通过验证的 V / Odin / Lean 4 / Gleam / MoonBit；验证数据以各自 `README.md` 与存档验证报告为准。
 
 ### 20.1 Pascal 绑定
 
@@ -5179,6 +5196,106 @@ End Using
 - 需要 .NET SDK 9.0+；绑定本身可在任何有 .NET 9 运行时的系统上构建，但只在 Windows x64 上实测过。
 - 所有构建与测试产物落在 `VisualBasic\temp\`，`clean.ps1` 可随时清空。
 
+### 20.23 V 绑定
+
+**定位**：V 0.5.3（MSVC 后端），扁平 C bridge `lingofuse/lf_bridge.c` 通过 `#include` 内联编译；58/58 单测 + 17/17 端到端 + 与 C++ / Pascal / Python 各 17/17 + Pascal caller 21 组；C++ 32 线程负载 1497/1593（94.0%，与同机 stock C++ node 基线一致）。
+
+**入口**：`import lingofuse`；运行时加载 `load_runtime(path)`；框架对象 `new_framework()`，应用 `fw.new_app(name, desc)`，注册 `fw.register_call(app, api, desc, handler)`；事件泵 `fw.pump_once` / `fw.pump_for`。
+
+**初始化与调用**：
+```v
+lingofuse.load_runtime('')
+mut fw := lingofuse.new_framework()
+app := fw.new_app('Calculator', 'adds integers')
+fw.register_call(app, 'add', 'int32 + int32', fn (inp lingofuse.DataHandle, out lingofuse.DataHandle) {
+    out.write_i32(inp.read_i32() + inp.read_i32())
+})
+lingofuse.reset_prepare()
+lingofuse.prepare_client('ipc:calc', app)
+lingofuse.prepare_done()
+fw.pump_for(30.0)
+
+p := lingofuse.new_data_handle('add')
+p.write_i32(1); p.write_i32(2)
+r := lingofuse.call('Calculator', p, 5000)
+println(r.read_i32())
+r.close(); p.close(); app.close()
+lingofuse.exit_main_thread(); lingofuse.shutdown()
+```
+
+**专属坑**：
+- 轮询事件模型：`pump_once` 从线程安全事件队列取一条事件，在主线程调用 V handler；handler 内不能调用阻塞 LF 函数（call / notify / prepare_done / shutdown）。
+- `read_string` 返回的 V string 归调用方，需 `delete`；`local_call` 会把 output handle 的游标 rewind 到 0。
+- runtime 路径通过参数或 `$env:LF_RUNTIME` 传入，不写死绝对路径；构建产物只落临时目录 `lf\v`，不写仓库。
+- 需要 MSVC 后端；Linux / macOS 未测。
+
+### 20.24 Odin 绑定
+
+**定位**：Odin dev-2026-12-nightly（MSVC linker），`lf_bridge.c` 由 LLVM `clang` + `llvm-lib` 编译成 MSVC-ABI 静态库 `lf_bridge.lib`；59/59 单测 + 17/17 端到端 + 与 C++ / Pascal / Python 各 17/17 + Pascal caller 21 组；C++ 32 线程负载 1440/1575（91.4%）。
+
+**入口**：`import lf "../lingofuse"`；过程注册签名 `on_add :: proc(inp: lf.DataHandle, out: lf.DataHandle, user: rawptr)`；`lf.load_runtime("")`、`lf.new_framework()`、`lf.new_app`、`lf.register_call`、`lf.pump_once` / `lf.pump_for`。
+
+**初始化与调用**：
+```odin
+on_add :: proc(inp: lf.DataHandle, out: lf.DataHandle, user: rawptr) {
+	a, _ := lf.read_i32(inp)
+	b, _ := lf.read_i32(inp)
+	lf.write_i32(out, a + b)
+}
+
+if !lf.load_runtime("") { return }
+fw := lf.new_framework()
+app := lf.new_app(&fw, "Calculator", "adds integers")
+lf.register_call(&fw, app, "add", "int32 + int32", on_add)
+lf.reset_prepare()
+lf.prepare_client("ipc:calc", app)
+lf.prepare_done()
+lf.pump_for(&fw, 30.0)
+```
+
+**专属坑**：
+- Odin proc 不是闭包：每次注册接受 `user: rawptr` 并在回调时原样传回，示例用指向 `Node_State` 的指针携带上下文。
+- typed reader 统一返回 `(value, ok)`；`read_string` 返回 Odin 自有的 string，调用方负责 `delete`；`arg_value` 返回借用 `os.args` 的 slice，禁止 `delete`。
+- handler 内不能调用阻塞 LF 函数；构建产物只落临时目录 `lf\odin`；Linux / macOS 未测。
+
+### 20.25 Lean 4 绑定
+
+**定位**：Lean 4.37.1（x86_64 windows-gnu）；三层结构 `Binding.lean` → `lf_shim.c` → `lf_bridge.dll` → `LingoFuse64.dll`；35/35 单测 + 17/17 端到端 + 与 C++ / Pascal / Python 各 17/17 + Pascal caller 21 组；C++ 32 线程负载 1504/1600（94.0%）。
+
+**入口**：`namespace LingoFuse`；`loadRuntime`、`newData`、`newApp`、`registerCall`、`localCall` / `localNotify`、`pumpOnce` / `pumpFor`、`call` / `notify` / `sequencedNotify` / `asyncCall`、`resetPrepare` / `prepareService` / `prepareClient` / `prepareDone`、`exitMainThread` / `shutdown`。
+
+**约定与专属坑**：
+- 所有 extern 均为 `opaque ... : IO ...`，防止 Lean 重排或 CSE；标量参数以未装箱 C 类型传入；返回值用 `lean_box` / `lean_box_uint64` / `lean_box_usize` / `lean_mk_string` 装箱；`String` 参数以 `lean_object*` 传入并用 `lean_string_cstr` 读取。
+- 浮点以 IEEE 位模式跨边界（`writeF32Bits` / `readF32Bits` / `writeF64Bits` / `readF64Bits`），规避 Lean `Float` 装箱歧义；typed reader 返回 `IO (Option α)`，由 `lf_shim.c` 的 `g_read_ok` 标志配对。
+- 轮询事件模型：`pumpOnce fw timeoutMs` 从 bridge 队列取事件，在主线程分发给 `Framework.calls / notifies / asyncs`（`Std.HashMap Nat Handler`）；handler 闭包可捕获 `IO.Ref` 状态，但不能调用阻塞框架函数。
+- **当前 revision 覆盖边界**：未暴露 UID 调用（`uidCall`）、P2P name 调用、网络 connect / disconnect 回调与 `Float` 便捷封装；底层 bridge 已支持，只是 shim 尚未加 extern。Linux / macOS 未测。
+
+### 20.26 Gleam 绑定
+
+**定位**：Gleam 1.19.2 on Erlang target + Erlang/OTP 29；Gleam 无自身 C FFI，绑定 = 纯 Gleam API `lingofuse.gleam` + Erlang NIF `lf_nif.erl` / `lf_nif.c` + 扁平 bridge `lf_bridge.c`；59/59 单测 + 与 Gleam / C++ / Pascal / Python 各 17/17 + Pascal caller 22 组；C++ 32 线程负载 1408/1597（88.2%，测试阈值 ≥ 85%，stock C++ node 基线约 94%）。
+
+**入口**：`import lingofuse`；`load_runtime` / `new_framework` / `new_app` / `register_call` / `register_notify` / `pump_once` / `pump_for` / `send_async` / `send_async_sequenced` / `prepare_*` / `call` / `uid_call` / `p2pname_call` / `check_*` / `wait_for_api` 等，完整表见 `gleam/README.md`。
+
+**设计约定与专属坑**：
+- 阻塞 bridge 调用注册为 `ERL_NIF_DIRTY_JOB_IO_BOUND`，等待 IPC 不阻塞普通 Erlang 调度器；NIF 边界只传递 Erlang 原生 term：UTF-8 binary 字符串、32 字节 binary UID、无符号整数句柄、`true/false`，可失败调用返回 `{ok, Value}` / `{error, nil}`。
+- `gleam build` 会替换包输出目录，所以 `lf_nif.dll` 放在 `<temp>\lf\gleam\build` 并通过 `LF_NIF_DIR` 定位（`lf_nif:guess_dir/0` 有 `../priv` 回退）。
+- 测试中的可变单元用 `lf_nif.erl` 的 `cell_new / cell_get / cell_set`（进程字典实现，仅单进程使用）。
+- Gleam 浮点比较用点号运算符（`>.`、`<.` 等），算术用 `+.`、`*.`；handler 不得调用阻塞 LF 函数；Linux / macOS 未测。
+
+### 20.27 MoonBit 绑定
+
+**定位**：MoonBit `moon 0.1.20261207` + `core`，原生目标 `moon build --target native`；结构 `lingofuse.mbt` / `ffi.mbt` → `lf_mbt_stub.c` → `lf_bridge.c` → `LingoFuse64.dll`；60/60 单测 + 与 MoonBit / C++ / Pascal / Python 各 17/17 + Pascal caller 21 组；C++ 32 线程负载 1490/1581（94.2%）。
+
+**入口**：`load_runtime` / `is_loaded` / `unload_runtime`；`DataHandle` / `AppHandle` / `Framework::new`；`register_call` / `register_notify` / `register_p2p_call` / `register_p2p_notify`；事件 `poll_event` / `Event::{input_data, output_data}` / `event_reply` / `event_release`；`pump_once` / `pump_for` / `local_call` / `local_notify` / `send_async` / `call` / `async_*`（详见 `moonbit/README.md` API 表，含 `uid_*` / `p2pname_*` 变体）。
+
+**机制与专属坑**：
+- MoonBit 的 C FFI 只可靠传递标量与 MoonBit 对象（`String` / `Bytes`）；`lf_mbt_stub.c` 负责不透明句柄、C 字符串、32 字节 UID 与回调适配，不含 LingoFuse 业务逻辑。
+- `String` 在 MoonBit 为 UTF-16，stub 用 Win32 `WideCharToMultiByte` / `MultiByteToWideChar` 与 UTF-8 互转；UID 以 `Bytes` 传递并校验长度 32。
+- 事件由 `lf_mbt_poll` 复制成堆快照并返回 Int64 指针，MoonBit 读字段后 `free`；typed read 失败通过全局 `last_read_ok()` 标志检查。
+- 语言/工具链约束：`moon.mod`（TOML 风格）取代已废弃的 `moon.mod.json`；包清单为 `moon.pkg`；FFI 指针参数需 `#borrow(...)`；`method` 是保留字；顶层常量用 `pub const`；`self.f(a,b)` 要写 `(self.f)(a,b)`。
+- 构建脚本先把工程拷到临时目录再 `moon build --target native`，DLL 复制到 build 目录，源码目录不落 `_build`；Linux / macOS 未测。
+
+
 ---
 
 # 第七部分 工具链
@@ -5189,7 +5306,7 @@ End Using
 
 ### 21.1 工具链定位
 
-**`code_decl_to_abi` 是跨语言二进制 ABI 代码生成器**。它读一份 Pascal 单元或 C 头文件，输出一组**匹配的 service 侧与 caller 侧源码**，覆盖 **17 种目标语言**。
+**`code_decl_to_abi` 是跨语言二进制 ABI 代码生成器**。它读一份 Pascal 单元或 C 头文件，输出一组**匹配的 service 侧与 caller 侧源码**，覆盖 **26 种目标语言**。
 
 **输入**：一份完整的 Pascal unit 或一份完整的 C header。
 
@@ -5230,6 +5347,15 @@ End Using
 | 15 | **Fortran** | `fortran` | ✅ | ✅ | ✅ | `setup_fortran_tests.ps1` | — |
 | 16 | **Dart** | `dart` | ✅ | ✅ | ✅ | `setup_dart_tests.ps1` | `pubspec.yaml` |
 | 17 | **R** | `r` | ✅ | ✅ | ✅ | `setup_R_tests.ps1` | — |
+| 18 | **Kotlin** | `kotlin` | ✅ | ✅ | ✅ | `setup_kotlin_tests.ps1` | — |
+| 19 | **Elixir** | `elixir` | ✅ | ✅ | ✅ | `setup_elixir_tests.ps1` | — |
+| 20 | **Nim** | `nim` | ✅ | ✅ | ✅ | `setup_nim_tests.ps1` | — |
+| 21 | **Visual Basic (.NET)** | `vb` | ✅ | ✅ | ✅ | `setup_vb_tests.ps1` | — |
+| 22 | **V** | `v` | ✅ | ✅ | ✅ | `setup_v_tests.ps1` | — |
+| 23 | **Odin** | `odin` | ✅ | ✅ | ✅ | `setup_odin_tests.ps1` | — |
+| 24 | **Lean 4** | `lean4` | ✅ | ✅ | ✅ | `setup_lean4_tests.ps1` | — |
+| 25 | **Gleam** | `gleam` | ✅ | ✅ | ✅ | `setup_gleam_tests.ps1` | — |
+| 26 | **MoonBit** | `moonbit` | ✅ | ✅ | ✅ | `setup_moonbit_tests.ps1` | — |
 
 **Source languages**：`pascal`、`c`。
 
@@ -5302,7 +5428,7 @@ flowchart LR
 | 浮点 | IEEE 754 |
 | 字符串 | 原始 UTF-8 字节 + 一个 NUL 终止符 |
 
-**所有 17 种语言的生成器必须遵循此协议**，否则跨语言互调失败。
+**所有 26 种语言的生成器必须遵循此协议**，否则跨语言互调失败。
 
 ### 21.7 各语言 Call/Service 接入
 
@@ -5312,13 +5438,13 @@ flowchart LR
 - 核心用户代码是 `internal_call_<Api>` 桩（业务逻辑）。
 
 **Call 库**（调用侧）：
-- 全部 20 种目标语言都通过桥接程序访问服务（bridge.py / bridge.exe）。
+- 全部 29 种目标语言都通过桥接程序访问服务（bridge.py / bridge.exe）。
 - 分**模式 A（直接 HTTP）** 与**模式 B（LingoFuse Mesh）**。
 - 模式 A 不需要 LingoFuse 原生库；模式 B 需要。
 
 **模式 A 语言**：Python / JavaScript / Node.js / TS / PHP / Rust / Go / Java / Delphi / Dart / Swift / Ruby / Erlang。
 
-**模式 B 语言**：Pascal / C++ / C# / Zig / Fortran / Julia / R。
+**模式 B 语言**：Pascal / C++ / C# / Zig / Fortran / Julia / R，以及 2026-12-23 新增的 Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit（均通过 `__lf_http_bridge__` / `__lf_outbound_post__` 转发）。
 
 ### 21.8 工具链踩坑
 
@@ -5349,7 +5475,7 @@ flowchart LR
 
 ### 22.1 工具链定位
 
-**`code_decl_to_json_abi` 是跨语言 HTTP/JSON 代码生成器**。它读一份 Pascal 单元或 C 头文件，输出一组**HTTP POST + JSON** 接口代码，覆盖 **20 种目标语言**。
+**`code_decl_to_json_abi` 是跨语言 HTTP/JSON 代码生成器**。它读一份 Pascal 单元或 C 头文件，输出一组**HTTP POST + JSON** 接口代码，覆盖 **29 种目标语言**（2026-12-23 补齐 Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit 9 种，注册表共 30 个 ID、129 个产物模板）。
 
 **与二进制 ABI 工具链的对比**：
 
@@ -5380,8 +5506,8 @@ flowchart LR
 ### 22.4 三步工作流
 
 ```
-1. Generate(Source, "pascal" | "c")  → {"status":"ok","count":20,"files":[...]}
-2. ListFiles()                       → {"status":"ok","count":20,"files":[...]}
+1. Generate(Source, "pascal" | "c")  → {"status":"ok","count":129,"files":[...]}
+2. ListFiles()                       → {"status":"ok","count":129,"files":[...]}
 3. GetFile("CMakeLists.txt")         → {"status":"ok","name":"...","text":"..."}
 ```
 
@@ -6578,6 +6704,65 @@ LfFramework.Shutdown()
 
 **关键**：API 必须在 `PrepareClient` 之前注册；`Call` 是 VB 关键字，统一写 `LfFramework.[Call]`；原生库路径走 `NativeDirectory` / `NativeFileName`；`Using` 负责句柄释放。
 
+### 24.20 V
+
+```v
+import lingofuse
+lingofuse.load_runtime('')
+mut fw := lingofuse.new_framework()
+app := fw.new_app('demo', 'v worker')
+fw.register_call(app, 'add', 'add(int32,int32)->int32', fn (i lingofuse.DataHandle, o lingofuse.DataHandle) {
+    o.write_i32(i.read_i32() + i.read_i32())
+})
+lingofuse.reset_prepare(); lingofuse.prepare_client('ipc:cross', app); lingofuse.prepare_done()
+fw.pump_for(30.0)
+lingofuse.exit_main_thread(); app.close(); lingofuse.shutdown()
+```
+
+**关键**：MSVC 后端；`lf_bridge.c` 内联编译；`pump_once` 驱动回调，handler 里不调阻塞 LF 函数；`read_string` 结果需 `delete`。
+
+### 24.21 Odin
+
+```odin
+import lf "../lingofuse"
+fw := lf.new_framework()
+app := lf.new_app(&fw, "demo", "odin worker")
+lf.register_call(&fw, app, "add", "add(int32,int32)->int32", proc(i: lf.DataHandle, o: lf.DataHandle, user: rawptr) {
+	a, _ := lf.read_i32(i); b, _ := lf.read_i32(i); lf.write_i32(o, a + b)
+})
+lf.reset_prepare(); lf.prepare_client("ipc:cross", app); lf.prepare_done()
+lf.pump_for(&fw, 30.0)
+```
+
+**关键**：用 `user: rawptr` 传上下文；reader 返回 `(value, ok)`；`read_string` 结果由调用方 `delete`，借用的 `os.args` slice 不可删。
+
+### 24.22 Lean 4
+
+```lean
+open LingoFuse
+let _ ← loadRuntime ""
+let fw ← newFramework
+let app ← newApp fw "demo" "lean worker"
+let _ ← registerCall fw app "add" "add(int32,int32)->int32" (fun inp out => do
+  let a ← readI32 inp
+  let b ← readI32 inp
+  match a, b with
+  | some x, some y => writeI32 out (x + y)
+  | _, _ => pure ())
+pumpFor fw 30
+```
+
+**关键**：`pumpOnce` 驱动事件；浮点走 bits 读写；当前 revision 仅暴露 App 名调用与本地派发（无 UID / P2P / 网络回调）；handler 不能调阻塞框架函数；详见 `lean4/README.md`。
+
+### 24.23 Gleam
+
+**关键**：经 Erlang NIF 接入；阻塞调用走 dirty IO scheduler；`lf_nif.dll` 通过 `LF_NIF_DIR` 定位；浮点运算用点号运算符；测试可变状态用 `cell_*` 辅助（仅单进程）。
+
+### 24.24 MoonBit
+
+**关键**：`moon build --target native`；FFI 指针参数加 `#borrow(...)`；`String` 为 UTF-16 由 stub 转 UTF-8；事件快照需释放；构建只在临时副本进行，源码目录不落 `_build`。
+
+
 ---
 
 ## 第 25 章 LLM 生态坑索引
@@ -6813,7 +6998,7 @@ LfFramework.Shutdown()
 
 ### D.8 工具链铁律
 
-41. **`code_decl_to_abi` 的所有 17 种语言必须严格遵守 `[status:uint8_t][payload]` 线协议**。
+41. **`code_decl_to_abi` 的所有 26 种语言必须严格遵守 `[status:uint8_t][payload]` 线协议**。
 42. **`code_decl_to_json_abi` 的所有 Call 产物都必须通过 `bridge.py` 访问服务**。
 43. **`bridge.py` 必须始终运行**（只要有任何 Call 产物在运行）。
 44. **工具链的三大家族类型（整数 / 浮点 / 字符串）之外的类型会导致整条声明被静默丢弃**。
@@ -6935,21 +7120,43 @@ LfFramework.Shutdown()
 **关键结论**：
 
 - **JavaScript / PHP / Delphi 无 Service 侧**（无法加载 LingoFuse 原生库）。
-- **所有 17 种原生 FFI 绑定都有 code_decl_to_abi 的 Service 与 Call**。
-- **所有 17 种原生 FFI 绑定都有 code_decl_to_json_abi 的 Service 与 Call**。
+- **所有 26 种原生 FFI 绑定都有 code_decl_to_abi 的 Service 与 Call**。
+- **`code_decl_to_json_abi` 覆盖 29 种目标（26 种原生 FFI + JavaScript 浏览器 / PHP / Delphi）**；26 种原生 FFI 语言（含 2026-12-23 补齐的 9 种）都有 Service 与 Call，JavaScript / PHP / Delphi 仅作 Call。
 - **JavaScript / PHP / Delphi 只能通过 code_decl_to_json_abi 作为 Call**（模式 A 直接 HTTP）。
+
+### E.6 新增 5 门绑定接线对照（2026-12）
+
+| 语言 | 初始化 | 调用 | 异步 / 事件驱动 | 关闭 |
+|------|--------|------|------------------|------|
+| V | `reset_prepare` → `prepare_service/client` → `prepare_done` | `call` / `uid_call` / `p2pname_call` | `fw.pump_once` / `pump_for` + `fw.send_async` | `exit_main_thread` → `app.close` → `shutdown` |
+| Odin | `lf.reset_prepare` → `lf.prepare_client` → `lf.prepare_done` | `lf.call` / `uid_call` / `p2pname_call` | `lf.pump_once` / `pump_for` + `lf.async_call` | `lf.exit_main_thread` → `lf.close_app` → `lf.shutdown` |
+| Lean 4 | `resetPrepare` → `prepareClient` → `prepareDone` | `call`（App 名） | `pumpOnce` / `pumpFor` + `asyncCall` | `exitMainThread` → `closeApp` → `shutdown` |
+| Gleam | `reset_prepare` → `prepare_client` → `prepare_done` | `call` / `uid_call` / `p2pname_call` | `pump_once` / `pump_for` + `send_async` | `exit_main_thread` → `close_app` → `shutdown` |
+| MoonBit | `reset_prepare` → `prepare_client` → `prepare_done` | `call` / `uid_call` / `p2pname_call` | `poll_event` / `pump_once` / `pump_for` + `send_async` | `exit_main_thread` → `AppHandle::close` → `shutdown` |
+
+> 工具链支持：这 5 门为手写第一方绑定；`code_decl_to_abi` 已于 2026-12-23 补齐包括它们在內的 26 种原生 FFI 目标；`code_decl_to_json_abi` 同日补齐 9 种 JSON ABI 生成器后覆盖 29 种目标语言（含这 5 门）。
+
 
 ---
 
 ## 文档版本
 
+- **v2.3（2026-12-23 · JSON ABI 生成器补齐九语言版）**
+  - `code_decl_to_json_abi` 补齐 Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit 9 种生成器，JSON ABI 目标由 20 增至 29（注册 ID 30、产物模板 129）；每种语言通过 20/20 自配对及与 Pascal / C++ / Python 的六向经桥交叉验收。
+  - 新增 `LingoFuse_JSON_ABI_NewLanguages_Archive_Verification.md` 与英文版存档验证报告。
+- **v2.2（2026-12-23 · ABI 生成器补齐九语言版）**
+  - `code_decl_to_abi` 补齐 Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit 9 门生成器，ABI 目标由 17 增至 26、模板由 92 增至 137；每种语言通过 207 项自配对及与 Pascal / C++ / Python 的六向交叉验收。
+  - 新增 `LingoFuse_ABI_NewLanguages_Archive_Verification.md` 存档验证报告。
+- **v2.1（2026-12-23 · 新增绑定同步版）**
+  - 新增 V / Odin / Lean 4 / Gleam / MoonBit 五门第一方原生 FFI 绑定：0.2 / 0.8 / 0.9 / 1.4 / 16.8 矩阵、第 20 章 20.23–20.27、第 24 章 24.20–24.24、附录 E.6 已同步；当前口径 26 种一方绑定 = 26 种原生 FFI（PHP 不计入）、生成器仍为 17 / 20。
+  - 新增绑定的验证数据来自各自 `README.md`；文件清单、SHA-256 与测试记录见 `LingoFuse_NewBindings_Archive_Verification.md`。
 - **v2.0（诚实验证版 · 只收录有源文档依据的内容）**
-- **最后更新**：2026-10-27
+- **最后更新**：2026-12-23
 - **维护者**：LingoFuse 团队
 - **v2.0 核心承诺**：
   - **本文档只收录有源文档直接依据的内容**。不确定的内容已全部移到独立的不确定知识库 `LingoFuse_Uncertain_Knowledge_Base.md`。
   - **v1.0 中编造的条目已全部删除**：`@LFCallFunc` / `@LFNotifyFunc` 装饰器（已改为 `@server.expose`）、LF-R-006（已删除）、LF-DIST-* 伪踩坑分类（已并入 §18）。
-  - **口径统一**：21 种一方绑定 = 21 种原生 FFI（PHP 不计入绑定，只作调用者经 bridge.py 接入）。Kotlin / Elixir / Nim / Visual Basic 为手写绑定，Tools 暂未覆盖；code_decl_to_abi 支持 17 种，code_decl_to_json_abi 支持 20 种。
+  - **口径统一**：26 种一方绑定 = 26 种原生 FFI（PHP 不计入绑定，只作调用者经 bridge.py 接入）。code_decl_to_abi 支持全部 26 种，code_decl_to_json_abi 支持 29 种（26 种原生 FFI + JavaScript / PHP / Delphi）。
   - **所有 API 机理深度保留**：`LF_GetBuffer` / `LF_WriteBuffer` / `LF_Get_P2P_UID` / `LF_Get_P2P_Name` / `LF_CreateData` / `LF_CreateData_Permanent` / `LF_FreeData` / `LF_CreateApp` / `LF_FreeApp` / `LF_Generate_AppName` / `LF_BindApp` / `LF_LocalCall` / `LF_LocalNotify` / `LF_RegisterCall` / `LF_GetStatus` / `LF_PostStatus` / `LF_SetOption` 等全部保留源码级机理说明。
   - **完整踩坑知识库**：192 条 ID，每条含症状、根因、修复、相关坑，按通用机制（99 条）与语言专属（93 条）分区。
   - **完整工具链参考**：输入格式、LV0/LV1 模型、类型系统、生成器矩阵、ABI 线协议、各语言 Service/Call/Test 接入、测试方法、工具链踩坑。

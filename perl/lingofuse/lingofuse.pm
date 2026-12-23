@@ -39,6 +39,8 @@ $FFI->attach(lfx_data_create          => ['string'] => 'opaque');
 $FFI->attach(lfx_data_create_permanent=> ['string'] => 'opaque');
 $FFI->attach(lfx_data_free            => ['opaque'] => 'void');
 $FFI->attach(lfx_data_buffer          => ['opaque'] => 'opaque');
+$FFI->attach(lfx_data_write           => ['opaque', 'opaque', 'sint64'] => 'sint64');
+$FFI->attach(lfx_data_read            => ['opaque', 'opaque', 'sint64'] => 'sint64');
 $FFI->attach(lfx_data_pos             => ['opaque'] => 'sint64');
 $FFI->attach(lfx_data_setpos          => ['opaque', 'sint64'] => 'void');
 $FFI->attach(lfx_data_size            => ['opaque'] => 'sint64');
@@ -248,6 +250,8 @@ sub write_bytes_z {
     my $copy = $data;
     return LingoFuse::lfx_write_bytes_z($s->{raw}, scalar_to_pointer($copy), length($copy)) == 1;
 }
+sub write_buffer { my ($s, $data) = @_; my $copy = $data; return LingoFuse::lfx_data_write($s->{raw}, scalar_to_pointer($copy), length($copy)); }
+sub read_buffer { my ($s, $n) = @_; return '' if $n <= 0; my $buf = "\0" x $n; my $got = LingoFuse::lfx_data_read($s->{raw}, scalar_to_pointer($buf), $n); return '' if $got <= 0; return substr($buf, 0, $got); }
 sub write_uid {
     my ($s, $uid) = @_;
     return 0 if length($uid) < 32;
@@ -413,6 +417,8 @@ sub pump_for {
     my $end = LingoFuse::now_ms() + int($seconds * 1000);
     while (LingoFuse::now_ms() < $end) { $s->pump_once(50); }
 }
+sub send_uid_async { my ($s, $uid, $param, $tag, $handler) = @_; $s->{async_handlers}{$tag} = $handler; my $copy = $uid; return LingoFuse::lfx_uid_async_call(scalar_to_pointer($copy), $param->{raw}, $tag); }
+sub send_p2pname_async { my ($s, $name, $param, $tag, $handler) = @_; $s->{async_handlers}{$tag} = $handler; return LingoFuse::lfx_p2pname_async_call(LingoFuse::_utz($name), $param->{raw}, $tag); }
 sub send_async {
     my ($s, $app, $param, $tag, $handler) = @_;
     $s->{async_handlers}{$tag} = $handler;

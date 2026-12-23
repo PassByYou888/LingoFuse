@@ -33,6 +33,8 @@ extern (C) nothrow @nogc {
     void* lfx_data_create_permanent(const(char)* name);
     void lfx_data_free(void* h);
     void* lfx_data_buffer(void* h);
+long lfx_data_write(void* h, const(void)* buf, long size);
+long lfx_data_read(void* h, void* buf, long size);
     long lfx_data_pos(void* h);
     void lfx_data_setpos(void* h, long pos);
     long lfx_data_size(void* h);
@@ -201,7 +203,17 @@ struct DataHandle {
     bool writeF64(double v) { return lfx_write_f64(raw, v) == 1; }
     bool writeString(string v) { auto z = toStringz(v); return lfx_write_string(raw, z) == 1; }
     bool writeBytesZ(const(ubyte)[] data) { return lfx_write_bytes_z(raw, data.ptr, cast(int) data.length) == 1; }
-    bool writeUid(const(ubyte)[] uid) { return uid.length >= 32 && lfx_write_uid(raw, uid.ptr) == 1; }
+    bool writeBuffer(const(void)[] data) {
+        if (data.length == 0) return true;
+        return cast(long) lfx_data_write(raw, data.ptr, cast(long) data.length) == cast(long) data.length;
+    }
+    ubyte[] readBuffer(long n) {
+        if (n <= 0) return [];
+        auto buf = new ubyte[cast(size_t) n];
+        auto got = lfx_data_read(raw, buf.ptr, n);
+        if (got <= 0) return [];
+        return buf[0 .. cast(size_t) got];
+    }    bool writeUid(const(ubyte)[] uid) { return uid.length >= 32 && lfx_write_uid(raw, uid.ptr) == 1; }
 
     byte readI8() { int v = 0; lfx_read_i8(raw, &v); return cast(byte) v; }
     ubyte readU8() { uint v = 0; lfx_read_u8(raw, &v); return cast(ubyte) v; }
@@ -382,7 +394,14 @@ class Framework {
         asyncHandlers[tag] = handler;
         return lfx_async_call(toStringz(appName), param.raw, tag);
     }
-    int sendAsyncSequenced(string appName, DataHandle param, int tag, AsyncHandler handler) {
+    int sendUidAsync(const(ubyte)[] uid, DataHandle param, int tag, AsyncHandler handler) {
+        asyncHandlers[tag] = handler;
+        return lfx_uid_async_call(uid.ptr, param.raw, tag);
+    }
+    int sendP2pNameAsync(string name, DataHandle param, int tag, AsyncHandler handler) {
+        asyncHandlers[tag] = handler;
+        return lfx_p2pname_async_call(toStringz(name), param.raw, tag);
+    }    int sendAsyncSequenced(string appName, DataHandle param, int tag, AsyncHandler handler) {
         asyncHandlers[tag] = handler;
         return lfx_async_sequenced_call(toStringz(appName), param.raw, tag);
     }

@@ -36,6 +36,8 @@ lib LibLF
   fun lfx_data_setsize(h : Void*, size : Int64) : Void
   fun lfx_data_p2p_uid(h : Void*, out32 : UInt8*) : Int32
   fun lfx_data_p2p_name(h : Void*, buf : UInt8*, cap : Int32) : Int32
+  fun lfx_data_write(h : Void*, buf : UInt8*, size : Int64) : Int64
+  fun lfx_data_read(h : Void*, buf : UInt8*, size : Int64) : Int64
 
   fun lfx_write_i8(h : Void*, v : Int32) : Int32
   fun lfx_write_u8(h : Void*, v : UInt32) : Int32
@@ -140,6 +142,21 @@ module LingoFuse
     LibLF.lfx_events_clear
     LibLF.lfx_shutdown
   end
+  def self.reset_prepare : Nil
+    LibLF.lfx_reset_prepare
+  end
+  def self.prepare_service(listen_addr : String, phys_addr : String) : Bool
+    LibLF.lfx_prepare_service(listen_addr.to_unsafe, phys_addr.to_unsafe) >= 0
+  end
+  def self.prepare_client(phys_addr : String, app : AppHandle) : Bool
+    LibLF.lfx_prepare_client(phys_addr.to_unsafe, app.raw) >= 0
+  end
+  def self.prepare_done : Bool
+    LibLF.lfx_prepare_done != 0
+  end
+  def self.set_option(name : String, value : String) : Nil
+    LibLF.lfx_set_option(name.to_unsafe, value.to_unsafe)
+  end
   def self.set_quiet(flag : Bool) : Nil
     LibLF.lfx_set_option("Quiet".to_unsafe, (flag ? "true" : "false").to_unsafe)
   end
@@ -222,6 +239,18 @@ module LingoFuse
     def write_string(v : String) : Bool; LibLF.lfx_write_string(@raw, v.to_unsafe) != 0; end
     def write_bytes_z(v : Bytes) : Bool; LibLF.lfx_write_bytes_z(@raw, v.to_unsafe, v.size) != 0; end
     def write_uid(v : Bytes) : Bool; LibLF.lfx_write_uid(@raw, v.to_unsafe) != 0; end
+    def write_buffer(data : Bytes) : Int64
+      return 0_i64 if data.empty?
+      LibLF.lfx_data_write(@raw, data.to_unsafe, data.size.to_i64)
+    end
+    def read_len_bytes(n : Int64) : Bytes; read_buffer(n); end
+    def read_bytes_fixed(n : Int64) : Bytes; read_buffer(n); end
+    def read_buffer(max_len : Int64) : Bytes
+      return Bytes.empty if max_len <= 0
+      buf = Bytes.new(max_len.to_i32, 0_u8)
+      n = LibLF.lfx_data_read(@raw, buf.to_unsafe, max_len)
+      n > 0 ? buf[0, n.to_i].dup : Bytes.empty
+    end
 
     def read_i8 : Int8
       v = 0_i32; LibLF.lfx_read_i8(@raw, pointerof(v)); v.to_i8
@@ -316,6 +345,7 @@ module LingoFuse
     @call_ids = Hash(String, Int32).new
     @notify_ids = Hash(String, Int32).new
     @next_id = 100
+    @async_handlers = Hash(Int32, Proc(Int32, DataHandle, Nil)).new
 
     def new_app(name : String, desc : String) : AppHandle
       AppHandle.new(name, desc)
@@ -381,6 +411,39 @@ module LingoFuse
       end
       rc
     end
+    def register_async(tag : Int32, &block : Int32, DataHandle -> Nil) : Nil
+      @async_handlers[tag] = block
+    end
+    def call(target : String, param : DataHandle, timeout_ms : UInt64 = 5000_u64) : DataHandle
+      p = LibLF.lfx_call(target.to_unsafe, param.raw, timeout_ms)
+      DataHandle.new(param.method_name, p, true)
+    end
+    def notify(target : String, param : DataHandle) : Nil
+      LibLF.lfx_notify(target.to_unsafe, param.raw)
+    end
+    def async_call(target : String, param : DataHandle, tag : Int32) : Bool
+      LibLF.lfx_async_call(target.to_unsafe, param.raw, tag) != 0
+    end
+    def call_uid(uid : Bytes, param : DataHandle, timeout_ms : UInt64 = 5000_u64) : DataHandle
+      p = LibLF.lfx_uid_call(uid.to_unsafe, param.raw, timeout_ms)
+      DataHandle.new(param.method_name, p, true)
+    end
+    def notify_uid(uid : Bytes, param : DataHandle) : Nil
+      LibLF.lfx_uid_notify(uid.to_unsafe, param.raw)
+    end
+    def async_call_uid(uid : Bytes, param : DataHandle, tag : Int32) : Bool
+      LibLF.lfx_uid_async_call(uid.to_unsafe, param.raw, tag) != 0
+    end
+    def call_p2p(name : String, param : DataHandle, timeout_ms : UInt64 = 5000_u64) : DataHandle
+      p = LibLF.lfx_p2pname_call(name.to_unsafe, param.raw, timeout_ms)
+      DataHandle.new(param.method_name, p, true)
+    end
+    def notify_p2p(name : String, param : DataHandle) : Nil
+      LibLF.lfx_p2pname_notify(name.to_unsafe, param.raw)
+    end
+    def async_call_p2p(name : String, param : DataHandle, tag : Int32) : Bool
+      LibLF.lfx_p2pname_async_call(name.to_unsafe, param.raw, tag) != 0
+    end
     def local_call(app : AppHandle, param : DataHandle) : DataHandle
       method = param.method_name
       hid = @call_ids[method.downcase]?
@@ -405,10 +468,17 @@ module LingoFuse
           h.call(input, output)
         end
         LibLF.lfx_event_reply(ev.event_id)
-      elsif ev.kind == 2 || ev.kind == 3
+      elsif ev.kind == 2
         input = DataHandle.new("", ev.input, false)
         if h = @notify_handlers[ev.handler]?
           h.call(input)
+        end
+        LibLF.lfx_event_release(ev.event_id)
+      elsif ev.kind == 3
+        input = DataHandle.new("", ev.input, false)
+        if h = @async_handlers[ev.handler]?
+          @async_handlers.delete(ev.handler)
+          h.call(ev.status, input)
         end
         LibLF.lfx_event_release(ev.event_id)
       else

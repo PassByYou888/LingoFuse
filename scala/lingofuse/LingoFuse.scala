@@ -38,6 +38,8 @@ trait BridgeLib extends Library:
   def lfx_data_setsize(h: Pointer, size: Long): Unit
   def lfx_data_p2p_uid(h: Pointer, out32: Array[Byte]): Int
   def lfx_data_p2p_name(h: Pointer, buf: Array[Byte], cap: Int): Int
+  def lfx_data_write(h: Pointer, buf: Array[Byte], size: Long): Long
+  def lfx_data_read(h: Pointer, buf: Array[Byte], size: Long): Long
 
   def lfx_write_i8(h: Pointer, v: Int): Int
   def lfx_write_u8(h: Pointer, v: Int): Int
@@ -203,6 +205,13 @@ object LingoFuse:
     def writeString(v: String): Boolean = bridge.lfx_write_string(raw, z(v)) == 1
     def writeBytesZ(data: Array[Byte]): Boolean = bridge.lfx_write_bytes_z(raw, data, data.length) == 1
     def writeUid(uid: Array[Byte]): Boolean = uid.length >= 32 && bridge.lfx_write_uid(raw, uid) == 1
+    def writeBuffer(data: Array[Byte]): Int = bridge.lfx_data_write(raw, data, data.length.toLong).toInt
+    def readBuffer(n: Int): Array[Byte] =
+      if n <= 0 then Array.emptyByteArray
+      else
+        val b = new Array[Byte](n)
+        val got = bridge.lfx_data_read(raw, b, n.toLong).toInt
+        if got <= 0 then Array.emptyByteArray else b.slice(0, got)
 
     def readI8(): Byte = { val o = new Array[Int](1); bridge.lfx_read_i8(raw, o); o(0).toByte }
     def readU8(): Int = { val o = new Array[Int](1); bridge.lfx_read_u8(raw, o); o(0) & 0xFF }
@@ -356,6 +365,12 @@ object LingoFuse:
     def sendAsyncSequenced(appName: String, param: DataHandle, tag: Int, handler: AsyncHandler): Int =
       asyncHandlers(tag) = handler
       bridge.lfx_async_sequenced_call(z(appName), param.raw, tag)
+    def sendUidAsync(uid: Array[Byte], param: DataHandle, tag: Int, handler: AsyncHandler): Int =
+      asyncHandlers(tag) = handler
+      bridge.lfx_uid_async_call(uid, param.raw, tag)
+    def sendP2pNameAsync(name: String, param: DataHandle, tag: Int, handler: AsyncHandler): Int =
+      asyncHandlers(tag) = handler
+      bridge.lfx_p2pname_async_call(z(name), param.raw, tag)
 
   // ---- framework-level operations --------------------------------------------
   def resetPrepare(): Unit = bridge.lfx_reset_prepare()

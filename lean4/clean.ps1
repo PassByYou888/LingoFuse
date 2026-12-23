@@ -1,0 +1,22 @@
+# =============================================================================
+# clean.ps1 -- remove every artefact produced by the Lean 4 binding build.
+# Only touches <temp>\lf\lean4.
+# =============================================================================
+param([switch]$RemoveRoot)
+. (Join-Path $PSScriptRoot '_lf_env.ps1')
+
+Write-LfHeader 'LingoFuse / Lean 4 binding -- clean'
+Stop-LfDemoProcesses
+if (-not (Test-Path -LiteralPath $LfTempRoot)) { Write-LfOk "$LfTempRoot does not exist, nothing to clean"; exit 0 }
+if ($RemoveRoot) {
+    Remove-Item -LiteralPath $LfTempRoot -Recurse -Force -ErrorAction SilentlyContinue
+    if (Test-Path -LiteralPath $LfTempRoot) { Write-LfWarn 'could not remove the temp root entirely'; exit 1 }
+    Write-LfOk "$LfTempRoot removed"
+} else {
+    foreach ($child in @(Get-ChildItem -LiteralPath $LfTempRoot -Force -ErrorAction SilentlyContinue)) {
+        try { Remove-Item -LiteralPath $child.FullName -Recurse -Force -ErrorAction SilentlyContinue } catch {}
+    }
+    $left = @(Get-ChildItem -LiteralPath $LfTempRoot -Recurse -Force -File -ErrorAction SilentlyContinue)
+    if ($left.Count -eq 0) { Write-LfOk "$LfTempRoot emptied" } else { Write-LfWarn "$($left.Count) file(s) could not be removed"; exit 1 }
+}
+exit 0

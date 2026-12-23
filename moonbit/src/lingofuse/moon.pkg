@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/builtin",
+}
+
+options(
+  "native-stub": ["lf_bridge.c", "lf_mbt_stub.c"],
+)

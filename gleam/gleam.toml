@@ -1,0 +1,5 @@
+name = "lingofuse"
+version = "1.0.0"
+target = "erlang"
+description = "LingoFuse multi-language IPC binding for Gleam (Erlang target)"
+licences = ["MIT"]

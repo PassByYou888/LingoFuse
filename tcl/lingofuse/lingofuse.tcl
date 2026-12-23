@@ -23,6 +23,7 @@ namespace eval ::lingofuse {
     array set callHandlers {}
     array set notifyHandlers {}
     array set p2pHandlers {}
+    array set asyncHandlers {}
 }
 
 proc ::lingofuse::_load_bridge {} {
@@ -120,6 +121,7 @@ oo::class create ::lingofuse::DataHandle {
     method write_string {s} { return [lfx write_string $h $s] }
     method write_bytes_z {b} { return [lfx write_bytes_z $h $b] }
     method write_uid {u} { return [lfx write_uid $h $u] }
+    method write_buffer {b} { return [lfx data_write $h $b] }
 
     method read_i8 {} { return [lfx read_i8 $h] }
     method read_u8 {} { return [lfx read_u8 $h] }
@@ -134,6 +136,7 @@ oo::class create ::lingofuse::DataHandle {
     method read_string {} { return [lfx read_string $h] }
     method read_bytes_z {} { return [lfx read_bytes_z $h] }
     method read_uid {} { return [lfx read_uid $h] }
+    method read_buffer {n} { return [lfx data_read $h $n] }
 
     method p2p_uid {} { return [lfx data_p2p_uid $h] }
     method p2p_name {} { return [lfx data_p2p_name $h] }
@@ -249,18 +252,30 @@ oo::class create ::lingofuse::Framework {
         set ev [lfx poll_event $timeout_ms]
         if {[llength $ev] == 0} { return 0 }
         lassign $ev kind handler event_id status inPtr outPtr payload addr
-        if {$kind == 1} {
+        if {$kind == 3} {
+            set in [::lingofuse::DataHandle new "" $inPtr 0]
+            if {[info exists ::lingofuse::asyncHandlers($handler)]} {
+                set script $::lingofuse::asyncHandlers($handler)
+                unset -nocomplain ::lingofuse::asyncHandlers($handler)
+                {*}$script $status $in
+            }
+            lfx event_release $event_id
+        } elseif {$kind == 1} {
             set in [::lingofuse::DataHandle new "" $inPtr 0]
             set out [::lingofuse::DataHandle new "" $outPtr 0]
             if {[info exists ::lingofuse::callHandlers($handler)]} {
                 set script [lindex $::lingofuse::callHandlers($handler) 0]
                 {*}$script $in $out
+            } elseif {[info exists ::lingofuse::p2pHandlers($handler)]} {
+                {*}$::lingofuse::p2pHandlers($handler) $in $out
             }
             lfx event_reply $event_id
         } elseif {$kind == 2 || $kind == 3} {
             set in [::lingofuse::DataHandle new "" $inPtr 0]
             if {[info exists ::lingofuse::notifyHandlers($handler)]} {
                 {*}$::lingofuse::notifyHandlers($handler) $in
+            } elseif {[info exists ::lingofuse::p2pHandlers($handler)]} {
+                {*}$::lingofuse::p2pHandlers($handler) $in
             }
             lfx event_release $event_id
         } else {
@@ -270,6 +285,18 @@ oo::class create ::lingofuse::Framework {
             lfx event_release $event_id
         }
         return 1
+    }
+    method send_app_async {appName param tag script} {
+        set ::lingofuse::asyncHandlers($tag) $script
+        return [lfx async_call $appName [$param raw] $tag]
+    }
+    method send_uid_async {uid param tag script} {
+        set ::lingofuse::asyncHandlers($tag) $script
+        return [lfx uid_async_call $uid [$param raw] $tag]
+    }
+    method send_p2p_async {name param tag script} {
+        set ::lingofuse::asyncHandlers($tag) $script
+        return [lfx p2pname_async_call $name [$param raw] $tag]
     }
     method pump {duration_ms {timeout_ms 10}} {
         set end [expr {[lfx now_ms] + $duration_ms}]

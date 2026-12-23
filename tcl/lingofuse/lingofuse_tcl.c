@@ -29,7 +29,7 @@ static Tcl_Obj *new_ptr(void *p) { return Tcl_NewWideIntObj((Tcl_WideInt)(uintpt
 static int cmd_lfx(ClientData cd, Tcl_Interp *interp, int objc, Tcl_Obj *const objv[]) {
     static const char *ops =
         "version last_error load loaded unload now_ms sleep_ms free events_clear poll_event event_reply event_release "
-        "data_create data_create_permanent data_free data_pos data_setpos data_size data_setsize data_p2p_uid data_p2p_name "
+        "data_create data_create_permanent data_free data_pos data_setpos data_size data_setsize data_p2p_uid data_p2p_name data_write data_read "
         "write_i8 write_u8 write_i16 write_u16 write_i32 write_u32 write_i64 write_u64 write_f32 write_f64 write_string write_bytes_z write_uid "
         "read_i8 read_u8 read_i16 read_u16 read_i32 read_u32 read_i64 read_u64 read_f32 read_f64 read_string read_bytes_z read_uid "
         "app_create app_free app_name generate_app_name bind_app register_call register_notify unregister register_p2p_call register_p2p_notify unregister_p2p "
@@ -93,6 +93,7 @@ static int cmd_lfx(ClientData cd, Tcl_Interp *interp, int objc, Tcl_Obj *const o
     else if (!strcmp(op, "write_string")) { r = Tcl_NewIntObj(lfx_write_string(P(2), S(3))); }
     else if (!strcmp(op, "write_bytes_z")) { unsigned char *b = BA(3, len); r = Tcl_NewIntObj(lfx_write_bytes_z(P(2), b, len)); }
     else if (!strcmp(op, "write_uid")) { unsigned char *b = BA(3, len); r = Tcl_NewIntObj(lfx_write_uid(P(2), b)); }
+    else if (!strcmp(op, "data_write")) { unsigned char *b = BA(3, len); r = Tcl_NewWideIntObj(lfx_data_write(P(2), b, len)); }
     else if (!strcmp(op, "read_i8")) { int32_t v = 0; lfx_read_i8(P(2), &v); r = Tcl_NewIntObj(v); }
     else if (!strcmp(op, "read_u8")) { uint32_t v = 0; lfx_read_u8(P(2), &v); r = Tcl_NewWideIntObj(v); }
     else if (!strcmp(op, "read_i16")) { int32_t v = 0; lfx_read_i16(P(2), &v); r = Tcl_NewIntObj(v); }
@@ -120,6 +121,7 @@ static int cmd_lfx(ClientData cd, Tcl_Interp *interp, int objc, Tcl_Obj *const o
         }
     }
     else if (!strcmp(op, "read_uid")) { unsigned char u[32]; lfx_read_uid(P(2), u); r = new_bytes(u, 32); }
+    else if (!strcmp(op, "data_read")) { int64_t n = W(3); unsigned char *b = (unsigned char *)malloc((size_t)(n > 0 ? n : 1)); int64_t got = lfx_data_read(P(2), b, n); r = got > 0 ? new_bytes(b, (int)got) : new_bytes("", 0); free(b); }
     else if (!strcmp(op, "app_create")) { r = new_ptr(lfx_app_create(S(2), S(3))); }
     else if (!strcmp(op, "app_free")) { lfx_app_free(P(2)); r = Tcl_NewObj(); }
     else if (!strcmp(op, "app_name")) { char b[512]; lfx_app_name(P(2), b, 512); r = Tcl_NewStringObj(b, -1); }

@@ -139,7 +139,7 @@ LingoFuse 的开发过程中大量使用了 AI 辅助——读源码、梳理文
 
 Pascal 是核心引擎的**实现语言**——C4 网格、双隧道、StableIO、HPC 线程池、命令桥，这些内核组件是用 Pascal 写的。但**实现语言不等于特权语言**。LingoFuse 对外暴露的是 **C ABI 导出符号**，这对 26 种语言绑定是**完全平等**的：
 
-- **C ABI 面平等**：Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / Visual Basic (.NET)，26 种绑定访问的是**同一套 C ABI**。没有任何一种语言有"原生特权通道"。（PHP 没有 FFI 绑定，只以调用者身份经 HTTP/JSON 桥接入，见 [php/readme.md](php/readme.md)。）
+- **C ABI 面平等**：Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / Visual Basic (.NET) / V / Odin / Lean 4 / Gleam / MoonBit，26 种绑定访问的是**同一套 C ABI**。没有任何一种语言有"原生特权通道"。（PHP 没有 FFI 绑定，只以调用者身份经 HTTP/JSON 桥接入，见 [php/readme.md](php/readme.md)。）
 - **线格式平等**：所有绑定共享同一套线格式——UTF-8 + NUL、小端序、紧凑 JSON 无 `\uXXXX` 转义。跨语言互通是**字节级**的，不是"某种语言优先"。
 - **Handle 所有权平等**：同步族归调用者、异步族归框架——这条规则对 26 种语言**完全一致**。不会因为"某种语言是底层实现"而改变。
 - **侧数据语义平等**：UID / P2PName 是发送方写入的侧数据，接收方从回调的 `input` 上读——这条规则对 26 种语言**完全一致**。
@@ -164,7 +164,7 @@ gRPC 有 IDL、有桩代码、有多语言，但没有 Handle 所有权模型、
 
 **LingoFuse 的体系本身庞大、内容繁多，复刻不易**——不是"读一遍源码"就能复制的东西：
 
-- **26 种语言绑定**：每种语言都有自己的 FFI 边界处理、回调线程模型、Handle 所有权实现、清理顺序、平台陷阱。26 种就是 21 套隐性契约，一套一套读，读完已经穷年累月。
+- **26 种语言绑定**：每种语言都有自己的 FFI 边界处理、回调线程模型、Handle 所有权实现、清理顺序、平台陷阱。26 种就是 26 套隐性契约，一套一套读，读完已经穷年累月。
 - **C4 服务网格**：多节点发现、跨节点路由、双隧道体系、StableIO 重连语义、HPC 线程池调度、命令桥搭配矩阵。
 - **内核机制群**：句柄池、软同步、零拷贝映射、序列化族、交换空间、锁内换容器锁外干活、TBigList 迭代器语义、TCritical 回收池、线程池 Pick 策略。
 - **知识库体系**：192 条踩坑 ID、17 篇技术短文、26 种语言的部署说明、Z.LingoFuse.md v4.0 源码重建版。

@@ -6,8 +6,8 @@
 
 ## 1. 规范摘要
 
-- 项目定位：跨语言通讯与智能体底座（核心原生库 + 21 种语言绑定 + 工具链）
-- 实现语言：Object Pascal（核心原生库，FPC 3.3.1 构建链）；C ABI；21 种第一方语言绑定（C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)、Pascal）；PHP 经 HTTP/JSON 桥接入
+- 项目定位：跨语言通讯与智能体底座（核心原生库 + 26 种语言绑定 + 工具链）
+- 实现语言：Object Pascal（核心原生库，FPC 3.3.1 构建链）；C ABI；26 种第一方语言绑定（C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)、V、Odin、Lean 4、Gleam、MoonBit、Pascal）；PHP 经 HTTP/JSON 桥接入
 - 已验证平台与编译器：见第 3 节（只列仓库有记录者）。
 - 源码设计或可移植目标：2 条，见第 4 节。
 - 明确不支持或未实测：3 条，见第 4 节。

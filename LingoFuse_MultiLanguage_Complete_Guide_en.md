@@ -5400,7 +5400,7 @@ flowchart LR
 | Floating point | IEEE 754 |
 | String | Raw UTF-8 bytes + one NUL terminator |
 
-**All 17 language generators must follow this protocol**, otherwise cross-language calls fail.
+**All 26 language generators must follow this protocol**, otherwise cross-language calls fail.
 
 ### 21.7 Call/Service integration per language
 
@@ -5410,7 +5410,7 @@ flowchart LR
 - The core user code is the `internal_call_<Api>` stub (the business logic).
 
 **Call library** (caller side):
-- All 17 languages reach services through the bridge program (bridge.py / bridge.exe).
+- All 29 target languages reach services through the bridge program (bridge.py / bridge.exe).
 - There are **mode A (direct HTTP)** and **mode B (LingoFuse Mesh)**.
 - Mode A needs no native LingoFuse library; mode B does.
 
@@ -6948,7 +6948,7 @@ lf.pump_for(&fw, 30.0)
 
 ### D.8 Toolchain iron rules
 
-41. **All 17 languages supported by `code_decl_to_abi` must strictly follow the `[status:uint8_t][payload]` wire protocol**.
+41. **All 26 languages supported by `code_decl_to_abi` must strictly follow the `[status:uint8_t][payload]` wire protocol**.
 42. **Every Call artifact from `code_decl_to_json_abi` must reach services through `bridge.py`**.
 43. **`bridge.py` must always be running** (as long as any Call artifact is running).
 44. **A type outside the toolchain's three families (integer / floating point / string) causes the whole declaration to be dropped silently**.

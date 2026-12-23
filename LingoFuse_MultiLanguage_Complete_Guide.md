@@ -88,7 +88,7 @@ LingoFuse 的「支持多少种语言」有四个不同的数字，含义不同�
 | **`readme.md` 一方绑定** | **26** | 26 种原生 FFI；PHP 不计入绑定（只作调用者经 bridge.py 接入） |
 | **原生 FFI 绑定** | **26** | Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET) |
 | **`code_decl_to_abi` 支持** | **26** | 已覆盖全部 26 种原生 FFI 绑定（含 2026-12-23 补齐的 Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit） |
-| **`code_decl_to_json_abi` 支持** | **20** | 原 ABI 17 种 + JavaScript（浏览器）+ PHP + Delphi + Bridge 启动脚本 |
+| **`code_decl_to_json_abi` 支持** | **29** | 26 种原生 FFI + JavaScript（浏览器）+ PHP + Delphi；另有 Bridge 启动脚本（`bridge` 辅助注册项） |
 
 ### 0.3 先记住十句话
 

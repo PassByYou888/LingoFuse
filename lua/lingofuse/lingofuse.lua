@@ -219,6 +219,12 @@ function DataHandle:write_bytes_z(data)
     end
     return B.lfx_write_bytes_z(self.raw, data, #data) == 1
 end
+function DataHandle:write_buffer(data, len)
+    if data == nil then return false end
+    local n = len or #data
+    if n <= 0 then return true end
+    return tonumber(B.lfx_data_write(self.raw, data, n)) == n
+end
 function DataHandle:write_uid(uid)
     if type(uid) ~= "string" or #uid < 32 then return false end
     local buf = ffi.new("uint8_t[32]")
@@ -254,6 +260,13 @@ function DataHandle:read_bytes_z()
     if rem <= 0 then return "" end
     local buf = ffi.new("uint8_t[?]", rem)
     local n = tonumber(B.lfx_read_bytes_z(self.raw, buf, rem))
+    if n <= 0 then return "" end
+    return ffi.string(buf, n)
+end
+function DataHandle:read_buffer(len)
+    if len == nil or len <= 0 then return "" end
+    local buf = ffi.new("uint8_t[?]", len)
+    local n = tonumber(B.lfx_data_read(self.raw, buf, len))
     if n <= 0 then return "" end
     return ffi.string(buf, n)
 end

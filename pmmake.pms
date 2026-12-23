@@ -1,0 +1,37 @@
+# ===========================================================================
+# LingoFuse build script (Pascal Make / pmmake)
+#
+#   pmmake pmmake.pms
+#   pmmake pmmake.pms --dry-run
+#
+# Generated for the 2026-12-23 PascalMake adoption sweep. All paths are
+# relative to this script so the repository stays relocatable.
+# ===========================================================================
+
+defaults begin
+  kind        = auto;
+  optimize    = 2;
+  debuginfo   = off;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = off;
+  scan        = off;
+end
+
+discover 'pascal' begin
+  depth    = 3;
+  kinds    = both;
+  missing  = generate;
+  existing = keep;
+  kind     = auto;
+  unitpath = '.', 'bridge', 'Compute_Grid_Demo', 'cross_demo', 'full_test', 'SequenceData';
+end
+
+discover 'src' begin
+  depth    = 1;
+  kinds    = both;
+  missing  = generate;
+  existing = keep;
+  kind     = auto;
+  unitpath = '.', 'src';
+end

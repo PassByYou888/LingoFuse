@@ -808,6 +808,27 @@ public class LingoFuse {
         return false
     }
 
+    public static func reset_prepare(): Unit { unsafe { lfx_reset_prepare() } }
+    public static func prepare_service(listen: String, physics: String): Int32 {
+        unsafe {
+            let a = LibC.mallocCString(listen)
+            let b = LibC.mallocCString(physics)
+            let r = lfx_prepare_service(a, b)
+            LibC.free(a); LibC.free(b)
+            return r
+        }
+    }
+    public static func prepare_client(physics: String, app: AppHandle): Int32 {
+        unsafe {
+            let a = LibC.mallocCString(physics)
+            let r = lfx_prepare_client(a, app.raw())
+            LibC.free(a)
+            return r
+        }
+    }
+    public static func prepare_done(): Int32 { unsafe { lfx_prepare_done() } }
     public static func shutdown(): Unit { unsafe { lfx_shutdown() } }
 }
+
+
 

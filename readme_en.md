@@ -753,3 +753,28 @@ You are welcome to say hi, to criticise, to send PRs — **a Star is the best en
 **Before adopting, be sure to: run [cpp/test/](cpp/test/), build a PoC, verify your own scenario.**
 
 
+
+---
+
+## New Language Integration Difficulty and Toolchain Barriers (Field Notes)
+
+Not every language can be integrated smoothly with the same process. Beyond syntax and FFI style, the real barriers are often the toolchain, embeddable libraries and linker environment. The following are measured conclusions.
+
+| Language | Current status | Main barrier |
+|----------|----------------|--------------|
+| Koka | Binding and all three Tools lines completed | Module names must be lowercase without underscores; effect annotations `<div>` / `<console,div>` and consistent branch return types are required; stdout needs `flush()` |
+| Pony | Blocked | `ponyc 0.78.2` reaches front-end and LLVM codegen, but linking requires MSVC `link.exe` / `vcvars`; without a full MSVC build environment no executable can be produced |
+| Beef | Blocked | `BeefBuild.exe -new/-generate` creates a project, but a normal build crashes with `0xC0000005`, even for the minimal empty project |
+| Luau | Blocked | Release package only ships CLI tools (`luau.exe`, etc.) with no embeddable shared library or headers, so a direct C ABI binding is not possible |
+| Roc | Blocked | The Windows package only has `roc.exe`, without embeddable library or headers |
+| Grain | Blocked | Only `grain.exe`; the FFI / wasm host is not yet working |
+| Flix | Blocked | Runs on the JVM and needs an additional JVM/JNI bridge layer |
+| Jakt | Blocked | No official Windows toolchain package |
+
+Lessons learned:
+
+1. First prove a minimal program can compile, link and run; do not write a large binding before discovering the linker is missing.
+2. Check whether the language provides embeddable dynamic/static libraries and stable C ABI headers. CLI-only languages cannot be integrated directly with LingoFuse.
+3. On Windows, verify MSVC Build Tools / `vcvars64.bat` / `link.exe` availability up front.
+4. Generators must follow the language's module naming rules and handle language-specific effect systems, return types and stdout flushing.
+5. The only acceptance standard is real bidirectional cross-interop with Pascal/C++. Languages that cannot reach it are reported as blocked, and no half-finished binding is submitted.

@@ -119,7 +119,7 @@ const
   mimalloc_Lib = 'mimalloc32.dll';
 {$ELSEIF Defined(WIN64)}
   mimalloc_Lib = 'mimalloc64.dll';
-{$ELSEIF Defined(LINUX)}
+{$ELSEIF Defined(LINUX) or Defined(FREEBSD) or Defined(BSD)}
   mimalloc_Lib = 'libmimalloc.so';
 {$ELSEIF Defined(DARWIN)}
   mimalloc_Lib = 'libmimalloc.dylib';

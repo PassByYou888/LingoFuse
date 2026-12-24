@@ -11,7 +11,7 @@
 > **定位**：LingoFuse 不只是"跨语言 RPC"——它是**前沿型程序的多应用组合体系**与**多物理硬件组合体系**的通讯底座，也是**多语言团队生态互补的协作底座**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Languages](https://img.shields.io/badge/languages-26%20first--party%20%2B%2029%20via%20tools-blue)]()
+[![Languages](https://img.shields.io/badge/languages-36%20first--party%20%2B%2039%20via%20tools-blue)]()
 [![Latency](https://img.shields.io/badge/same--machine%20IPC-%3C1ms-brightgreen)]()
 
 > **作者的话**：LingoFuse 是我自己用的框架，顺手 MIT 开源。它没有融资目标、没有商业化路线、没有社区运营计划——开源的目的就是**帮助所有人**，没有别的。它的底层内核是从**单日 PB 级真实流量**中洗礼出来的，不是实验室里拼出来的。它在开源生态里没有找到等价的组合，所以它能做出别人做不出的架构——关于为什么它不易被低成本复刻，见 [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems.md)。分支项目（pasAgent-v3、cppAgent 等）会过时，但 LF 作为地基不会。星标少、人气低，但这是一个仍在持续演进的成长型项目。详见下方[项目性质](#项目性质自用开源无目的分享本身)。
@@ -66,7 +66,7 @@ LingoFuse 真正要解决的问题，是 AI 时代正在成形的两类组合问
 - 不需要搭 HTTP 服务
 - 同机 IPC 延迟声称 < 1 ms
 - 跨机原生支持，内置服务发现、负载均衡、FIFO 顺序保证和断线重连
-- 26 种语言的一方原生绑定（另有 PHP 仅作调用者，经 HTTP/JSON 桥接入），26 种原生 ABI 与 29 种 JSON 生成器覆盖
+- 36 种语言的一方原生绑定（另有 PHP 仅作调用者，经 HTTP/JSON 桥接入），36 种原生 ABI 与 39 种 JSON 生成器覆盖
 
 **传输安全性**：同机 IPC 模式（共享内存）为**明文**——它只在本机进程间工作，数据不离开本机，不设加密层，追求的是极限延迟。**TCP 模式默认使用对称加密**：非 IPC 分支会调用 `SwitchDefaultPerformance` 档位，该档位启用快速加密并随机挑选算法（15 种可选，含 AES-256、ChaCha 等现代算法，也含 DES、Blowfish 等历史算法）；**当前默认档位不启用帧完整性校验（`hsNone`）**，因此默认是"加密但不认证"——用于避免帧被轻易读取，但对主动篡改的防护有限。**跨 mesh 隔离依赖 password，不是加密本身**——不同 password 的 mesh 互相不可见、不可路由（详见 [doc/LF_Network_Join.md](doc/LF_Network_Join.md)）。**生产环境必须更换默认 password，并对敏感数据在应用层追加完整性校验或更高安全等级的加密档位。**
 
@@ -101,7 +101,7 @@ LingoFuse 就是这个跨语言协作的地基。它的诞生背景是 ZNetV2 �
 - 它有 RPC 的调用抽象（Call / Notify / Sequenced / Async）；
 - 它有 RPC 的服务发现与负载均衡；
 - 它**又能吃下 IPC**——同机走共享内存，跨机走 TCP，同一个 API 面，两种传输形态；
-- 它**又能吃下多语言**——26 种语言绑定共享同一套线格式、同一套 Handle 所有权、同一套侧数据语义。
+- 它**又能吃下多语言**——36 种语言绑定共享同一套线格式、同一套 Handle 所有权、同一套侧数据语义。
 
 **这就是给 LingoFuse 定义的原因**：它不是纯 RPC 框架，也不是纯 IPC 库，它是"用 RPC 的统一形容，把 IPC 和多语言协作吃进去"的分布式系统地基。ZNetV2 是它的技术根系，RPC 是它的公共抽象，多语言是它的用户面——三者合一，就是 LingoFuse。
 
@@ -127,7 +127,7 @@ MIT 协议的含义是：拿去用，拿去改，拿去卖，都不用谢我。�
 
 LingoFuse 的开发过程中大量使用了 AI 辅助——读源码、梳理文档、生成测试用例、整理代码结构、补样板代码。老张把这套 AI 辅助体系叫"贾维斯"。
 
-**但贾维斯不是司机，是施工队。** 接口设计（C ABI 的 59 个导出符号、26 种语言绑定的 API 形状、Handle 所有权模型、P2P 身份侧数据语义）、架构决策（C4 mesh 的调度逻辑、双隧道体系、StableIO 的重连语义、HPC 线程池的边界、命令桥的搭配矩阵）、文档思路（[Z.LingoFuse.md](Z.LingoFuse.md) 为什么按"线程 → 回调 → Handle → P2P 身份"这个顺序展开、[llms.txt](llms.txt) 为什么保留 Julia 的 shim 机制这些细节）——全部是人类提出的。
+**但贾维斯不是司机，是施工队。** 接口设计（C ABI 的 59 个导出符号、36 种语言绑定的 API 形状、Handle 所有权模型、P2P 身份侧数据语义）、架构决策（C4 mesh 的调度逻辑、双隧道体系、StableIO 的重连语义、HPC 线程池的边界、命令桥的搭配矩阵）、文档思路（[Z.LingoFuse.md](Z.LingoFuse.md) 为什么按"线程 → 回调 → Handle → P2P 身份"这个顺序展开、[llms.txt](llms.txt) 为什么保留 Julia 的 shim 机制这些细节）——全部是人类提出的。
 
 **为什么大型架构不能放手给 AI？因为大型架构需要可控。** 可控意味着：每一个边界、每一个接口、每一个失败模式，都必须有人能说得清、测得准、兜得住。AI 生成的东西没有人为它站过夜班、没有人为它背过生产事故。当系统规模超过一个阈值，"看起来对"和"在生产中真的对"之间隔着一整条隐性契约的鸿沟。
 
@@ -137,20 +137,20 @@ LingoFuse 的开发过程中大量使用了 AI 辅助——读源码、梳理文
 
 **先说清楚一件事：LingoFuse 没有 Pascal 加成。**
 
-Pascal 是核心引擎的**实现语言**——C4 网格、双隧道、StableIO、HPC 线程池、命令桥，这些内核组件是用 Pascal 写的。但**实现语言不等于特权语言**。LingoFuse 对外暴露的是 **C ABI 导出符号**，这对 26 种语言绑定是**完全平等**的：
+Pascal 是核心引擎的**实现语言**——C4 网格、双隧道、StableIO、HPC 线程池、命令桥，这些内核组件是用 Pascal 写的。但**实现语言不等于特权语言**。LingoFuse 对外暴露的是 **C ABI 导出符号**，这对 36 种语言绑定是**完全平等**的：
 
-- **C ABI 面平等**：Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / Visual Basic (.NET) / V / Odin / Lean 4 / Gleam / MoonBit，26 种绑定访问的是**同一套 C ABI**。没有任何一种语言有"原生特权通道"。（PHP 没有 FFI 绑定，只以调用者身份经 HTTP/JSON 桥接入，见 [php/readme.md](php/readme.md)。）
+- **C ABI 面平等**：Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / Visual Basic (.NET) / V / Odin / Lean 4 / Gleam / MoonBit，36 种绑定访问的是**同一套 C ABI**。没有任何一种语言有"原生特权通道"。（PHP 没有 FFI 绑定，只以调用者身份经 HTTP/JSON 桥接入，见 [php/readme.md](php/readme.md)。）
 - **线格式平等**：所有绑定共享同一套线格式——UTF-8 + NUL、小端序、紧凑 JSON 无 `\uXXXX` 转义。跨语言互通是**字节级**的，不是"某种语言优先"。
-- **Handle 所有权平等**：同步族归调用者、异步族归框架——这条规则对 26 种语言**完全一致**。不会因为"某种语言是底层实现"而改变。
-- **侧数据语义平等**：UID / P2PName 是发送方写入的侧数据，接收方从回调的 `input` 上读——这条规则对 26 种语言**完全一致**。
+- **Handle 所有权平等**：同步族归调用者、异步族归框架——这条规则对 36 种语言**完全一致**。不会因为"某种语言是底层实现"而改变。
+- **侧数据语义平等**：UID / P2PName 是发送方写入的侧数据，接收方从回调的 `input` 上读——这条规则对 36 种语言**完全一致**。
 - **测试体系平等**：每种语言都有自己的独立测试套件，都能做标准测试。没有"原生 C ABI 优先"的概念，没有"脚本语言降级"的概念，没有"实现语言特权"的概念。
-- **代码生成器平等**：`code_decl_to_abi` 覆盖 26 种原生 FFI 语言，`code_decl_to_json_abi` 覆盖 29 种（26 种原生 FFI + JavaScript 浏览器 / PHP / Delphi）——生成器不偏袒任何语言，它生成的 Service / Call / Test 代码对每种目标语言都是对等的。
+- **代码生成器平等**：`code_decl_to_abi` 覆盖 36 种原生 FFI 语言，`code_decl_to_json_abi` 覆盖 39 种（36 种原生 FFI + JavaScript 浏览器 / PHP / Delphi）——生成器不偏袒任何语言，它生成的 Service / Call / Test 代码对每种目标语言都是对等的。
 
-**为什么必须说清楚这一点**：因为在很多"以某种语言实现内核"的项目里，实现语言会自然形成"主场加成"——内核语言优先、其他语言是二等公民。**LingoFuse 不是这样**。Pascal 只是一种可以被任何其他语言替代的实现语言；它写的内核，通过 C ABI 暴露出来，然后被 26 种语言平等地使用。
+**为什么必须说清楚这一点**：因为在很多"以某种语言实现内核"的项目里，实现语言会自然形成"主场加成"——内核语言优先、其他语言是二等公民。**LingoFuse 不是这样**。Pascal 只是一种可以被任何其他语言替代的实现语言；它写的内核，通过 C ABI 暴露出来，然后被 36 种语言平等地使用。
 
 **团队策略里的"Pascal 后台形态"不是语言地位**：`LingoFuse_Team_Complementarity_Strategy.md` 里提到的"Pascal 后台形态作 API 节点"、"Pascal 退居工具环节"，说的是**团队分工策略**——让 Pascal 团队去做工具链和后台节点，让 Java/C# 团队做综合工程主体。这是**团队角色**，不是**语言地位**。LingoFuse 本身对 Pascal 和 Python 一视同仁：Python 能做的事 Pascal 也能做，Pascal 能做的事 Python 也能做。
 
-**一句话总结**：**LF 是全语言平等的，没有 Pascal 加成。** Pascal 是实现语言，不是特权语言；26 种 FFI 绑定都是第一方绑定，没有主次；C ABI 是唯一入口，对每种语言都是同一套规则。
+**一句话总结**：**LF 是全语言平等的，没有 Pascal 加成。** Pascal 是实现语言，不是特权语言；36 种 FFI 绑定都是第一方绑定，没有主次；C ABI 是唯一入口，对每种语言都是同一套规则。
 
 ### 开源生态里没有找到等价组合
 
@@ -164,10 +164,10 @@ gRPC 有 IDL、有桩代码、有多语言，但没有 Handle 所有权模型、
 
 **LingoFuse 的体系本身庞大、内容繁多，复刻不易**——不是"读一遍源码"就能复制的东西：
 
-- **26 种语言绑定**：每种语言都有自己的 FFI 边界处理、回调线程模型、Handle 所有权实现、清理顺序、平台陷阱。26 种就是 26 套隐性契约，一套一套读，读完已经穷年累月。
+- **36 种语言绑定**：每种语言都有自己的 FFI 边界处理、回调线程模型、Handle 所有权实现、清理顺序、平台陷阱。36 种就是 26 套隐性契约，一套一套读，读完已经穷年累月。
 - **C4 服务网格**：多节点发现、跨节点路由、双隧道体系、StableIO 重连语义、HPC 线程池调度、命令桥搭配矩阵。
 - **内核机制群**：句柄池、软同步、零拷贝映射、序列化族、交换空间、锁内换容器锁外干活、TBigList 迭代器语义、TCritical 回收池、线程池 Pick 策略。
-- **知识库体系**：192 条踩坑 ID、17 篇技术短文、26 种语言的部署说明、Z.LingoFuse.md v4.0 源码重建版。
+- **知识库体系**：192 条踩坑 ID、17 篇技术短文、36 种语言的部署说明、Z.LingoFuse.md v4.0 源码重建版。
 
 这些内容**不是 AI 靠训练数据就能重构的**——因为训练数据里没有 LingoFuse 这种架构。AI 读完源码，能复刻表面接口；复刻不了"为什么 Julia 强制 `--threads=2`"、"为什么 R 的 `LF_Call` 不可重入"、"为什么异步族 handle 回调返回立即释放"这些隐性契约。
 
@@ -189,7 +189,7 @@ LingoFuse 之上有很多分支项目——pasAgent、pasAgent-v3、cppAgent、c
 
 GitHub 星标数不是衡量一个基础设施项目的正确指标。LingoFuse 的星标不多，人气不高——这符合它的性质：它不追热点、不迎合大众、不做营销。它的读者是架构师和集成工程师，不是"想五分钟跑通一个 demo"的人。
 
-**但请不要被现象蒙蔽。** LingoFuse 是真正的**成长型项目**：它的定位是"分布式系统地基"，这个定位的价值会随着 AI 时代的多应用组合、多物理硬件组合需求爆发而上升。它的内核是从 PB 级流量中洗礼出来的，这个工程根基不会因为星标少而贬值。它的 26 种语言绑定、26 种原生 ABI + 29 种 JSON 生成器覆盖、完整的测试体系、完整的知识库——这些是**已经建成的能力**，不是 PPT。
+**但请不要被现象蒙蔽。** LingoFuse 是真正的**成长型项目**：它的定位是"分布式系统地基"，这个定位的价值会随着 AI 时代的多应用组合、多物理硬件组合需求爆发而上升。它的内核是从 PB 级流量中洗礼出来的，这个工程根基不会因为星标少而贬值。它的 36 种语言绑定、36 种原生 ABI + 39 种 JSON 生成器覆盖、完整的测试体系、完整的知识库——这些是**已经建成的能力**，不是 PPT。
 
 **它不需要现在就火，它需要的是在被需要的时候，已经准备好了。** AI Agent 爆发、多语言组合需求爆发、多硬件组合需求爆发、边缘计算爆发——只要世界科技圈有个浪头，它就有可能起飞。
 
@@ -197,14 +197,14 @@ GitHub 星标数不是衡量一个基础设施项目的正确指标。LingoFuse 
 
 ## 使用门槛：这是黑科技，不是开箱即用
 
-先说清楚性质：**LingoFuse 是黑科技基础设施，不是业务框架。** 它解决的是大多数团队根本不会去碰的底层问题——跨语言字节级互通、C4 mesh 调度、26 种语言的 FFI 绑定、多线程回调安全、Handle 所有权模型。**这些东西让它能做别人做不到的事，也让它对使用者的要求远高于普通库。**
+先说清楚性质：**LingoFuse 是黑科技基础设施，不是业务框架。** 它解决的是大多数团队根本不会去碰的底层问题——跨语言字节级互通、C4 mesh 调度、36 种语言的 FFI 绑定、多线程回调安全、Handle 所有权模型。**这些东西让它能做别人做不到的事，也让它对使用者的要求远高于普通库。**
 
 ### 它把最难的问题解决了
 
 - **线格式语言无关**：任何语言的 CrossNode 写出的字节流，任何语言的 CrossCall 都能原样读出来。
 - **零 IDL 的强类型调用**：C++ 声明 `int Add(int a, int b)`，C# / Rust / Swift / Java 都能直接 `Add(1, 2)`，不需要 `.proto`、不需要生成桩。
 - **真·服务发现 + 负载均衡 + FIFO + 断线重连**：不用 etcd、不用 Nginx、不用自己写重试。
-- **26 种语言的绑定**：从 ASM 级 C ABI 到 Dart / Julia / R / Nim / Visual Basic，每种都跑通了自己的测试体系。
+- **36 种语言的绑定**：从 ASM 级 C ABI 到 Dart / Julia / R / Nim / Visual Basic，每种都跑通了自己的测试体系。
 - **多应用 / 多硬件的分布式组合**：后台服务、AI Agent、计算节点、客户端、设备端，都可以在同一套地基上组合、路由、隔离。
 - **多语言生态互补**：不是每种语言都做全栈，而是按团队策略协作——详见 [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy.md) 与 [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy.md)。
 
@@ -222,7 +222,7 @@ LingoFuse **不做**下面这些事：
 
 1. **你能否自行编译 LingoFuse 核心动态库？** 预构建产物可以帮你跳过这一步——但仅当你的平台和目标语言组合被预构建覆盖时。如果不在覆盖范围内，你仍然需要自己能编译。
 2. **你能否读懂回调线程模型，并在自己的代码中系统性避免死锁？** LingoFuse 把回调放在工作线程执行——这是一切正确性的基础，也是最容易出错的地方。如果团队里没人能讲清楚"为什么回调里不能调 `LF_Call`"，先别用。
-3. **你能否在出现问题时会读源码，而不是读注释？** 文档里有 [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md) 的 192 条踩坑 ID、26 种原生 ABI + 29 种 HTTP/JSON 生成器覆盖、[Z.LingoFuse.md](Z.LingoFuse.md) v4.0——但**注释是二手信息**。真正诡异的行为，只有源码能说清楚。
+3. **你能否在出现问题时会读源码，而不是读注释？** 文档里有 [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md) 的 192 条踩坑 ID、36 种原生 ABI + 39 种 HTTP/JSON 生成器覆盖、[Z.LingoFuse.md](Z.LingoFuse.md) v4.0——但**注释是二手信息**。真正诡异的行为，只有源码能说清楚。
 4. **你是否愿意做 App 层 PoC，而不是相信 README 里的任何数字？** [test/](test/) 提供的是机理层竞态稳定性测试，不是你的业务层测试。README 里的延迟、并发、成功率，都基于作者的硬件和场景，不是你的。
 
 **如果上面任何一条的答案是"不能"或"不愿意"，请直接选 gRPC / REST / 同进程方案。** LingoFuse 不会替你解决这些问题——它只提供地基，建筑需要你来设计。
@@ -262,7 +262,7 @@ AI 遇到这些问题时，它会——诚实地，按照训练数据里的"标�
 
 **多物理硬件组合**——GPU 节点、CPU 集群、嵌入式设备、工作站，需要被组合成一个统一的计算池。现有方案要么靠 K8s + 消息队列（对数据形态不友好：视频帧、矩阵、张量需要二进制通道），要么靠手写 socket（工程成本极高）。
 
-LingoFuse 的设计就是同时面向这两类问题：**C4 网格**解决多节点发现与路由，**P2P 负载 + 序列化族**解决多 worker 组合，**二进制句柄 + 零拷贝**解决大流量数据形态，**26 种语言绑定**解决多语言组合，**HTTP 桥接**解决受限平台（浏览器 / 移动 / 嵌入式）接入。
+LingoFuse 的设计就是同时面向这两类问题：**C4 网格**解决多节点发现与路由，**P2P 负载 + 序列化族**解决多 worker 组合，**二进制句柄 + 零拷贝**解决大流量数据形态，**36 种语言绑定**解决多语言组合，**HTTP 桥接**解决受限平台（浏览器 / 移动 / 嵌入式）接入。
 
 ### 稳定性优先于并发性能
 
@@ -298,7 +298,7 @@ git clone https://github.com/PassByYou888/LingoFuse.git
 
 **第三步：进入你要用的语言目录，按该语言 README 自行运行测试**
 
-LingoFuse 的 26 种语言绑定**每种都有独立的测试体系**，都能做标准测试：
+LingoFuse 的 36 种语言绑定**每种都有独立的测试体系**，都能做标准测试：
 
 - C++ 在 [cpp/test/](cpp/test/)（功能）+ [cpp/Stress/](cpp/Stress/)（压力）+ [cpp/Conc/](cpp/Conc/)（并发）
 - Python 在 [Py/lingofuse/](Py/lingofuse/)（pytest）
@@ -393,19 +393,41 @@ LingoFuse 提供的是竞态稳定性测试（机理层），不是你的 App �
 
 **Zig**：目录：[zig/](zig/)；🟢 生产就绪；一句话说明：锁定 Zig 0.17.0，`c/lf_json.cpp` 保 JSON 字节一致，约 50 项 test 块 + 多项冒烟程序。
 
+**2026-12-24 新增原生 FFI 绑定（10 种）**：
+
+**C3**：目录：[c3/](c3/)；🟢 已验证（新增）；一句话说明：C3 0.8.7，flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**Cangjie（仓颉）**：目录：[cangjie/](cangjie/)；🟢 已验证（新增）；一句话说明：Cangjie SDK 1.2.1，`foreign func` + flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**Crystal**：目录：[crystal/](crystal/)；🟢 已验证（新增）；一句话说明：Crystal 1.22+（MSVC）+ MinGW gcc bridge，59/59 进程内单测，Windows x64 验证。
+
+**D**：目录：[d/](d/)；🟢 已验证（新增）；一句话说明：DMD 2.114.0 + flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**F#**：目录：[fsharp/](fsharp/)；🟢 已验证（新增）；一句话说明：F# / .NET 9 + flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**Haskell**：目录：[haskell/](haskell/)；🟢 已验证（新增）；一句话说明：GHC 9.12.5（MinGW x86_64）+ flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**LuaJIT**：目录：[lua/](lua/)；🟢 已验证（新增）；一句话说明：LuaJIT 2.1（Lua 5.1 ABI，FFI）+ flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**Perl**：目录：[perl/](perl/)；🟢 已验证（新增）；一句话说明：Strawberry Perl 5.40 + FFI::Platypus + flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**Scala**：目录：[scala/](scala/)；🟢 已验证（新增）；一句话说明：Scala 3.10.1 on JDK 26 + JNA 5.17.0 + flat C bridge，59/59 进程内单测，Windows x64 验证。
+
+**Tcl**：目录：[tcl/](tcl/)；🟢 已验证（新增）；一句话说明：Tcl 9 + TclOO + C 扩展 `lfx`，59/59 进程内单测，Windows x64 验证。
+
 **PHP**：目录：[php/](php/)；🟡 调用者接入；一句话说明：经 [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP 网关，只能作为调用者。
 
-**跨语言的全局视角**：如果你想知道"为什么某种语言要这么做"——比如为什么 Julia 强制 `--threads=2`、为什么 Ruby 需要自写 C 扩展、为什么 R 不能用 CRAN 发布、为什么 PHP 只能当调用者——[LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md) 有 192 条踩坑 ID 和 26 种绑定逐一展开；[LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md) 有每语言工具链、版本硬要求、部署检查清单。
+**跨语言的全局视角**：如果你想知道"为什么某种语言要这么做"——比如为什么 Julia 强制 `--threads=2`、为什么 Ruby 需要自写 C 扩展、为什么 R 不能用 CRAN 发布、为什么 PHP 只能当调用者——[LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md) 有 192 条踩坑 ID 和 36 种绑定逐一展开；[LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md) 有每语言工具链、版本硬要求、部署检查清单。
 
-> **再次强调**：上表 26 种 FFI 语言都是**第一方绑定**，地位对等，没有"主场语言"或"二等语言"。Pascal 是内核实现语言，但它在绑定层和其他语言完全一样——`LF_CreateData` / `LF_Call` / `LF_Get_P2P_UID`，走的是同一套 C ABI。PHP 是唯一的例外形态：它没有 FFI 绑定（php-src 不允许从非主线程进入 FFI 回调），只以**调用者**身份经 HTTP POST + JSON 桥接入。详见[项目性质](#项目性质自用开源无目的分享本身)里的"LF 是全语言平等的：没有 Pascal 加成"。
+> **再次强调**：上表 36 种 FFI 语言都是**第一方绑定**，地位对等，没有"主场语言"或"二等语言"。Pascal 是内核实现语言，但它在绑定层和其他语言完全一样——`LF_CreateData` / `LF_Call` / `LF_Get_P2P_UID`，走的是同一套 C ABI。PHP 是唯一的例外形态：它没有 FFI 绑定（php-src 不允许从非主线程进入 FFI 回调），只以**调用者**身份经 HTTP POST + JSON 桥接入。详见[项目性质](#项目性质自用开源无目的分享本身)里的"LF 是全语言平等的：没有 Pascal 加成"。
 
-> 这 26 种语言不是孤立罗列的清单，而是按生态互补原则协作的体系。完整的团队协作策略见下方[多语言团队协作策略](#多语言团队协作策略)。
+> 这 36 种语言不是孤立罗列的清单，而是按生态互补原则协作的体系。完整的团队协作策略见下方[多语言团队协作策略](#多语言团队协作策略)。
 
 ---
 
 ## 多语言团队协作策略
 
-LingoFuse 的 26 种语言绑定不是"每种语言都做全栈"的清单，而是**按生态互补原则协作的体系**。不同语言团队接入时，支持策略和"奴役"策略是两套互补的文档。
+LingoFuse 的 36 种语言绑定不是"每种语言都做全栈"的清单，而是**按生态互补原则协作的体系**。不同语言团队接入时，支持策略和"奴役"策略是两套互补的文档。
 
 ### [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy.md) —— 团队接入支持策略
 
@@ -421,7 +443,7 @@ LingoFuse 的 26 种语言绑定不是"每种语言都做全栈"的清单，而�
 - **分类"奴役"策略**：A 类强实现语言做局部核心 + 高级 UI 激励；B 类后台语言做后台核心 + 前端支持；C 类工程化语言做主体工程 + 工具链支撑；D 类专业 API 节点做统计/数值/算法服务；E 类前端 UI 语言做 UI 供给方；F 类脚本/胶水语言做 API 节点。
 - **逐语言对照表**：每种语言的"让他们做什么 / 我们补什么 / UI 形态"一目了然。
 
-**注意**：团队策略里的"Pascal 后台形态作 API 节点"、"Pascal 退居工具环节"，是**团队角色分工**，不是**语言地位**。LingoFuse 本身对 26 种语言完全平等，详见[项目性质](#项目性质自用开源无目的分享本身)里的"LF 是全语言平等的：没有 Pascal 加成"。
+**注意**：团队策略里的"Pascal 后台形态作 API 节点"、"Pascal 退居工具环节"，是**团队角色分工**，不是**语言地位**。LingoFuse 本身对 36 种语言完全平等，详见[项目性质](#项目性质自用开源无目的分享本身)里的"LF 是全语言平等的：没有 Pascal 加成"。
 
 ---
 
@@ -441,16 +463,16 @@ Tools 不是单一生成器，而是**三条并行的工具线**，共享同一�
 
 ### 生成器覆盖的目标语言
 
-Tools 当前覆盖 **29 种 HTTP/JSON 目标语言**，其中 `code_decl_to_abi` 覆盖 26 种原生 FFI 目标，`code_decl_to_json_abi` 覆盖 29 种目标（26 种原生 FFI + JavaScript 浏览器 / PHP / Delphi），每种都含 service 侧、call 侧、测试程序和一套 `setup_*_tests.ps1` 环境脚本。生成器的后端为**无限扩展**设计——加一种语言是机械的 8 步流程，不是架构变更。主要目标语言的 Service / Call 支持情况如下（完整矩阵和平台支持见 [LingoFuse-Tools 仓库](https://github.com/PassByYou888/LingoFuse-Tools)）：
+Tools 当前覆盖 **39 种 HTTP/JSON 目标语言**，其中 `code_decl_to_abi` 覆盖 36 种原生 FFI 目标，`code_decl_to_json_abi` 覆盖 39 种目标（36 种原生 FFI + JavaScript 浏览器 / PHP / Delphi），每种都含 service 侧、call 侧、测试程序和一套 `setup_*_tests.ps1` 环境脚本。生成器的后端为**无限扩展**设计——加一种语言是机械的 8 步流程，不是架构变更。主要目标语言的 Service / Call 支持情况如下（完整矩阵和平台支持见 [LingoFuse-Tools 仓库](https://github.com/PassByYou888/LingoFuse-Tools)）：
 
 - **Service + Call 都支持**：C#、C++、Dart、Elixir、Erlang、Fortran、Gleam、Go、Java、Julia、Kotlin、Lean 4、MoonBit、Nim、Node.js、Odin、Pascal、Python、R、Ruby、Rust、Swift、TypeScript、V、Visual Basic (.NET)、Zig
 - **仅 Call 支持**（不能做 Service，因为无法加载 LingoFuse 原生库）：JavaScript（浏览器）、PHP、Delphi
 
-**生成器覆盖状态**：26 种第一方原生绑定语言均已纳入 `code_decl_to_abi` 与 `code_decl_to_json_abi`；JSON ABI 另外覆盖 JavaScript（浏览器）、PHP、Delphi 三个仅调用侧目标。
+**生成器覆盖状态**：36 种第一方原生绑定语言均已纳入 `code_decl_to_abi` 与 `code_decl_to_json_abi`；JSON ABI 另外覆盖 JavaScript（浏览器）、PHP、Delphi 三个仅调用侧目标。
 
 **关键边界**：Service 侧必须运行在桌面 / 服务器（Windows / Linux / macOS）。**iOS / Android / WASM / 嵌入式无法运行 Service**——LingoFuse 原生库不支持这些平台。需要移动端提供接口时，把 Service 部署到服务器，移动端作为 Call 通过桥接访问。
 
-**生成器对目标语言平等**：`code_decl_to_abi` 覆盖的 26 种原生 FFI 语言，生成产物的地位完全对等——C++ 的 Service 和 Python 的 Service 走同一套线协议，Rust 的 Call 和 Swift 的 Call 读同一套字节。生成器不偏袒任何语言，也不因为"某种语言是内核实现语言"而有特殊生成路径。
+**生成器对目标语言平等**：`code_decl_to_abi` 覆盖的 36 种原生 FFI 语言，生成产物的地位完全对等——C++ 的 Service 和 Python 的 Service 走同一套线协议，Rust 的 Call 和 Swift 的 Call 读同一套字节。生成器不偏袒任何语言，也不因为"某种语言是内核实现语言"而有特殊生成路径。
 
 ### 代码生成器不是"黑盒"
 
@@ -460,7 +482,7 @@ AI 可以直接读这些生成器源码和踩坑记录来接管工具链的"使�
 
 ### 与第一方绑定的关系
 
-第一方绑定是手写的，26 种，每种都有独立测试体系；Tools 生成的绑定是从 Pascal / C 声明生成的，29 种目标语言，每种都有测试程序和 setup 脚本。**两者不冲突**——Tools 生成的绑定与第一方绑定共享同一套线格式契约；生成器的一个核心设计约束就是"与 C++ 逐字节对齐"。如果你的项目只需要一种语言，直接用第一方绑定；如果你要把同一组 API 铺到多种语言，用 Tools。
+第一方绑定是手写的，36 种，每种都有独立测试体系；Tools 生成的绑定是从 Pascal / C 声明生成的，39 种目标语言，每种都有测试程序和 setup 脚本。**两者不冲突**——Tools 生成的绑定与第一方绑定共享同一套线格式契约；生成器的一个核心设计约束就是"与 C++ 逐字节对齐"。如果你的项目只需要一种语言，直接用第一方绑定；如果你要把同一组 API 铺到多种语言，用 Tools。
 
 👉 **[进入 LingoFuse-Tools 仓库，查看生成器源码、输入契约和踩坑记录](https://github.com/PassByYou888/LingoFuse-Tools)**
 
@@ -593,11 +615,11 @@ LingoFuse 是**通讯地基**。地基本身不做应用，但地基之上的建
 
 test/ 提供了 PoC（Proof of Concept）概念验证的一部分工作。在产品中使用 LingoFuse 体系，请注意：作者提供了竞态稳定性测试（最重要的机理层测试），但不是用户的 App 层测试；用户需要掌握构建编译 LF 的技能（LingoFuse 由老张开发，如果长期不维护，用户需要自己动手编译，跟上最新的代际更新）。
 
-**每个语言都有各自的测试体系，用户可自行运行。所有语言都可以做标准测试。** 26 种语言绑定各自带独立的测试套件——C++ 的功能 / 压力 / 并发测试、Python 的 pytest、C# 的自研 TestCase/TestRunner、Rust 的 cargo test、Go 的 go test、Java 的 JUnit、TypeScript / JavaScript 的 Node 测试、Swift 的 XCTest、Zig 的 zig build test、Erlang 的 EUnit、Elixir 的 ExUnit、Ruby 的 minitest、Fortran 的自研断言、Julia 的自研断言、R 的自研断言 + 双进程 demo、Dart 的 Dart test、Pascal 的自研测试套件、Kotlin 的自建 harness（JSONL 报告）、Nim 的自研断言、Visual Basic (.NET) 的自研 TestRunner，以及 V / Odin / Lean 4 / Gleam / MoonBit 的 `test.ps1` 驱动套件。**没有"某一种语言的测试优先"的概念**——选择你使用的语言，进入对应目录，按该语言 README 的说明运行测试即可。
+**每个语言都有各自的测试体系，用户可自行运行。所有语言都可以做标准测试。** 36 种语言绑定各自带独立的测试套件——C++ 的功能 / 压力 / 并发测试、Python 的 pytest、C# 的自研 TestCase/TestRunner、Rust 的 cargo test、Go 的 go test、Java 的 JUnit、TypeScript / JavaScript 的 Node 测试、Swift 的 XCTest、Zig 的 zig build test、Erlang 的 EUnit、Elixir 的 ExUnit、Ruby 的 minitest、Fortran 的自研断言、Julia 的自研断言、R 的自研断言 + 双进程 demo、Dart 的 Dart test、Pascal 的自研测试套件、Kotlin 的自建 harness（JSONL 报告）、Nim 的自研断言、Visual Basic (.NET) 的自研 TestRunner，以及 V / Odin / Lean 4 / Gleam / MoonBit 的 `test.ps1` 驱动套件。**没有"某一种语言的测试优先"的概念**——选择你使用的语言，进入对应目录，按该语言 README 的说明运行测试即可。
 
 ### 把测试能力交到使用者手里
 
-LingoFuse 是 26 种语言 × Windows / Linux / macOS × IPC / TCP / 跨机部署形态的组合。与其把这些组合塞进某个托管环境，不如**把测试能力直接交到使用者手里**：test/ 提供完整的测试指南（Markdown）和预编译的可执行文件（[test.zip](test/test.zip)）。你在自己的机器上解压、运行、观察，得到的是**你自己硬件上的真实数据**。
+LingoFuse 是 36 种语言 × Windows / Linux / macOS × IPC / TCP / 跨机部署形态的组合。与其把这些组合塞进某个托管环境，不如**把测试能力直接交到使用者手里**：test/ 提供完整的测试指南（Markdown）和预编译的可执行文件（[test.zip](test/test.zip)）。你在自己的机器上解压、运行、观察，得到的是**你自己硬件上的真实数据**。
 
 ### 测试指南与可执行文件
 
@@ -652,6 +674,26 @@ LingoFuse 是 26 种语言 × Windows / Linux / macOS × IPC / TCP / 跨机部�
 **MoonBit**：测试框架：自研断言（`test.ps1`）；测试数：60 单测 + 17 端到端 + 21 组 Pascal caller；平台验证：Windows x64（moon 0.1.20261207 + core）；Linux / macOS 待测。
 
 
+**C3**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（C3 0.8.7）；Linux / macOS 待测。
+
+**Cangjie（仓颉）**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（Cangjie SDK 1.2.1）；Linux / macOS 待测。
+
+**Crystal**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（Crystal 1.22+ / MSVC）；Linux / macOS 待测。
+
+**D**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（DMD 2.114.0）；Linux / macOS 待测。
+
+**F#**：测试框架：F# 进程内断言；测试数：59/59；平台验证：Windows x64（.NET 9）；Linux / macOS 待测。
+
+**Haskell**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（GHC 9.12.5）；Linux / macOS 待测。
+
+**LuaJIT**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（LuaJIT 2.1.19907）；Linux / macOS 待测。
+
+**Perl**：测试框架：Test::More / 自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（Strawberry Perl 5.40.5.1）；Linux / macOS 待测。
+
+**Scala**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（Scala 3.10.1 / JDK 26）；Linux / macOS 待测。
+
+**Tcl**：测试框架：自研断言（`test.ps1`）；测试数：59/59；平台验证：Windows x64（Tcl 9）；Linux / macOS 待测。
+
 **Visual Basic (.NET)**：测试框架：自研 TestRunner（JSONL 导出）；测试数：81（另 7/7 互通矩阵）；平台验证：Windows（.NET 9.0.23）。
 
 **Go**：测试框架：go test；测试数：18；平台验证：Windows / Linux / macOS。
@@ -697,14 +739,14 @@ lazbuild LingoFuse.lpi
 
 ## 项目状态与边界
 
-这个表格列的是**已经建成的能力**，不是"计划中的能力"。LF 的星标不多，但它的 26 种语言绑定、29 种 JSON 生成器覆盖、完整的测试体系、完整的知识库——都是**已经跑通的实物**。不要用星标数衡量一个基础设施项目，详见[项目性质](#项目性质自用开源无目的分享本身)里的"星标少、人气低，但它是真正的成长型项目"。
+这个表格列的是**已经建成的能力**，不是"计划中的能力"。LF 的星标不多，但它的 36 种语言绑定、39 种 JSON 生成器覆盖、完整的测试体系、完整的知识库——都是**已经跑通的实物**。不要用星标数衡量一个基础设施项目，详见[项目性质](#项目性质自用开源无目的分享本身)里的"星标少、人气低，但它是真正的成长型项目"。
 
 - **核心通讯层**：✅ 稳定（C4 引擎、二进制帧、句柄、软同步、线程池全部就绪）
-- **二十一种语言第一方原生绑定**：✅ 生产就绪（C# / C++ / Dart / Elixir / Erlang / Fortran / Go / Java / Kotlin / JavaScript / Julia / Pascal / Python / R / Ruby / Rust / Swift / TypeScript / Nim / Visual Basic (.NET) / Zig）
+- **三十六种语言第一方原生绑定**：✅ 已验证可用（C# / C++ / C3 / Cangjie / Crystal / D / Dart / Elixir / Erlang / F# / Fortran / Go / Haskell / Java / Kotlin / JavaScript / Julia / LuaJIT / Nim / Odin / Pascal / Perl / Python / R / Ruby / Rust / Scala / Swift / Tcl / TypeScript / V / Visual Basic (.NET) / Zig / Lean 4 / Gleam / MoonBit；PHP 为调用者形态）
 - **PHP（调用者形态）**：🟡 可用——没有 FFI 绑定（php-src 不允许非主线程进入 FFI 回调），只做 HTTP POST + JSON 调用者，见 [php/readme.md](php/readme.md)
 - **多语言团队协作策略**：✅ 已完善（[LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy.md) + [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy.md)）
 - **HTTP 桥接**：✅ 可用（`bridge.py` 网关，覆盖 Node.js / PHP / 浏览器）
-- **代码生成器体系**：✅ 已完结（[LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools)：三条工具线 ABI / JSON / MCP；ABI 26 种原生 FFI、JSON ABI 29 种目标语言，Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit 均已接入）
+- **代码生成器体系**：✅ 已完结（[LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools)：三条工具线 ABI / JSON / MCP；ABI 36 种目标语言 / 187 个产物模板，JSON ABI 39 种目标语言 + bridge（40 个注册 ID）/ 179 个产物模板，MCP 36 种目标语言）
 - **AI 知识库体系**：✅ 已完善（覆盖所有接口，可辅助 AI 接管接口层和样板层——接管不了架构层，详见[使用门槛](#使用门槛这是黑科技不是开箱即用)）
 - **内部机制知识库**：✅ 已完善（[Z.LingoFuse.md](Z.LingoFuse.md) v4.0，面向难缠语言，含 Handle 所有权 + P2P 身份侧数据）
 - **P2P 分布式概念**：✅ 已完善（[LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept.md)）
@@ -712,7 +754,7 @@ lazbuild LingoFuse.lpi
 - **架构不可复刻性**：✅ 已完善（[LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems.md) —— 隐性契约密度、AI 接管边界）
 - **LLM 入口**：✅ 已完善（[llms.txt](llms.txt)）
 - **技术短文（内核 + 应用）**：✅ 已完善（17 篇短文 + 1 篇入网文档）
-- **测试体系**：✅ 26 种语言各有独立测试套件，用户可自行运行；**所有语言都能做标准测试**
+- **测试体系**：✅ 36 种语言各有独立测试套件，用户可自行运行；**所有语言都能做标准测试**
 - **跨平台支持**：⚠️ **Windows 已验证；Linux / macOS 需自行验证**——跨平台的多语言编程支持暂缺（部分语言绑定在非 Windows 平台的完善度不足；Linux / macOS 的构建路径尚未系统验证），跨平台的多语言混编场景需要用户自行验证
 - **传输安全**：⚠️ IPC 模式（共享内存）为明文（只在本机进程间工作）；TCP 模式默认使用对称加密（`SwitchDefaultPerformance` 档位，15 种可选算法含 DES 等历史算法），当前默认档位不启用帧完整性校验（`hsNone`）；**生产环境必须更换默认 password**，敏感数据需在应用层追加完整性校验或更高安全等级的加密档位
 - **预构建产物**：✅ Windows 可用（[release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build)：生成器工具 + 动态库；Linux / macOS 需自行编译）
@@ -722,7 +764,7 @@ lazbuild LingoFuse.lpi
 
 ## 版权与授权协议
 
-本仓库的核心源码、代码生成器、26 种语言绑定、测试与文档由老张（PassByYou888）及 LingoFuse 贡献者编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时保留版权声明与许可声明。Erlang 绑定与 R 包目录内另有各自的 MIT 许可文件（`erlang/LICENSE`、`r/lingofuse/LICENSE`），以其中版权人为准。
+本仓库的核心源码、代码生成器、36 种语言绑定、测试与文档由老张（PassByYou888）及 LingoFuse 贡献者编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）；再分发时保留版权声明与许可声明。Erlang 绑定与 R 包目录内另有各自的 MIT 许可文件（`erlang/LICENSE`、`r/lingofuse/LICENSE`），以其中版权人为准。
 
 随附的 `Binary/` 目录包含项目原生库（`LingoFuse*.dll`、`z_ipc_*.dll`）以及 Microsoft **mimalloc** 分配器 DLL（MIT License，Copyright (c) Microsoft Corporation），后者适用上游 MIT 声明。JavaScript 绑定的开发依赖 `koffi` 为 MIT 许可，但未随仓库分发（不含 `node_modules`）。
 
@@ -822,7 +864,7 @@ LingoFuse 是一个**真实人类作者**手工构建的项目。AI 在这个过
 
 ### 星标少，但它是成长型项目
 
-GitHub 星标数不是衡量一个基础设施项目的正确指标。LF 的星标不多，但它：追的是"多应用组合 + 多硬件组合"这个长期趋势，不是某一个具体的浪头；内核是从单日 PB 级真实流量中洗礼出来的，不是实验室里拼出来的；26 种语言绑定、29 种 JSON 生成器覆盖、完整测试体系、完整知识库——都是**已经跑通的实物**。
+GitHub 星标数不是衡量一个基础设施项目的正确指标。LF 的星标不多，但它：追的是"多应用组合 + 多硬件组合"这个长期趋势，不是某一个具体的浪头；内核是从单日 PB 级真实流量中洗礼出来的，不是实验室里拼出来的；36 种语言绑定、39 种 JSON 生成器覆盖、完整测试体系、完整知识库——都是**已经跑通的实物**。
 
 **它不需要现在就火，它需要的是在被需要的时候，已经准备好了。** 只要世界科技圈有个浪头，它就有可能起飞。
 

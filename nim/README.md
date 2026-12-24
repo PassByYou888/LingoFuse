@@ -3,7 +3,7 @@
 LingoFuse 是一个跨语言、跨进程的 RPC / IPC 地基：核心用 Delphi 编写，导出一个纯 C ABI 的
 `LingoFuse64.dll`，各语言只需绑定这 59 个导出函数即可与其它任何语言互通。
 
-本目录是 **Nim 语言的官方绑定**，与 `cpp/`、`go/`、`py/`、`rust/`、`pascal/` 等 26 个语言
+本目录是 **Nim 语言的官方绑定**，与 `cpp/`、`go/`、`py/`、`rust/`、`pascal/` 等 36 个语言
 目录处于同一层级，遵循同一套约定：
 
 - 三进程模型（coordinator / node / caller）

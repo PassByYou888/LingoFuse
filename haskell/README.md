@@ -10,7 +10,7 @@ Haskell (GHC 9.12.5, native MinGW x86_64) binding for the LingoFuse runtime DLL 
 ## Build and test
 ```powershell
 pwsh -File .\check_env.ps1
-pwsh -File .\build.ps1    # -> D:\Temp\lf\haskell\build\test_unit.exe
+pwsh -File .\build.ps1    # -> <temp>\lf\haskell\build\test_unit.exe
 pwsh -File .\test.ps1     # 59 passed / 0 failed
 pwsh -File .\clean.ps1
 ```

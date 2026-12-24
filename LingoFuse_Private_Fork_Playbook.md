@@ -51,7 +51,7 @@ LingoFuse 主仓库的 [`LF-Architecture-Unreplicable-Backend-Systems.md`](LF-Ar
 
 > **复刻者能拿到代码，拿不到专家写内核时的“我知道下游会这样用”。**
 
-LF 知识库里的 192 条踩坑 ID、26 种语言的真实踩坑记录、Julia 的 shim 机制、R 的四层架构、Ruby 的 GVL 路由、Erlang 的 16 分支 receive、Handle 所有权的同步族/异步族相反——这些**不是文档，是经验的沉淀**。它们构成了 LF 的隐性契约层，也是任何 fork 者真正要面对的壁垒。
+LF 知识库里的 192 条踩坑 ID、36 种语言的真实踩坑记录、Julia 的 shim 机制、R 的四层架构、Ruby 的 GVL 路由、Erlang 的 16 分支 receive、Handle 所有权的同步族/异步族相反——这些**不是文档，是经验的沉淀**。它们构成了 LF 的隐性契约层，也是任何 fork 者真正要面对的壁垒。
 
 ### 2.3 私有化的真正目标：建立组织自己的隐性契约体系
 
@@ -148,7 +148,7 @@ LingoFuse 是动态更新项目，私有化必须留出升级通道：
 
 ### 5.1 优先语言选择：团队触达面，也是隐性契约的覆盖面
 
-不要一次私有化 26 种语言。按团队实际使用选择：
+不要一次私有化 36 种语言。按团队实际使用选择：
 
 - **优先**：C++、Python、TypeScript、C#（覆盖算法、脚本、前端、桌面）；
 - **其次**：Go、Java、Kotlin、Rust、Swift、Dart；

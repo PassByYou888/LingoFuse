@@ -135,3 +135,12 @@
 - Elixir：逐条比对 `lib/lingofuse.ex`、`lib/lingofuse/framework.ex`、`lib/lingofuse/app_handle.ex` 的 `def` 署名，`new_app/2`、`handle/3`、`prepare_service/2`、`prepare_client/3`、`prepare_done/0`、`call/4`、`api?/2` 均一致，示例无需改动。
 
 复核结果：275 个 `.md`/`.txt` 文档代码栅栏全部 BALANCED；中文指南 6960 行、英文指南 6923 行，均为 CRLF + 无 BOM。
+---
+
+## 2026-12-24 文档全量口径修订（36 原生 / 39 JSON+bridge / MCP 36）
+
+- 扫描范围：`X:\LingoFuse` 全量文档、`X:\LingoFuse\tools` 三套生成器文档镜像、`R:\LingoFuse` 与 `R:\LingoFuse-Tools` 发布仓文档。
+- 统一口径：第一方原生 FFI 绑定 36 种（PHP 仅 Caller，经 bridge）；ABI `code_decl_to_abi` 36 目标 / 187 模板；JSON ABI `code_decl_to_json_abi` 39 目标 + bridge（40 注册 ID）/ 179 模板；MCP `code_decl_to_mcp` 36 目标。
+- 修订内容：根 README/精简 README/`llms.txt`/多语言指南/部署指南/团队与私有化文档/许可与平台文档/语言 README；Tools 根 README、`llms.txt`、LICENSE/PLATFORM、ABI/JSON ABI/MCP 三套用户指南、测试指南、集成指南与知识库状态块；补入 2026-12-24 新增 10 种语言（LuaJIT、D、Perl、F#、Scala、Tcl、Crystal、Haskell、C3、Cangjie）章节、语言表与附录矩阵。
+- 验证边界如实保留：JSON ABI 新增 10 语言完成自配对 4/0 与生成器模板校验，未跑六向矩阵；MCP 新增 10 语言完成编译/类型检查与 5 用例 handler 冒烟，未重跑 LM Studio/Beacon 全链路。
+- 同步：X 母体修订后回填 `X:\LingoFuse\tools` 镜像；R 两发布仓提交并推送 GitHub/Gitee；G 盘副本 fast-forward；zpascal.net 同步更新平台口径。

@@ -3,9 +3,11 @@
 > English version: [LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md)
 
 
-> **口径**：26 种一方绑定 = 26 种原生 FFI（PHP 不计入绑定：它的 FFI 绑定已删除，只作调用者经 bridge 接入）。浏览器 JavaScript、Delphi 走 HTTP/JSON + bridge。Kotlin / Elixir / Nim / Visual Basic、V / Odin / Lean 4 / Gleam / MoonBit 为手写绑定，Tools 暂未覆盖。  
+> **口径**：36 种一方绑定 = 36 种原生 FFI（PHP 不计入绑定：它的 FFI 绑定已删除，只作调用者经 bridge 接入）。浏览器 JavaScript、Delphi 走 HTTP/JSON + bridge。36 种原生绑定均已被 `code_decl_to_abi`、`code_decl_to_json_abi`、`code_decl_to_mcp` 三套生成器覆盖（ABI 36 目标 / 187 模板；JSON ABI 39 目标 + bridge / 40 注册 ID / 179 模板；MCP 36 目标）。  
 >
 > **2026-12-23 更新**：新增 V / Odin / Lean 4 / Gleam / MoonBit 五门已验证绑定（第 25–29 节）。
+>
+> **2026-12-24 更新**：新增 LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie 十门已验证绑定（第 30–39 节）。
 
 ---
 
@@ -42,6 +44,16 @@
 | 27 | [Lean 4](#27-lean-4) | [VS Code](https://code.visualstudio.com/) + Lean 4 插件 | `lean` / `leanc` CLI | Lean 4.37.1+ | [⬇️](#27-lean-4) |
 | 28 | [Gleam](#28-gleam) | [VS Code](https://code.visualstudio.com/) + Gleam 插件 | `gleam` CLI + Erlang/OTP | Gleam 1.19.2+ / OTP 29 | [⬇️](#28-gleam) |
 | 29 | [MoonBit](#29-moonbit) | [VS Code](https://code.visualstudio.com/) + MoonBit 插件 | `moon` CLI + MSVC | moon 0.1.20261207+ / core | [⬇️](#29-moonbit) |
+| 30 | [LuaJIT](#30-luajit) | [VS Code](https://code.visualstudio.com/) + Lua 插件 | LuaJIT 官方包 | LuaJIT 2.1（Lua 5.1 ABI） | [⬇️](#30-luajit) |
+| 31 | [D](#31-d) | [VS Code](https://code.visualstudio.com/) + D 插件 | DMD 官方包 | DMD 2.114.0+ | [⬇️](#31-d) |
+| 32 | [Perl](#32-perl) | [VS Code](https://code.visualstudio.com/) + Perl 插件 | Strawberry Perl | Perl 5.40+ / FFI::Platypus | [⬇️](#32-perl) |
+| 33 | [F#](#33-f) | [VS Code](https://code.visualstudio.com/) + Ionide | Visual Studio 2022 | .NET 9 SDK | [⬇️](#33-f) |
+| 34 | [Scala](#34-scala) | [VS Code](https://code.visualstudio.com/) + Metals | IntelliJ IDEA | Scala 3.10.1+ / JDK 26 / JNA 5.17.0 | [⬇️](#34-scala) |
+| 35 | [Tcl](#35-tcl) | [VS Code](https://code.visualstudio.com/) + Tcl 插件 | tclsh 9 | Tcl 9+ | [⬇️](#35-tcl) |
+| 36 | [Crystal](#36-crystal) | [VS Code](https://code.visualstudio.com/) + Crystal 插件 | Crystal 官方包 | Crystal 1.22+（MSVC）+ MinGW gcc | [⬇️](#36-crystal) |
+| 37 | [Haskell](#37-haskell) | [VS Code](https://code.visualstudio.com/) + Haskell 插件 | GHC 9.12.5 | GHC 9.12.5（MinGW x86_64） | [⬇️](#37-haskell) |
+| 38 | [C3](#38-c3) | [VS Code](https://code.visualstudio.com/) + C3 插件 | c3c 官方包 | C3 0.8.7+ + MinGW gcc | [⬇️](#38-c3) |
+| 39 | [Cangjie](#39-cangjie) | [VS Code](https://code.visualstudio.com/) + 仓颉插件 | 仓颉 SDK | Cangjie SDK 1.2.1+ | [⬇️](#39-cangjie) |
 
 ---
 
@@ -75,6 +87,16 @@
 | Lean 4 | lean / leanc | 4.37.1 验证通过（本轮临时工具链已清理） | [Lean 4](#27-lean-4) |
 | Gleam | gleam / erl | 1.19.2 / OTP 29 验证通过（本轮临时工具链已清理） | [Gleam](#28-gleam) |
 | MoonBit | moon | 0.1.20261207 + core 验证通过（本轮临时工具链已清理） | [MoonBit](#29-moonbit) |
+| LuaJIT | luajit | 2.1.19907 + lua51.dll 验证通过 | [LuaJIT](#30-luajit) |
+| D | dmd / lld-link | DMD 2.114.0 验证通过 | [D](#31-d) |
+| Perl | perl / FFI::Platypus | Strawberry Perl 5.40.5.1 验证通过 | [Perl](#32-perl) |
+| F# | dotnet / fsi | .NET 9 验证通过 | [F#](#33-f) |
+| Scala | scala / java | Scala 3.10.1 / JDK 26 / JNA 5.17.0 验证通过 | [Scala](#34-scala) |
+| Tcl | tclsh91 | Tcl 9.1 验证通过 | [Tcl](#35-tcl) |
+| Crystal | crystal / MSVC | Crystal 1.22+（MSVC）验证通过 | [Crystal](#36-crystal) |
+| Haskell | ghc | GHC 9.12.5（MinGW x86_64）验证通过 | [Haskell](#37-haskell) |
+| C3 | c3c / gcc | C3 0.8.7 验证通过 | [C3](#38-c3) |
+| Cangjie | cjc / envsetup | Cangjie SDK 1.2.1 验证通过 | [Cangjie](#39-cangjie) |
 
 > PHP、浏览器 JavaScript、Delphi JSON Call、`bridge.py` 运行状态不在该脚本检查范围内，需单独验证。PHP 8.5.11（ZTS）已在本机确认可执行，但它只作调用者。
 
@@ -507,10 +529,93 @@ ___
 - [ ] Lean 4：Lean 4.37.1+ 头文件可用；`LF_LEAN` 能找到 `lean.exe`；仅使用当前已暴露的 App 调用范围。
 - [ ] Gleam：Erlang OTP 29 的 `erl_nif.h` 可用；`LF_GLEAM` / `LF_ERL` / `LF_CLANG` 可解析；`LF_NIF_DIR` 指向构建输出。
 - [ ] MoonBit：`MOON_HOME` 含 `bin`、`lib\core`、`include`；`moon` 与 MSVC 工具链可用。
+- [ ] 新增 10 语言：LuaJIT（luajit + lua51.dll）、D（dmd + lld-link）、Perl（perl + perl\c\bin）、F#（.NET 9）、Scala（Scala 3 + JDK 26 + JNA）、Tcl（tclsh91）、Crystal（MSVC + MinGW gcc）、Haskell（GHC 9.12.5）、C3（c3c + gcc）、Cangjie（先执行 envsetup.ps1）工具链与 PATH 就绪。
 - [ ] PHP/浏览器/Delphi JSON：`bridge.py` / `bridge.exe` 正在运行；endpoint 一致；CORS。
 - [ ] 端口 9898 或 IPC 地址无冲突；`Overlap_Connection` 按需设置。
 - [ ] 清理顺序：`ExitMainThread → FreeApp → Shutdown`；有 dispatcher 先停。
 
 ---
 
-**文档结束**
+**文档结束**## 30. LuaJIT
+
+- **方案一**：VS Code + Lua 插件；**方案二**：LuaJIT 官方运行包。
+- **硬性版本**：LuaJIT 2.1（Lua 5.1 ABI，实测 2.1.19907 win64）；需要 `luajit.exe` 与 `lua51.dll`。
+- **额外库**：无；使用 LuaJIT FFI 直接加载 `lf_bridge.dll`。
+- **构建与测试**：`pwsh -File ./build.ps1` 编译 `lf_bridge.dll`；`pwsh -File ./test.ps1` 运行 59/59 进程内单测。
+- **注意事项**：按 Lua 5.1 ABI 编写，不能使用 Lua 5.4 专属语法；`LF_RUNTIME` 可覆盖 `LingoFuse64.dll` 路径。
+- **下载/文档**：[LuaJIT](https://luajit.org/)、[lua/README.md](lua/README.md)。
+
+## 31. D
+
+- **方案一**：VS Code + D 插件；**方案二**：DMD 官方包。
+- **硬性版本**：DMD 2.114.0+；Windows 使用 `dmd` + `lld-link`，bridge 由 MinGW gcc 编译。
+- **额外库**：无第三方 D 包；源码在 `d/`。
+- **构建与测试**：`build.ps1` 生成 `lf_bridge.dll` 与测试程序；`test.ps1` 运行 59/59 单测。
+- **注意事项**：保持回调对象存活；`Binary/` 或 `LF_RUNTIME` 指向运行时 DLL。
+- **下载/文档**：[D 下载](https://dlang.org/download.html)、[d/README.md](d/README.md)。
+
+## 32. Perl
+
+- **方案一**：VS Code + Perl 插件；**方案二**：Strawberry Perl。
+- **硬性版本**：Strawberry Perl 5.40+（实测 5.40.5.1），`FFI::Platypus`；运行时 PATH 同时包含 `perl\bin` 与 `perl\c\bin`。
+- **构建与测试**：`build.ps1` 编译 `lf_bridge.dll`；`test.ps1` 运行 59/59 单测。
+- **注意事项**：缺少 `perl\c\bin` 会导致 `libffi-8__.dll` 加载失败；回调闭包需保活。
+- **下载/文档**：[Strawberry Perl](https://strawberryperl.com/)、[perl/README.md](perl/README.md)。
+
+## 33. F#
+
+- **方案一**：VS Code + Ionide；**方案二**：Visual Studio 2022 / .NET SDK。
+- **硬性版本**：.NET 9 SDK（含 F# 编译器）。
+- **构建与测试**：`build.ps1` 构建 `lf_bridge.dll` 与测试工程，`test.ps1` 运行 59/59 单测。
+- **注意事项**：保存 P/Invoke 回调委托字段防止 GC 回收；`LF_RUNTIME` 覆盖运行时 DLL。
+- **下载/文档**：[.NET 下载](https://dotnet.microsoft.com/download)、[fsharp/README.md](fsharp/README.md)。
+
+## 34. Scala
+
+- **方案一**：VS Code + Metals；**方案二**：IntelliJ IDEA。
+- **硬性版本**：Scala 3.10.1+、JDK 26（实测 `<JDK_HOME>`）、JNA 5.17.0。
+- **构建与测试**：`build.ps1` 编译 `lf_bridge.dll` 与 Scala 测试；`test.ps1` 运行 59/59 单测。
+- **注意事项**：classpath 包含 Scala 3 库与 `jna-5.17.0.jar`；JNA `CallbackReference` 需保活。
+- **下载/文档**：[Scala 3](https://www.scala-lang.org/download/)、[scala/README.md](scala/README.md)。
+
+## 35. Tcl
+
+- **方案一**：VS Code + Tcl 插件；**方案二**：Tcl 9（tclsh91）。
+- **硬性版本**：Tcl 9+（实测 Tcl 9.1）；需要 C 扩展编译工具。
+- **构建与测试**：`build.ps1` 生成 `lf_bridge_tcl.dll`；`test.ps1` 运行 59/59 单测。
+- **注意事项**：`load` 使用绝对路径；`Tcl_Obj` 引用计数与 UTF 转换在扩展边界维护。
+- **下载/文档**：[Tcl](https://www.tcl.tk/software/tcltk/download.html)、[tcl/README.md](tcl/README.md)。
+
+## 36. Crystal
+
+- **方案一**：VS Code + Crystal 插件；**方案二**：Crystal 官方包。
+- **硬性版本**：Crystal 1.22+（MSVC 构建）、Visual Studio 2022 链接器、MinGW-w64 gcc 编译 bridge。
+- **构建与测试**：`build.ps1` 生成 `lf_bridge.dll` / `lf_bridge.lib` 与 `test_unit.exe`；`test.ps1` 运行 59/59 单测。
+- **注意事项**：Crystal 与 bridge 使用不同编译器产物；FFI 回调 Proc 需保活。
+- **下载/文档**：[Crystal](https://crystal-lang.org/install/)、[crystal/README.md](crystal/README.md)。
+
+## 37. Haskell
+
+- **方案一**：VS Code + Haskell 插件；**方案二**：GHC 9.12.5。
+- **硬性版本**：GHC 9.12.5（MinGW x86_64，实测 `9.12.5-x86_64-unknown-mingw32-int_native`）、MinGW-w64 gcc。
+- **构建与测试**：`build.ps1` 生成 `lf_bridge.dll` / `lf_bridge.lib` 与 `test_unit.exe`；`test.ps1` 运行 59/59 单测。
+- **注意事项**：回调 `FunPtr` 需 `StablePtr` 保活；GHC 与 gcc 工具链版本需匹配。
+- **下载/文档**：[GHC](https://www.haskell.org/ghcup/)、[haskell/README.md](haskell/README.md)。
+
+## 38. C3
+
+- **方案一**：VS Code + C3 插件；**方案二**：c3c 官方包。
+- **硬性版本**：C3 0.8.7+、MinGW-w64 gcc。
+- **构建与测试**：`build.ps1` 编译 `lf_bridge.dll` 与 `test_unit.exe`；`test.ps1` 运行 59/59 单测。
+- **注意事项**：C 结构体对齐与回调函数指针类型需显式匹配；运行时 DLL 放在可执行目录或 `PATH`。
+- **下载/文档**：[C3](https://c3-lang.org/)、[c3/README.md](c3/README.md)。
+
+## 39. Cangjie
+
+- **方案一**：VS Code + 仓颉插件；**方案二**：仓颉 SDK。
+- **硬性版本**：Cangjie SDK 1.2.1+；先执行 SDK 的 `envsetup.ps1` 设置 `CANGJIE_HOME` 与 PATH；需 MinGW-w64 gcc。
+- **构建与测试**：`build.ps1` 生成 `lf_bridge.dll` / `lf_bridge.lib` 与 `test_unit.exe`；`test.ps1` 运行 59/59 单测。
+- **注意事项**：`foreign func` 类型映射与 bridge 头文件一致；回调需显式注册并保活。
+- **下载/文档**：[仓颉 SDK](https://cangjie-lang.cn/)、[cangjie/README.md](cangjie/README.md)。
+
+

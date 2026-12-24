@@ -15,10 +15,10 @@ print(LF_Call("math", "Add", 1, 2))   # => 3
 
 ## 你得到什么
 
-- **26 种语言一等公民绑定**——Pascal、C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、V、Odin、Lean 4、Gleam、MoonBit、Visual Basic (.NET)，共用一套 C ABI、一种线格式、一套句柄所有权模型；PHP 无 FFI 绑定，只作调用者经 HTTP/JSON 桥接入。
+- **36 种语言一等公民绑定**——Pascal、C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、V、Odin、Lean 4、Gleam、MoonBit、C3、Cangjie、Crystal、D、F#、Haskell、LuaJIT、Perl、Scala、Tcl、Visual Basic (.NET)，共用一套 C ABI、一种线格式、一套句柄所有权模型；PHP 无 FFI 绑定，只作调用者经 HTTP/JSON 桥接入。
 - **两种传输，一套 API**——同机共享内存 IPC；跨机 TCP 网格，内置服务发现、负载均衡、FIFO 与断线重连。
 - **零 IDL**——按普通函数声明，其他语言按名字直接调。没有 `.proto`，没有桩代码，不用为每对语言写网关。
-- **生成器**——覆盖 26 种原生 FFI 语言、29 种 JSON-ABI 语言，以及声明转 MCP（26 种第一方原生语言均已接入 ABI 与 JSON ABI 生成器）。
+- **生成器**——覆盖 36 种原生 FFI 语言（ABI 36 目标 / 187 模板）、39 种 JSON-ABI 语言（另加 bridge 共 40 个注册 ID / 179 模板），以及声明转 MCP（36 种目标语言）。
 
 ## 60 秒跑起来（Windows，无需编译）
 

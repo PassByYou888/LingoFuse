@@ -257,7 +257,7 @@ if (!Target.isNullUid(uid.bytes)) { /* addressable */ }
 | Composite payloads | fields concatenated in order; the reader decodes the same order. No names, no version tag |
 | Empty reply | `size == 0` — not `null`, not an exception |
 
-The shared `cross` contract (identical in all 26 bindings):
+The shared `cross` contract (identical in all 36 bindings):
 
 ```
 endpoint : ipc:cross

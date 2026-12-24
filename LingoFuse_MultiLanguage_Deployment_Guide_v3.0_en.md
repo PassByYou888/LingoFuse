@@ -2,9 +2,11 @@
 
 > Chinese version: [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md)
 
-> **Scope**: 26 first-party bindings = 26 native FFIs (PHP is not counted as a binding: its FFI binding was removed and it only acts as a caller through the bridge). Browser JavaScript and Delphi go over HTTP/JSON + bridge. Kotlin / Elixir / Nim / Visual Basic, V / Odin / Lean 4 / Gleam / MoonBit are hand-written; Tools does not cover them yet.
+> **Scope**: 36 first-party bindings = 36 native FFIs (PHP is not counted as a binding: its FFI binding was removed and it only acts as a caller through the bridge). Browser JavaScript and Delphi go over HTTP/JSON + bridge. All 36 native bindings are covered by `code_decl_to_abi`, `code_decl_to_json_abi` and `code_decl_to_mcp` (ABI 36 targets / 187 templates; JSON ABI 39 targets + bridge / 40 registered IDs / 179 templates; MCP 36 targets).
 >
 > **Updated 2026-12-23**: added five verified bindings — V / Odin / Lean 4 / Gleam / MoonBit (sections 25–29).
+>
+> **Updated 2026-12-24**: added ten verified bindings — LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie (sections 30–39).
 
 ---
 
@@ -41,6 +43,16 @@
 | 27 | [Lean 4](#27-lean-4) | [VS Code](https://code.visualstudio.com/) + Lean 4 extension | `lean` / `leanc` CLI | Lean 4.37.1+ | [⬇️](#27-lean-4) |
 | 28 | [Gleam](#28-gleam) | [VS Code](https://code.visualstudio.com/) + Gleam extension | `gleam` CLI + Erlang/OTP | Gleam 1.19.2+ / OTP 29 | [⬇️](#28-gleam) |
 | 29 | [MoonBit](#29-moonbit) | [VS Code](https://code.visualstudio.com/) + MoonBit extension | `moon` CLI + MSVC | moon 0.1.20261207+ / core | [⬇️](#29-moonbit) |
+| 30 | [LuaJIT](#30-luajit) | [VS Code](https://code.visualstudio.com/) + Lua extension | LuaJIT official package | LuaJIT 2.1 (Lua 5.1 ABI) | [⬇️](#30-luajit) |
+| 31 | [D](#31-d) | [VS Code](https://code.visualstudio.com/) + D extension | DMD official package | DMD 2.114.0+ | [⬇️](#31-d) |
+| 32 | [Perl](#32-perl) | [VS Code](https://code.visualstudio.com/) + Perl extension | Strawberry Perl | Perl 5.40+ / FFI::Platypus | [⬇️](#32-perl) |
+| 33 | [F#](#33-f) | [VS Code](https://code.visualstudio.com/) + Ionide | Visual Studio 2022 | .NET 9 SDK | [⬇️](#33-f) |
+| 34 | [Scala](#34-scala) | [VS Code](https://code.visualstudio.com/) + Metals | IntelliJ IDEA | Scala 3.10.1+ / JDK 26 / JNA 5.17.0 | [⬇️](#34-scala) |
+| 35 | [Tcl](#35-tcl) | [VS Code](https://code.visualstudio.com/) + Tcl extension | tclsh 9 | Tcl 9+ | [⬇️](#35-tcl) |
+| 36 | [Crystal](#36-crystal) | [VS Code](https://code.visualstudio.com/) + Crystal extension | Crystal official package | Crystal 1.22+ (MSVC) + MinGW gcc | [⬇️](#36-crystal) |
+| 37 | [Haskell](#37-haskell) | [VS Code](https://code.visualstudio.com/) + Haskell extension | GHC 9.12.5 | GHC 9.12.5 (MinGW x86_64) | [⬇️](#37-haskell) |
+| 38 | [C3](#38-c3) | [VS Code](https://code.visualstudio.com/) + C3 extension | c3c official package | C3 0.8.7+ + MinGW gcc | [⬇️](#38-c3) |
+| 39 | [Cangjie](#39-cangjie) | [VS Code](https://code.visualstudio.com/) + Cangjie extension | Cangjie SDK | Cangjie SDK 1.2.1+ | [⬇️](#39-cangjie) |
 
 ---
 
@@ -74,6 +86,16 @@
 | Lean 4 | lean / leanc | 4.37.1 verified (temporary toolchain cleaned up) | [Lean 4](#27-lean-4) |
 | Gleam | gleam / erl | 1.19.2 / OTP 29 verified (temporary toolchain cleaned up) | [Gleam](#28-gleam) |
 | MoonBit | moon | 0.1.20261207 + core verified (temporary toolchain cleaned up) | [MoonBit](#29-moonbit) |
+| LuaJIT | luajit | 2.1.19907 + lua51.dll verified | [LuaJIT](#30-luajit) |
+| D | dmd / lld-link | DMD 2.114.0 verified | [D](#31-d) |
+| Perl | perl / FFI::Platypus | Strawberry Perl 5.40.5.1 verified | [Perl](#32-perl) |
+| F# | dotnet / fsi | .NET 9 verified | [F#](#33-f) |
+| Scala | scala / java | Scala 3.10.1 / JDK 26 / JNA 5.17.0 verified | [Scala](#34-scala) |
+| Tcl | tclsh91 | Tcl 9.1 verified | [Tcl](#35-tcl) |
+| Crystal | crystal / MSVC | Crystal 1.22+ (MSVC) verified | [Crystal](#36-crystal) |
+| Haskell | ghc | GHC 9.12.5 (MinGW x86_64) verified | [Haskell](#37-haskell) |
+| C3 | c3c / gcc | C3 0.8.7 verified | [C3](#38-c3) |
+| Cangjie | cjc / envsetup | Cangjie SDK 1.2.1 verified | [Cangjie](#39-cangjie) |
 
 > PHP, browser JavaScript, Delphi JSON Call and the `bridge.py` runtime are outside that script's scope and must be verified separately. PHP 8.5.11 (ZTS) was confirmed runnable here, but it is a caller only.
 
@@ -513,5 +535,87 @@ ___
 ---
 
 **End of document**
+
+## 30. LuaJIT
+
+- **Option one**: VS Code + Lua extension; **Option two**: LuaJIT official package.
+- **Hard version**: LuaJIT 2.1 (Lua 5.1 ABI, verified 2.1.19907 win64); needs `luajit.exe` and `lua51.dll`.
+- **Extra libraries**: none; LuaJIT FFI loads `lf_bridge.dll`.
+- **Build and test**: `pwsh -File ./build.ps1` builds `lf_bridge.dll`; `pwsh -File ./test.ps1` runs 59/59 in-process unit checks.
+- **Caveats**: follow Lua 5.1 ABI (no Lua 5.4-only syntax); `LF_RUNTIME` overrides the runtime DLL location.
+- **Download/docs**: [LuaJIT](https://luajit.org/), [lua/README.md](lua/README.md).
+
+## 31. D
+
+- **Option one**: VS Code + D extension; **Option two**: DMD official package.
+- **Hard version**: DMD 2.114.0+; Windows uses `dmd` + `lld-link`, bridge built with MinGW gcc.
+- **Extra libraries**: no third-party D packages; sources under `d/`.
+- **Build and test**: `build.ps1` produces `lf_bridge.dll` and the test binary; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: keep callback objects alive; point `Binary/` or `LF_RUNTIME` to the runtime DLL.
+- **Download/docs**: [D downloads](https://dlang.org/download.html), [d/README.md](d/README.md).
+
+## 32. Perl
+
+- **Option one**: VS Code + Perl extension; **Option two**: Strawberry Perl.
+- **Hard version**: Strawberry Perl 5.40+ (verified 5.40.5.1), `FFI::Platypus`; runtime PATH includes both `perl\bin` and `perl\c\bin`.
+- **Build and test**: `build.ps1` builds `lf_bridge.dll`; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: missing `perl\c\bin` causes `libffi-8__.dll` load failure; retain callback closures.
+- **Download/docs**: [Strawberry Perl](https://strawberryperl.com/), [perl/README.md](perl/README.md).
+
+## 33. F#
+
+- **Option one**: VS Code + Ionide; **Option two**: Visual Studio 2022 / .NET SDK.
+- **Hard version**: .NET 9 SDK including the F# compiler.
+- **Build and test**: `build.ps1` builds `lf_bridge.dll` and the test project; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: store P/Invoke callback delegates in fields to prevent GC collection; `LF_RUNTIME` overrides the runtime DLL.
+- **Download/docs**: [.NET downloads](https://dotnet.microsoft.com/download), [fsharp/README.md](fsharp/README.md).
+
+## 34. Scala
+
+- **Option one**: VS Code + Metals; **Option two**: IntelliJ IDEA.
+- **Hard version**: Scala 3.10.1+, JDK 26 (verified `<JDK_HOME>`), JNA 5.17.0.
+- **Build and test**: `build.ps1` builds `lf_bridge.dll` and Scala tests; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: classpath includes Scala 3 library and `jna-5.17.0.jar`; retain JNA `CallbackReference`s.
+- **Download/docs**: [Scala 3](https://www.scala-lang.org/download/), [scala/README.md](scala/README.md).
+
+## 35. Tcl
+
+- **Option one**: VS Code + Tcl extension; **Option two**: Tcl 9 (tclsh91).
+- **Hard version**: Tcl 9+ (verified Tcl 9.1); requires C extension build tools.
+- **Build and test**: `build.ps1` produces `lf_bridge_tcl.dll`; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: use an absolute path with `load`; manage `Tcl_Obj` refcounts and UTF conversion at the extension boundary.
+- **Download/docs**: [Tcl](https://www.tcl.tk/software/tcltk/download.html), [tcl/README.md](tcl/README.md).
+
+## 36. Crystal
+
+- **Option one**: VS Code + Crystal extension; **Option two**: Crystal official package.
+- **Hard version**: Crystal 1.22+ (MSVC build), Visual Studio 2022 linker, MinGW-w64 gcc for the bridge.
+- **Build and test**: `build.ps1` produces `lf_bridge.dll` / `lf_bridge.lib` and `test_unit.exe`; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: Crystal and bridge use different compiler outputs; retain Proc references for FFI callbacks.
+- **Download/docs**: [Crystal](https://crystal-lang.org/install/), [crystal/README.md](crystal/README.md).
+
+## 37. Haskell
+
+- **Option one**: VS Code + Haskell extension; **Option two**: GHC 9.12.5.
+- **Hard version**: GHC 9.12.5 (MinGW x86_64, verified `9.12.5-x86_64-unknown-mingw32-int_native`), MinGW-w64 gcc.
+- **Build and test**: `build.ps1` produces `lf_bridge.dll` / `lf_bridge.lib` and `test_unit.exe`; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: retain callback `FunPtr`s with `StablePtr`; match GHC and gcc toolchains.
+- **Download/docs**: [GHC](https://www.haskell.org/ghcup/), [haskell/README.md](haskell/README.md).
+
+## 38. C3
+
+- **Option one**: VS Code + C3 extension; **Option two**: c3c official package.
+- **Hard version**: C3 0.8.7+, MinGW-w64 gcc.
+- **Build and test**: `build.ps1` builds `lf_bridge.dll` and `test_unit.exe`; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: match C struct alignment and callback function pointer types explicitly; place the runtime DLL beside the executable or on `PATH`.
+- **Download/docs**: [C3](https://c3-lang.org/), [c3/README.md](c3/README.md).
+
+## 39. Cangjie
+
+- **Option one**: VS Code + Cangjie extension; **Option two**: Cangjie SDK.
+- **Hard version**: Cangjie SDK 1.2.1+; source the SDK `envsetup.ps1` to set `CANGJIE_HOME` and PATH; requires MinGW-w64 gcc.
+- **Build and test**: `build.ps1` produces `lf_bridge.dll` / `lf_bridge.lib` and `test_unit.exe`; `test.ps1` runs 59/59 unit checks.
+- **Caveats**: keep `foreign func` type mappings aligned with the bridge header; register and retain callbacks explicitly.
+- **Download/docs**: [Cangjie SDK](https://cangjie-lang.cn/), [cangjie/README.md](cangjie/README.md).
 
 

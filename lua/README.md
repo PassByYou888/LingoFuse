@@ -8,7 +8,7 @@ LuaJIT 2.1 (Lua 5.1 ABI, FFI) binding for the LingoFuse runtime DLL (`LingoFuse6
 - `tests\test_unit.lua` -- 59 in-process checks mirroring `v/tests/test_unit.v`.
 
 ## Toolchain
-LuaJIT 2.1.19907 win64 (D:\Temp\lf\toolchains\lua\bin\luajit.exe + lua51.dll)
+LuaJIT 2.1.19907 win64 (<toolchain>\lua\bin\luajit.exe + lua51.dll)
 
 ## Build and test
 ```powershell

@@ -8,7 +8,7 @@ F# (.NET 9) binding for the LingoFuse runtime DLL (`LingoFuse64.dll`) via the fl
 - `tests\TestUnit.fs` -- 59 in-process checks mirroring `v/tests/test_unit.v`.
 
 ## Toolchain
-dotnet 9 SDK (C:\Program Files\dotnet, includes F# compiler)
+dotnet 9 SDK (<DOTNET_HOME>, includes F# compiler)
 
 ## Build and test
 ```powershell

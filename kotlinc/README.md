@@ -6,7 +6,7 @@
 >
 > - 用 Kotlin/JVM 接入 LingoFuse，**零第三方依赖**（不用 JNA、不用 JNI、不用 JSON 库、不用测试框架）；
 > - 底层走 JDK 的 FFM API（`java.lang.foreign`，JEP 454，**JDK 22 起正式**），直接对着 `LingoFuse64.dll` 的 C ABI 说话；
-> - wire 协议与 Pascal / C++ / C# / Java / Go / Rust / Python 等 26 种语言**逐字节互通**；
+> - wire 协议与 Pascal / C++ / C# / Java / Go / Rust / Python 等 36 种语言**逐字节互通**；
 > - 所有结论都在本机实测过，标注"实测"的地方就是跑出来的数字或行为，不是抄文档。
 
 ---
@@ -285,7 +285,7 @@ if (!Target.isNullUid(uid.bytes)) { ... }
 | 复合载荷 | 顺序拼装，读方按同样顺序解；**没有**字段名、没有版本号 |
 | 空回复 | `size == 0`，不是 `null`，也不是异常 |
 
-`cross` 演示的固定契约（26 种语言共用）：
+`cross` 演示的固定契约（36 种语言共用）：
 
 ```
 endpoint : ipc:cross

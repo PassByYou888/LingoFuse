@@ -13,7 +13,7 @@
 - IPC latency: < 1 ms (self-reported, verify with `test/`)
 - Built-in features: Service discovery, load balancing, FIFO ordering, automatic reconnection
 - No IDL required, no stub generation required, no HTTP service required
-- First-party bindings (26 native FFI): Pascal, Python, C++, C#, TypeScript, JavaScript, Rust, Go, Dart, Java, Kotlin, Swift, Zig, Erlang, Elixir, Ruby, Fortran, Julia, Nim, V, Odin, Lean 4, Gleam, MoonBit, R, Visual Basic (.NET). PHP has no FFI binding and is caller-only via the HTTP bridge
+- First-party bindings (36 native FFI): Pascal, Python, C++, C#, TypeScript, JavaScript, Rust, Go, Dart, Java, Kotlin, Swift, Zig, Erlang, Elixir, Ruby, Fortran, Julia, Nim, V, Odin, Lean 4, Gleam, MoonBit, R, Visual Basic (.NET), LuaJIT, D, Perl, F#, Scala, Tcl, Crystal, Haskell, C3, Cangjie. PHP has no FFI binding and is caller-only via the HTTP bridge
 - CI status: The root repository has no GitHub-hosted CI. The only workflow in the tree is `erlang/.github/workflows/ci.yml`. Every other language ships runnable local test scripts; see each language README for the exact command.
 - Maintenance model: Single author; users are expected to be able to build and maintain the core library themselves if needed
 - Related project: zIPC — https://github.com/PassByYou888/zIPC
@@ -51,7 +51,7 @@ LingoFuse grew out of ZNetV2 — an industrial-grade communication engine with r
 
 ### All languages are equal — no Pascal privilege
 
-Pascal is the implementation language of the core engine, but it is not a privileged language. All 26 first-party bindings go through the same C ABI, the same UTF-8 + NUL wire format, the same little-endian integers, the same compact JSON without `\uXXXX`, the same Handle ownership rules (sync family owned by caller, async family owned by framework), the same side-data semantics (UID / P2PName injected by the sender, read only from the callback's `input` handle), the same test independence, and the same code-generator treatment. There is no "native-language priority" concept anywhere in the binding layer. Pascal can do what Python can do, and vice versa. Team strategy documents that mention "Pascal backend form" or "Pascal reduced to toolchain" are describing team-role division, not language status.
+Pascal is the implementation language of the core engine, but it is not a privileged language. All 36 first-party bindings go through the same C ABI, the same UTF-8 + NUL wire format, the same little-endian integers, the same compact JSON without `\uXXXX`, the same Handle ownership rules (sync family owned by caller, async family owned by framework), the same side-data semantics (UID / P2PName injected by the sender, read only from the callback's `input` handle), the same test independence, and the same code-generator treatment. There is no "native-language priority" concept anywhere in the binding layer. Pascal can do what Python can do, and vice versa. Team strategy documents that mention "Pascal backend form" or "Pascal reduced to toolchain" are describing team-role division, not language status.
 
 ## Stability first, concurrency secondary
 
@@ -107,6 +107,16 @@ LingoFuse places application stability as the top priority; concurrency performa
 | Lean 4 | Verified (new, App-call scope) | ✅ | ✅ | 35 unit + 17 e2e + 17/17 × 3 peers | Lean 4.37.1 + `lf_shim.c` + `lf_bridge.dll`; polling event model; current revision exposes App-name calls/local dispatch, not UID / P2P network calls or network callbacks; Windows x64 verified |
 | Gleam | Verified (new) | ✅ | ✅ | 59 unit + 17 e2e + 17/17 × 3 peers + 22 Pascal-caller sums | Gleam 1.19.2 / Erlang OTP 29 over a dirty-scheduler NIF (`lf_nif.dll`); Windows x64 verified; Linux / macOS untested |
 | MoonBit | Verified (new) | ✅ | ✅ | 60 unit + 17 e2e + 17/17 × 3 peers + 21 Pascal-caller sums | MoonBit moon 0.1.20261207 + core, native target, `lf_mbt_stub.c` UTF-16/UTF-8 adapter, event snapshots; Windows x64 verified, C++ 32-thread load 94.2% |
+| LuaJIT | Verified (new) | ✅ | ✅ | 59/59 unit checks | LuaJIT 2.1 (Lua 5.1 ABI) over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| D | Verified (new) | ✅ | ✅ | 59/59 unit checks | DMD 2.114.0 over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| Perl | Verified (new) | ✅ | ✅ | 59/59 unit checks | Strawberry Perl 5.40 + FFI::Platypus over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| F# | Verified (new) | ✅ | ✅ | 59/59 unit checks | F# / .NET 9 over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| Scala | Verified (new) | ✅ | ✅ | 59/59 unit checks | Scala 3.10.1 on JDK 26 + JNA 5.17.0 over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| Tcl | Verified (new) | ✅ | ✅ | 59/59 unit checks | Tcl 9 + TclOO + `lfx` C extension; Windows x64 verified; Linux / macOS untested |
+| Crystal | Verified (new) | ✅ | ✅ | 59/59 unit checks | Crystal 1.22+ (MSVC) + MinGW bridge; Windows x64 verified; Linux / macOS untested |
+| Haskell | Verified (new) | ✅ | ✅ | 59/59 unit checks | GHC 9.12.5 (MinGW x86_64) over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| C3 | Verified (new) | ✅ | ✅ | 59/59 unit checks | C3 0.8.7 over flat C bridge; Windows x64 verified; Linux / macOS untested |
+| Cangjie | Verified (new) | ✅ | ✅ | 59/59 unit checks | Cangjie SDK 1.2.1 over flat C bridge; Windows x64 verified; Linux / macOS untested |
 | PHP | Caller-only | ❌ | ✅ | No FFI tests | Via `bridge.py` HTTP gateway, JSON over HTTP POST. PHP cannot be a server. Official PHP FFI cannot support C ABI callbacks. |
 
 > Java note: Requires JDK 22+ (JDK 25 LTS recommended). Functionally complete, including cross-process RPC, cross-language ABI verification, and three-process Demo. Performance optimization is still in progress. No GitHub-hosted CI; Java tests run locally via `java/run_test_ci.ps1` / `run_test_ci.sh`.
@@ -132,14 +142,14 @@ LingoFuse places application stability as the top priority; concurrency performa
 | Language / Platform | Method | Maturity |
 |---|---|---|
 | Node.js / Browser | `bridge.py` HTTP gateway | Usable, non-native |
-| Kotlin / Elixir / Nim / Visual Basic (.NET), V / Odin / Lean 4 / Gleam / MoonBit | Hand-written first-party binding + `code_decl_to_abi` / `code_decl_to_json_abi` generators (wired in 2026-12-23) | Binding and generated Service/Call/Test code both verified; six-way cross tests passed |
+| Kotlin / Elixir / Nim / Visual Basic (.NET), V / Odin / Lean 4 / Gleam / MoonBit, LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie | Hand-written first-party binding + `code_decl_to_abi` / `code_decl_to_json_abi` / `code_decl_to_mcp` generators | Binding unit suites verified; ABI generators six-way cross-verified (2026-12-23/24); JSON ABI new 10 verified self-pair 4/0; MCP new 10 compile + handler smoke verified |
 | aarch64 / loongarch64 / RISC-V | Edge device porting planned | In progress, not production-ready |
 
-> Swift, Zig, Erlang, Ruby, Fortran, Julia, R, Kotlin, Elixir, Nim, Visual Basic (.NET), V, Odin, Lean 4, Gleam and MoonBit are first-party bindings hand-written in this repository. As of 2026-12-23 the generators no longer leave them out: `code_decl_to_abi` covers all 26 native FFI languages, and `code_decl_to_json_abi` covers 29 target languages (26 native FFI + JavaScript browser / PHP / Delphi).
+> Swift, Zig, Erlang, Ruby, Fortran, Julia, R, Kotlin, Elixir, Nim, Visual Basic (.NET), V, Odin, Lean 4, Gleam, MoonBit, LuaJIT, D, Perl, F#, Scala, Tcl, Crystal, Haskell, C3 and Cangjie are first-party bindings hand-written in this repository. As of 2026-12-24 all three generator lines cover the 36 native FFI languages: `code_decl_to_abi` 36 targets / 187 templates, `code_decl_to_json_abi` 39 targets + bridge (40 registered IDs / 179 templates), and `code_decl_to_mcp` 36 targets.
 
 ## Cross-language interop (Cross Demo)
 
-LingoFuse's core promise is "functions written in any language can be called directly from any other language." To validate this, every first-party binding ships with a set of three Cross programs sharing the same wire-format contract.
+LingoFuse's core promise is "functions written in any language can be called directly from any other language." To validate this, the first 26 first-party bindings ship with three Cross programs sharing the same wire-format contract; the 10 bindings added 2026-12-24 currently ship 59/59 in-process unit checks, with cross-language validation performed through the ABI / JSON ABI generator test matrices.
 
 ### Three-process roles
 
@@ -200,6 +210,7 @@ String = UTF-8 + NUL; integers = little-endian; floats = IEEE 754 little-endian.
 | C# ↔ C++ | ✅ Verified |
 | Rust ↔ C++ | ✅ Verified |
 | V / Odin / Lean 4 / Gleam / MoonBit ↔ C++ / Pascal / Python | ✅ Verified (17/17 each; Gleam also 22 Pascal-caller sums, MoonBit 21) |
+| 2026-12-24 new 10 (LuaJIT / D / Perl / F# / Scala / Tcl / Crystal / Haskell / C3 / Cangjie) | ✅ Native binding unit 59/59; ABI generator six-way (Pascal / C++ both directions) verified; JSON ABI self-pair 4/0 verified; MCP compile + handler smoke verified |
 
 ## Quick start
 
@@ -258,7 +269,7 @@ For any uncertainty about the README — latency, ordering, stability, behavior 
 
 1. The author provides race-condition stability tests (the most important mechanism-level tests), but not your App-level tests. You need to simulate your own App layer and run a PoC to verify LF's behavior in your specific business scenario.
 2. You need to be able to build and compile LF yourself. LingoFuse is developed by Lao Zhang; if it is not maintained long-term, users need to build it themselves and keep up with generational updates.
-3. Each language has its own test / CI system in principle. All 18 languages ship runnable local tests; the root repository has no GitHub-hosted CI, and the only workflow in the tree is `erlang/.github/workflows/ci.yml`:
+3. Each language has its own test / CI system in principle. All 36 language bindings ship runnable local tests; the root repository has no GitHub-hosted CI, and the only workflow in the tree is `erlang/.github/workflows/ci.yml`:
    - C++: `cpp/test/`, `cpp/Stress/`, `cpp/Conc/`
    - Java: `java/run_test_ci.ps1`, `java/run_test_ci.sh`
    - Swift: `swift/test.ps1`, `swift/Tests/LingoFuseTests/`
@@ -498,6 +509,16 @@ See `dart/README.md` for details.
 | Lean 4 | Custom assertions | 35 unit + 17 e2e | Windows x64 (Lean 4.37.1); Linux / macOS untested | Local |
 | Gleam | Custom assertions | 59 unit + 17 e2e | Windows x64 (Gleam 1.19.2 / OTP 29); Linux / macOS untested | Local |
 | MoonBit | Custom assertions | 60 unit + 17 e2e | Windows x64 (moon 0.1.20261207 + core); Linux / macOS untested | Local |
+| LuaJIT | Custom assertions | 59/59 unit | Windows x64 (LuaJIT 2.1.19907); Linux / macOS untested | Local |
+| D | Custom assertions | 59/59 unit | Windows x64 (DMD 2.114.0); Linux / macOS untested | Local |
+| Perl | Test::More / custom assertions | 59/59 unit | Windows x64 (Strawberry Perl 5.40.5.1); Linux / macOS untested | Local |
+| F# | In-process F# assertions | 59/59 unit | Windows x64 (.NET 9); Linux / macOS untested | Local |
+| Scala | Custom assertions | 59/59 unit | Windows x64 (Scala 3.10.1 / JDK 26); Linux / macOS untested | Local |
+| Tcl | Custom assertions | 59/59 unit | Windows x64 (Tcl 9); Linux / macOS untested | Local |
+| Crystal | Custom assertions | 59/59 unit | Windows x64 (Crystal 1.22+ / MSVC); Linux / macOS untested | Local |
+| Haskell | Custom assertions | 59/59 unit | Windows x64 (GHC 9.12.5); Linux / macOS untested | Local |
+| C3 | Custom assertions | 59/59 unit | Windows x64 (C3 0.8.7); Linux / macOS untested | Local |
+| Cangjie | Custom assertions | 59/59 unit | Windows x64 (Cangjie SDK 1.2.1); Linux / macOS untested | Local |
 | Pascal | Custom | Full dev suite | Windows / Linux | Local |
 
 > Numeric counts above are as reported by each language's own test runner. Because tests are added/removed over time, treat them as approximate; run the language-specific command to get exact numbers on your machine.
@@ -510,9 +531,9 @@ Give it a Pascal unit or C header file, and it automatically produces multi-lang
 
 | Tool | Target | Protocol | Target languages |
 |---|---|---|---|
-| code_decl_to_abi | ABI server / client | LingoFuse binary ABI | 26 languages (all 26 native FFI bindings, including Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit) |
-| code_decl_to_json_abi | HTTP/JSON server / client | HTTP + JSON (via bridge) | 29 target languages (the 26 native FFI languages + JavaScript browser + PHP + Delphi) + Bridge launcher scripts |
-| code_decl_to_mcp | MCP tool provider | Model Context Protocol | Pascal / Python / C++ / C# |
+| code_decl_to_abi | ABI server / client | LingoFuse binary ABI | 36 target languages / 187 artifact templates (all 36 native FFI bindings, including the 9 added 2026-12-23 and 10 added 2026-12-24) |
+| code_decl_to_json_abi | HTTP/JSON server / client | HTTP + JSON (via bridge) | 39 target languages + bridge (40 registered IDs, 179 artifact templates): 36 native FFI languages with Service + Call, plus JavaScript browser / PHP / Delphi Call-only |
+| code_decl_to_mcp | MCP tool provider | Model Context Protocol | 36 target languages (Pascal / Python / C++ / C# + 9 added 2026-12-23 + 10 added 2026-12-24) |
 
 Each tool has three entry points: GUI, CLI, and MCP API. Each tool comes with a self-contained knowledge base (Markdown) covering API contracts, wire protocol, type mapping, known pitfalls, debugging trees, and extension guides.
 

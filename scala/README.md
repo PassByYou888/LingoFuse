@@ -8,7 +8,7 @@ Scala 3.10.1 on JDK 26 + JNA 5.17.0 binding for the LingoFuse runtime DLL (`Ling
 - `tests\TestUnit.scala` -- 59 in-process checks mirroring `v/tests/test_unit.v`.
 
 ## Toolchain
-JDK 26 (C:\Java\jdk-26.0.2) and Scala 3.10.1 (D:\Temp\lf\toolchains\scala\scala3-3.10.1-x86_64-pc-win32)
+JDK 26 (<JDK_HOME>) and Scala 3.10.1 (<toolchain>\scala\scala3-3.10.1-x86_64-pc-win32)
 
 ## Build and test
 ```powershell

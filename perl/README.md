@@ -8,7 +8,7 @@ Perl 5.40 (Strawberry Perl + FFI::Platypus) binding for the LingoFuse runtime DL
 - `tests\test_unit.pl` -- 59 in-process checks mirroring `v/tests/test_unit.v`.
 
 ## Toolchain
-Strawberry Perl 5.40.5.1 portable (D:\Temp\lf\toolchains\perl\perl\bin\perl.exe; add perl\c\bin and perl\bin to PATH)
+Strawberry Perl 5.40.5.1 portable (<toolchain>\perl\perl\bin\perl.exe; add perl\c\bin and perl\bin to PATH)
 
 ## Build and test
 ```powershell

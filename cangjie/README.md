@@ -10,7 +10,7 @@ Cangjie (Huawei, SDK 1.2.1) binding for the LingoFuse runtime DLL (`LingoFuse64.
 ## Build and test
 ```powershell
 pwsh -File .\check_env.ps1
-pwsh -File .\build.ps1    # -> D:\Temp\lf\cangjie\build\test_unit.exe
+pwsh -File .\build.ps1    # -> <temp>\lf\cangjie\build\test_unit.exe
 pwsh -File .\test.ps1     # 59 passed / 0 failed
 pwsh -File .\clean.ps1
 ```

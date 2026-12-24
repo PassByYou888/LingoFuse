@@ -60,7 +60,7 @@
 **Complementarity strategy**:
 
 - **Respect their capability and give them the principal engineering role**: Java/C# own large business systems, enterprise frameworks and the comprehensive engineering core.
-- **Pascal is positioned as toolchain support**: Pascal does not compete for the principal role; it supplies LF code generators, debugging tools, scaffolding and MCP tools for Java/C# developers to raise efficiency. This is a division of team roles, not a statement about language status — LingoFuse itself treats all 26 languages as fully equal.
+- **Pascal is positioned as toolchain support**: Pascal does not compete for the principal role; it supplies LF code generators, debugging tools, scaffolding and MCP tools for Java/C# developers to raise efficiency. This is a division of team roles, not a statement about language status — LingoFuse itself treats all 36 languages as fully equal.
 - **Deliverables**: Java/C# principal-engineering templates + the Pascal toolchain (code generation/debugging/scaffolding) + LF integration examples + engineering best practices.
 - **Reminders**: Java JDK 22+ FFM; C# libraries must not have a `Main`; the Pascal toolchain's usage must be documented.
 
@@ -151,7 +151,7 @@
 | TS/JS (front end) | E | Web UI hosts + **AI API consumption** | Own business + Web front end for class B + **cutting-edge AI APIs (via bridge)** | Web-rendered front end |
 | Swift | E | UI hosts + **AI API consumption** | Own business + UI for classes A/B + **cutting-edge AI APIs** | SwiftUI |
 
-**A note on Pascal**: Pascal appears three times in the table — as class C's "toolchain support", as class E's "high-level UI host", and as class D's "API node" (the Delphi backend form). This reflects the **multiplicity of team roles**, not any **special language status**. LingoFuse itself treats all 26 languages as fully equal: Pascal interoperates with the other 25 through the same C ABI, the same wire format and the same handle ownership. See "LF is language-equal: there is no Pascal bonus" in `readme.md`.
+**A note on Pascal**: Pascal appears three times in the table — as class C's "toolchain support", as class E's "high-level UI host", and as class D's "API node" (the Delphi backend form). This reflects the **multiplicity of team roles**, not any **special language status**. LingoFuse itself treats all 36 languages as fully equal: Pascal interoperates with the other 25 through the same C ABI, the same wire format and the same handle ownership. See "LF is language-equal: there is no Pascal bonus" in `readme.md`.
 
 ---
 

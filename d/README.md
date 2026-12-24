@@ -8,7 +8,7 @@ D (DMD 2.114.0) binding for the LingoFuse runtime DLL (`LingoFuse64.dll`) via th
 - `tests\test_unit.d` -- 59 in-process checks mirroring `v/tests/test_unit.v`.
 
 ## Toolchain
-DMD 2.114.0 (D:\Temp\lf\toolchains\d\dmd2\windows\bin\dmd.exe, lld-link)
+DMD 2.114.0 (<toolchain>\d\dmd2\windows\bin\dmd.exe, lld-link)
 
 ## Build and test
 ```powershell

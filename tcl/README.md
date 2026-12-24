@@ -13,7 +13,7 @@ Tcl 9 binding for the LingoFuse runtime DLL (`LingoFuse64.dll`).
 
 ```powershell
 pwsh -File .\check_env.ps1
-pwsh -File .\build.ps1     # -> D:\Temp\lf\tcl\build\lf_bridge_tcl.dll
+pwsh -File .\build.ps1     # -> <temp>\lf\tcl\build\lf_bridge_tcl.dll
 pwsh -File .\test.ps1      # 59 passed / 0 failed
 pwsh -File .\clean.ps1
 ```
@@ -21,7 +21,7 @@ pwsh -File .\clean.ps1
 ### Requirements
 
 - Tcl 9 source tree (`generic\tcl.h`, `tclstub.lib`) and a Tcl 9 interpreter (`tclsh91.exe`).
-  Override locations with `LF_TCLSH` / `LF_TCLSRC`; defaults live under `D:\Temp\lf\toolchains\tcl`.
+  Override locations with `LF_TCLSH` / `LF_TCLSRC`; defaults live under `<toolchain>\tcl`.
 - Visual Studio 2022 x64 toolset (extension built with `/DUSE_TCL_STUBS`).
 - LingoFuse runtime `Binary\LingoFuse64.dll` (env `LF_RUNTIME` overrides).
 

@@ -6,8 +6,8 @@
 
 ## 1. 规范摘要
 
-- 项目定位：跨语言通讯与智能体底座（核心原生库 + 26 种语言绑定 + 工具链）
-- 实现语言：Object Pascal（核心原生库，FPC 3.3.1 构建链）；C ABI；26 种第一方语言绑定（C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)、V、Odin、Lean 4、Gleam、MoonBit、Pascal）；PHP 经 HTTP/JSON 桥接入
+- 项目定位：跨语言通讯与智能体底座（核心原生库 + 36 种语言绑定 + 工具链）
+- 实现语言：Object Pascal（核心原生库，FPC 3.3.1 构建链）；C ABI；36 种第一方语言绑定（C++、Rust、Go、Java、Kotlin、Python、C#、TypeScript、JavaScript、Swift、Zig、Erlang、Elixir、Ruby、Fortran、Julia、R、Dart、Nim、Visual Basic (.NET)、V、Odin、Lean 4、Gleam、MoonBit、Pascal）；PHP 经 HTTP/JSON 桥接入
 - 已验证平台与编译器：见第 3 节（只列仓库有记录者）。
 - 源码设计或可移植目标：2 条，见第 4 节。
 - 明确不支持或未实测：3 条，见第 4 节。
@@ -65,7 +65,7 @@
 
 ## 9. 复核记录与维护规则
 
-- 本文件整理日期：2026-12-21；整理前基线提交：`01b62a4`。
+- 本文件更新日期：2026-12-24；覆盖 36 种第一方原生 FFI 绑定与 ABI 36 / JSON ABI 39+bridge / MCP 36 三线生成器。
 - 本次整理只新增说明文档，不改动源码、工程文件或构建脚本，不把 L2/L3 结论升级为运行级验证。
 - 若在目标平台完成真实运行验证，请补充：OS 与版本、CPU 架构、编译器与版本、构建命令、运行或自测结果、日期，再把相应目标从 L2/L3 上调。
 - 新增目标平台、编译器版本或条件编译分支时，须同步更新本文件与 README；若只记录理论可移植性，必须明确标注 L3 而非“已支持”。

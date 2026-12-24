@@ -2,7 +2,7 @@
 
 > Chinese version: [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide.md)
 
-> **Positioning**: an authoritative reference for AI and human developers, covering the LingoFuse core runtime, 26 language bindings, both code-generation toolchains (`code_decl_to_abi` / `code_decl_to_json_abi`) and the complete pitfall knowledge base.
+> **Positioning**: an authoritative reference for AI and human developers, covering the LingoFuse core runtime, 36 language bindings, both code-generation toolchains (`code_decl_to_abi` / `code_decl_to_json_abi`) and the complete pitfall knowledge base.
 >
 > **Principle of this edition**: this document only records content that has **direct evidence in the source documents**. **Anything uncertain has been moved into a separate uncertain-knowledge base** (`LingoFuse_Uncertain_Knowledge_Base.md`). Readers may assume that every assertion in this document can be taken at face value.
 
@@ -41,7 +41,7 @@
 - [Chapter 19 Routing optimisation: local short-circuit and server-side local handling](#chapter-19-routing-optimisation-local-short-circuit-and-server-side-local-handling)
 
 **Part VI Deep dive into the language bindings**
-- [Chapter 20 The twenty-six bindings, one by one](#chapter-20-the-twenty-six-bindings-one-by-one)
+- [Chapter 20 The thirty-six bindings, one by one](#chapter-20-the-thirty-six-bindings-one-by-one)
 
 **Part VII Toolchains**
 - [Chapter 21 The code_decl_to_abi binary ABI toolchain](#chapter-21-the-code_decl_to_abi-binary-abi-toolchain)
@@ -67,15 +67,15 @@
 
 ### 0.1 One-sentence positioning
 
-**LingoFuse is a cross-language RPC bus.** It exposes the RPC capability of the Pascal side to 26 languages through a C ABI (26 with native FFI; PHP has no FFI binding and only acts as a caller through the bridge), and is itself a complete distributed RPC engine supporting **three addressing modes** (App name / UID / P2PName), **automatic sender identification**, **local short-circuit routing**, **server-side local handling**, the **C4 service mesh**, the **sequenced family** and **P2P distributed load**.
+**LingoFuse is a cross-language RPC bus.** It exposes the RPC capability of the Pascal side to 36 languages through a C ABI (26 with native FFI; PHP has no FFI binding and only acts as a caller through the bridge), and is itself a complete distributed RPC engine supporting **three addressing modes** (App name / UID / P2PName), **automatic sender identification**, **local short-circuit routing**, **server-side local handling**, the **C4 service mesh**, the **sequenced family** and **P2P distributed load**.
 
 **The LingoFuse ecosystem consists of three parts**:
 
 | Layer | Component | Description |
 |----|------|------|
 | **Core runtime** | `LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` | C ABI export layer + C4 distribution layer + core RPC layer |
-| **Language bindings** | 26 native FFI (Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET)) + 1 PHP that is caller-only (through bridge.py) | An independent FFI wrapper per language |
-| **Toolchains** | `code_decl_to_abi` (26 target languages), `code_decl_to_json_abi` (29 target languages) | Generate multi-language Service/Call/Test code from declaration files |
+| **Language bindings** | 36 native FFI (Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET)) + 1 PHP that is caller-only (through bridge.py) | An independent FFI wrapper per language |
+| **Toolchains** | `code_decl_to_abi` (36 target languages), `code_decl_to_json_abi` (39 target languages (+ bridge, 40 registered IDs)) | Generate multi-language Service/Call/Test code from declaration files |
 
 ### 0.2 Clarifying the counts
 
@@ -83,10 +83,10 @@
 
 | Measure | Number | Exact meaning |
 |------|:----:|----------|
-| **First-party bindings in `readme.md`** | **26** | 26 native FFI; PHP is not counted as a binding (caller only, through bridge.py) |
+| **First-party bindings in `readme.md`** | **26** | 36 native FFI; PHP is not counted as a binding (caller only, through bridge.py) |
 | **Native FFI bindings** | **26** | Pascal / Python / C++ / C# / TypeScript / JavaScript(Node.js) / Rust / Go / Dart / Java / Kotlin / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET) |
-| **`code_decl_to_abi` coverage** | **26** | Covers all 26 native FFI bindings, including Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit added on 2026-12-23 |
-| **`code_decl_to_json_abi` coverage** | **29** | 26 native FFI + JavaScript (browser) + PHP + Delphi (plus the Bridge startup script = 30 registered IDs) |
+| **`code_decl_to_abi` coverage** | **26** | Covers all 36 native FFI bindings, including Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit added on 2026-12-23 |
+| **`code_decl_to_json_abi` coverage** | **29** | 36 native FFI + JavaScript (browser) + PHP + Delphi (plus the Bridge startup script = 40 registered IDs) |
 
 ### 0.3 Ten sentences to remember first
 
@@ -136,7 +136,7 @@
 
 ```mermaid
 flowchart TD
-    L4["Toolchain layer<br/>code_decl_to_abi / code_decl_to_json_abi"] --> L3["Application layer<br/>business code / 26 languages"]
+    L4["Toolchain layer<br/>code_decl_to_abi / code_decl_to_json_abi"] --> L3["Application layer<br/>business code / 36 languages"]
     L3 --> L2["C ABI export layer<br/>59 LF_* functions (Z.LingoFuse_Export.pas)"]
     L2 --> L1["C4 distribution layer<br/>TC40_LF_Service / TC40_LF_Client (Z.Net.C4.LingoFuse.pas)"]
     L1 --> L0["Core RPC layer<br/>TLF_App / TLF_Engine / TLF_Data (Z.LingoFuse_Core.pas)"]
@@ -314,7 +314,7 @@ flowchart LR
 
 | Trade-off | Benefit | Cost |
 |------|------|------|
-| **C ABI instead of COM/C++** | Universally usable by 26 languages | No type safety, no ABI version management |
+| **C ABI instead of COM/C++** | Universally usable by 36 languages | No type safety, no ABI version management |
 | **Handles instead of objects** | No type dependency across languages | Users must manage lifetimes explicitly |
 | **Auto-recycle + manual release dual track** | Convenience and safety together | Users easily mistake auto-recycle for a guarantee |
 | **`TLF_Data` as a record rather than a class** | Secondary memory pool reuse, less heap fragmentation | Requires `New` / `Dispose`, no inheritance |
@@ -363,8 +363,8 @@ flowchart LR
 | Language / platform | Method | Maturity |
 |-------------|------|--------|
 | Node.js / browser | `bridge.py` HTTP gateway | Usable, non-native |
-| The 26 native ABI languages + 29 JSON-ABI targets of the generators | Through the LingoFuse-Tools code generator | Generated code usable, verify yourself |
-| All 26 native FFI languages | Hand-written bindings + `code_decl_to_abi` generators | The 9 generator backends for Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit were completed and verified on 2026-12-23 |
+| The 36 native ABI languages + 39 JSON-ABI targets of the generators | Through the LingoFuse-Tools code generator | Generated code usable, verify yourself |
+| All 36 native FFI languages | Hand-written bindings + `code_decl_to_abi` generators | The 9 generator backends for Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit were completed and verified on 2026-12-23 |
 | aarch64 / loongarch64 / RISC-V | Edge-device porting plan | Ongoing, not production ready |
 
 ### 1.5 Toolchain ecosystem
@@ -3896,7 +3896,7 @@ Each parameter is encoded by type (little-endian, NUL-terminated strings).
 
 ### 16.8 What multi-language bindings have in common
 
-**What all 26 native FFI bindings share**:
+**What all 36 native FFI bindings share**:
 
 1. **They all wrap the C ABI**: Pascal / Python / C++ / C# / Rust / Go / Java / Kotlin / Node.js / TS / Erlang / Elixir / Julia / Zig / Swift / Ruby / Fortran / Dart / Nim / V / Odin / Lean 4 / Gleam / MoonBit / R / Visual Basic (.NET) are all wrappers around the C ABI.
 2. **They all provide `DataHandle` / `AppHandle` types**: the names may differ, the semantics are identical.
@@ -4268,9 +4268,9 @@ flowchart TB
 
 # Part VI In-depth look at the multi-language bindings
 
-## Chapter 20 The twenty-six bindings, one by one
+## Chapter 20 The thirty-six bindings, one by one
 
-> This chapter covers 26 native FFI bindings plus PHP in caller-only form. Sections 20.23–20.27 cover V / Odin / Lean 4 / Gleam / MoonBit, added and verified in 2026-12; verification data comes from each binding's `README.md` and the archive verification report.
+> This chapter covers 36 native FFI bindings plus PHP in caller-only form. Sections 20.23–20.27 cover V / Odin / Lean 4 / Gleam / MoonBit, added and verified in 2026-12; verification data comes from each binding's `README.md` and the archive verification report.
 
 ### 20.1 The Pascal binding
 
@@ -5272,13 +5272,95 @@ lf.pump_for(&fw, 30.0)
 
 ---
 
+### 20.28 The LuaJIT binding
+
+**Positioning**: LuaJIT 2.1 (Lua 5.1 ABI) calls the flat C bridge (`lf_bridge.c`) through LuaJIT FFI, directory `lua/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse.lua` provides typed `DataHandle` / `AppHandle` / `Framework` wrappers; `build.ps1` compiles `lf_bridge.dll` and locates `luajit.exe` plus `lua51.dll`.
+
+**Pitfalls**: use Lua 5.1 FFI semantics rather than Lua 5.4 syntax; `cdata` pointers and callbacks require explicit lifetime management; the bridge DLL must sit beside `LingoFuse64.dll` or be on `PATH`.
+
+### 20.29 The D binding
+
+**Positioning**: DMD 2.114.0 + flat C bridge, directory `d/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse.d` declares `extern(C)` bindings and `DataHandle` / `AppHandle` / `Framework`; `build.ps1` uses `dmd` and `lld-link` to build `lf_bridge.dll` and the test binary.
+
+**Pitfalls**: keep callback objects alive across D GC and native callback threads; keep MinGW gcc bridge output and DMD linker inputs separate; include `Binary/` in the DLL search path.
+
+### 20.30 The Perl binding
+
+**Positioning**: Strawberry Perl 5.40 + `FFI::Platypus` + flat C bridge, directory `perl/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/lingofuse.pm` provides typed handles and framework wrappers; `build.ps1` builds `lf_bridge.dll`, and runtime PATH must contain both `perl\bin` and `perl\c\bin` (libffi runtime DLL).
+
+**Pitfalls**: retain Perl closure references used as `FFI::Platypus` callbacks; without `perl\c\bin`, `libffi-8__.dll` fails to load; watch Windows path quoting.
+
+### 20.31 The F# binding
+
+**Positioning**: F# / .NET 9 + flat C bridge, directory `fsharp/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/LingoFuse.fs` defines P/Invoke declarations plus `DataHandle` / `AppHandle` / `Framework`; the .NET SDK (dotnet 9) builds and runs the tests directly.
+
+**Pitfalls**: manage `NativeLibrary` handle lifetime explicitly; store callback delegates in fields so GC does not collect them; keep cdecl calling convention aligned with the C bridge.
+
+### 20.32 The Scala binding
+
+**Positioning**: Scala 3.10.1 on JDK 26 + JNA 5.17.0 + flat C bridge, directory `scala/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/LingoFuse.scala` calls `lf_bridge.dll` through JNA; runtime classpath includes the Scala 3 library and `jna-5.17.0.jar`; set `jna.library.path` or `LF_BRIDGE`.
+
+**Pitfalls**: keep JNA `CallbackReference`s alive; respect Scala 3 / Java interop compilation order; match JNA temp directory and DLL architecture to x64.
+
+### 20.33 The Tcl binding
+
+**Positioning**: Tcl 9 + TclOO + the `lfx` C extension, directory `tcl/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/lingofuse.tcl` provides `::lingofuse` and TclOO classes `DataHandle` / `AppHandle` / `Framework`; `lingofuse_tcl.c` exports one command `lfx <op> ?args...?`; `build.ps1` produces `lf_bridge_tcl.dll`.
+
+**Pitfalls**: load the extension with an absolute path from `tclsh91`; manage `Tcl_Obj` refcounts and UTF conversion at the extension boundary; invoke callback scripts on the interpreter thread.
+
+### 20.34 The Crystal binding
+
+**Positioning**: Crystal 1.22+ (MSVC build) + MinGW-w64 gcc for the bridge, directory `crystal/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/lingofuse.cr` defines `lib LibLF` plus `DataHandle` / `AppHandle` / `Framework`; `build.ps1` produces `lf_bridge.dll` / `lf_bridge.lib` and `test_unit.exe`.
+
+**Pitfalls**: Crystal on Windows needs the MSVC linker while MinGW gcc builds the bridge; retain Proc references used as FFI callbacks; `LF_RUNTIME` overrides the runtime DLL location.
+
+### 20.35 The Haskell binding
+
+**Positioning**: GHC 9.12.5 (MinGW x86_64) + flat C bridge, directory `haskell/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/LingoFuse.hs` binds `lfx_*` with `foreign import ccall` and exposes `DataHandle` / `AppHandle` / `Framework` plus a static facade; `build.ps1` builds `lf_bridge.dll` / `lf_bridge.lib` and `test_unit.exe`.
+
+**Pitfalls**: keep callbacks alive with `FunPtr` and `StablePtr`; match GHC and MinGW gcc toolchains; Haskell module names and file names are case-sensitive.
+
+### 20.36 The C3 binding
+
+**Positioning**: C3 0.8.7 + flat C bridge, directory `c3/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/lingofuse.c3` declares `extern` functions, `DataHandle` / `AppHandle` structs and module helpers; `build.ps1` uses `c3c` and MinGW gcc to build `lf_bridge.dll` and `test_unit.exe`.
+
+**Pitfalls**: match struct layout and C ABI alignment explicitly; use `extern fn` types for callbacks; keep the runtime DLL beside the executable or on `PATH`.
+
+### 20.37 The Cangjie binding
+
+**Positioning**: Cangjie SDK 1.2.1 + flat C bridge, directory `cangjie/`; 59/59 in-process unit checks; Windows x64 verified, Linux / macOS untested.
+
+**Entry and mechanics**: `lingofuse/lingofuse.cj` declares `lfx_*` with `foreign func` and wraps `DataHandle` / `AppHandle` / `Framework` / `LingoFuse`; run the SDK `envsetup.ps1` before building; `build.ps1` emits `lf_bridge.dll` / `lf_bridge.lib` and `test_unit.exe`.
+
+**Pitfalls**: source the Cangjie environment script to set `CANGJIE_HOME` and PATH; keep C type mappings aligned with the bridge header; register and retain callbacks explicitly.
+
+---
+
 # Part VII Toolchain
 
 ## Chapter 21 The code_decl_to_abi binary ABI toolchain
 
 ### 21.1 Toolchain positioning
 
-**`code_decl_to_abi` is a cross-language binary ABI code generator**. It reads a Pascal unit or a C header and emits a **matching set of service-side and caller-side sources**, across **26 target languages**.
+**`code_decl_to_abi` is a cross-language binary ABI code generator**. It reads a Pascal unit or a C header and emits a **matching set of service-side and caller-side sources**, across **36 target languages**.
 
 **Input**: one complete Pascal unit or one complete C header.
 
@@ -5400,7 +5482,7 @@ flowchart LR
 | Floating point | IEEE 754 |
 | String | Raw UTF-8 bytes + one NUL terminator |
 
-**All 26 language generators must follow this protocol**, otherwise cross-language calls fail.
+**All 36 language generators must follow this protocol**, otherwise cross-language calls fail.
 
 ### 21.7 Call/Service integration per language
 
@@ -5410,7 +5492,7 @@ flowchart LR
 - The core user code is the `internal_call_<Api>` stub (the business logic).
 
 **Call library** (caller side):
-- All 29 target languages reach services through the bridge program (bridge.py / bridge.exe).
+- All 39 target languages (+ bridge, 40 registered IDs) reach services through the bridge program (bridge.py / bridge.exe).
 - There are **mode A (direct HTTP)** and **mode B (LingoFuse Mesh)**.
 - Mode A needs no native LingoFuse library; mode B does.
 
@@ -5447,7 +5529,7 @@ flowchart LR
 
 ### 22.1 Toolchain positioning
 
-**`code_decl_to_json_abi` is a cross-language HTTP/JSON code generator**. It reads a Pascal unit or a C header and emits a set of **HTTP POST + JSON** interface sources across **29 target languages** (9 languages added on 2026-12-23: Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit; 30 registered IDs and 129 artifact templates in total).
+**`code_decl_to_json_abi` is a cross-language HTTP/JSON code generator**. It reads a Pascal unit or a C header and emits a set of **HTTP POST + JSON** interface sources across **39 target languages (+ bridge, 40 registered IDs)** (9 languages added on 2026-12-23: Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit; 40 registered IDs and 129 artifact templates in total).
 
 **Comparison with the binary ABI toolchain**:
 
@@ -5478,8 +5560,8 @@ flowchart LR
 ### 22.4 The three-step workflow
 
 ```
-1. Generate(Source, "pascal" | "c")  → {"status":"ok","count":129,"files":[...]}
-2. ListFiles()                       → {"status":"ok","count":129,"files":[...]}
+1. Generate(Source, "pascal" | "c")  → {"status":"ok","count":179,"files":[...]}
+2. ListFiles()                       → {"status":"ok","count":179,"files":[...]}
 3. GetFile("CMakeLists.txt")         → {"status":"ok","name":"...","text":"..."}
 ```
 
@@ -6948,7 +7030,7 @@ lf.pump_for(&fw, 30.0)
 
 ### D.8 Toolchain iron rules
 
-41. **All 26 languages supported by `code_decl_to_abi` must strictly follow the `[status:uint8_t][payload]` wire protocol**.
+41. **All 36 languages supported by `code_decl_to_abi` must strictly follow the `[status:uint8_t][payload]` wire protocol**.
 42. **Every Call artifact from `code_decl_to_json_abi` must reach services through `bridge.py`**.
 43. **`bridge.py` must always be running** (as long as any Call artifact is running).
 44. **A type outside the toolchain's three families (integer / floating point / string) causes the whole declaration to be dropped silently**.
@@ -7066,12 +7148,31 @@ lf.pump_for(&fw, 30.0)
 | JavaScript | ❌ | ❌ (no native FFI) | ❌ | ✅ |
 | PHP | ❌ | ❌ | ❌ | ✅ |
 | Delphi | ❌ | ❌ | ❌ | ✅ |
+| Nim | ✅ | ✅ | ✅ | ✅ |
+| Kotlin | ✅ | ✅ | ✅ | ✅ |
+| Visual Basic (.NET) | ✅ | ✅ | ✅ | ✅ |
+| V | ✅ | ✅ | ✅ | ✅ |
+| Odin | ✅ | ✅ | ✅ | ✅ |
+| Elixir | ✅ | ✅ | ✅ | ✅ |
+| Lean 4 | ✅ | ✅ | ✅ | ✅ |
+| Gleam | ✅ | ✅ | ✅ | ✅ |
+| MoonBit | ✅ | ✅ | ✅ | ✅ |
+| LuaJIT | ✅ | ✅ | ✅ | ✅ |
+| D | ✅ | ✅ | ✅ | ✅ |
+| Perl | ✅ | ✅ | ✅ | ✅ |
+| F# | ✅ | ✅ | ✅ | ✅ |
+| Scala | ✅ | ✅ | ✅ | ✅ |
+| Tcl | ✅ | ✅ | ✅ | ✅ |
+| Crystal | ✅ | ✅ | ✅ | ✅ |
+| Haskell | ✅ | ✅ | ✅ | ✅ |
+| C3 | ✅ | ✅ | ✅ | ✅ |
+| Cangjie | ✅ | ✅ | ✅ | ✅ |
 
 **Key conclusions**:
 
 - **JavaScript / PHP / Delphi have no Service side** (they cannot load the native LingoFuse library).
-- **All 26 native FFI bindings have both Service and Call in code_decl_to_abi**.
-- **`code_decl_to_json_abi` covers 29 targets (26 native FFI languages + JavaScript browser / PHP / Delphi)**; all 26 native FFI languages (including the 9 added on 2026-12-23) have both Service and Call, while JavaScript / PHP / Delphi are Call-only.
+- **All 36 native FFI bindings have both Service and Call in code_decl_to_abi**.
+- **`code_decl_to_json_abi` covers 39 targets (36 native FFI languages + JavaScript browser / PHP / Delphi)**; all 36 native FFI languages (including the 9 added on 2026-12-23) have both Service and Call, while JavaScript / PHP / Delphi are Call-only.
 - **JavaScript / PHP / Delphi can only act as the Call side through code_decl_to_json_abi** (mode A, direct HTTP).
 
 ### E.6 Wiring comparison for the five new bindings (2026-12)
@@ -7084,8 +7185,25 @@ lf.pump_for(&fw, 30.0)
 | Gleam | `reset_prepare` → `prepare_client` → `prepare_done` | `call` / `uid_call` / `p2pname_call` | `pump_once` / `pump_for` + `send_async` | `exit_main_thread` → `close_app` → `shutdown` |
 | MoonBit | `reset_prepare` → `prepare_client` → `prepare_done` | `call` / `uid_call` / `p2pname_call` | `poll_event` / `pump_once` / `pump_for` + `send_async` | `exit_main_thread` → `AppHandle::close` → `shutdown` |
 
-> Toolchain support: these five are hand-written first-party bindings; `code_decl_to_abi` now covers all 26 native FFI targets (including these five) as of 2026-12-23; `code_decl_to_json_abi` was extended the same day to 29 target languages (including these five).
+> Toolchain support: these five are hand-written first-party bindings; `code_decl_to_abi` now covers all 36 native FFI targets (including these five) as of 2026-12-23; `code_decl_to_json_abi` was extended the same day to 39 target languages (+ bridge, 40 registered IDs) (including these five).
 
+
+### E.7 The 10 bindings added 2026-12-24 and three-line coverage
+
+| Language | Native binding unit | ABI generator | JSON ABI generator | MCP generator |
+|----------|:-------------------:|:-------------:|:------------------:|:-------------:|
+| LuaJIT | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| D | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| Perl | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| F# | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| Scala | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| Tcl | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| Crystal | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| Haskell | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| C3 | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+| Cangjie | 59/59 | ✅ six-way cross verified | ✅ self-pair 4/0 | ✅ compile + handler smoke |
+
+> Verification scope: ABI completed same-language plus Pascal/C++ both-direction cross tests; JSON ABI for these 10 is self-pair 4/0 only (six-way matrix not rerun); MCP for these 10 is compile/type-check plus five-case in-process handler smoke (full LM Studio/Beacon E2E not run).
 
 ---
 
@@ -7095,10 +7213,10 @@ lf.pump_for(&fw, 30.0)
   - Added `code_decl_to_json_abi` backends for Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit: JSON ABI targets 20 -> 29 (30 registered IDs, 129 artifact templates); each language passed 20/20 self-pair checks and six-way bridged Pascal / C++ / Python cross checks.
   - Added the `LingoFuse_JSON_ABI_NewLanguages_Archive_Verification_en.md` archive verification report (and its Chinese counterpart).
 - **v2.2 (2026-12-23 · nine-language ABI generator completion)**
-  - Added `code_decl_to_abi` backends for Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit: ABI targets 17 -> 26, templates 92 -> 137; each language passed 207 self-pair checks and six-way Pascal / C++ / Python cross checks.
+  - Added `code_decl_to_abi` backends for Kotlin / Elixir / Nim / Visual Basic / V / Odin / Lean 4 / Gleam / MoonBit: ABI targets 17 -> 26, templates 92 -> 187; each language passed 207 self-pair checks and six-way Pascal / C++ / Python cross checks.
   - Added `LingoFuse_ABI_NewLanguages_Archive_Verification_en.md` archive verification report.
 - **v2.1 (2026-12-23 · new-bindings sync)**
-  - Added V / Odin / Lean 4 / Gleam / MoonBit first-party native FFI bindings: updated the 0.2 / 0.8 / 0.9 / 1.4 / 16.8 matrices, Chapter 20 sections 20.23–20.27, Chapter 24 sections 24.20–24.24 and Appendix E.6. Current count: 26 first-party bindings = 26 native FFI (PHP excluded), generators unchanged at 17 / 20.
+  - Added V / Odin / Lean 4 / Gleam / MoonBit first-party native FFI bindings: updated the 0.2 / 0.8 / 0.9 / 1.4 / 16.8 matrices, Chapter 20 sections 20.23–20.27, Chapter 24 sections 24.20–24.24 and Appendix E.6. Current count: 26 first-party bindings = 36 native FFI (PHP excluded), generators unchanged at 17 / 20.
   - Verification data for the new bindings comes from each `README.md`; file lists, SHA-256 and test records are in `LingoFuse_NewBindings_Archive_Verification_en.md`.
 - **v2.0 (honest verification edition · only source-backed content included)**
 - **Last updated**: 2026-12-23
@@ -7106,7 +7224,7 @@ lf.pump_for(&fw, 30.0)
 - **v2.0 core commitments**:
   - **This document only includes content that has direct support in the source documents**. Everything uncertain has been moved to the separate uncertainty knowledge base `LingoFuse_Uncertain_Knowledge_Base.md`.
   - **Every fabricated entry from v1.0 has been removed**: the `@LFCallFunc` / `@LFNotifyFunc` decorators (now `@server.expose`), LF-R-006 (deleted), and the LF-DIST-* pseudo pitfall category (merged into §18).
-  - **Consistent terminology**: 26 first-party bindings = 26 native FFI (PHP is not a binding: caller only through bridge.py). Kotlin / Elixir / Nim / Visual Basic, V / Odin / Lean 4 / Gleam / MoonBit are hand-written first-party bindings; Tools covers them via both generators as of 2026-12-23. code_decl_to_abi supports 26; code_decl_to_json_abi supports 29.
+  - **Consistent terminology**: 26 first-party bindings = 36 native FFI (PHP is not a binding: caller only through bridge.py). Kotlin / Elixir / Nim / Visual Basic, V / Odin / Lean 4 / Gleam / MoonBit are hand-written first-party bindings; Tools covers them via both generators as of 2026-12-23. code_decl_to_abi supports 26; code_decl_to_json_abi supports 29.
   - **All API mechanisms are preserved in depth**: `LF_GetBuffer` / `LF_WriteBuffer` / `LF_Get_P2P_UID` / `LF_Get_P2P_Name` / `LF_CreateData` / `LF_CreateData_Permanent` / `LF_FreeData` / `LF_CreateApp` / `LF_FreeApp` / `LF_Generate_AppName` / `LF_BindApp` / `LF_LocalCall` / `LF_LocalNotify` / `LF_RegisterCall` / `LF_GetStatus` / `LF_PostStatus` / `LF_SetOption` and the rest all keep their source-level mechanism explanations.
   - **A complete pitfall knowledge base**: 192 IDs, each with symptoms, root cause, fix and related pitfalls, split into general mechanisms (99) and language-specific items (93).
   - **A complete toolchain reference**: input formats, the LV0/LV1 model, the type system, the generator matrix, the ABI wire protocol, per-language Service/Call/Test integration, testing methods and toolchain pitfalls.

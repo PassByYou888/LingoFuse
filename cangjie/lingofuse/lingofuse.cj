@@ -394,6 +394,7 @@ public class AppHandle {
 public class Framework {
     public var call_handlers: HashMap<Int32, (DataHandle, DataHandle) -> Unit> = HashMap<Int32, (DataHandle, DataHandle) -> Unit>()
     public var notify_handlers: HashMap<Int32, (DataHandle) -> Unit> = HashMap<Int32, (DataHandle) -> Unit>()
+    public var async_handlers: HashMap<Int32, (Int32, DataHandle) -> Unit> = HashMap<Int32, (Int32, DataHandle) -> Unit>()
     public var call_ids: HashMap<String, Int32> = HashMap<String, Int32>()
     public var notify_ids: HashMap<String, Int32> = HashMap<String, Int32>()
     public var next_id: Int32 = 100
@@ -499,6 +500,10 @@ public class Framework {
         }
     }
 
+    public func register_async(tag: Int32, handler: (Int32, DataHandle) -> Unit): Unit {
+        this.async_handlers[tag] = handler
+    }
+
     public func local_call(app: AppHandle, param: DataHandle): DataHandle {
         if (!this.call_ids.contains(param.method_name.toAsciiLower())) {
             throw Exception("local_call: no handler for " + param.method_name)
@@ -531,6 +536,7 @@ public class Framework {
             let kind = CPointer<Int32>(buf).read(0)
             let handler = CPointer<Int32>(buf).read(1)
             let event_id = CPointer<Int32>(buf).read(2)
+            let ev_status = CPointer<Int32>(buf).read(3)
             let input_p = CPointer<CPointer<UInt8>>(buf).read(2)
             let output_p = CPointer<CPointer<UInt8>>(buf).read(3)
             free(buf)
@@ -547,6 +553,10 @@ public class Framework {
                 if (kind == 2 && this.notify_handlers.contains(handler)) {
                     let cb = this.notify_handlers[handler]
                     cb(inp)
+                } else if (kind == 3 && this.async_handlers.contains(handler)) {
+                    let cb = this.async_handlers[handler]
+                    this.async_handlers.remove(handler)
+                    cb(ev_status, inp)
                 }
                 lfx_event_release(event_id)
             } else {
@@ -590,6 +600,66 @@ public class Framework {
         unsafe {
             let cn = LibC.mallocCString(app_name)
             let r = lfx_async_call(cn, param.raw(), tag) == 1
+            LibC.free(cn)
+            return r
+        }
+    }
+
+    func make_uid(uid: Array<UInt8>): CPointer<UInt8> {
+        unsafe {
+            let buf = malloc(32)
+            for (i in 0..32) { buf.write(Int64(i), if (i < uid.size) { uid[i] } else { 0u8 }) }
+            return buf
+        }
+    }
+
+    public func call_uid(uid: Array<UInt8>, param: DataHandle, timeout_ms: UInt64): DataHandle {
+        unsafe {
+            let u = this.make_uid(uid)
+            let r = lfx_uid_call(u, param.raw(), timeout_ms)
+            free(u)
+            return DataHandle(r, param.method_name, true)
+        }
+    }
+
+    public func notify_uid(uid: Array<UInt8>, param: DataHandle): Unit {
+        unsafe {
+            let u = this.make_uid(uid)
+            lfx_uid_notify(u, param.raw())
+            free(u)
+        }
+    }
+
+    public func async_call_uid(uid: Array<UInt8>, param: DataHandle, tag: Int32): Bool {
+        unsafe {
+            let u = this.make_uid(uid)
+            let r = lfx_uid_async_call(u, param.raw(), tag) == 1
+            free(u)
+            return r
+        }
+    }
+
+    public func call_p2p(name: String, param: DataHandle, timeout_ms: UInt64): DataHandle {
+        unsafe {
+            let cn = LibC.mallocCString(name)
+            let r = lfx_p2pname_call(cn, param.raw(), timeout_ms)
+            LibC.free(cn)
+            return DataHandle(r, param.method_name, true)
+        }
+    }
+
+    public func notify_p2p(name: String, param: DataHandle): Unit {
+        unsafe {
+            let cn = LibC.mallocCString(name)
+            lfx_p2pname_notify(cn, param.raw())
+            LibC.free(cn)
+        }
+    }
+
+    public func async_call_p2p(name: String, param: DataHandle, tag: Int32): Bool {
+        unsafe {
+            let cn = LibC.mallocCString(name)
+            let r = lfx_p2pname_async_call(cn, param.raw(), tag) == 1
             LibC.free(cn)
             return r
         }
@@ -740,3 +810,4 @@ public class LingoFuse {
 
     public static func shutdown(): Unit { unsafe { lfx_shutdown() } }
 }
+

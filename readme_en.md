@@ -1,10 +1,6 @@
 # LingoFuse
 
-> **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
-
 > Chinese version: [readme.md](readme.md)
-
-> **Showcase**: [LingoFuse Apps](https://github.com/PassByYou888/LingoFuse-Apps) ([live site](https://passbyyou888.github.io/LingoFuse-Apps/en/)) — 15 real applications (agents, TTS, ASR, vision, decision engines, translation) plus a community submission entry.
 
 > **A distributed-systems foundation. Cross-language, cross-process, cross-machine; supports both backend and frontend at the same time.**
 >
@@ -68,7 +64,7 @@ If you are interested in the mechanics of P2P distributed load (the three addres
 - No HTTP services
 - Same-machine IPC latency claimed < 1 ms
 - Native cross-machine support with built-in service discovery, load balancing, FIFO ordering and reconnection
-- First-party native bindings for 36 languages (plus PHP, caller-only through the HTTP/JSON bridge), 36 native ABI + 39 JSON generator targets
+- First-party native bindings for 36 languages (plus PHP, caller-only through the HTTP/JSON bridge), ABI covers 36 target languages and JSON ABI covers 39 target languages (plus bridge)
 
 **Transport security**: same-machine IPC mode (shared memory) is **plaintext** — it works only between local processes, data never leaves the machine, no encryption layer, in pursuit of minimal latency. **TCP mode uses symmetric encryption by default**: the non-IPC branch uses the `SwitchDefaultPerformance` profile, which enables fast encryption and picks an algorithm at random (15 available, including modern ones such as AES-256 and ChaCha and historical ones such as DES and Blowfish); **the current default profile does not enable frame integrity checking (`hsNone`)**, so by default it is "encrypted but unauthenticated" — enough to prevent casual reading of frames, with limited protection against active tampering. **Cross-mesh isolation relies on the password, not on encryption itself** — meshes with different passwords are mutually invisible and unroutable (see [doc/LF_Network_Join.md](doc/LF_Network_Join_en.md)). **Production must change the default password, and sensitive data needs application-layer integrity checks or a higher security encryption profile.**
 
@@ -82,7 +78,7 @@ LingoFuse's positioning did not appear from nowhere; it evolved out of ZNetV2 �
 
 ### ZNetV2: an industrial-grade communication engine tempered by single-day PB-scale traffic
 
-[ZNetV2](https://github.com/PassByYou888/zNetV2) is the communication framework in the PassByYou888 stack aimed at large-scale server-side data throughput. It has **been tempered by single-day PB-scale real production traffic** — the C4 service mesh, dual tunnels, StableIO, the HPC thread pool, command bridge, swap space, handle pool, soft sync and zero-copy mapping were all hammered out of ZNetV2's real production traffic.
+[ZNetV2](https://github.com/PassByYou888/ZNetV2) is the communication framework in the PassByYou888 stack aimed at large-scale server-side data throughput. It has **been tempered by single-day PB-scale real production traffic** — the C4 service mesh, dual tunnels, StableIO, the HPC thread pool, command bridge, swap space, handle pool, soft sync and zero-copy mapping were all hammered out of ZNetV2's real production traffic.
 
 But ZNetV2 is **weak** at multi-language collaboration. It was not designed for "multi-language composition" but for "large-scale server-side data throughput". Its interface is native Pascal; other languages must write their own glue.
 
@@ -141,7 +137,7 @@ LingoFuse's development made heavy use of AI assistance — reading source, orga
 
 Pascal is the **implementation language** of the core engine — the C4 mesh, dual tunnels, StableIO, HPC thread pool and command bridge were written in Pascal. But **an implementation language is not a privileged language**. LingoFuse exposes **C ABI exported symbols**, which are **completely equal** for all 36 bindings:
 
-- **Equal at the C ABI surface**: Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / Visual Basic (.NET) / V / Odin / Lean 4 / Gleam / MoonBit — all 36 bindings access **the same C ABI**. No language has a "native privileged channel". (PHP has no FFI binding at all: it participates as a caller through the HTTP/JSON bridge only — see [php/readme.md](php/readme.md).)
+- **Equal at the C ABI surface**: Pascal / C++ / Rust / Go / Java / Kotlin / Python / C# / TypeScript / JavaScript / Swift / Zig / Erlang / Elixir / Ruby / Fortran / Julia / R / Dart / Nim / V / Odin / Lean 4 / Gleam / MoonBit / Visual Basic (.NET) — all 36 bindings access **the same C ABI**. No language has a "native privileged channel". (PHP has no FFI binding at all: it participates as a caller through the HTTP/JSON bridge only — see [php/readme.md](php/readme.md).)
 - **Equal wire format**: all bindings share one wire format — UTF-8 + NUL, little-endian, compact JSON without `\uXXXX` escapes. Cross-language interop is **byte-level**, never "some language first".
 - **Equal handle ownership**: the synchronous family belongs to the caller, the async family to the framework — the same rule for all 36. It does not change because "some language is the underlying implementation".
 - **Equal side-data semantics**: UID / P2PName are side data written by the sender and read from the callback's `input` — identical for all 36.
@@ -217,15 +213,15 @@ LingoFuse **does not** do the following:
 - **No business-layer wrapping**. It gives you `LF_Call` / `LF_Notify` / `LF_RegisterCall`; how you structure your App layer, split services and enforce permissions is your engineering decision.
 - **No thread abstraction**. Callbacks run on TCompute worker threads, not the main thread; never call blocking LF functions inside a callback or you self-deadlock; synchronous callbacks need `LF_Sync` driven by the main thread. These are not things "one read of the docs" tells you; they need repeated debugging in your own code to become muscle memory.
 - **No cross-platform toolchain adaptation**. Each binding has compile-time traps: Java needs JDK 22+, Fortran needs C++ and Fortran compilers from the same distribution, Ruby needs DevKit, Julia forces `--threads=2` and Swift's macOS / Linux paths are still being verified. You must handle these yourself.
-- **No "install and run"**. The core dynamic library and generator tools have **prebuilt artefacts** (see [Quick start](#quick-start)), but if your platform has no prebuilt version you must still build it. [Binary/](Binary/) provides only Windows 32/64-bit prebuilt libraries; Linux / macOS need building per [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md).
+- **No "install and run"**. The core dynamic library and generator tools have **prebuilt artefacts** (see [Quick start](#quick-start)), but if your platform has no prebuilt version you must still build it. [Binary/](Binary/) provides only Windows 32/64-bit prebuilt libraries; Linux / macOS need building per [CONTRIBUTING_en.md](CONTRIBUTING_en.md).
 - **No community support**. Single-person maintenance: issues get answered, but no SLA is promised; no Stack Overflow Q&A, no third-party tutorials.
 
 ### Four questions to self-test before adopting
 
 1. **Can you build the LingoFuse core dynamic library yourself?** Prebuilt artefacts can carry you past this step — but only if your platform and target-language combination are covered. If not, you still need to be able to build.
 2. **Can you understand the callback threading model and systematically avoid deadlocks in your own code?** LingoFuse runs callbacks on worker threads — the basis of all correctness and the easiest place to err. If nobody on the team can explain "why you cannot call `LF_Call` in a callback", do not use it yet.
-3. **When problems arise, will you read source rather than comments?** The docs include the 192 pitfall IDs of [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md), generator coverage for 36 native ABI + 39 HTTP/JSON targets and [Z.LingoFuse.md](Z.LingoFuse_en.md) v4.0 — but **comments are second-hand information**. Only source can explain the truly bizarre behaviours.
-4. **Are you willing to do an App-layer PoC rather than trust any number in the README?** [test/](test/) provides mechanism-level race-stability tests, not your business-layer tests. Latency, concurrency and success rates in the README are based on the author's hardware and scenarios, not yours.
+3. **When problems arise, will you read source rather than comments?** The docs include the 192 pitfall IDs of [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md), generator coverage for 36 native ABI + 29 HTTP bridge targets and [Z.LingoFuse.md](Z.LingoFuse_en.md) v4.0 — but **comments are second-hand information**. Only source can explain the truly bizarre behaviours.
+4. **Are you willing to do an App-layer PoC rather than trust any number in the README?** [cpp/test/](cpp/test/) and the other test directories provide mechanism-level race-stability tests, not your business-layer tests. Latency, concurrency and success rates in the README are based on the author's hardware and scenarios, not yours.
 
 **If the answer to any of the above is "no" or "not willing", choose gRPC / REST / an in-process solution instead.** LingoFuse will not solve these for you — it provides the foundation; you design the building.
 
@@ -268,7 +264,7 @@ LingoFuse's design targets both at once: **C4 mesh** for multi-node discovery an
 
 ### Stability before concurrency performance
 
-LingoFuse puts application stability first and concurrency performance second. This is not a temporary trade-off but a trend every future version will keep. A communication layer that occasionally crashes, loses messages or deadlocks under high concurrency is worthless however low its latency. Therefore this project **makes no horizontal concurrency-performance comparisons in the main README**; measured data lives in [test/](test/).
+LingoFuse puts application stability first and concurrency performance second. This is not a temporary trade-off but a trend every future version will keep. A communication layer that occasionally crashes, loses messages or deadlocks under high concurrency is worthless however low its latency. Therefore this project **makes no horizontal concurrency-performance comparisons in the main README**; measured data lives in [cpp/test/](cpp/test/), [cpp/Stress/](cpp/Stress/) and [cpp/Conc/](cpp/Conc/).
 
 ---
 
@@ -296,7 +292,7 @@ git clone https://github.com/PassByYou888/LingoFuse.git
 
 **Step two: read the test guides and run the prebuilt executables**
 
-Go into [test/](test/) — it has three guides: [LingoFuse_Functional_Test_Guide.md](test/LingoFuse_Functional_Test_Guide_en.md) on functional tests, [LingoFuse_Stress_Test_Guide.md](test/LingoFuse_Stress_Test_Guide_en.md) on stress, [LingoFuse_Concurrent_Notify_Demo.md](test/LingoFuse_Concurrent_Notify_Demo_en.md) on concurrent notify. Unzip [test.zip](test/test.zip) and run the prebuilt executables. **What you get is real data from your own hardware.**
+Go into [cpp/test/](cpp/test/) — it has three guides: [LingoFuse_Functional_Test_Guide.md](cpp/test/LingoFuse_Functional_Test_Guide_en.md) on functional tests, [LingoFuse_Stress_Test_Guide.md](cpp/Stress/LingoFuse_Stress_Test_Guide_en.md) on stress, [LingoFuse_Concurrent_Notify_Demo.md](cpp/Conc/LingoFuse_Concurrent_Notify_Demo_en.md) on concurrent notify. Prebuilt executables are in [Binary/](Binary/) — run them directly. **What you get is real data from your own hardware.**
 
 **Step three: enter the language directory you use and run that language's tests per its README**
 
@@ -321,11 +317,6 @@ All 36 bindings **have independent test systems** and can run standard tests:
 - Pascal in [pascal/](pascal/) (in-house suite)
 - Kotlin in [kotlinc/](kotlinc/) (hand-rolled harness, 269 cases, the same JSONL report shape as every other language)
 - Nim in [nim/tests/](nim/tests/) (in-house assertions, 7 standalone test programs, 97 check assertions)
-- Gleam in [gleam/](gleam/) (`test.ps1` driver, 59 unit + 17 end-to-end + 22 Pascal caller groups)
-- Lean 4 in [lean4/](lean4/) (`test.ps1` driver, 35 unit + 17 end-to-end + 21 Pascal caller groups)
-- MoonBit in [moonbit/](moonbit/) (`test.ps1` driver, 60 unit + 17 end-to-end + 21 Pascal caller groups)
-- Odin in [odin/](odin/) (`test.ps1` driver, 59 unit + 17 end-to-end + 21 Pascal caller groups)
-- V in [v/](v/) (`test.ps1` driver, 58 unit + 17 end-to-end + 21 Pascal caller groups)
 - Visual Basic (.NET) in [VisualBasic/test/](VisualBasic/test/) (in-house TestRunner, 81/81 cases + 7/7 interop matrix)
 
 Pick your language, enter its directory and run the tests per its README. **There is no "one language's tests take priority" — all languages can run standard tests.**
@@ -342,81 +333,46 @@ LingoFuse provides race-stability tests (mechanism level), not your App-layer te
 
 Each language directory has its own README, test system and examples. Pick the one you know best and click through:
 
-**C# / .NET**: Directory: [csharp/](csharp/); 🟢 Production ready; One line: v5.1, ~60 tests (in-house TestCase/TestRunner), P/Invoke + RAII + unified JSON I/O + `CallbackDispatcher` + callback-style async.
-
-**C++**: Directory: [cpp/](cpp/); 🟢 Production ready; One line: Native C ABI at zero overhead, async model + side-data reading.
-
-**Dart**: Directory: [dart/](dart/); 🟢 Production ready; One line: Full caller + server capability, Flutter mobile works; C bridge solves cross-thread synchronous callbacks.
-
-**Elixir**: Directory: [Elixir/](Elixir/); 🟢 Production ready; One line: Elixir 1.20 / OTP 29, NIF binding, zero third-party dependencies, 52 tests, two-way interop with Pascal / Python verified.
-
-**Erlang**: Directory: [erlang/](erlang/); 🟢 Production ready; One line: OTP 27+, cross-platform NIF build, full C ABI wrapping, zero runtime dependency.
-
-**Fortran**: Directory: [fortran/](fortran/); 🟢 Production ready; One line: 474 assertions, `iso_c_binding` + C++ bridge, Fortran 2008.
-
-**Gleam**: Directory: [gleam/](gleam/); 🟢 Newly verified; One line: Gleam 1.19.2 / Erlang OTP 29, 59/59 unit tests + 17/17 interop (Gleam / C++ / Pascal / Python) + 22 Pascal caller groups; integrated through Erlang NIF.
-
-**Go**: Directory: [go/](go/); 🟢 Production ready; One line: purego without cgo, cross-compile friendly; deadlock watchdog compensating runtime misjudgement.
-
-**Java**: Directory: [java/](java/); 🟢 Production ready; One line: JDK 22+ FFM API, pure Java without JNI; 145 tests, `ArenaReaper` handles timeout stubs.
-
-**JavaScript**: Directory: [js/](js/); 🟢 Production ready; One line: v2.0, 223 tests, CommonJS + ESM dual entry, byte-level interop with TS.
-
-**Julia**: Directory: [julia/](julia/); 🟢 Production ready; One line: C shim + `@threadcall` cross-thread callback isolation, **forces `--threads=2`**.
-
-**Kotlin**: Directory: [kotlinc/](kotlinc/); 🟢 Production ready; One line: JDK 22+ FFM (`java.lang.foreign`), zero third-party dependencies (no JNA/JNI/Gradle), hand-written JSON codec, 269 cases (268 pass + 1 recorded skip).
-
-**Lean 4**: Directory: [lean4/](lean4/); 🟢 Newly verified (App-call scope); One line: Lean 4.37.1, 35/35 unit tests + 17/17 interop (Lean / C++ / Pascal / Python) + 21 Pascal caller groups; the current revision does not expose UID / P2P network calls or network callbacks.
-
-**MoonBit**: Directory: [moonbit/](moonbit/); 🟢 Newly verified; One line: MoonBit moon 0.1.20261207 + core, 60/60 unit tests + 17/17 interop (MoonBit / C++ / Pascal / Python); C++ 32-thread load 1490/1581 = 94.2%.
-
-**Nim**: Directory: [nim/](nim/); 🟢 Production ready; One line: Nim 2.x, pure C ABI binding with no nimble dependency, 7 test programs with 97 assertions, full Cross trio.
-
-**Odin**: Directory: [odin/](odin/); 🟢 Newly verified; One line: Odin dev-2026-12, 59/59 unit tests + 17/17 interop (Odin / C++ / Pascal / Python) + 21 Pascal caller groups; MSVC ABI static bridge library.
-
-**Pascal**: Directory: [pascal/](pascal/); 🟢 Production ready; One line: Native FFI; full guide in [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide_en.md).
-
-**Python**: Directory: [Py/](Py/); 🟢 Production ready; One line: Works after `pip install -e .`, includes `@expose` decorator and HTTP gateway; knowledge base includes handle ownership + side-data corrections.
-
-**R**: Directory: [r/](r/); 🟢 Production ready; One line: Four-layer architecture + Job queue cross-thread callbacks; RAII handles; string / binary dual mode; R 4.6.1 + Rtools45.
-
-**Ruby**: Directory: [ruby/](ruby/); 🟢 Production ready; One line: v2.0, 331 tests, Fiddle + C extension, full caller / server two-way capability.
-
-**Rust**: Directory: [rust/](rust/); 🟢 Production ready; One line: v2.0, 174 tests, closure-style async, `call_async_wait` returns `Vec<u8>`.
-
-**Swift**: Directory: [swift/](swift/); 🟢 Production ready; One line: v1.1, 261 XCTest cases, `@convention(c)` callbacks, C++ ↔ Swift byte-level two-way interop verified.
-
-**TypeScript**: Directory: [ts/](ts/); 🟢 Production ready; One line: v2.0, 223 tests, supports Node / Deno / Bun, three styles × three addressing modes.
-
-**V**: Directory: [v/](v/); 🟢 Newly verified; One line: V 0.5.3 (MSVC backend), 58/58 unit tests + 17/17 interop (V / C++ / Pascal / Python) + 21 Pascal caller groups; single-file C bridge compiled inline.
-
-**Visual Basic (.NET)**: Directory: [VisualBasic/](VisualBasic/); 🟢 Production ready; One line: .NET 9, strongly typed wrapper for 59 symbols, 81/81 unit tests + 7/7 interop matrix (VB.NET / C++ / Python / Pascal both directions).
-
-**Zig**: Directory: [zig/](zig/); 🟢 Production ready; One line: Pinned Zig 0.17.0, `c/lf_json.cpp` keeps JSON byte-identical, ~50 test blocks plus smoke programs.
-
-**New native FFI bindings added 2026-12-24 (10)**:
-
-**C3**: Directory: [c3/](c3/); 🟢 Newly verified; One line: C3 0.8.7, flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**Cangjie**: Directory: [cangjie/](cangjie/); 🟢 Newly verified; One line: Cangjie SDK 1.2.1, `foreign func` + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**Crystal**: Directory: [crystal/](crystal/); 🟢 Newly verified; One line: Crystal 1.22+ (MSVC) + MinGW gcc bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**D**: Directory: [d/](d/); 🟢 Newly verified; One line: DMD 2.114.0 + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**F#**: Directory: [fsharp/](fsharp/); 🟢 Newly verified; One line: F# / .NET 9 + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**Haskell**: Directory: [haskell/](haskell/); 🟢 Newly verified; One line: GHC 9.12.5 (MinGW x86_64) + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**LuaJIT**: Directory: [lua/](lua/); 🟢 Newly verified; One line: LuaJIT 2.1 (Lua 5.1 ABI, FFI) + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**Perl**: Directory: [perl/](perl/); 🟢 Newly verified; One line: Strawberry Perl 5.40 + FFI::Platypus + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**Scala**: Directory: [scala/](scala/); 🟢 Newly verified; One line: Scala 3.10.1 on JDK 26 + JNA 5.17.0 + flat C bridge, 59/59 in-process unit checks, Windows x64 verified.
-
-**Tcl**: Directory: [tcl/](tcl/); 🟢 Newly verified; One line: Tcl 9 + TclOO + `lfx` C extension, 59/59 in-process unit checks, Windows x64 verified.
-
-**PHP**: Directory: [php/](php/); 🟡 Caller access; One line: Through the [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP gateway; caller only.
+| Language | Directory | Status | One line |
+|------|-----|------|-------------|
+| C# / .NET | [csharp/](csharp/) | 🟢 Production ready | v5.1, ~60 tests (in-house TestCase/TestRunner), P/Invoke + RAII + unified JSON I/O + `CallbackDispatcher` + callback-style async |
+| C++ | [cpp/](cpp/) | 🟢 Production ready | Native C ABI at zero overhead, async model + side-data reading |
+| Dart | [dart/](dart/) | 🟢 Production ready | Full caller + server capability, Flutter mobile works; C bridge solves cross-thread synchronous callbacks |
+| Elixir | [Elixir/](Elixir/) | 🟢 Production ready | Elixir 1.20 / OTP 29, NIF binding, zero third-party dependencies, 52 tests, two-way interop with Pascal / Python verified |
+| Erlang | [erlang/](erlang/) | 🟢 Production ready | OTP 27+, cross-platform NIF build, full C ABI wrapping, zero runtime dependency |
+| Fortran | [fortran/](fortran/) | 🟢 Production ready | 474 assertions, `iso_c_binding` + C++ bridge, Fortran 2008 |
+| Gleam | [gleam/](gleam/) | 🟢 Verified (new) | Gleam 1.19.2 / Erlang OTP 29, 59/59 unit + 17/17 interop (Gleam / C++ / Pascal / Python) + 22 Pascal-caller sums; via Erlang NIF |
+| Go | [go/](go/) | 🟢 Production ready | purego without cgo, cross-compile friendly; deadlock watchdog compensating runtime misjudgement |
+| Java | [java/](java/) | 🟢 Production ready | JDK 22+ FFM API, pure Java without JNI; 145 tests, `ArenaReaper` handles timeout stubs |
+| JavaScript | [js/](js/) | 🟢 Production ready | v2.0, 223 tests, CommonJS + ESM dual entry, byte-level interop with TS |
+| Julia | [julia/](julia/) | 🟢 Production ready | C shim + `@threadcall` cross-thread callback isolation, **forces `--threads=2`** |
+| Kotlin | [kotlinc/](kotlinc/) | 🟢 Production ready | JDK 22+ FFM (`java.lang.foreign`), zero third-party dependencies (no JNA/JNI/Gradle), hand-written JSON codec, 269 cases (268 pass + 1 recorded skip) |
+| Koka | [koka/](koka/) | 🟡 Verified (new, binding + all three Tools lines) | Koka 3.2.9, ABI cross-interop 16/16 (Koka ↔ Pascal/C++), JSON ABI generated test 4/4, MCP provider compiles; Tools currently support int/float/string |
+| Lean 4 | [lean4/](lean4/) | 🟢 Verified (new, App-call scope) | Lean 4.37.1, 35/35 unit + 17/17 interop (Lean / C++ / Pascal / Python) + 21 Pascal-caller sums; this revision does not expose UID / P2P network calls or network callbacks |
+| MoonBit | [moonbit/](moonbit/) | 🟢 Verified (new) | MoonBit moon 0.1.20261207 + core, 60/60 unit + 17/17 interop (MoonBit / C++ / Pascal / Python); C++ 32-thread load 1490/1581 = 94.2% |
+| Nim | [nim/](nim/) | 🟢 Production ready | Nim 2.x, pure C ABI binding with no nimble dependency, 7 test programs with 97 assertions, full Cross trio |
+| Odin | [odin/](odin/) | 🟢 Verified (new) | Odin dev-2026-12, 59/59 unit + 17/17 interop (Odin / C++ / Pascal / Python) + 21 Pascal-caller sums; MSVC-ABI static bridge library |
+| Pascal | [pascal/](pascal/) | 🟢 Production ready | Native FFI; full guide in [LingoFuse_Pascal_Complete_Guide.md](pascal/LingoFuse_Pascal_Complete_Guide_en.md) |
+| Python | [Py/](Py/) | 🟢 Production ready | Works after `pip install -e .`, includes `@expose` decorator and HTTP gateway; knowledge base includes handle ownership + side-data corrections |
+| R | [r/](r/) | 🟢 Production ready | Four-layer architecture + Job queue cross-thread callbacks; RAII handles; string / binary dual mode; R 4.6.1 + Rtools45 |
+| Ruby | [ruby/](ruby/) | 🟢 Production ready | v2.0, 331 tests, Fiddle + C extension, full caller / server two-way capability |
+| Rust | [rust/](rust/) | 🟢 Production ready | v2.0, 174 tests, closure-style async, `call_async_wait` returns `Vec<u8>` |
+| Swift | [swift/](swift/) | 🟢 Production ready | v1.1, 261 XCTest cases, `@convention(c)` callbacks, C++ ↔ Swift byte-level two-way interop verified |
+| TypeScript | [ts/](ts/) | 🟢 Production ready | v2.0, 223 tests, supports Node / Deno / Bun, three styles × three addressing modes |
+| V | [v/](v/) | 🟢 Verified (new) | V 0.5.3 (MSVC backend), 58/58 unit + 17/17 interop (V / C++ / Pascal / Python) + 21 Pascal-caller sums; single-file C bridge compiled inline |
+| Visual Basic (.NET) | [VisualBasic/](VisualBasic/) | 🟢 Production ready | .NET 9, strongly typed wrapper for 59 symbols, 81/81 unit tests + 7/7 interop matrix (VB.NET / C++ / Python / Pascal both directions) |
+| Zig | [zig/](zig/) | 🟢 Production ready | Pinned Zig 0.17.0, `c/lf_json.cpp` keeps JSON byte-identical, ~50 test blocks plus smoke programs |
+| C3 | [c3/](c3/) | 🟢 Verified (new) | C3 0.8.7, flat C bridge, 59/59 in-process unit checks, Windows x64 verified |
+| Cangjie | [cangjie/](cangjie/) | 🟢 Verified (new) | Cangjie SDK 1.2.1, `foreign func` + flat C bridge, 59/59 in-process unit checks |
+| Crystal | [crystal/](crystal/) | 🟢 Verified (new) | Crystal 1.22+ (MSVC) + MinGW gcc bridge, 59/59 in-process unit checks |
+| D | [d/](d/) | 🟢 Verified (new) | DMD 2.114.0 + flat C bridge, 59/59 in-process unit checks |
+| F# | [fsharp/](fsharp/) | 🟢 Verified (new) | F# / .NET 9 + flat C bridge, 59/59 in-process unit checks |
+| Haskell | [haskell/](haskell/) | 🟢 Verified (new) | GHC 9.12.5 (MinGW x86_64) + flat C bridge, 59/59 in-process unit checks |
+| LuaJIT | [lua/](lua/) | 🟢 Verified (new) | LuaJIT 2.1 (Lua 5.1 ABI, FFI) + flat C bridge, 59/59 in-process unit checks |
+| Perl | [perl/](perl/) | 🟢 Verified (new) | Strawberry Perl 5.40 + FFI::Platypus + flat C bridge, 59/59 in-process unit checks |
+| Scala | [scala/](scala/) | 🟢 Verified (new) | Scala 3.10.1 on JDK 26 + JNA 5.17.0 + flat C bridge, 59/59 in-process unit checks |
+| Tcl | [tcl/](tcl/) | 🟢 Verified (new) | Tcl 9 + TclOO + `lfx` C extension, 59/59 in-process unit checks |
+| PHP | [php/](php/) | 🟡 Caller access | Through the [Py/lingofuse/bridge.py](Py/lingofuse/bridge.py) HTTP gateway; caller only |
 
 **The global view**: if you want to know "why a language has to do it this way" — why Julia forces `--threads=2`, why Ruby needs a hand-written C extension, why R cannot be published on CRAN, why PHP can only be a caller — [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) has 192 pitfall IDs and 36 bindings laid out one by one; [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) has per-language toolchains, hard version requirements and deployment checklists.
 
@@ -464,12 +420,12 @@ Tools is not a single generator but **three parallel tool lines** sharing one pa
 
 ### Target languages covered by the generators
 
-Tools covers **39 HTTP/JSON target languages**, with `code_decl_to_abi` covering 36 native-FFI targets and `code_decl_to_json_abi` covering 39 targets (36 native FFI + JavaScript browser / PHP / Delphi), each with service side, call side, test programs and a `setup_*_tests.ps1` environment script. Its backend is designed to be **infinitely extensible** — adding a language is a mechanical 8-step process, not an architecture change. Service / Call support for the main target languages (full matrix and platform support in the [LingoFuse-Tools repository](https://github.com/PassByYou888/LingoFuse-Tools)):
+Tools covers **36 native-ABI target languages** (36 native-FFI targets in `code_decl_to_abi`, 39 HTTP/JSON targets in `code_decl_to_json_abi`), each with service side, call side, test programs and a `setup_*_tests.ps1` environment script. Its backend is designed to be **infinitely extensible** — adding a language is a mechanical 8-step process, not an architecture change. Service / Call support for the main target languages (full matrix and platform support in the [LingoFuse-Tools repository](https://github.com/PassByYou888/LingoFuse-Tools)):
 
-- **Both Service and Call**: C#, C++, Dart, Elixir, Erlang, Fortran, Gleam, Go, Java, Julia, Kotlin, Lean 4, MoonBit, Nim, Node.js, Odin, Pascal, Python, R, Ruby, Rust, Swift, TypeScript, V, Visual Basic (.NET), Zig
+- **Both Service and Call**: C#, C++, Dart, Erlang, Fortran, Go, Java, Julia, Node.js, Pascal, Python, R, Ruby, Rust, Swift, TypeScript, Zig
 - **Call only** (cannot act as a Service because the native library cannot be loaded): JavaScript (browser), PHP, Delphi
 
-**Generator coverage status**: all 36 first-party native binding languages are covered by both `code_decl_to_abi` and `code_decl_to_json_abi`; JSON ABI additionally covers JavaScript (browser), PHP and Delphi as caller-only targets.
+**Not covered by the generators**: Kotlin, Elixir, Nim and Visual Basic (.NET) currently have **hand-written first-party bindings only** — there is no generator backend for them. To roll out a large API surface in those four languages you must either write it by hand or add the backend first.
 
 **Key boundary**: the Service side must run on desktop / server (Windows / Linux / macOS). **iOS / Android / WASM / embedded cannot run a Service** — the LingoFuse native library does not support those platforms. When mobile needs an interface, deploy the Service on a server and let mobile act as a Caller through bridging.
 
@@ -532,65 +488,43 @@ If you want all documents at once, here is the complete index of the root and do
 
 ### Root core documents
 
-**[llms.txt](llms.txt)**: Content: LLM entry point: a knowledge-base summary for AI.
-
-**[Z.LingoFuse.md](Z.LingoFuse_en.md)**: Content: Internal mechanism knowledge base v4.0 (source-rebuilt).
-
-**[LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md)**: Content: Why an equivalent LF is engineering-infeasible to replicate cheaply.
-
-**[LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md)**: Content: Multi-language complete guide (v2.0, 192 pitfall IDs).
-
-**[LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md)**: Content: Per-language deployment guide (v3.0).
-
-**[LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md)**: Content: P2P distributed load concepts.
-
-**[LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md)**: Content: Multi-language team onboarding support strategy.
-
-**[LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md)**: Content: Ecosystem complementarity and value maximisation.
-
-**[LingoFuse_Private_Fork_Playbook.md](LingoFuse_Private_Fork_Playbook_en.md)**: Content: Privatisation playbook.
-
-**[optimal_and_correct_technology_stack_selection.md](optimal_and_correct_technology_stack_selection_en.md)**: Content: Tech-stack selection reference (the lesson of Hejlsberg choosing Go).
+| Document | Content |
+|------|------|
+| [llms.txt](llms.txt) | LLM entry point: a knowledge-base summary for AI |
+| [Z.LingoFuse.md](Z.LingoFuse_en.md) | Internal mechanism knowledge base v4.0 (source-rebuilt) |
+| [LF-Architecture-Unreplicable-Backend-Systems.md](LF-Architecture-Unreplicable-Backend-Systems_en.md) | Why an equivalent LF is engineering-infeasible to replicate cheaply |
+| [LingoFuse_MultiLanguage_Complete_Guide.md](LingoFuse_MultiLanguage_Complete_Guide_en.md) | Multi-language complete guide (v2.0, 192 pitfall IDs) |
+| [LingoFuse_MultiLanguage_Deployment_Guide_v3.0.md](LingoFuse_MultiLanguage_Deployment_Guide_v3.0_en.md) | Per-language deployment guide (v3.0, includes 5 new languages) |
+| [LingoFuse_NewBindings_Archive_Verification.md](LingoFuse_NewBindings_Archive_Verification_en.md) | Archive and verification report for the 5 new bindings (V / Odin / Lean 4 / Gleam / MoonBit) |
+| [LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md) | P2P distributed load concepts |
+| [LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) | Multi-language team onboarding support strategy |
+| [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md) | Ecosystem complementarity and value maximisation |
+| [LingoFuse_Private_Fork_Playbook.md](LingoFuse_Private_Fork_Playbook_en.md) | Privatisation playbook |
+| [optimal_and_correct_technology_stack_selection.md](optimal_and_correct_technology_stack_selection_en.md) | Tech-stack selection reference (the lesson of Hejlsberg choosing Go) |
 
 ### doc/ directory: kernel and application notes
 
-**[LF_Handle_Ownership.md](doc/LF_Handle_Ownership_en.md)**: One line: Synchronous handles are yours, async handles are the framework's.
-
-**[LF_Simulated_Main_Thread.md](doc/LF_Simulated_Main_Thread_en.md)**: One line: The simulated main thread deliberately does not drive LF_Sync.
-
-**[LF_WaitOnResult.md](doc/LF_WaitOnResult_en.md)**: One line: Only one Call may be in flight per IO.
-
-**[LF_Sequenced_FIFO.md](doc/LF_Sequenced_FIFO_en.md)**: One line: FIFO via one thread per (App, API).
-
-**[LF_ZeroCopy_Decode.md](doc/LF_ZeroCopy_Decode_en.md)**: One line: Decoding does not do a single memcpy.
-
-**[LF_SwapUnderLock.md](doc/LF_SwapUnderLock_en.md)**: One line: Swap the container inside the lock, work outside.
-
-**[LF_TBigList_Iterator.md](doc/LF_TBigList_Iterator_en.md)**: One line: Next moves before it checks.
-
-**[LF_ThreadPool_Pick.md](doc/LF_ThreadPool_Pick_en.md)**: One line: Idle workers first; expand only when short.
-
-**[LF_TCritical_Reuse.md](doc/LF_TCritical_Reuse_en.md)**: One line: Critical sections have a recycle pool.
-
-**[LF_P2P_Identity.md](doc/LF_P2P_Identity_en.md)**: One line: UID/P2PName are side data sent by the sender.
-
-**[LF_Cmd_Model_Choice.md](doc/LF_Cmd_Model_Choice_en.md)**: One line: Ask whether a response is needed, then whether throughput suffices.
-
-**[LF_Route_Choice.md](doc/LF_Route_Choice_en.md)**: One line: App name finds a service, UID a client, P2PName a group.
-
-**[LF_Startup_Order.md](doc/LF_Startup_Order_en.md)**: One line: The startup order must not be scrambled.
-
-**[LF_Error_In_Callback.md](doc/LF_Error_In_Callback_en.md)**: One line: Throwing in a callback equals not throwing.
-
-**[LF_Reconnect_Strategy.md](doc/LF_Reconnect_Strategy_en.md)**: One line: Reconnecting is the application's business.
-
-**[LF_Concurrent_Send.md](doc/LF_Concurrent_Send_en.md)**: One line: Send* is thread-safe, handles are not.
-
-**[LF_Debug_Mode.md](doc/LF_Debug_Mode_en.md)**: One line: Three debug switches, each with its own area.
-
-**[LF_Network_Join.md](doc/LF_Network_Join_en.md)**: One line: Joining is mandatory; the password is the only credential.
-
-**[LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md)**: Ten-platform prebuilt build, cross-compilation pitfalls and validation boundaries.
+| Document | One line |
+|------|--------|
+| [LF_Handle_Ownership.md](doc/LF_Handle_Ownership_en.md) | Synchronous handles are yours, async handles are the framework's |
+| [LF_Simulated_Main_Thread.md](doc/LF_Simulated_Main_Thread_en.md) | The simulated main thread deliberately does not drive LF_Sync |
+| [LF_WaitOnResult.md](doc/LF_WaitOnResult_en.md) | Only one Call may be in flight per IO |
+| [LF_Sequenced_FIFO.md](doc/LF_Sequenced_FIFO_en.md) | FIFO via one thread per (App, API) |
+| [LF_ZeroCopy_Decode.md](doc/LF_ZeroCopy_Decode_en.md) | Decoding does not do a single memcpy |
+| [LF_SwapUnderLock.md](doc/LF_SwapUnderLock_en.md) | Swap the container inside the lock, work outside |
+| [LF_TBigList_Iterator.md](doc/LF_TBigList_Iterator_en.md) | Next moves before it checks |
+| [LF_ThreadPool_Pick.md](doc/LF_ThreadPool_Pick_en.md) | Idle workers first; expand only when short |
+| [LF_TCritical_Reuse.md](doc/LF_TCritical_Reuse_en.md) | Critical sections have a recycle pool |
+| [LF_P2P_Identity.md](doc/LF_P2P_Identity_en.md) | UID/P2PName are side data sent by the sender |
+| [LF_Cmd_Model_Choice.md](doc/LF_Cmd_Model_Choice_en.md) | Ask whether a response is needed, then whether throughput suffices |
+| [LF_Route_Choice.md](doc/LF_Route_Choice_en.md) | App name finds a service, UID a client, P2PName a group |
+| [LF_Startup_Order.md](doc/LF_Startup_Order_en.md) | The startup order must not be scrambled |
+| [LF_Error_In_Callback.md](doc/LF_Error_In_Callback_en.md) | Throwing in a callback equals not throwing |
+| [LF_Reconnect_Strategy.md](doc/LF_Reconnect_Strategy_en.md) | Reconnecting is the application's business |
+| [LF_Concurrent_Send.md](doc/LF_Concurrent_Send_en.md) | Send* is thread-safe, handles are not |
+| [LF_Debug_Mode.md](doc/LF_Debug_Mode_en.md) | Three debug switches, each with its own area |
+| [LF_Network_Join.md](doc/LF_Network_Join_en.md) | Joining is mandatory; the password is the only credential |
+| [LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md) | Ten-platform prebuilt build, cross-compilation pitfalls and validation boundaries |
 
 ---
 
@@ -610,89 +544,64 @@ On branch projects going stale: the Agent runtimes above are **buildings erected
 
 ---
 
+## Related projects
+
+- [zIPC](https://github.com/PassByYou888/zIPC) — the same-machine IPC engine underneath LingoFuse. Use it directly when you need only same-machine IPC without a full RPC mesh.
+- [ZNetV2](https://github.com/PassByYou888/ZNetV2) — LingoFuse's **technical root**. It has been tempered by single-day PB-scale real traffic and is the industrial-grade communication engine from before multi-language collaboration; LingoFuse evolved from it, swallowing IPC and multi-language collaboration with RPC's unified abstraction (see [Why it is called RPC](#why-it-is-called-rpc-where-lfs-definition-comes-from)).
+- [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) — the code generator system producing multi-language bindings from API declarations. Three tool lines: `code_decl_to_abi` (binary ABI), `code_decl_to_json_abi` (HTTP/JSON), `code_decl_to_mcp` (MCP tool provider).
+
+---
+
 ## Tests and verification
 
-**The [test/](test/) directory is authoritative.**
+**The per-language test directories are authoritative; the core C++ suites live in [cpp/test/](cpp/test/), [cpp/Stress/](cpp/Stress/) and [cpp/Conc/](cpp/Conc/).**
 
-If you are unsure about any claim in the README — latency, ordering, stability, behaviour under concurrency — do not guess; verify with the artefacts in [test/](test/).
+If you are unsure about any claim in the README — latency, ordering, stability, behaviour under concurrency — do not guess; verify with the artefacts in [cpp/test/](cpp/test/), [cpp/Stress/](cpp/Stress/) and [cpp/Conc/](cpp/Conc/).
 
-test/ provides part of the PoC (proof of concept) work. When using the LingoFuse system in a product, note: the author provides race-stability tests (the most important mechanism-level tests), not your App-layer tests; users need the skill to build and compile LF (LingoFuse is developed by Lao Zhang; if it goes unmaintained for long, users must build it themselves to keep up with generation updates).
+The per-language test suites provide part of the PoC (proof of concept) work. When using the LingoFuse system in a product, note: the author provides race-stability tests (the most important mechanism-level tests), not your App-layer tests; users need the skill to build and compile LF (LingoFuse is developed by Lao Zhang; if it goes unmaintained for long, users must build it themselves to keep up with generation updates).
 
 **Every language has its own test system, runnable by users. All languages can run standard tests.** The 36 bindings each ship an independent suite — C++ functional/stress/concurrency, Python pytest, C# in-house TestCase/TestRunner, Rust cargo test, Go go test, Java JUnit, TypeScript/JavaScript Node tests, Swift XCTest, Zig zig build test, Erlang EUnit, Elixir ExUnit, Ruby minitest, Fortran in-house assertions, Julia in-house assertions, R in-house assertions + two-process demo, Dart Dart test, Pascal in-house suite, Kotlin hand-rolled harness (JSONL reports), Nim in-house assertions, Visual Basic (.NET) in-house TestRunner, plus the `test.ps1`-driven suites for V / Odin / Lean 4 / Gleam / MoonBit. **There is no "one language's tests take priority"** — pick your language, enter its directory and run per its README.
 
 ### Putting testing capability in users' hands
 
-LingoFuse is a combination of 36 languages × Windows / Linux / macOS × IPC / TCP / cross-machine deployment. Rather than cramming those combinations into some hosted environment, **testing capability is put directly in users' hands**: test/ provides complete guides (Markdown) and prebuilt executables ([test.zip](test/test.zip)). Unzip, run and observe on your own machine and you get **real data from your own hardware**.
+LingoFuse is a combination of 36 languages × Windows / Linux / macOS × IPC / TCP / cross-machine deployment. Rather than cramming those combinations into some hosted environment, **testing capability is put directly in users' hands**: the per-language directories provide complete guides (Markdown), and [Binary/](Binary/) provides prebuilt executables. Run and observe on your own machine and you get **real data from your own hardware**.
 
 ### Test guides and executables
 
-- [LingoFuse_Functional_Test_Guide.md](test/LingoFuse_Functional_Test_Guide_en.md) — functional tests: 82 items covering the C++ RAII layer and the serialization layer. Executables: `test_lingofuse` / `test_lingofuse_json`.
-- [LingoFuse_Stress_Test_Guide.md](test/LingoFuse_Stress_Test_Guide_en.md) — stress tests: Call / Notify / mixed modes, reporting throughput, latency and stability. Executables: `StressService` / `StressClient` / `StressMonitor`.
-- [LingoFuse_Concurrent_Notify_Demo.md](test/LingoFuse_Concurrent_Notify_Demo_en.md) — concurrent Notify: 20 batches × 10000 messages, zero loss, including the completion-barrier pattern. Executables: `ConcService` / `ConcClient`.
+- [LingoFuse_Functional_Test_Guide.md](cpp/test/LingoFuse_Functional_Test_Guide_en.md) — functional tests: 82 items covering the C++ RAII layer and the serialization layer. Executables: `test_lingofuse` / `test_lingofuse_json`.
+- [LingoFuse_Stress_Test_Guide.md](cpp/Stress/LingoFuse_Stress_Test_Guide_en.md) — stress tests: Call / Notify / mixed modes, reporting throughput, latency and stability. Executables: `StressService` / `StressClient` / `StressMonitor`.
+- [LingoFuse_Concurrent_Notify_Demo.md](cpp/Conc/LingoFuse_Concurrent_Notify_Demo_en.md) — concurrent Notify: 20 batches × 10000 messages, zero loss, including the completion-barrier pattern. Executables: `ConcService` / `ConcClient`.
 
 ### Test scale at a glance
 
-**Ruby**: Framework: minitest; Tests: 331; Platform verified: Windows x64; Linux / macOS untested.
-
-**Fortran**: Framework: in-house assertions; Tests: 474; Platform verified: Windows x64; Linux / macOS untested.
-
-**Julia**: Framework: in-house assertions; Tests: 431 + 4 scenarios; Platform verified: Windows x64; Linux / macOS untested.
-
-**Kotlin**: Framework: hand-rolled harness (JSONL); Tests: 269 (268 pass + 1 recorded skip); Platform verified: Windows x64 (JDK 26 + Kotlin 2.4.21); Linux / macOS untested.
-
-**Swift**: Framework: XCTest; Tests: 261; Platform verified: Windows; macOS / Linux untested.
-
-**TypeScript**: Framework: Node tests; Tests: 223; Platform verified: Windows / Linux / macOS.
-
-**JavaScript**: Framework: Node tests; Tests: 223; Platform verified: Windows / Linux / macOS.
-
-**R**: Framework: in-house assertions + two-process demo; Tests: 211 + five-step chain; Platform verified: Windows x64 (R 4.6.1 + Rtools45).
-
-**Rust**: Framework: cargo test; Tests: 174; Platform verified: Windows / Linux / macOS.
-
-**Python**: Framework: pytest; Tests: 155; Platform verified: Windows / Linux / macOS.
-
-**Java**: Framework: JUnit 5; Tests: 145; Platform verified: Windows / Linux.
-
-**Zig**: Framework: Zig test + smoke programs; Tests: ~50 test blocks; Platform verified: Windows x64; Linux / macOS / 32-bit untested.
-
-**C#**: Framework: in-house TestCase/TestRunner; Tests: ~60; Platform verified: Windows.
-
-**C++**: Framework: in-house; Tests: 82 + stress + concurrency; Platform verified: Windows / Linux.
-
-**Erlang**: Framework: EUnit; Tests: four suites; Platform verified: Windows; Linux / macOS untested.
-
-**Elixir**: Framework: ExUnit; Tests: 52; Platform verified: Windows x64 (Elixir 1.20.5 / OTP 29); Linux / macOS untested.
-
-**Nim**: Framework: in-house assertions; Tests: 97 checks (7 test programs); Platform verified: Windows x64 (Nim 2.2.6); Linux / macOS untested.
-
-**C3**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (C3 0.8.7); Linux / macOS untested.
-
-**Cangjie**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (Cangjie SDK 1.2.1); Linux / macOS untested.
-
-**Crystal**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (Crystal 1.22+ / MSVC); Linux / macOS untested.
-
-**D**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (DMD 2.114.0); Linux / macOS untested.
-
-**F#**: Framework: in-process F# assertions; Tests: 59/59; Platform verified: Windows x64 (.NET 9); Linux / macOS untested.
-
-**Haskell**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (GHC 9.12.5); Linux / macOS untested.
-
-**LuaJIT**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (LuaJIT 2.1.19907); Linux / macOS untested.
-
-**Perl**: Framework: Test::More / custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (Strawberry Perl 5.40.5.1); Linux / macOS untested.
-
-**Scala**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (Scala 3.10.1 / JDK 26); Linux / macOS untested.
-
-**Tcl**: Framework: custom assertions (`test.ps1`); Tests: 59/59; Platform verified: Windows x64 (Tcl 9); Linux / macOS untested.
-
-**Visual Basic (.NET)**: Framework: in-house TestRunner (JSONL export); Tests: 81 (plus a 7/7 interop matrix); Platform verified: Windows (.NET 9.0.23).
-
-**Go**: Framework: go test; Tests: 18; Platform verified: Windows / Linux / macOS.
-
-**Dart**: Framework: Dart test; Tests: full suite; Platform verified: Windows / Linux / macOS.
-
-**Pascal**: Framework: in-house; Tests: full development suite; Platform verified: Windows / Linux.
+| Language | Framework | Tests | Platform verified |
+|------|----------|:------:|----------|
+| Ruby | minitest | 331 | Windows x64; Linux / macOS untested |
+| Fortran | in-house assertions | 474 | Windows x64; Linux / macOS untested |
+| Julia | in-house assertions | 431 + 4 scenarios | Windows x64; Linux / macOS untested |
+| Kotlin | hand-rolled harness (JSONL) | 269 (268 pass + 1 recorded skip) | Windows x64 (JDK 26 + Kotlin 2.4.21); Linux / macOS untested |
+| Swift | XCTest | 261 | Windows; macOS / Linux untested |
+| TypeScript | Node tests | 223 | Windows / Linux / macOS |
+| JavaScript | Node tests | 223 | Windows / Linux / macOS |
+| R | in-house assertions + two-process demo | 211 + five-step chain | Windows x64 (R 4.6.1 + Rtools45) |
+| Rust | cargo test | 174 | Windows / Linux / macOS |
+| Python | pytest | 155 | Windows / Linux / macOS |
+| Java | JUnit 5 | 145 | Windows / Linux |
+| Zig | Zig test + smoke programs | ~50 test blocks | Windows x64; Linux / macOS / 32-bit untested |
+| C# | in-house TestCase/TestRunner | ~60 | Windows |
+| C++ | in-house | 82 + stress + concurrency | Windows / Linux |
+| Erlang | EUnit | four suites | Windows; Linux / macOS untested |
+| Elixir | ExUnit | 52 | Windows x64 (Elixir 1.20.5 / OTP 29); Linux / macOS untested |
+| Nim | in-house assertions | 97 checks (7 test programs) | Windows x64 (Nim 2.2.6); Linux / macOS untested |
+| Visual Basic (.NET) | in-house TestRunner (JSONL export) | 81 (plus a 7/7 interop matrix) | Windows (.NET 9.0.23) |
+| Go | go test | 18 | Windows / Linux / macOS |
+| Dart | Dart test | full suite | Windows / Linux / macOS |
+| V | Custom assertions (`test.ps1`) | 58 unit + 17 e2e | Windows x64 (V 0.5.3); Linux / macOS untested |
+| Odin | Custom assertions (`test.ps1`) | 59 unit + 17 e2e | Windows x64 (Odin dev-2026-12); Linux / macOS untested |
+| Lean 4 | Custom assertions (`test.ps1`) | 35 unit + 17 e2e | Windows x64 (Lean 4.37.1); Linux / macOS untested |
+| Gleam | Custom assertions (`test.ps1`) | 59 unit + 17 e2e + 22 Pascal-caller sums | Windows x64 (Gleam 1.19.2 / OTP 29); Linux / macOS untested |
+| MoonBit | Custom assertions (`test.ps1`) | 60 unit + 17 e2e + 21 Pascal-caller sums | Windows x64 (moon 0.1.20261207 + core); Linux / macOS untested |
+| Pascal | in-house | full development suite | Windows / Linux |
 
 Note on figures: the "tests" column counts test items / suites per language; the "assertion counts" in each language README (e.g. Fortran's 474 assertions) may exceed the item counts here. **Exact numbers are whatever the test code in each directory and actual runs say; the numbers here may lag code evolution, so the source is authoritative.** See each language directory for details.
 
@@ -704,9 +613,27 @@ LingoFuse's core idea is **"a function written in any language can be called dir
 
 Shared wire-format contract: `add (int32 a, int32 b) -> int32`; `inv_seri (uint8, uint16, uint32, uint64, string(NUL), float) -> reversed types`. String = UTF-8 + NUL; integers = little-endian; floats = IEEE 754 little-endian. **If a `CrossCall` in any language correctly reads bytes written by a `CrossNode` in another language, those two languages are 100% interoperable.**
 
-Cross Demo locations: Pascal in [pascal/cross_demo/](pascal/cross_demo/), C++ in [cpp/CrossDemo/](cpp/CrossDemo/), C# in [csharp/CrossService/](csharp/CrossService/) / [csharp/CrossNode/](csharp/CrossNode/) / [csharp/CrossCall/](csharp/CrossCall/), Swift in [swift/Sources/CrossService/](swift/Sources/CrossService/) / [swift/Sources/CrossNode/](swift/Sources/CrossNode/) / [swift/Sources/CrossCall/](swift/Sources/CrossCall/), Zig in [zig/examples/](zig/examples/) ([cross_service.zig](zig/examples/cross_service.zig) / [cross_node.zig](zig/examples/cross_node.zig) / [cross_call.zig](zig/examples/cross_call.zig)), Erlang in [erlang/cross/](erlang/cross/), Ruby in [ruby/cross/](ruby/cross/), Fortran in [fortran/cross_demo/](fortran/cross_demo/), Julia in [julia/example/](julia/example/) ([CrossService.jl](julia/example/CrossService.jl) / [CrossNode.jl](julia/example/CrossNode.jl) / [CrossCall.jl](julia/example/CrossCall.jl)), R in [r/c_ext/tests/cross_node.R](r/c_ext/tests/cross_node.R) (with [r/c_ext/tests/cross_client.cpp](r/c_ext/tests/cross_client.cpp)), Rust in [rust/examples/](rust/examples/), Go in [go/cross/](go/cross/) ([README](go/cross/README.md)), TypeScript in [ts/cross/](ts/cross/), JavaScript in [js/cross/](js/cross/), Python in [Py/cross/](Py/cross/) ([Cross_Demo_Guide_zh.md](Py/cross/Cross_Demo_Guide_zh_en.md)), Java in [java/src/main/java/lingofuse/demo/cross/](java/src/main/java/lingofuse/demo/cross/), Dart in [dart/bin/](dart/bin/) (the probe includes Cross scenarios), Kotlin in [kotlinc/src/main/kotlin/lingofuse/demo/cross/](kotlinc/src/main/kotlin/lingofuse/demo/cross/) ([CrossService.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossService.kt) / [CrossNode.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossNode.kt) / [CrossCall.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossCall.kt)), Elixir in [Elixir/examples/](Elixir/examples/) (`cross_service.exs` / `cross_node.exs` / `cross_call.exs`), Nim in [nim/examples/](nim/examples/) (`cross_service.nim` / `cross_node.nim` / `cross_call.nim`), Visual Basic (.NET) in [VisualBasic/demos/](VisualBasic/demos/).
+Cross Demo locations: Pascal in [pascal/cross_demo/](pascal/cross_demo/), C++ in [cpp/CrossDemo/](cpp/CrossDemo/), C# in [csharp/CrossService/](csharp/CrossService/) / [csharp/CrossNode/](csharp/CrossNode/) / [csharp/CrossCall/](csharp/CrossCall/), Swift in [swift/Sources/CrossService/](swift/Sources/CrossService/) / [swift/Sources/CrossNode/](swift/Sources/CrossNode/) / [swift/Sources/CrossCall/](swift/Sources/CrossCall/), Zig in [zig/examples/](zig/examples/) ([cross_service.zig](zig/examples/cross_service.zig) / [cross_node.zig](zig/examples/cross_node.zig) / [cross_call.zig](zig/examples/cross_call.zig)), Erlang in [erlang/cross/](erlang/cross/), Ruby in [ruby/cross/](ruby/cross/), Fortran in [fortran/cross_demo/](fortran/cross_demo/), Julia in [julia/example/](julia/example/) ([CrossService.jl](julia/example/CrossService.jl) / [CrossNode.jl](julia/example/CrossNode.jl) / [CrossCall.jl](julia/example/CrossCall.jl)), R in [r/c_ext/tests/cross_node.R](r/c_ext/tests/cross_node.R) (with [r/c_ext/tests/cross_client.cpp](r/c_ext/tests/cross_client.cpp)), Rust in [rust/examples/](rust/examples/), Go in [go/cross/](go/cross/) ([README](go/cross/README.md)), TypeScript in [ts/cross/](ts/cross/), JavaScript in [js/cross/](js/cross/), Python in [Py/cross/](Py/cross/) ([Cross_Demo_Guide_zh.md](Py/cross/Cross_Demo_Guide_zh_en.md)), Java in [java/src/main/java/lingofuse/demo/cross/](java/src/main/java/lingofuse/demo/cross/), Dart in [dart/bin/](dart/bin/) (the probe includes Cross scenarios), Kotlin in [kotlinc/src/main/kotlin/lingofuse/demo/cross/](kotlinc/src/main/kotlin/lingofuse/demo/cross/) ([CrossService.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossService.kt) / [CrossNode.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossNode.kt) / [CrossCall.kt](kotlinc/src/main/kotlin/lingofuse/demo/cross/CrossCall.kt)), Elixir in [Elixir/examples/](Elixir/examples/) (`cross_service.exs` / `cross_node.exs` / `cross_call.exs`), Nim in [nim/examples/](nim/examples/) (`cross_service.nim` / `cross_node.nim` / `cross_call.nim`), Visual Basic (.NET) in [VisualBasic/demos/](VisualBasic/demos/), V / Odin / Lean 4 in their `examples/`, Gleam in [gleam/examples/](gleam/examples/), MoonBit in [moonbit/src/cross_service/](moonbit/src/cross_service/) / [cross_node/](moonbit/src/cross_node/) / [cross_call/](moonbit/src/cross_call/).
 
-Verified interop directions: Swift ↔ C++, Zig ↔ C++ / C# / Rust / Go / Python / JavaScript, Erlang ↔ C++ / C# / Python / JavaScript, Elixir ↔ Pascal / Python, Ruby ↔ C++ / C# / Python / JavaScript, Fortran ↔ C++, Julia ↔ C++ / C# / Pascal / Python / JavaScript, R ↔ C++, Pascal ↔ C++, C# ↔ C++, Rust ↔ C++, Visual Basic (.NET) ↔ C++ / Python / Pascal — all byte-compatible or verified.
+Verified interop directions: Swift ↔ C++, Zig ↔ C++ / C# / Rust / Go / Python / JavaScript, Erlang ↔ C++ / C# / Python / JavaScript, Elixir ↔ Pascal / Python, Ruby ↔ C++ / C# / Python / JavaScript, Fortran ↔ C++, Julia ↔ C++ / C# / Pascal / Python / JavaScript, R ↔ C++, Pascal ↔ C++, C# ↔ C++, Rust ↔ C++, Visual Basic (.NET) ↔ C++ / Python / Pascal, V / Odin / Lean 4 / Gleam / MoonBit ↔ C++ / Pascal / Python (17/17 each; Gleam also verified 22 Pascal-caller sums, MoonBit 21 Pascal-caller sums) — all byte-compatible or verified.
+
+---
+
+## Dependencies
+
+### Prebuilt dynamic libraries (ten platforms, recommended)
+
+Download the ten-platform prebuilt packages from [release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224) ([Gitee](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)): Windows x64/x86, Linux x86_64 / ARM64 / ARM32 / RISC-V64 / LoongArch64, macOS x64 / ARM64 and FreeBSD x64. Windows 64-bit contains `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`; Windows 32-bit contains `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`; Linux / macOS / FreeBSD packages contain the corresponding `.so` / `.dylib` libraries and headers.
+
+The prebuilt libraries in [Binary/](Binary/) match the Windows artefacts from `release pre_build`; if you already downloaded from `prebuild-20261224` you need not copy from [Binary/](Binary/).
+
+### The in-repo Binary/ directory
+
+[Binary/](Binary/) provides Windows 32/64-bit prebuilt libraries (same origin as pre_build); on Linux the artefacts are `liblingofuse.so` + `libz_ipc.so` + `libmimalloc.so` (optional), on macOS `liblingofuse.dylib` + `libz_ipc.dylib` + `libmimalloc.dylib` (optional).
+
+**Deployment**: add [Binary/](Binary/) to the system `PATH`, or copy the libraries next to the executable.
+
+On Windows you need the **VC++ 2015-2022 redistributable** ([latest supported Visual C++ redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170), [vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe), [vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)). Detailed runtime dependency notes are in [Binary/readme.md](Binary/readme_en.md).
 
 ---
 
@@ -735,18 +662,18 @@ Validation boundaries follow the table: QEMU results are not physical-board test
 
 Prebuilt packages already cover the ten common platforms; build from source only when changing code, upgrading dependencies or targeting an architecture outside the table.
 
-[src/](src/) is the only build entry point for the LingoFuse core dynamic library (`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib`). Prepare the FPC / Lazarus toolchain, then build in one shot.
+The repository root is the only build entry point for the LingoFuse core dynamic library (`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib`); `LingoFuse.lpi` and the core sources are at the root. Prepare the FPC / Lazarus toolchain, then build in one shot.
 
-Build docs: [src/CONTRIBUTING_en.md](src/CONTRIBUTING_en.md) (build environment setup and workflow overview — the entry for a first compile), [src/CONTRIBUTING_lazbuild.md](src/CONTRIBUTING_lazbuild.md) (one-shot lazbuild CLI build; includes manual LoongArch64 steps), [src/FPC_3.3.1_Package_Info.md](src/FPC_3.3.1_Package_Info.md) (FPC 3.3.1 environment package info), [src/Lazarus_Change_FPC.md](src/Lazarus_Change_FPC.md) (switching FPC versions in Lazarus), [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md) (ten-platform build support, cross-compilation pitfalls and validation boundaries).
+Build docs: [CONTRIBUTING_en.md](CONTRIBUTING_en.md) (build environment setup and workflow overview — the entry for a first compile), [CONTRIBUTING_lazbuild.md](CONTRIBUTING_lazbuild.md) (one-shot lazbuild CLI build; includes manual LoongArch64 steps), [FPC_3.3.1_Package_Info.md](FPC_3.3.1_Package_Info.md) (FPC 3.3.1 environment package info), [Lazarus_Change_FPC.md](Lazarus_Change_FPC.md) (switching FPC versions in Lazarus), [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md) (ten-platform build support, cross-compilation pitfalls and validation boundaries).
 
 One-shot build:
 
 ```bash
-cd src
+cd /path/to/LingoFuse
 lazbuild LingoFuse.lpi
 ```
 
-**Note**: the FPC toolchain is version-pinned — all build machines must use the same FPC 3.3.1 sources, otherwise you get `PPU version mismatch`. See [src/CONTRIBUTING_en.md](src/CONTRIBUTING_en.md). Linux, macOS and FreeBSD cross-build steps, architecture/dependency checks and QEMU smoke procedures are documented in [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md).
+**Note**: the FPC toolchain is version-pinned — all build machines must use the same FPC 3.3.1 sources, otherwise you get `PPU version mismatch`. See [CONTRIBUTING_en.md](CONTRIBUTING_en.md). Linux, macOS and FreeBSD cross-build steps, architecture/dependency checks and QEMU smoke procedures are documented in [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md).
 
 ---
 
@@ -755,11 +682,11 @@ lazbuild LingoFuse.lpi
 This table lists **capabilities already built**, not "planned capabilities". LF has few stars, but its 36 bindings, 39 JSON generator coverages, complete test system and complete knowledge base are **working artefacts**.
 
 - **Core communication layer**: ✅ Stable (C4 engine, binary frames, handles, soft sync and thread pool all in place)
-- **Thirty-six first-party native bindings**: ✅ Production-ready/verified (C# / C++ / C3 / Cangjie / Crystal / D / Dart / Elixir / Erlang / F# / Fortran / Go / Haskell / Java / Kotlin / JavaScript / Julia / LuaJIT / Nim / Odin / Pascal / Perl / Python / R / Ruby / Rust / Scala / Swift / Tcl / TypeScript / V / Visual Basic (.NET) / Zig / Lean 4 / Gleam / MoonBit; PHP is caller-only)
+- **36 first-party native bindings**: ✅ The original 21 are production ready; the 5 new bindings are verified on Windows x64 through their own `test.ps1` (V / Odin / Lean 4 / Gleam / MoonBit; Lean 4 currently covers App-name calls and local dispatch only, without UID / P2P network calls or network callbacks). Full list: C# / C++ / Dart / Elixir / Erlang / Fortran / Go / Java / Kotlin / JavaScript / Julia / Pascal / Python / R / Ruby / Rust / Swift / TypeScript / Nim / V / Odin / Lean 4 / Gleam / MoonBit / Visual Basic (.NET) / Zig
 - **PHP (caller form)**: 🟡 Available — no FFI binding (php-src forbids FFI callbacks from non-main threads); HTTP POST + JSON caller only, see [php/readme.md](php/readme.md)
 - **Multi-language team collaboration strategy**: ✅ Complete ([LingoFuse_Team_Support_Strategy.md](LingoFuse_Team_Support_Strategy_en.md) + [LingoFuse_Team_Complementarity_Strategy.md](LingoFuse_Team_Complementarity_Strategy_en.md))
 - **HTTP bridging**: ✅ Available (`bridge.py` gateway covering Node.js / PHP / browsers)
-- **Code generator system**: ✅ Complete ([LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools): three lines ABI / JSON / MCP; ABI covers 36 native FFI targets and JSON ABI covers 39 target languages, with Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit all integrated)
+- **Code generator system**: ✅ Complete ([LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools): three lines ABI / JSON / MCP; ABI 36 native-FFI targets, JSON ABI 39 target languages; Nim / Kotlin / Visual Basic / V / Odin / Elixir / Lean 4 / Gleam / MoonBit are all wired in)
 - **AI knowledge base**: ✅ Complete (covers every interface, can help AI take over the interface and boilerplate layers — not the architecture layer, see [Usage threshold](#usage-threshold-this-is-frontier-tech-not-plug-and-play))
 - **Internal mechanism knowledge base**: ✅ Complete ([Z.LingoFuse.md](Z.LingoFuse_en.md) v4.0, aimed at difficult languages, including handle ownership + P2P identity side data)
 - **P2P distributed concepts**: ✅ Complete ([LingoFuse_P2P_Distributed_Load_Concept.md](LingoFuse_P2P_Distributed_Load_Concept_en.md))
@@ -775,75 +702,11 @@ This table lists **capabilities already built**, not "planned capabilities". LF 
 
 ---
 
-## Copyright and license
+## Licence
 
-The core source, code generators, 36 language bindings, tests and documentation in this repository were written by Lao Zhang (PassByYou888) and LingoFuse contributors, and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). Keep the copyright and license notices when redistributing. The Erlang binding and R package carry their own MIT license files (`erlang/LICENSE`, `r/lingofuse/LICENSE`), which identify their respective copyright holders.
+**MIT** — take it, change it, sell it, no need to thank me.
 
-The bundled `Binary/` directory contains the project's native libraries (`LingoFuse*.dll`, `z_ipc_*.dll`) and Microsoft **mimalloc** allocator DLLs (MIT License, Copyright (c) Microsoft Corporation), which remain under their upstream MIT notice. The JavaScript binding's development dependency `koffi` is MIT-licensed but is not bundled in the repository (no `node_modules`).
-
-The TCP transport's default symmetric encryption uses the `Z.Cipher` algorithm set: Blowfish is a port of the mbed TLS implementation (Apache-2.0, Copyright (c) ARM Limited); Serpent follows the official reference implementation (no explicit upstream license text is attached; treat as a residual risk); the MD5 assembly derives from public work by Peter Sawatzki / Maxim Masiutin (MPL-2.0 or LGPL-3.0-or-later dual license); the remaining algorithms without a third-party attribution notice are treated as part of this repository's MIT-licensed code. Third-party components do not change their original licenses because of the repository's overall MIT notice; verify the applicable terms before commercial redistribution.
-
----
-
-## Related projects
-
-- [zIPC](https://github.com/PassByYou888/zIPC) — the same-machine IPC engine underneath LingoFuse. Use it directly when you need only same-machine IPC without a full RPC mesh.
-- [ZNetV2](https://github.com/PassByYou888/zNetV2) — LingoFuse's **technical root**. It has been tempered by single-day PB-scale real traffic and is the industrial-grade communication engine from before multi-language collaboration; LingoFuse evolved from it, swallowing IPC and multi-language collaboration with RPC's unified abstraction (see [Why it is called RPC](#why-it-is-called-rpc-where-lfs-definition-comes-from)).
-- [LingoFuse-Tools](https://github.com/PassByYou888/LingoFuse-Tools) — the code generator system producing multi-language bindings from API declarations. Three tool lines: `code_decl_to_abi` (binary ABI), `code_decl_to_json_abi` (HTTP/JSON), `code_decl_to_mcp` (MCP tool provider).
-
----
-
-## Dependencies
-
-### Prebuilt dynamic libraries (ten platforms, recommended)
-
-Download the ten-platform prebuilt packages from [release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224) ([Gitee](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)): Windows x64/x86, Linux x86_64 / ARM64 / ARM32 / RISC-V64 / LoongArch64, macOS x64 / ARM64 and FreeBSD x64. Windows 64-bit contains `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`; Windows 32-bit contains `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`; Linux / macOS / FreeBSD packages contain the corresponding `.so` / `.dylib` libraries and headers.
-
-The prebuilt libraries in [Binary/](Binary/) match the Windows artefacts from `release pre_build`; if you already downloaded from `prebuild-20261224` you need not copy from [Binary/](Binary/).
-
-### The in-repo Binary/ directory
-
-[Binary/](Binary/) provides Windows 32/64-bit prebuilt libraries (same origin as pre_build); on Linux the artefacts are `liblingofuse.so` + `libz_ipc.so` + `libmimalloc.so` (optional), on macOS `liblingofuse.dylib` + `libz_ipc.dylib` + `libmimalloc.dylib` (optional).
-
-**Deployment**: add [Binary/](Binary/) to the system `PATH`, or copy the libraries next to the executable.
-
-On Windows you need the **VC++ 2015-2022 redistributable** ([latest supported Visual C++ redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170), [vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe), [vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)). Detailed runtime dependency notes are in [Binary/readme.md](Binary/readme_en.md).
-
----
-
-## Technology Systems
-
-Classified by source files:
-
-- Cross-Language RPC & Distributed Systems (S07)
-- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
-- Core Library (S01)
-- Object Data & Storage (S02)
-- Script Engine & Pascal VM (S08)
-
----
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 588,138
-- Physical lines: 808,303
-- Code files: 1,062
-- Language breakdown: Pascal 342,911 (58.3%); C/C++ 91,534 (15.6%); Other 39,871 (6.8%); Shell/Bat/PS 19,017 (3.2%); Python 17,645 (3.0%); Other languages 77,160 (13.1%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 7,947,646 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 158,952,920 input tokens, about 63,581,168 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥3,147 ($443)
-- Claude (Claude Sonnet 5.5/5.6): about ¥6,771 ($954)
-- GPT (GPT-6.2 Sol): about ¥6,771 ($954)
+**This is not a pleasantry.** LingoFuse was born to share, not to make money. MIT is the legal expression of that attitude — no extra terms, no commercial licensing, no "open-source vs enterprise" dual track. See [Project nature](#project-nature-personal-open-source-purposeless-sharing-for-its-own-sake).
 
 ---
 
@@ -887,4 +750,6 @@ You are welcome to say hi, to criticise, to send PRs — **a Star is the best en
 
 *The project began in 2026 and keeps evolving. File issues for problems; for urgent matters add Q (600585).*
 
-**Before adopting, be sure to: run [test/](test/), build a PoC, verify your own scenario.**
+**Before adopting, be sure to: run [cpp/test/](cpp/test/), build a PoC, verify your own scenario.**
+
+

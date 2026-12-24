@@ -4,6 +4,8 @@
 
 > Chinese version: [readme.md](readme.md)
 
+> **Showcase**: [LingoFuse Apps](https://github.com/PassByYou888/LingoFuse-Apps) ([live site](https://passbyyou888.github.io/LingoFuse-Apps/en/)) — 15 real applications (agents, TTS, ASR, vision, decision engines, translation) plus a community submission entry.
+
 > **A distributed-systems foundation. Cross-language, cross-process, cross-machine; supports both backend and frontend at the same time.**
 >
 > No IDL, no stub generation, no HTTP services. A function written in any language can be called directly by any other language.

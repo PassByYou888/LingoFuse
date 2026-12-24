@@ -7,6 +7,8 @@
 
 > English version: [readme_en.md](readme_en.md)
 
+> **应用集锦**：[LingoFuse Apps](https://github.com/PassByYou888/LingoFuse-Apps)（[在线浏览](https://passbyyou888.github.io/LingoFuse-Apps/)）— 15 个真实落地应用（智能体、TTS、ASR、视觉、决策、翻译）与社区投稿入口。
+
 > **分布式系统地基。跨语言、跨进程、跨机器；同时支撑后台与前台。**
 >
 > 不写 IDL，不生成桩代码，不搭 HTTP 服务。任何语言写的函数，任何其他语言都能直接调。

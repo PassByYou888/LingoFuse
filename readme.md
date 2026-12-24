@@ -277,14 +277,14 @@ LingoFuse 把应用的稳定性放在第一位，并发性能往后挪移。这�
 
 ## 快速开始
 
-### 路径 A：直接使用预构建产物（Windows，推荐先试）
+### 路径 A：直接使用预构建产物（十平台动态库，推荐先试）
 
-如果你在 Windows 上，只是想先跑通、再决定是否深入，**不需要从源码编译任何东西**。到 [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build) 下载：
+如果你只是想先跑通、再决定是否深入，**不需要从源码编译任何东西**。到 [release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224)（[Gitee](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)）下载：
 
-- **生成器工具**（Windows 平台预构建）：`code_decl_to_abi` / `code_decl_to_json_abi` / `code_decl_to_mcp` 的可执行文件；
-- **动态库**（Windows 平台预构建）：`LingoFuse64.dll` / `LingoFuse32.dll` / `z_ipc_*.dll` / `mimalloc*.dll`。
+- **动态库（十平台预构建）**：Windows x64/x86、Linux x86_64 / ARM64 / ARM32 / RISC-V64 / LoongArch64、macOS x64 / ARM64、FreeBSD x64，均含 LingoFuse + zIPC + mimalloc 与公共 C 头文件；
+- **生成器工具**（Windows 平台预构建）：`code_decl_to_abi` / `code_decl_to_json_abi` / `code_decl_to_mcp` 的可执行文件。
 
-把动态库放到 `PATH` 或可执行文件同目录，生成器工具直接运行即可。**这是最短的上手路径。** 预构建产物覆盖不到的平台 / 语言组合（Linux / macOS 动态库、部分语言的生成器工具），仍然需要按路径 B 从源码构建。
+把动态库放到 `PATH` 或可执行文件同目录即可直接加载；Windows 生成器工具直接运行。**这是最短的上手路径。** 只有修改源码、升级依赖或生成器工具本身没有预构建包时，才需要按路径 B 从源码构建。
 
 [Binary/readme.md](Binary/readme.md) 里有所有 DLL 的作用清单和 PATH 配置说明；如果你在 Windows 上遇到"找不到模块"的错误，先看那份文档里的 VC++ 可再分发包一节。
 
@@ -594,6 +594,8 @@ AI 可以直接读这些生成器源码和踩坑记录来接管工具链的"使�
 
 **[LF_Network_Join.md](doc/LF_Network_Join.md)**：一句话：入网必须、password 是唯一凭证。
 
+**[LF_Multi_Platform_Build.md](doc/LF_Multi_Platform_Build.md)**：十平台预编译包构建、交叉编译踩坑与验证边界。
+
 ---
 
 ## 智能体运行时
@@ -723,13 +725,34 @@ Cross Demo 位置：Pascal 在 [pascal/cross_demo/](pascal/cross_demo/)、C++ �
 
 ---
 
+## 跨平台支持总表
+
+十个平台均已提供预编译包，不需要用户自行编译；预编译包统一发布在 [GitHub prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224) 与 [Gitee prebuild-20261224](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)。每个包包含 LingoFuse、zIPC、mimalloc 运行时库、公共 C 头文件和部署说明。
+
+| 平台 | 架构 | 预编译包 | 验证边界 |
+|---|---|---|---|
+| Windows | x64 | LingoFuse_Prebuild_Windows_x64.zip | C ABI + zIPC 冒烟 PASS |
+| Windows | x86 | LingoFuse_Prebuild_Windows_x86.zip | C ABI + zIPC 冒烟 PASS |
+| Linux | x86_64 | LingoFuse_Prebuild_Linux_x86_64.zip | C ABI 冒烟 PASS |
+| Linux | ARM64 | LingoFuse_Prebuild_Linux_ARM64.zip | QEMU user-mode PASS |
+| Linux | ARM32 | LingoFuse_Prebuild_Linux_ARM32.zip | QEMU user-mode PASS |
+| Linux | RISC-V64 | LingoFuse_Prebuild_Linux_RISC_V64.zip | QEMU user-mode PASS |
+| Linux | LoongArch64 | LingoFuse_Prebuild_Linux_LoongArch64.zip | QEMU 8.2 PASS（未上真机） |
+| macOS | x64 | LingoFuse_Prebuild_macOS_x64.zip | 编译链接校验（未上真机） |
+| macOS | ARM64 | LingoFuse_Prebuild_macOS_arm64.zip | 编译链接校验（未上真机） |
+| FreeBSD | x64 | LingoFuse_Prebuild_FreeBSD_x64.zip | ELF/依赖/符号校验（未上真机） |
+
+运行验证边界按表说明：QEMU 结果不等于物理开发板实测，macOS 与 FreeBSD 仅完成交叉编译、链接与符号校验。完整构建方法、工具链版本与踩坑记录见 [doc/LF_Multi_Platform_Build.md](doc/LF_Multi_Platform_Build.md)。
+
+---
+
 ## 构建核心动态库
 
-如果你需要的平台 / 架构没有被 `release pre_build` 或 [Binary/](Binary/) 覆盖（例如 Linux / macOS 动态库、特定架构的生成器工具），你需要从源码构建。
+预构建包已经覆盖十个常用平台；只有修改源码、升级依赖或需要表外架构时才从源码构建。
 
 [src/](src/) 是 LingoFuse 核心动态库（`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib`）的唯一构建入口。需要准备 FPC / Lazarus 工具链，然后一键构建。
 
-构建文档入口：[src/CONTRIBUTING.md](src/CONTRIBUTING.md)（构建环境搭建与工作流总览——第一次编译的入口）、[src/CONTRIBUTING_lazbuild.md](src/CONTRIBUTING_lazbuild.md)（lazbuild CLI 一键构建；含 LoongArch64 手动构建步骤）、[src/FPC_3.3.1_Package_Info.md](src/FPC_3.3.1_Package_Info.md)（FPC 3.3.1 环境包信息）、[src/Lazarus_Change_FPC.md](src/Lazarus_Change_FPC.md)（在 Lazarus 中切换 FPC 版本）。
+构建文档入口：[src/CONTRIBUTING.md](src/CONTRIBUTING.md)（构建环境搭建与工作流总览——第一次编译的入口）、[src/CONTRIBUTING_lazbuild.md](src/CONTRIBUTING_lazbuild.md)（lazbuild CLI 一键构建；含 LoongArch64 手动构建步骤）、[src/FPC_3.3.1_Package_Info.md](src/FPC_3.3.1_Package_Info.md)（FPC 3.3.1 环境包信息）、[src/Lazarus_Change_FPC.md](src/Lazarus_Change_FPC.md)（在 Lazarus 中切换 FPC 版本）、[doc/LF_Multi_Platform_Build.md](doc/LF_Multi_Platform_Build.md)（十平台构建支持、交叉编译踩坑与验证边界）。
 
 一键构建：
 
@@ -738,7 +761,7 @@ cd src
 lazbuild LingoFuse.lpi
 ```
 
-**注意**：FPC 工具链有版本锁定——所有构建机必须使用同一份 FPC 3.3.1 构建源，否则会出现 `PPU version mismatch`。详见 [src/CONTRIBUTING.md](src/CONTRIBUTING.md)。**Linux / macOS 的构建路径尚未系统验证**——当前源码中的 include 路径存在 Windows 风格反斜杠，Linux 下的 FPC 不解析这种路径，想在这些平台使用需自行修改构建脚本，详见 [src/CONTRIBUTING.md](src/CONTRIBUTING.md)。
+**注意**：FPC 工具链有版本锁定——所有构建机必须使用同一份 FPC 3.3.1 构建源，否则会出现 `PPU version mismatch`。详见 [src/CONTRIBUTING.md](src/CONTRIBUTING.md)。Linux、macOS 与 FreeBSD 的交叉构建、架构/依赖检查与 QEMU 冒烟流程已整理到 [doc/LF_Multi_Platform_Build.md](doc/LF_Multi_Platform_Build.md)。
 
 ---
 
@@ -760,9 +783,9 @@ lazbuild LingoFuse.lpi
 - **LLM 入口**：✅ 已完善（[llms.txt](llms.txt)）
 - **技术短文（内核 + 应用）**：✅ 已完善（17 篇短文 + 1 篇入网文档）
 - **测试体系**：✅ 36 种语言各有独立测试套件，用户可自行运行；**所有语言都能做标准测试**
-- **跨平台支持**：⚠️ **Windows 已验证；Linux / macOS 需自行验证**——跨平台的多语言编程支持暂缺（部分语言绑定在非 Windows 平台的完善度不足；Linux / macOS 的构建路径尚未系统验证），跨平台的多语言混编场景需要用户自行验证
+- **跨平台支持**：✅ 十平台均已提供预编译包（Windows / Linux / macOS / FreeBSD，含 5 个 Linux 架构）；Windows 与 Linux x86_64 原生执行冒烟，Linux ARM64 / ARM32 / RISC-V64 / LoongArch64 通过 QEMU user-mode 冒烟，macOS 与 FreeBSD 为交叉编译与链接/ELF 校验边界。跨平台的多语言绑定运行覆盖仍以各语言目录测试记录为准。
 - **传输安全**：⚠️ IPC 模式（共享内存）为明文（只在本机进程间工作）；TCP 模式默认使用对称加密（`SwitchDefaultPerformance` 档位，15 种可选算法含 DES 等历史算法），当前默认档位不启用帧完整性校验（`hsNone`）；**生产环境必须更换默认 password**，敏感数据需在应用层追加完整性校验或更高安全等级的加密档位
-- **预构建产物**：✅ Windows 可用（[release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build)：生成器工具 + 动态库；Linux / macOS 需自行编译）
+- **预构建产物**：✅ 十平台可用（[release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224)）：LingoFuse + zIPC + mimalloc 动态库与 C 头文件；Windows 另有生成器工具。
 - **tsAgent**：🚧 即将发布（TypeScript / JavaScript 智能体运行时）
 
 ---
@@ -787,11 +810,11 @@ TCP 传输层默认对称加密调用 `Z.Cipher` 算法集合：其中 Blowfish 
 
 ## 依赖库
 
-### 预构建动态库（Windows，推荐）
+### 预构建动态库（十平台，推荐）
 
-到 [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build) 下载 Windows 平台预构建动态库：Windows 64 位需要 `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`；Windows 32 位需要 `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`。
+到 [release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224)（[Gitee](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)）下载十平台预构建包：Windows x64/x86、Linux x86_64 / ARM64 / ARM32 / RISC-V64 / LoongArch64、macOS x64 / ARM64、FreeBSD x64。Windows 64 位包内是 `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`；Windows 32 位包内是 `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`；Linux / macOS / FreeBSD 包内为对应的 `.so` / `.dylib` 与头文件。
 
-**Linux / macOS 动态库**需要按 [src/CONTRIBUTING.md](src/CONTRIBUTING.md) 自己编译。[Binary/](Binary/) 目录中的预编译库与 `release pre_build` 的 Windows 产物一致；如果你已经从 `pre_build` 下载，不需要再从 [Binary/](Binary/) 复制。
+[Binary/](Binary/) 目录中的预编译库与 `release pre_build` 的 Windows 产物一致；如果你已经从 `prebuild-20261224` 下载，不需要再从 [Binary/](Binary/) 复制。
 
 ### 仓库内 Binary/ 目录
 

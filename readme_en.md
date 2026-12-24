@@ -274,14 +274,14 @@ LingoFuse puts application stability first and concurrency performance second. T
 
 ## Quick start
 
-### Path A: use prebuilt artefacts directly (Windows, recommended first try)
+### Path A: use prebuilt artefacts directly (ten-platform libraries, recommended first try)
 
-If you are on Windows and just want to get it running before deciding, **you need to compile nothing**. Download from [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build):
+If you just want to get it running before deciding, **you need to compile nothing**. Download from [release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224) ([Gitee](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)):
 
-- **Generator tools** (Windows prebuilt): executables for `code_decl_to_abi` / `code_decl_to_json_abi` / `code_decl_to_mcp`;
-- **Dynamic libraries** (Windows prebuilt): `LingoFuse64.dll` / `LingoFuse32.dll` / `z_ipc_*.dll` / `mimalloc*.dll`.
+- **Dynamic libraries (ten-platform prebuilt)**: Windows x64/x86, Linux x86_64 / ARM64 / ARM32 / RISC-V64 / LoongArch64, macOS x64 / ARM64 and FreeBSD x64, each with LingoFuse + zIPC + mimalloc and public C headers;
+- **Generator tools** (Windows prebuilt): executables for `code_decl_to_abi` / `code_decl_to_json_abi` / `code_decl_to_mcp`.
 
-Put the libraries on `PATH` or next to the executable and run the generators. **This is the shortest path.** Platform/language combinations not covered by prebuilt artefacts (Linux / macOS libraries, generator tools for some languages) still require building from source per path B.
+Put the dynamic libraries on `PATH` or next to the executable and load them directly; run the Windows generator executables as they are. **This is the shortest path.** Build from source per path B only when changing source, upgrading dependencies, or when a generator tool has no prebuilt package.
 
 [Binary/readme.md](Binary/readme_en.md) lists every DLL's role and the PATH configuration; if you hit "module not found" on Windows, read the VC++ redistributable section there first.
 
@@ -590,6 +590,8 @@ If you want all documents at once, here is the complete index of the root and do
 
 **[LF_Network_Join.md](doc/LF_Network_Join_en.md)**: One line: Joining is mandatory; the password is the only credential.
 
+**[LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md)**: Ten-platform prebuilt build, cross-compilation pitfalls and validation boundaries.
+
 ---
 
 ## Agent runtimes
@@ -708,13 +710,34 @@ Verified interop directions: Swift ↔ C++, Zig ↔ C++ / C# / Rust / Go / Pytho
 
 ---
 
+## Cross-platform support matrix
+
+All ten platforms ship prebuilt packages, so users do not need to compile locally. Packages are published under [GitHub prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224) and [Gitee prebuild-20261224](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224). Each archive contains the LingoFuse, zIPC and mimalloc runtimes, public C headers and deployment notes.
+
+| Platform | Architecture | Prebuilt package | Validation boundary |
+|---|---|---|---|
+| Windows | x64 | LingoFuse_Prebuild_Windows_x64.zip | C ABI + zIPC smoke PASS |
+| Windows | x86 | LingoFuse_Prebuild_Windows_x86.zip | C ABI + zIPC smoke PASS |
+| Linux | x86_64 | LingoFuse_Prebuild_Linux_x86_64.zip | C ABI smoke PASS |
+| Linux | ARM64 | LingoFuse_Prebuild_Linux_ARM64.zip | QEMU user-mode PASS |
+| Linux | ARM32 | LingoFuse_Prebuild_Linux_ARM32.zip | QEMU user-mode PASS |
+| Linux | RISC-V64 | LingoFuse_Prebuild_Linux_RISC_V64.zip | QEMU user-mode PASS |
+| Linux | LoongArch64 | LingoFuse_Prebuild_Linux_LoongArch64.zip | QEMU 8.2 PASS (not real HW) |
+| macOS | x64 | LingoFuse_Prebuild_macOS_x64.zip | Link/symbol check (not real HW) |
+| macOS | ARM64 | LingoFuse_Prebuild_macOS_arm64.zip | Link/symbol check (not real HW) |
+| FreeBSD | x64 | LingoFuse_Prebuild_FreeBSD_x64.zip | ELF/deps check (not real HW) |
+
+Validation boundaries follow the table: QEMU results are not physical-board tests, and macOS / FreeBSD packages were cross-compiled and checked by format, link and symbol inspection. Full build steps, toolchain versions and pitfalls are in [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md).
+
+---
+
 ## Building the core dynamic library
 
-If your platform / architecture is not covered by `release pre_build` or [Binary/](Binary/) (e.g. Linux / macOS libraries, generator tools for a specific architecture), build from source.
+Prebuilt packages already cover the ten common platforms; build from source only when changing code, upgrading dependencies or targeting an architecture outside the table.
 
 [src/](src/) is the only build entry point for the LingoFuse core dynamic library (`LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib`). Prepare the FPC / Lazarus toolchain, then build in one shot.
 
-Build docs: [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md) (build environment setup and workflow overview — the entry for a first compile), [src/CONTRIBUTING_lazbuild.md](src/CONTRIBUTING_lazbuild_en.md) (one-shot lazbuild CLI build; includes manual LoongArch64 steps), [src/FPC_3.3.1_Package_Info.md](src/FPC_3.3.1_Package_Info_en.md) (FPC 3.3.1 environment package info), [src/Lazarus_Change_FPC.md](src/Lazarus_Change_FPC_en.md) (switching FPC versions in Lazarus).
+Build docs: [src/CONTRIBUTING_en.md](src/CONTRIBUTING_en.md) (build environment setup and workflow overview — the entry for a first compile), [src/CONTRIBUTING_lazbuild.md](src/CONTRIBUTING_lazbuild.md) (one-shot lazbuild CLI build; includes manual LoongArch64 steps), [src/FPC_3.3.1_Package_Info.md](src/FPC_3.3.1_Package_Info.md) (FPC 3.3.1 environment package info), [src/Lazarus_Change_FPC.md](src/Lazarus_Change_FPC.md) (switching FPC versions in Lazarus), [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md) (ten-platform build support, cross-compilation pitfalls and validation boundaries).
 
 One-shot build:
 
@@ -723,7 +746,7 @@ cd src
 lazbuild LingoFuse.lpi
 ```
 
-**Note**: the FPC toolchain is version-pinned — all build machines must use the same FPC 3.3.1 sources, otherwise you get `PPU version mismatch`. See [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md). **The Linux / macOS build path is not systematically verified** — the current source contains Windows-style backslashes in include paths, which Linux FPC does not parse; using those platforms requires editing the build scripts, see [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md).
+**Note**: the FPC toolchain is version-pinned — all build machines must use the same FPC 3.3.1 sources, otherwise you get `PPU version mismatch`. See [src/CONTRIBUTING_en.md](src/CONTRIBUTING_en.md). Linux, macOS and FreeBSD cross-build steps, architecture/dependency checks and QEMU smoke procedures are documented in [doc/LF_Multi_Platform_Build_en.md](doc/LF_Multi_Platform_Build_en.md).
 
 ---
 
@@ -745,9 +768,9 @@ This table lists **capabilities already built**, not "planned capabilities". LF 
 - **LLM entry point**: ✅ Complete ([llms.txt](llms.txt))
 - **Technical notes (kernel + applications)**: ✅ Complete (17 notes + 1 joining document)
 - **Test system**: ✅ 36 languages each with an independent suite users can run; **all languages can run standard tests**
-- **Cross-platform support**: ⚠️ **Windows verified; Linux / macOS must be verified by you** — cross-platform multi-language programming support is currently lacking (some bindings are incomplete off Windows; the Linux / macOS build path is unverified), and cross-platform mixed-language scenarios need your own verification
+- **Cross-platform support**: ✅ Ten platforms ship prebuilt packages (Windows / Linux / macOS / FreeBSD, including five Linux architectures); Windows and Linux x86_64 were smoke-tested natively, Linux ARM64 / ARM32 / RISC-V64 / LoongArch64 under QEMU user-mode, while macOS and FreeBSD are at the cross-compile and link/ELF check boundary. Per-platform runtime coverage of language bindings still follows each language directory's test records.
 - **Transport security**: ⚠️ IPC mode (shared memory) is plaintext (works only between local processes); TCP mode uses symmetric encryption by default (the `SwitchDefaultPerformance` profile, 15 algorithms including historical ones such as DES), and the current default profile does not enable frame integrity checking (`hsNone`); **production must change the default password**, and sensitive data needs application-layer integrity checking or a higher security encryption profile
-- **Prebuilt artefacts**: ✅ Windows available ([release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build): generator tools + libraries; Linux / macOS require your own build)
+- **Prebuilt artefacts**: ✅ Available for ten platforms ([release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224)): LingoFuse + zIPC + mimalloc libraries and C headers; Windows also provides generator tools.
 - **tsAgent**: 🚧 Coming soon (TypeScript / JavaScript Agent runtime)
 
 ---
@@ -772,11 +795,11 @@ The TCP transport's default symmetric encryption uses the `Z.Cipher` algorithm s
 
 ## Dependencies
 
-### Prebuilt dynamic libraries (Windows, recommended)
+### Prebuilt dynamic libraries (ten platforms, recommended)
 
-Download the Windows prebuilt libraries from [release pre_build](https://github.com/PassByYou888/LingoFuse/releases/tag/pre_build): Windows 64-bit needs `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`; Windows 32-bit needs `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`.
+Download the ten-platform prebuilt packages from [release prebuild-20261224](https://github.com/PassByYou888/LingoFuse/releases/tag/prebuild-20261224) ([Gitee](https://gitee.com/passbyyou888/lingo-fuse/releases/tag/prebuild-20261224)): Windows x64/x86, Linux x86_64 / ARM64 / ARM32 / RISC-V64 / LoongArch64, macOS x64 / ARM64 and FreeBSD x64. Windows 64-bit contains `LingoFuse64.dll` + `z_ipc_64.dll` + `mimalloc64.dll`; Windows 32-bit contains `LingoFuse32.dll` + `z_ipc_32.dll` + `mimalloc32.dll`; Linux / macOS / FreeBSD packages contain the corresponding `.so` / `.dylib` libraries and headers.
 
-**Linux / macOS libraries** must be built yourself per [src/CONTRIBUTING.md](src/CONTRIBUTING_en.md). The prebuilt libraries in [Binary/](Binary/) match the Windows artefacts from `release pre_build`; if you already downloaded from `pre_build` you need not copy from [Binary/](Binary/).
+The prebuilt libraries in [Binary/](Binary/) match the Windows artefacts from `release pre_build`; if you already downloaded from `prebuild-20261224` you need not copy from [Binary/](Binary/).
 
 ### The in-repo Binary/ directory
 

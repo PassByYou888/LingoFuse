@@ -655,3 +655,4 @@ procedure TCommandCompleteBuffer_NoWait_Bridge.NowResultSend;
 begin
   Resume;
 end;
+

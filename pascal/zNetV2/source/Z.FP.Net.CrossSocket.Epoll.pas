@@ -186,7 +186,7 @@ type
     FEventList: array [0..MAX_EVENT_COUNT-1] of TEPoll_Event; // thread‑local event buffer
   private
     FEpollHandle: THandle;       // epoll file descriptor
-    FIoThreads: array of TIoEventThread; // worker threads
+    FIoThreads: TArray<TIoEventThread>; // worker threads
     FIdleHandle: THandle;        // file handle to /dev/null, used to recover from EMFILE
     FIdleLock: TCritical;        // protects FIdleHandle
     FStopHandle: THandle;        // eventfd for shutdown notification

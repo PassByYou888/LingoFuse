@@ -59,3 +59,4 @@ begin
   Do_Free_Instance_Ptr();
   inherited Destroy;
 end;
+

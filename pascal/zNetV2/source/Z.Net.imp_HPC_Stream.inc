@@ -235,3 +235,5 @@ procedure RunHPC_StreamP(Sender: TPeerIO;
 begin
   RunHPC_StreamP(Sender, UserData, UserObject, NULL, InData, OutData, OnRun);
 end;
+
+

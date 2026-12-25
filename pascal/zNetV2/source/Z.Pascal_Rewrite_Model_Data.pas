@@ -26,7 +26,6 @@ SOFTWARE.
 { ****************************************************************************** }
 unit Z.Pascal_Rewrite_Model_Data;
 
-{$I Z.Define.inc}
 interface
 
 uses Z.Core;
@@ -1112,3 +1111,4 @@ initialization
   RegisterFileStream('37255de4d37f6b9b10703691c3b00d30', Get_PassByYou888UpLevelModel_Stream, 'PassByYou888UpLevelModel.OX2');
 *)
 end.
+

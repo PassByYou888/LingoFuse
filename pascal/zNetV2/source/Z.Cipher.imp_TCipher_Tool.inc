@@ -1475,3 +1475,4 @@ begin
   if (buffPtr <> nil) and (Size > 0) then
       CopyPtr(buffPtr, @Result.FLastGenerateKey[0], Size);
 end;
+

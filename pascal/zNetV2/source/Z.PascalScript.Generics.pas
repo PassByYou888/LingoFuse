@@ -37,7 +37,6 @@ unit Z.PascalScript.Generics;
   handled yet. Expansion is textual but type-parameter substitution is word
   based. }
 
-{$I Z.Define.inc}
 interface
 
 uses
@@ -1907,3 +1906,26 @@ begin
 end;
 
 end.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

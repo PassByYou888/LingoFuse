@@ -32,3 +32,4 @@ begin
       DisposeObjectAndNil(ZNet_Instance_Pool.First^.data);
   DisposeObjectAndNil(ZNet_Instance_Pool);
 end;
+

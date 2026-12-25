@@ -310,3 +310,4 @@ procedure TZNet_WithP2PVM_Server.WaitSendStreamCmd(P_IO: TPeerIO; const Cmd: Sys
 begin
   RaiseInfo('WaitSend no Suppport VM server');
 end;
+

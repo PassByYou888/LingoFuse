@@ -770,7 +770,10 @@ Not every language can be integrated smoothly with the same process. Beyond synt
 | Grain | Blocked | Only `grain.exe`; the FFI / wasm host is not yet working |
 | Flix | Blocked | Runs on the JVM and needs an additional JVM/JNI bridge layer |
 | Jakt | Blocked | No official Windows toolchain package |
-
+| OCaml | Blocked | Historical attempt failed at `opam switch` cache symlink with `Bad file descriptor`; toolchain installation and binding were not completed |
+| Mojo | Not natively available | Official support is WSL only; Windows native is unavailable |
+| Carbon / Hare / Bend / Verse / Objective-C | Not natively available | No current Windows native toolchain or no Windows native C ABI dynamic-library support |
+| Hylo / Unison / Koto / ReScript / PureScript / Elm / Gren | Not integrated yet | Requires an extra bridge or host environment; FFI/host not working, treated as blocked |
 Lessons learned:
 
 1. First prove a minimal program can compile, link and run; do not write a large binding before discovering the linker is missing.

@@ -769,7 +769,10 @@ GitHub 星标数不是衡量一个基础设施项目的正确指标。LF 的星�
 | Grain | 受阻 | 只有 `grain.exe`，FFI / wasm 宿主尚未打通 |
 | Flix | 受阻 | 运行在 JVM 上，需要额外 JVM/JNI 桥接层 |
 | Jakt | 受阻 | 没有正式 Windows 工具链包 |
-
+| OCaml | 受阻 | 历史尝试中 opam switch 下载缓存 symlink 报 `Bad file descriptor`，未能完成工具链安装与绑定 |
+| Mojo | 不可原生接入 | 官方仅支持 WSL，Windows 原生不可用 |
+| Carbon / Hare / Bend / Verse / Objective-C | 不可原生接入 | 当前无 Windows 原生工具链或不支持 Windows 原生 C ABI 动态库调用 |
+| Hylo / Unison / Koto / ReScript / PureScript / Elm / Gren | 暂未接入 | 需要额外桥接或宿主环境；FFI/宿主未打通，按受阻处理 |
 经验总结：
 
 1. 先验证“能编译能链接能运行”的最小程序，再写绑定；不要先写大量绑定代码才发现链接器缺失。
